@@ -1,0 +1,113 @@
+---
+import Button from "../buttons/button.astro";
+import styles from "./navbar.module.css";
+import { Icon } from "astro-icon/components";
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { text: "Inicio", href: "/" },
+  { text: "Productos", href: "/productos" },
+  { text: "Nosotros", href: "/nosotros" },
+  { text: "Guías de Seguridad", href: "/guias" },
+  {
+    text: "Ubícanos",
+    href: "/contacto#mapa",
+    icon: "location",
+  },
+];
+---
+
+<nav class={styles.navbar}>
+  <a href="/" class={styles.logoContainer} aria-label="Ir a Inicio">
+    <Icon name="logo-diajo" />
+  </a>
+
+  <button
+    id="menuToggle"
+    class={styles.menuToggle}
+    aria-expanded="false"
+    aria-controls="mainMenu"
+    aria-label="Abrir menú"
+  >
+    <span class={styles.menuIcon}>
+      <span class={styles.bar}></span>
+      <span class={styles.bar}></span>
+      <span class={styles.bar}></span>
+    </span>
+  </button>
+
+  <div id="mainMenu" class={styles.menuContainer}>
+    <ul class={styles.navList}>
+      {
+        navLinks.map((link) => (
+          <li class={styles.navItem}>
+            <a
+              class={`${styles.navLink} ${currentPath === link.href ? styles.active : ""}`}
+              href={link.href}
+            >
+              {link.icon && <Icon name={link.icon} />}
+              {link.text}
+            </a>
+          </li>
+        ))
+      }
+      <li class={styles.navItem}>
+        <Button tag="a" variant="normal" color="primary" href="/contacto">
+          Contáctanos
+        </Button>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuToggle = document.getElementById("menuToggle");
+    const mainMenu = document.getElementById("mainMenu");
+    const body = document.body;
+
+    if (!menuToggle || !mainMenu) return;
+
+    const handleMenuToggle = () => {
+      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+      const newState = !expanded;
+
+      menuToggle.setAttribute("aria-expanded", newState ? "true" : "false");
+
+      mainMenu.classList.toggle("menuOpen", newState);
+      body.classList.toggle("no-scroll", newState);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === "Escape" &&
+        menuToggle.getAttribute("aria-expanded") === "true"
+      ) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        mainMenu.classList.remove("menuOpen");
+        body.classList.remove("no-scroll");
+      }
+    };
+
+    const handleLinkClick = (e: MouseEvent) => {
+      if ((e.target as HTMLElement).tagName === "A") {
+        menuToggle.setAttribute("aria-expanded", "false");
+        mainMenu.classList.remove("menuOpen");
+        body.classList.remove("no-scroll");
+      }
+    };
+
+    menuToggle.addEventListener("click", handleMenuToggle);
+    document.addEventListener("keydown", handleKeyDown);
+    mainMenu.addEventListener("click", handleLinkClick);
+
+    document.addEventListener("astro:before-swap", () => {
+      menuToggle.removeEventListener("click", handleMenuToggle);
+      document.removeEventListener("keydown", handleKeyDown);
+      mainMenu.removeEventListener("click", handleLinkClick);
+    });
+  });
+</script>
+
+<style></style>

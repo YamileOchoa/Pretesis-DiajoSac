@@ -1,0 +1,252 @@
+---
+import { Icon } from "astro-icon/components";
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="grid">
+      <section class="branding">
+        <h2 class="logo">DIAJO SAC</h2>
+        <p class="description">
+          Especialistas en proporcionar equipos de seguridad industrial. Somos
+          un socio confiable para empresas en todo Perú, comprometidos con la
+          seguridad y el bienestar laboral.
+        </p>
+      </section>
+
+      <nav class="nav">
+        <div class="column">
+          <h3 class="columnTitle">NOSOTROS</h3>
+          <ul class="columnList">
+            <li><a href="/nosotros" class="columnLink">Sobre Nosotros</a></li>
+            <li><a href="/contacto" class="columnLink">Contacto</a></li>
+            <li><a href="/#servicios" class="columnLink">Servicios</a></li>
+            <li><a href="/productos" class="columnLink">Productos</a></li>
+            <li><a href="/guias" class="columnLink">Guías</a></li>
+          </ul>
+        </div>
+
+        <div class="column">
+          <h3 class="columnTitle">CONTACTO</h3>
+          <address class="address">
+            <p class="addressItem">
+              <Icon name="location" class="icon" />
+              <span
+                >Av. Mariscal Ramón Castilla Mza L Lt 30 Urb. La Capullana
+                Santiago de Surco, Lima</span
+              >
+            </p>
+            <p class="addressItem">
+              <Icon name="phone" class="icon" />
+              <span>(511) 623-4526</span>
+            </p>
+            <p class="addressItem">
+              <Icon name="email" class="icon" />
+              <a href="mailto:rmendoza@diajosac.com">rmendoza@diajosac.com</a>
+            </p>
+          </address>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="container">
+      <p class="copyright">
+        &copy; {year} DIAJO SAC. Todos los derechos reservados.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  :root {
+    --footer-bg: #1c1d1c;
+    --footer-text: #a1a1a1;
+    --footer-title: #dddddd;
+    --footer-border: rgba(221, 221, 221, 0.2);
+    --footer-hover: var(--primary-color-500);
+    --footer-bottom-bg: #161716;
+  }
+  .footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    font-size: 1rem;
+    width: 100%;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 4rem 0;
+  }
+
+  .branding {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .logo {
+    color: var(--footer-title);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .description {
+    line-height: 1.6;
+    max-width: 35ch;
+    margin: 0;
+  }
+
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .columnTitle {
+    color: var(--footer-title);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 1.5rem 0;
+    position: relative;
+  }
+
+  .columnTitle::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.5rem;
+    width: 2rem;
+    height: 2px;
+    background-color: var(--footer-hover);
+  }
+
+  .columnList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .columnLink,
+  .addressItem a {
+    color: var(--footer-text);
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+    display: inline-block;
+    position: relative;
+  }
+
+  .columnLink::after,
+  .addressItem a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--footer-hover);
+    transition: width 0.3s ease;
+  }
+
+  .columnLink:hover,
+  .columnLink:focus-visible,
+  .addressItem a:hover,
+  .addressItem a:focus-visible {
+    color: var(--footer-hover);
+    transform: translateX(5px);
+  }
+
+  .columnLink:hover::after,
+  .columnLink:focus-visible::after,
+  .addressItem a:hover::after,
+  .addressItem a:focus-visible::after {
+    width: 100%;
+  }
+
+  .address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .addressItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    color: var(--footer-hover);
+    align-items: end;
+  }
+
+  .bottom {
+    background-color: var(--footer-bottom-bg);
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--footer-border);
+  }
+
+  .bottom .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .copyright {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .nav {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bottom .container {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: 2fr 3fr;
+    }
+
+    .description {
+      max-width: 40ch;
+    }
+  }
+</style>

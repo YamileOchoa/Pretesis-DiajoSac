@@ -1,0 +1,553 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "../buttons/button.astro";
+
+export interface ContactFormProps {
+  variant?: "default" | "compact" | "minimal";
+  className?: string;
+}
+
+const { variant = "default", className = "" } = Astro.props as ContactFormProps;
+
+const formClasses = ["form", `form-${variant}`, className]
+  .filter(Boolean)
+  .join(" ");
+
+const id = "contact-form";
+---
+
+<form class={formClasses} id={id} novalidate>
+  <div class="formHeader">
+    <slot name="header" />
+  </div>
+
+  <div class="formFields">
+    <div class="formGroup">
+      <label for={`${id}-first-name`} class="label">
+        Nombres <span class="required">*</span>
+      </label>
+      <div class="inputWrapper">
+        <input
+          class="input"
+          type="text"
+          id={`${id}-first-name`}
+          name="sender_first_name"
+          required
+        />
+        <div class="inputIcon">
+          <Icon name="user" />
+        </div>
+        <div class="errorMessage" data-error="sender_first_name"></div>
+      </div>
+    </div>
+
+    <div class="formGroup">
+      <label for={`${id}-last-name`} class="label">
+        Apellidos <span class="required">*</span>
+      </label>
+      <div class="inputWrapper">
+        <input
+          class="input"
+          type="text"
+          id={`${id}-last-name`}
+          name="sender_last_name"
+          required
+        />
+        <div class="inputIcon">
+          <Icon name="user" />
+        </div>
+        <div class="errorMessage" data-error="sender_last_name"></div>
+      </div>
+    </div>
+
+    <div class="formGroup">
+      <label for={`${id}-email`} class="label">
+        Correo <span class="required">*</span>
+      </label>
+      <div class="inputWrapper">
+        <input
+          class="input"
+          type="email"
+          id={`${id}-email`}
+          name="sender_email"
+          required
+        />
+        <div class="inputIcon">
+          <Icon name="email" />
+        </div>
+        <div class="errorMessage" data-error="sender_email"></div>
+      </div>
+    </div>
+
+    <div class="formGroup">
+      <label for={`${id}-phone`} class="label">
+        Teléfono <span class="required">*</span>
+      </label>
+      <div class="inputWrapper">
+        <input
+          class="input"
+          type="tel"
+          id={`${id}-phone`}
+          name="sender_phone"
+          maxlength="9"
+          pattern="^(9\d{8})$|(^\d{1,2}\d{6,7})$"
+          required
+        />
+        <div class="inputIcon">
+          <Icon name="phone" />
+        </div>
+        <div class="errorMessage" data-error="sender_phone"></div>
+      </div>
+    </div>
+
+    <div class="formGroup" data-full-width>
+      <label for={`${id}-company`} class="label">
+        Empresa <span class="required">*</span>
+      </label>
+      <div class="inputWrapper">
+        <input
+          class="input"
+          type="text"
+          id={`${id}-company`}
+          name="sender_company"
+          required
+        />
+        <div class="inputIcon">
+          <Icon name="building" />
+        </div>
+        <div class="errorMessage" data-error="sender_company"></div>
+      </div>
+    </div>
+
+    <div class="formGroup" data-full-width>
+      <label for={`${id}-message`} class="label">
+        Consulta <span class="required">*</span>
+      </label>
+      <div class="inputWrapper">
+        <textarea
+          class="textarea"
+          name="message"
+          id={`${id}-message`}
+          placeholder="Escriba su consulta..."
+          required></textarea>
+        <div class="inputIcon">
+          <Icon name="message-square" />
+        </div>
+        <div class="errorMessage" data-error="message"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="formFooter">
+    <div class="formStatus">
+      <div class="successMessage" id={`${id}-success`}>
+        <Icon name="check-circle" />
+        <span>¡Gracias! Su mensaje ha sido enviado correctamente.</span>
+      </div>
+      <div class="errorSummary" id={`${id}-error`}>
+        <Icon name="alert-circle" />
+        <span>
+          Hubo un error al enviar el formulario. Por favor, inténtelo de nuevo.
+        </span>
+      </div>
+    </div>
+
+    <Button
+      tag="button"
+      variant="normal"
+      color="primary"
+      type="submit"
+      size="md"
+      icon="send"
+      iconPosition="left"
+    >
+      Enviar Consulta
+    </Button>
+  </div>
+</form>
+
+<style>
+  .form {
+    --form-bg: white;
+    --form-border-radius: 0.75rem;
+    --form-padding: 1.5rem;
+    --form-gap: 1rem;
+    --form-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    --form-border-color: rgba(0, 0, 0, 0.08);
+
+    --input-bg: transparent;
+    --input-border: 2px solid rgba(0, 0, 0, 0.1);
+    --input-border-focus: 2px solid var(--primary-color-500);
+    --input-border-error: 2px solid var(--danger-color-500);
+    --input-padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+    --input-radius: 0.375rem;
+    --input-shadow: none;
+    --input-shadow-focus: 0 0 0 3px var(--primary-color-200);
+
+    --label-color: var(--text-color, #4a4a4a);
+    --label-focus-color: var(--primary-color-500);
+    --label-error-color: var(--danger-color-500);
+
+    --icon-color: rgba(0, 0, 0, 0.3);
+    --icon-focus-color: var(--primary-color-500);
+    --icon-error-color: var(--danger-color-500);
+
+    --transition-duration: 0.2s;
+
+    width: 100%;
+    background-color: #1a1a1a;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--form-gap);
+  }
+
+  .form-default {
+    background-color: var(--form-bg);
+    border-radius: var(--form-border-radius);
+    padding: var(--form-padding);
+    box-shadow: var(--form-shadow);
+  }
+
+  .form-compact {
+    background-color: var(--form-bg);
+    border-radius: var(--form-border-radius);
+    padding: 1.25rem;
+    box-shadow: var(--form-shadow);
+  }
+
+  .form-minimal {
+    background-color: transparent;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .formHeader {
+    margin-bottom: 0.75rem;
+  }
+
+  .formFields {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 0.75rem;
+    width: 100%;
+  }
+
+  .formGroup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .formGroup[data-full-width] {
+    grid-column: 1 / -1;
+  }
+
+  .label {
+    display: block;
+    color: var(--label-color);
+    font-weight: 500;
+    font-size: var(--font-size-sm, 0.875rem);
+    transition: color var(--transition-duration) ease;
+    margin: 0;
+  }
+
+  .required {
+    color: var(--danger-color-500, #e53935);
+    margin-left: 0.125rem;
+  }
+
+  .inputWrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  .input,
+  .textarea {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: none;
+    border-bottom: var(--input-border);
+    border-radius: 0;
+    padding: var(--input-padding);
+    font-size: var(--font-size-base, 1rem);
+    color: var(--text-color, #1a1a1a);
+    transition: all var(--transition-duration) ease;
+  }
+
+  .textarea {
+    min-height: 100px;
+    resize: vertical;
+    padding-top: 0.875rem;
+  }
+
+  .inputIcon {
+    position: absolute;
+    left: 0.625rem;
+    top: 1.375rem;
+    transform: translateY(-50%);
+    color: var(--icon-color);
+    pointer-events: none;
+  }
+
+  .textarea + .inputIcon {
+    top: 0rem;
+    transform: translateY(50%);
+  }
+
+  .input:focus,
+  .textarea:focus {
+    outline: none;
+    border-bottom: var(--input-border-focus);
+    backface-visibility: var(--primary-color-400);
+    box-shadow: var(--input-shadow-focus);
+  }
+  .input:focus + .inputIcon,
+  .textarea:focus + .inputIcon {
+    color: var(--icon-focus-color);
+  }
+
+  .input:focus-visible,
+  .textarea:focus-visible {
+    outline: none;
+  }
+
+  .input.invalid + .inputIcon,
+  .textarea.invalid + .inputIcon {
+    color: var(--icon-error-color);
+  }
+
+  .errorMessage {
+    font-size: var(--font-size-xs, 0.75rem);
+    color: var(--danger-color-500, #e53935);
+    margin-top: 0.125rem;
+    min-height: 0.875rem;
+  }
+
+  .formFooter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .formStatus {
+    width: 100%;
+  }
+
+  .successMessage,
+  .errorSummary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.375rem;
+    font-size: var(--font-size-lg);
+    margin-bottom: 0.75rem;
+    display: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .successMessage {
+    background-color: rgba(46, 204, 112, 0.25);
+    color: var(--primary-color-700);
+  }
+
+  .errorSummary {
+    background-color: rgba(229, 57, 53, 0.1);
+    color: #e53935;
+  }
+
+  .successMessage [astro-icon],
+  .errorSummary [astro-icon] {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+  }
+
+  .successMessage.visible,
+  .errorSummary.visible {
+    display: block;
+    max-height: 100px;
+    margin-bottom: 0.75rem;
+  }
+
+  @media (max-width: 768px) {
+    .formFields {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .form-default {
+      padding: 1.25rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .form-default,
+    .form-compact {
+      padding: 1rem;
+    }
+
+    .input,
+    .textarea {
+      font-size: var(--font-size-base);
+    }
+    .inputIcon {
+      top: 1.3em;
+    }
+  }
+</style>
+<script>
+  import { sendContactForm } from "../../libs/api/contactApi";
+  import type { ContactForm } from "../../types/ContactForm";
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("contact-form") as HTMLFormElement;
+    if (!form) return;
+
+    const submitButton = form.querySelector(`button[type="submit"]`);
+    const successMessage = document.getElementById(`contact-form-success`);
+    const errorSummary = document.getElementById(`contact-form-error`);
+
+    const inputs = form.querySelectorAll("input, textarea") as NodeListOf<
+      HTMLInputElement | HTMLTextAreaElement
+    >;
+
+    const patterns = {
+      email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+      phone: /^(9\d{8})|(^\d{1,2}\d{6,7})$/,
+    };
+
+    const errorMessages = {
+      required: "Este campo es obligatorio",
+      email: "Por favor, ingrese un correo electrónico válido",
+      phone: "Por favor, ingrese un número de teléfono válido (7-9 dígitos)",
+      minLength: (min: number) =>
+        `Este campo debe tener al menos ${min} caracteres`,
+    };
+
+    inputs.forEach((input) => {
+      input.addEventListener("input", () => {
+        validateInput(input);
+        if (errorSummary) errorSummary.classList.remove("visible");
+      });
+
+      input.addEventListener("blur", () => {
+        validateInput(input);
+      });
+    });
+
+    function validateInput(input: HTMLInputElement | HTMLTextAreaElement) {
+      const errorElement = form?.querySelector(
+        `[data-error="${input.name}"]`
+      ) as HTMLElement;
+      if (!errorElement) return true;
+
+      input.classList.remove("invalid");
+      errorElement.textContent = "";
+
+      if (input.hasAttribute("required") && !input.value.trim()) {
+        showError(input, errorElement, errorMessages.required);
+        return false;
+      }
+
+      if (
+        input.type === "email" &&
+        input.value.trim() &&
+        !patterns.email.test(input.value)
+      ) {
+        showError(input, errorElement, errorMessages.email);
+        return false;
+      }
+
+      if (
+        input.name === "sender_phone" &&
+        input.value.trim() &&
+        !patterns.phone.test(input.value)
+      ) {
+        showError(input, errorElement, errorMessages.phone);
+        return false;
+      }
+
+      if (input.minLength && input.value.length < input.minLength) {
+        showError(
+          input,
+          errorElement,
+          errorMessages.minLength(input.minLength)
+        );
+        return false;
+      }
+
+      return true;
+    }
+
+    function showError(
+      input: HTMLInputElement | HTMLTextAreaElement,
+      errorElement: HTMLElement,
+      message: string
+    ) {
+      input.classList.add("invalid");
+      errorElement.textContent = message;
+    }
+
+    function validateForm() {
+      let isValid = true;
+
+      inputs.forEach((input) => {
+        if (!validateInput(input)) {
+          isValid = false;
+        }
+      });
+
+      return isValid;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (successMessage) successMessage.classList.remove("visible");
+      if (errorSummary) errorSummary.classList.remove("visible");
+
+      if (!validateForm()) {
+        return;
+      }
+
+      if (submitButton) {
+        submitButton.setAttribute("disabled", "true");
+        submitButton.classList.add("loading");
+      }
+
+      const formData = new FormData(form);
+      const formValues = Object.fromEntries(formData.entries());
+      const contactData: ContactForm = {
+        sender_first_name: formValues["sender_first_name"] as string,
+        sender_last_name: formValues["sender_last_name"] as string,
+        sender_email: formValues["sender_email"] as string,
+        sender_phone: formValues["sender_phone"] as string,
+        sender_company: formValues["sender_company"] as string,
+        message: formValues["message"] as string,
+      };
+
+      try {
+        await sendContactForm(contactData);
+
+        if (successMessage) successMessage.classList.add("visible");
+
+        form.reset();
+      } catch (error) {
+        console.error("Error submitting form:", error);
+
+        if (errorSummary) errorSummary.classList.add("visible");
+      } finally {
+        if (submitButton) {
+          submitButton.removeAttribute("disabled");
+          submitButton.classList.remove("loading");
+        }
+      }
+    });
+  });
+</script>

@@ -1,0 +1,95 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface BreadcrumbItem {
+  label: string;
+  href: string;
+  current?: boolean;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <div class="container">
+    <ol class="breadcrumb-list">
+      <li class="breadcrumb-item">
+        <a href="/" class="breadcrumb-link">
+          <Icon name="home" class="home-icon" />
+          <span class="sr-only">Inicio</span>
+        </a>
+      </li>
+
+      {
+        items.map((item, index) => (
+          <li class="breadcrumb-item">
+            <Icon name="chevron-right" class="chevron-icon" />
+
+            {item.current ? (
+              <span class="breadcrumb-current" aria-current="page">
+                {item.label}
+              </span>
+            ) : (
+              <a href={item.href} class="breadcrumb-link">
+                {item.label}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</nav>
+
+<style>
+  .breadcrumb {
+    padding: 1rem 0;
+  }
+
+  .breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    gap: 0.25rem;
+  }
+
+  .breadcrumb-item {
+    display: flex;
+    align-items: center;
+    font-size: var(--font-size-sm);
+  }
+
+  .breadcrumb-link {
+    display: flex;
+    align-items: center;
+    color: var(--gray-color);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .breadcrumb-link:hover {
+    color: var(--primary-color-500);
+  }
+
+  .home-icon,
+  .chevron-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .chevron-icon {
+    color: var(--gray-color);
+    opacity: 0.6;
+    margin: 0 0.25rem;
+  }
+
+  .breadcrumb-current {
+    font-weight: var(--font-weight-medium);
+    color: var(--heading-color);
+  }
+</style>

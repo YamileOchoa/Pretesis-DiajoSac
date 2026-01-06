@@ -1,0 +1,785 @@
+---
+import { Icon } from "astro-icon/components";
+
+export interface FilterOption {
+  id: number;
+  name: string;
+}
+
+export interface Props {
+  categories: FilterOption[];
+  brands: FilterOption[];
+  selectedCategories: number[];
+  selectedBrands: number[];
+  baseUrl: string;
+  className?: string;
+}
+
+const {
+  categories,
+  brands,
+  selectedCategories = [],
+  selectedBrands = [],
+  baseUrl,
+  className = "",
+} = Astro.props;
+
+const totalSelectedFilters = selectedCategories.length + selectedBrands.length;
+
+const getFilterUrl = (
+  type: "category" | "brand",
+  id: number,
+  isSelected: boolean
+) => {
+  const url = new URL(baseUrl, Astro.url);
+
+  const currentCategories = [...selectedCategories];
+  const currentBrands = [...selectedBrands];
+
+  if (type === "category") {
+    if (isSelected) {
+      const index = currentCategories.indexOf(id);
+      if (index !== -1) {
+        currentCategories.splice(index, 1);
+      }
+    } else {
+      currentCategories.push(id);
+    }
+  } else {
+    if (isSelected) {
+      const index = currentBrands.indexOf(id);
+      if (index !== -1) {
+        currentBrands.splice(index, 1);
+      }
+    } else {
+      currentBrands.push(id);
+    }
+  }
+
+  if (currentCategories.length > 0) {
+    url.searchParams.set("category", currentCategories.join(","));
+  } else {
+    url.searchParams.delete("category");
+  }
+
+  if (currentBrands.length > 0) {
+    url.searchParams.set("brand", currentBrands.join(","));
+  } else {
+    url.searchParams.delete("brand");
+  }
+
+  url.searchParams.delete("page");
+
+  return url.pathname + url.search;
+};
+
+const getClearFiltersUrl = () => {
+  const url = new URL(baseUrl, Astro.url);
+
+  url.searchParams.delete("category");
+  url.searchParams.delete("brand");
+  url.searchParams.delete("page");
+
+  return url.pathname + url.search;
+};
+---
+
+<div class={`filter-bar ${className}`} id="filter-bar">
+  <!-- Desktop Filters -->
+  <div class="desktop-filters">
+    <div class="filter-header">
+      <h2 class="filter-title">Filtros</h2>
+
+      {
+        totalSelectedFilters > 0 && (
+          <a
+            href={getClearFiltersUrl()}
+            class="clear-button"
+            aria-label="Limpiar todos los filtros"
+          >
+            Limpiar todos
+          </a>
+        )
+      }
+    </div>
+
+    <!-- Categories Filter -->
+    {
+      categories.length > 0 && (
+        <div class="filter-section">
+          <h3 class="section-title">Categorías</h3>
+          <div class="filter-options">
+            {categories.map((category) => {
+              const isSelected = selectedCategories.includes(category.id);
+              return (
+                <a
+                  href={getFilterUrl("category", category.id, isSelected)}
+                  class={`filter-option ${isSelected ? "selected" : ""}`}
+                  aria-pressed={isSelected}
+                >
+                  <div class="checkbox">
+                    {isSelected && <Icon name="check" class="check-icon" />}
+                  </div>
+                  <span class="option-name">{category.name}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )
+    }
+
+    <!-- Brands Filter -->
+    {
+      brands.length > 0 && (
+        <div class="filter-section">
+          <h3 class="section-title">Marcas</h3>
+          <div class="filter-options">
+            {brands.map((brand) => {
+              const isSelected = selectedBrands.includes(brand.id);
+              return (
+                <a
+                  href={getFilterUrl("brand", brand.id, isSelected)}
+                  class={`filter-option ${isSelected ? "selected" : ""}`}
+                  aria-pressed={isSelected}
+                >
+                  <div class="checkbox">
+                    {isSelected && <Icon name="check" class="check-icon" />}
+                  </div>
+                  <span class="option-name">{brand.name}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <!-- Mobile Filter Button -->
+  <button
+    type="button"
+    class="mobile-filter-button"
+    id="mobile-filter-button"
+    aria-expanded="false"
+    aria-controls="mobile-filter-drawer"
+  >
+    <Icon name="sliders" />
+    <span>Filtrar</span>
+    {
+      totalSelectedFilters > 0 && (
+        <span class="filter-badge">{totalSelectedFilters}</span>
+      )
+    }
+  </button>
+
+  <!-- Mobile Filter Drawer -->
+  <div class="mobile-drawer-container" id="mobile-drawer-container">
+    <div class="mobile-drawer" id="mobile-filter-drawer">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Filtros</h2>
+        <button
+          type="button"
+          class="close-button"
+          id="close-filter-button"
+          aria-label="Cerrar filtros"
+        >
+          <Icon name="xmark" />
+        </button>
+      </div>
+
+      <div class="drawer-content">
+        {
+          totalSelectedFilters > 0 && (
+            <div class="selected-filters">
+              <span class="selected-count">
+                {totalSelectedFilters}{" "}
+                {totalSelectedFilters === 1
+                  ? "filtro seleccionado"
+                  : "filtros seleccionados"}
+              </span>
+              <button
+                type="button"
+                class="clear-button"
+                id="mobile-clear-button"
+                aria-label="Limpiar todos los filtros"
+              >
+                Limpiar todos
+              </button>
+            </div>
+          )
+        }
+
+        <!-- Mobile Categories Filter -->
+        {
+          categories.length > 0 && (
+            <div class="filter-section">
+              <h3 class="section-title">Categorías</h3>
+              <div class="filter-options">
+                {categories.map((category) => {
+                  const isSelected = selectedCategories.includes(category.id);
+                  return (
+                    <label
+                      class={`filter-option ${isSelected ? "selected" : ""}`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        value={category.id}
+                        data-filter-type="category"
+                        class="filter-checkbox"
+                      />
+                      <div class="checkbox">
+                        <Icon name="check" class="check-icon" />
+                      </div>
+                      <span class="option-name">{category.name}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )
+        }
+
+        <!-- Mobile Brands Filter -->
+        {
+          brands.length > 0 && (
+            <div class="filter-section">
+              <h3 class="section-title">Marcas</h3>
+              <div class="filter-options">
+                {brands.map((brand) => {
+                  const isSelected = selectedBrands.includes(brand.id);
+                  return (
+                    <label
+                      class={`filter-option ${isSelected ? "selected" : ""}`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        value={brand.id}
+                        data-filter-type="brand"
+                        class="filter-checkbox"
+                      />
+                      <div class="checkbox">
+                        <Icon name="check" class="check-icon" />
+                      </div>
+                      <span class="option-name">{brand.name}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )
+        }
+      </div>
+
+      <div class="drawer-footer">
+        <a href={getClearFiltersUrl()} class="clear-filters-button">
+          Limpiar filtros
+        </a>
+        <button type="button" class="apply-button" id="apply-filters-button">
+          Aplicar filtros
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .hidden {
+    opacity: 0;
+  }
+  .filter-bar {
+    width: 100%;
+    position: relative;
+  }
+
+  .desktop-filters {
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  .filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.25rem 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .filter-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  .clear-button {
+    font-size: 0.875rem;
+    color: var(--primary-color-500, #01b051);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .clear-button:hover {
+    color: var(--primary-color-600, #019745);
+    text-decoration: underline;
+  }
+
+  .filter-section {
+    padding: 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .filter-section:last-child {
+    border-bottom: none;
+  }
+
+  .section-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 1rem 0;
+  }
+
+  .filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    max-height: 15rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #9ca3af transparent;
+    padding-right: 0.5rem;
+    position: relative;
+  }
+
+  .filter-options::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background-color: #f3f4f6;
+    border-radius: 4px;
+    opacity: 0.8;
+  }
+
+  .filter-options::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .filter-options::-webkit-scrollbar-track {
+    background: #f3f4f6;
+    border-radius: 4px;
+  }
+
+  .filter-options::-webkit-scrollbar-thumb {
+    background-color: #9ca3af;
+    border-radius: 4px;
+  }
+
+  .filter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+    color: #4b5563;
+    position: relative;
+  }
+
+  .filter-option:hover {
+    background-color: #f9fafb;
+  }
+
+  .filter-option.selected {
+    background-color: rgba(1, 176, 81, 0.1);
+    font-weight: 500;
+    color: #1a1a1a;
+  }
+
+  .checkbox {
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1.5px solid #9ca3af;
+    border-radius: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .filter-option:hover .checkbox {
+    border-color: #6b7280;
+  }
+
+  .filter-option.selected .checkbox {
+    border-color: var(--primary-color-500, #01b051);
+    background-color: var(--primary-color-500, #01b051);
+  }
+
+  .check-icon {
+    width: 0.75rem;
+    height: 0.75rem;
+    color: white;
+  }
+
+  .option-name {
+    font-size: 0.9375rem;
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-filter-button {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    font-size: 0.9375rem;
+    color: #4b5563;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+    position: relative;
+  }
+
+  .mobile-filter-button:hover {
+    background-color: #f9fafb;
+    border-color: #d1d5db;
+  }
+
+  .mobile-filter-button [astro-icon] {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .filter-badge {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    background-color: var(--primary-color-500, #01b051);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.25rem;
+  }
+
+  .mobile-drawer-container {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    visibility: hidden;
+    transition: visibility 0.3s ease;
+  }
+
+  .mobile-drawer-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .mobile-drawer-container.open {
+    visibility: visible;
+  }
+
+  .mobile-drawer-container.open::before {
+    opacity: 1;
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 85%;
+    max-width: 24rem;
+    background-color: white;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    z-index: 51;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .mobile-drawer-container.open .mobile-drawer {
+    transform: translateX(0);
+  }
+
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .drawer-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  .close-button {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #4b5563;
+    transition: background-color 0.2s ease;
+  }
+
+  .close-button:hover {
+    background-color: #f3f4f6;
+  }
+
+  .close-button [astro-icon] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .drawer-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1.25rem;
+  }
+
+  .selected-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .selected-count {
+    font-size: 0.875rem;
+    color: #4b5563;
+  }
+
+  .drawer-footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 1rem;
+  }
+
+  .clear-filters-button {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #4b5563;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+    text-decoration: none;
+  }
+
+  .clear-filters-button:hover {
+    background-color: #f9fafb;
+    border-color: #d1d5db;
+  }
+
+  .apply-button {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background-color: var(--primary-color-500, #01b051);
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .apply-button:hover {
+    background-color: var(--primary-color-600, #019745);
+  }
+
+  .filter-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  @media (max-width: 768px) {
+    .desktop-filters {
+      display: none;
+    }
+
+    .mobile-filter-button {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const mobileFilterButton = document.getElementById("mobile-filter-button");
+  const mobileDrawerContainer = document.getElementById(
+    "mobile-drawer-container"
+  );
+  const closeFilterButton = document.getElementById("close-filter-button");
+  const applyFiltersButton = document.getElementById("apply-filters-button");
+  const mobileClearButton = document.getElementById("mobile-clear-button");
+
+  const selectedFilters = {
+    category: [] as number[],
+    brand: [] as number[],
+  };
+
+  const searchParams = new URLSearchParams(window.location.search);
+
+  const categoryParam = searchParams.get("category");
+  if (categoryParam) {
+    selectedFilters.category = categoryParam
+      .split(",")
+      .map((id) => parseInt(id));
+  }
+
+  const brandParam = searchParams.get("brand");
+  if (brandParam) {
+    selectedFilters.brand = brandParam.split(",").map((id) => parseInt(id));
+  }
+
+  const toggleDrawer = (show: boolean) => {
+    if (mobileDrawerContainer) {
+      if (show) {
+        mobileDrawerContainer.classList.add("open");
+        document.body.style.overflow = "hidden";
+
+        if (mobileFilterButton) {
+          mobileFilterButton.setAttribute("aria-expanded", "true");
+        }
+      } else {
+        mobileDrawerContainer.classList.remove("open");
+        document.body.style.overflow = "";
+
+        if (mobileFilterButton) {
+          mobileFilterButton.setAttribute("aria-expanded", "false");
+        }
+      }
+    }
+  };
+
+  mobileFilterButton?.addEventListener("click", () => {
+    toggleDrawer(true);
+    console.log("Open drawer");
+  });
+
+  closeFilterButton?.addEventListener("click", () => {
+    toggleDrawer(false);
+  });
+
+  mobileDrawerContainer?.addEventListener("click", (e) => {
+    if (e.target === mobileDrawerContainer) {
+      toggleDrawer(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.key === "Escape" &&
+      mobileDrawerContainer?.classList.contains("open")
+    ) {
+      toggleDrawer(false);
+    }
+  });
+
+  const checkboxes = document.querySelectorAll(".filter-checkbox");
+  checkboxes.forEach((checkbox) => {
+    checkbox.addEventListener("change", (e) => {
+      const target = e.target as HTMLInputElement;
+      const filterType = target.dataset.filterType as "category" | "brand";
+      const value = parseInt(target.value);
+      const label = target.closest("label");
+      const icon = label?.querySelector(".check-icon");
+      console.log(icon);
+      if (!filterType) return;
+      if (target.checked) {
+        label?.classList.add("selected");
+        icon?.classList.remove("hidden");
+
+        if (!selectedFilters[filterType].includes(value)) {
+          selectedFilters[filterType].push(value);
+        }
+      } else {
+        label?.classList.remove("selected");
+        icon?.classList.add("hidden");
+        const index = selectedFilters[filterType].indexOf(value);
+        if (index !== -1) {
+          selectedFilters[filterType].splice(index, 1);
+        }
+      }
+    });
+  });
+
+  applyFiltersButton?.addEventListener("click", () => {
+    const url = new URL(window.location.href);
+
+    url.searchParams.delete("category");
+    url.searchParams.delete("brand");
+    url.searchParams.delete("page");
+
+    if (selectedFilters.category.length > 0) {
+      url.searchParams.set("category", selectedFilters.category.join(","));
+    }
+
+    if (selectedFilters.brand.length > 0) {
+      url.searchParams.set("brand", selectedFilters.brand.join(","));
+    }
+
+    window.location.href = url.toString();
+  });
+
+  mobileClearButton?.addEventListener("click", () => {
+    checkboxes.forEach((checkbox) => {
+      (checkbox as HTMLInputElement).checked = false;
+    });
+
+    selectedFilters.category = [];
+    selectedFilters.brand = [];
+  });
+</script>

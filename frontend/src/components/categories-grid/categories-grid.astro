@@ -1,0 +1,49 @@
+---
+import type { Category } from "../../types/Category";
+import CategoryCard from "../cards/category-card/category-card.astro";
+
+interface Props {
+  categories: Category[];
+}
+
+const { categories } = Astro.props;
+---
+
+<div class="grid">
+  {
+    categories?.length > 0 &&
+      categories?.map((category) => (
+        <CategoryCard
+          id={`${category.id}`}
+          name={category.name}
+          image={category.image_url || "/placeholder.svg"}
+        />
+      ))
+  }
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 540px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

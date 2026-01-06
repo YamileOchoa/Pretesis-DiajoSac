@@ -1,0 +1,241 @@
+---
+import type { Product } from "../types/Product";
+import { Icon } from "astro-icon/components";
+import ProductCard from "./ProductCard.astro";
+
+interface Props {
+  products: Product[];
+  currentProductId: number;
+}
+
+const { products, currentProductId } = Astro.props;
+
+const relatedProducts = products
+  .filter((product) => product.id != currentProductId)
+  .slice(0, 8);
+---
+
+<section class="related-products section">
+  <h2 class="section-title">Productos Relacionados</h2>
+
+  <div class="carousel-container">
+    <button
+      class="carousel-button prev-button"
+      aria-label="Ver productos anteriores"
+      id="prevButton"
+    >
+      <Icon name="chevron-left" style="font-size:1.5rem" />
+    </button>
+
+    <div class="carousel-track" id="carouselTrack">
+      {
+        relatedProducts.map((product) => (
+          <div class="product-card">
+            <ProductCard product={product} />
+          </div>
+        ))
+      }
+    </div>
+
+    <button
+      class="carousel-button next-button"
+      aria-label="Ver más productos"
+      id="nextButton"
+    >
+      <Icon name="chevron-right" style="font-size:1.5rem" />
+    </button>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const carouselTrack = document.getElementById(
+      "carouselTrack"
+    ) as HTMLElement;
+    const prevButton = document.getElementById("prevButton") as HTMLElement;
+    const nextButton = document.getElementById("nextButton") as HTMLElement;
+
+    if (!carouselTrack || !prevButton || !nextButton) {
+      return;
+    }
+
+    function updateScrollButtons() {
+      const { scrollLeft, scrollWidth, clientWidth } = carouselTrack;
+
+      if (scrollLeft <= 0) {
+        prevButton.setAttribute("disabled", "true");
+        prevButton.classList.add("disabled");
+      } else {
+        prevButton.removeAttribute("disabled");
+        prevButton.classList.remove("disabled");
+      }
+
+      if (scrollLeft + clientWidth >= scrollWidth - 5) {
+        nextButton.setAttribute("disabled", "true");
+        nextButton.classList.add("disabled");
+      } else {
+        nextButton.removeAttribute("disabled");
+        nextButton.classList.remove("disabled");
+      }
+    }
+
+    prevButton.addEventListener("click", () => {
+      const cardWidth =
+        (carouselTrack.querySelector(".product-card") as HTMLElement)
+          .offsetWidth || 0;
+      const gap = 24;
+      carouselTrack.scrollBy({
+        left: -cardWidth - gap,
+        behavior: "smooth",
+      });
+    });
+
+    nextButton.addEventListener("click", () => {
+      const cardWidth =
+        (carouselTrack.querySelector(".product-card") as HTMLElement)
+          .offsetWidth || 0;
+      const gap = 24;
+      carouselTrack.scrollBy({
+        left: cardWidth + gap,
+        behavior: "smooth",
+      });
+    });
+
+    carouselTrack.addEventListener("scroll", updateScrollButtons);
+
+    updateScrollButtons();
+
+    window.addEventListener("resize", updateScrollButtons);
+  });
+</script>
+
+<style>
+  .related-products {
+    margin: 4rem 0;
+  }
+
+  .section-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--heading-color);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .carousel-container {
+    position: relative;
+    padding: 0 3rem;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0.5rem 0;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-card {
+    flex: 0 0 auto;
+    width: calc(100% - 1.5rem);
+    max-width: 220px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    transition: transform var(--transition-normal);
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .product-name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--heading-color);
+    text-align: center;
+    transition: color var(--transition-fast);
+  }
+
+  .product-card:hover .product-name {
+    color: var(--primary-color-500);
+  }
+
+  .carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all var(--transition-fast);
+  }
+
+  .carousel-button:hover:not(.disabled) {
+    background-color: var(--primary-color-500);
+    border-color: var(--primary-color-500);
+    color: white;
+  }
+
+  .prev-button {
+    left: 0;
+  }
+
+  .next-button {
+    right: 0;
+  }
+
+  .carousel-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (min-width: 640px) {
+    .product-card {
+      width: calc(50% - 1.5rem);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .product-card {
+      width: calc(33.333% - 1.5rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .product-card {
+      width: calc(25% - 1.5rem);
+    }
+  }
+</style>

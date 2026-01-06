@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pydantic[email]
+pymysql
+python-dotenv
+fastapi-pagination
+requests

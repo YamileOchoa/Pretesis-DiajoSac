@@ -1,0 +1,417 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "../../components/buttons/button.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getGuideById, getGuides } from "../../libs/api/guideApi";
+import RelatedGuides from "../../components/RelatedGuides.astro";
+
+export const prerender = false;
+const { id } = Astro.params;
+if (!id) {
+  return Astro.redirect("/productos");
+}
+
+const idIsValid = /^\d+$/.test(id);
+
+if (!idIsValid) {
+  return Astro.redirect("/404");
+}
+const randomNumber = Math.floor(Math.random() * 3) + 1;
+const guide = await getGuideById("server", parseInt(id));
+const { items: guides } = await getGuides("server", randomNumber, 8);
+---
+
+<Layout title={`${guide.title} | DIAJO SAC`}>
+  <main class="guide-viewer">
+    <div class="container">
+      <div class="guide-header">
+        <a href="/guias" class="back-link">
+          <Icon name="arrow-left" />
+          <span>Volver a guías</span>
+        </a>
+        <h1 class="title">{guide.title}</h1>
+      </div>
+
+      <section class="pdf-section">
+        <div class="options">
+          <div class="navigation-controls">
+            <Button
+              tag="button"
+              variant="outline"
+              color="primary"
+              size="sm"
+              id="prev-page"
+              icon="arrow-left"
+            >
+              Atrás
+            </Button>
+            <p class="page-number" id="page-number">Página 1 de 1</p>
+            <Button
+              tag="button"
+              variant="outline"
+              color="primary"
+              size="sm"
+              id="next-page"
+              icon="arrow-right"
+              iconPosition="right"
+            >
+              Siguiente
+            </Button>
+          </div>
+
+          <div class="extra-controls">
+            <Button
+              tag="a"
+              href={guide.file_name}
+              variant="ghost"
+              color="primary"
+              size="sm"
+              target="_blank"
+              icon="download"
+            >
+              <span>Descargar</span>
+            </Button>
+          </div>
+        </div>
+
+        <div class="pdf-wrapper">
+          <div id="pdf-container" class="pdf" data-file-name={guide.file_name}>
+            <div class="pdf-loader">
+              <div class="loader-spinner"></div>
+              <p>Cargando documento...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <RelatedGuides guides={guides} />
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { getDocument, GlobalWorkerOptions } from "pdfjs-dist";
+  import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
+  GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+
+  const pdfContainer = document.getElementById("pdf-container") as HTMLElement;
+  const pdfUrl = pdfContainer?.getAttribute("data-file-name");
+
+  let pdfDoc: PDFDocumentProxy | null = null;
+  let currentPage: number = 1;
+  let totalPages: number = 0;
+  let currentZoom: number = 1.7;
+  let currentPageRendering: boolean = false;
+  let pageRenderingQueue: number | null = null;
+
+  const pageNumberElement = document.getElementById(
+    "page-number"
+  ) as HTMLElement;
+  const nextButton = document.getElementById("next-page") as HTMLButtonElement;
+  const prevButton = document.getElementById("prev-page") as HTMLButtonElement;
+
+  const zoomLevelElement = document.getElementById("zoom-level") as HTMLElement;
+
+  function updateButtonStates() {
+    if (prevButton) {
+      prevButton.disabled = currentPage <= 1;
+    }
+    if (nextButton) {
+      nextButton.disabled = currentPage >= totalPages;
+    }
+  }
+
+  if (pdfUrl) {
+    pdfContainer.classList.add("loading");
+
+    getDocument(pdfUrl)
+      .promise.then((pdf: PDFDocumentProxy) => {
+        pdfDoc = pdf;
+        totalPages = pdf.numPages;
+        pageNumberElement.textContent = `Página ${currentPage} de ${totalPages}`;
+        updateButtonStates();
+        renderPage(currentPage);
+        pdfContainer.classList.remove("loading");
+      })
+      .catch((error: any) => {
+        console.error("Error loading PDF: " + error);
+        pdfContainer.innerHTML = `
+          <div class="pdf-error">
+            <Icon name="alert-circle" />
+            <p>Error al cargar el documento. Por favor, intente nuevamente.</p>
+          </div>
+        `;
+        pdfContainer.classList.remove("loading");
+      });
+  } else {
+    console.error("URL del PDF no válida");
+    pdfContainer.innerHTML = `
+      <div class="pdf-error">
+        <Icon name="alert-circle" />
+        <p>URL del PDF no válida</p>
+      </div>
+    `;
+  }
+
+  function renderPage(pageNum: number) {
+    if (currentPageRendering) {
+      pageRenderingQueue = pageNum;
+      return;
+    }
+
+    currentPageRendering = true;
+
+    const pageLoader = document.createElement("div");
+    pageLoader.className = "page-loader";
+    pageLoader.innerHTML = '<div class="loader-spinner"></div>';
+    pdfContainer.innerHTML = "";
+    pdfContainer.appendChild(pageLoader);
+
+    const pdfCanvas = document.createElement("canvas");
+    const context = pdfCanvas.getContext("2d");
+
+    if (pdfDoc && context) {
+      pdfDoc.getPage(pageNum).then((page: PDFPageProxy) => {
+        const scale = currentZoom;
+        const viewport = page.getViewport({ scale: scale });
+
+        pdfCanvas.width = viewport.width;
+        pdfCanvas.height = viewport.height;
+
+        pdfContainer.innerHTML = "";
+        pdfContainer.appendChild(pdfCanvas);
+
+        const renderContext = {
+          canvasContext: context,
+          viewport: viewport,
+        };
+
+        page
+          .render(renderContext)
+          .promise.then(() => {
+            currentPageRendering = false;
+            if (pageRenderingQueue !== null) {
+              renderPage(pageRenderingQueue);
+              pageRenderingQueue = null;
+            }
+          })
+          .catch((error: any) => {
+            console.error("Error rendering page:", error);
+            currentPageRendering = false;
+            pdfContainer.innerHTML = `
+              <div class="pdf-error">
+                <p>Error al renderizar la página. Intente nuevamente.</p>
+              </div>
+            `;
+          });
+      });
+    }
+  }
+
+  nextButton?.addEventListener("click", () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderPage(currentPage);
+      pageNumberElement.textContent = `Página ${currentPage} de ${totalPages}`;
+      updateButtonStates();
+    }
+  });
+
+  prevButton?.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderPage(currentPage);
+      pageNumberElement.textContent = `Página ${currentPage} de ${totalPages}`;
+      updateButtonStates();
+    }
+  });
+</script>
+
+<style>
+  .guide-viewer {
+    padding: 2rem 0;
+    background-color: var(--background-color);
+    min-height: calc(100vh - var(--navbar-height));
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--safe-area-padding);
+  }
+
+  .guide-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color-500);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: 0.75rem;
+    transition: color var(--transition-fast);
+  }
+
+  .back-link:hover {
+    color: var(--primary-color-600);
+  }
+
+  .back-link [astro-icon] {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--heading-color);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .pdf-section {
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+  }
+
+  .options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .navigation-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .extra-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .page-number {
+    font-size: var(--font-size-sm);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--background-color);
+    border-radius: 0.5rem;
+  }
+
+  .pdf-wrapper {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 141.4%;
+    background-color: var(--background-color);
+  }
+
+  .pdf {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+  }
+
+  .pdf canvas {
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background-color: white;
+  }
+
+  .pdf-loader,
+  .page-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--text-color);
+  }
+
+  .loader-spinner {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-top-color: var(--primary-color-500);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .pdf-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--danger-color-500);
+  }
+
+  .pdf.loading {
+    background-color: var(--background-color);
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .options {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 1rem;
+    }
+
+    .navigation-controls,
+    .extra-controls {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .title {
+      font-size: var(--font-size-2xl);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .navigation-controls {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .extra-controls {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .title {
+      font-size: var(--font-size-xl);
+    }
+
+    .pdf-wrapper {
+      padding-bottom: 160%;
+    }
+  }
+</style>

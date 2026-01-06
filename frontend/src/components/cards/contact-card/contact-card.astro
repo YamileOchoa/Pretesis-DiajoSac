@@ -1,0 +1,64 @@
+---
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import styles from "./contact-card.module.css";
+
+interface Props {
+  img: string | ImageMetadata;
+  name: string;
+  position: string;
+  desc?: string;
+  tel?: string;
+  email?: string;
+}
+
+const { img, name, position, desc, tel, email } = Astro.props;
+---
+
+<article class={styles.card}>
+  <div class={styles.imageContainer}>
+    <Image
+      class={styles.image}
+      src={`${img || "images/default.webp"}`}
+      alt={`${name} - ${position}`}
+      width={300}
+      height={200}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class={styles.content}>
+    <h3 class={styles.title}>{name}</h3>
+    <h4 class={styles.subtitle}>{position}</h4>
+
+    {desc && <p class={styles.description}>{desc}</p>}
+
+    <address class={styles.contactInfo}>
+      {
+        email && (
+          <a
+            href={`mailto:${email}`}
+            class={styles.contactLink}
+            aria-label={`Enviar correo a ${name}`}
+          >
+            <Icon name="email" class={styles.icon} aria-hidden="true" />
+            <span>{email}</span>
+          </a>
+        )
+      }
+
+      {
+        tel && (
+          <a
+            href={`tel:${tel.replace(/\s+/g, "")}`}
+            class={styles.contactLink}
+            aria-label={`Llamar a ${name}`}
+          >
+            <Icon name="phone" class={styles.icon} aria-hidden="true" />
+            <span>{tel}</span>
+          </a>
+        )
+      }
+    </address>
+  </div>
+</article>

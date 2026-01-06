@@ -1,0 +1,702 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import RelatedProducts from "../../components/RelatedProducts.astro";
+import { getProductById, getProducts } from "../../libs/api/productApi";
+import { Icon } from "astro-icon/components";
+
+export const prerender = false;
+const { id } = Astro.params;
+
+if (!id) {
+  return Astro.redirect("/productos");
+}
+
+const idIsValid = /^\d+$/.test(id);
+
+if (!idIsValid) {
+  return Astro.redirect("/404");
+}
+
+const product = await getProductById("server", parseInt(id));
+const relatedProducts = await getProducts(
+  "server",
+  1,
+  10,
+  [],
+  [product.category.id]
+);
+const {
+  name,
+  description,
+  technical_sheet_name,
+  image_url,
+  characteristics,
+  category,
+  brand,
+} = product;
+
+const breadcrumbItems = [
+  { label: "Productos", href: "/productos" },
+  { label: category.name, href: `/productos/categoria/${category.id}` },
+  { label: name, href: `/producto/${id}`, current: true },
+];
+
+const title = `${name} | ${brand.name}`;
+---
+
+<Layout title={title} description={description}>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <div class="container">
+    <div class="product-layout section">
+      <div class="image-section">
+        <div
+          class="image-container"
+          id="productImage"
+          transition:name={`product-${id}`}
+        >
+          <Image
+            src={image_url || "/placeholder.svg"}
+            alt={name}
+            width={600}
+            height={600}
+            loading={`eager`}
+            class="product-image"
+          />
+          <button
+            class="zoom-button"
+            id="zoomButton"
+            aria-label="Ampliar imagen"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h1 class="product-title">{name}</h1>
+        <p class="product-brand">Marca: <span>{brand.name}</span></p>
+
+        <div class="product-description">
+          <p>{description}</p>
+        </div>
+
+        <div class="features-section">
+          <h2 class="section-title">Características principales</h2>
+          <ul class="features-list">
+            {
+              characteristics.map((feature) => (
+                <li class="feature-item">{feature}</li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="actions-section">
+          {
+            product.technical_sheet_name != "NA" && (
+              <a
+                href={`/fichas_tecnicas/${technical_sheet_name}`}
+                class="technical-button"
+                target="_blank"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                VER FICHA TÉCNICA
+              </a>
+            )
+          }
+
+          <a href="/contacto" class="contact-button" id="contactButton">
+            <Icon name="phone" style="font-size:1.5rem" />
+            HACER UNA CONSULTA
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {
+      relatedProducts.items.length > 0 && (
+        <RelatedProducts
+          products={relatedProducts.items}
+          currentProductId={parseInt(id)}
+        />
+      )
+    }
+  </div>
+
+  <div class="zoom-modal" id="zoomModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" aria-label={`Consulta sobre ${name}`}>
+          {name}
+        </h3>
+        <button class="close-button" id="closeZoomModal">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="zoomed-image-container">
+          <Image
+            src={image_url || "/placeholder.svg"}
+            alt={name}
+            width={800}
+            height={800}
+            loading={`eager`}
+            class="zoomed-image"
+          />
+        </div>
+
+        <div class="zoom-controls">
+          <button class="zoom-control-button" id="zoomOutButton" disabled>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </button>
+
+          <span class="zoom-level">100%</span>
+
+          <button class="zoom-control-button" id="zoomInButton">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const zoomButton = document.getElementById("zoomButton");
+    const zoomModal = document.getElementById("zoomModal");
+    const closeZoomModal = document.getElementById("closeZoomModal");
+    const zoomInButton = document.getElementById(
+      "zoomInButton"
+    ) as HTMLButtonElement;
+    const zoomOutButton = document.getElementById(
+      "zoomOutButton"
+    ) as HTMLButtonElement;
+    const zoomLevelElement = document.querySelector(".zoom-level");
+    const zoomedImage = document.querySelector(".zoomed-image");
+
+    let zoomLevel = 1;
+
+    zoomButton?.addEventListener("click", () => {
+      zoomModal?.classList.add("active");
+      document.body.classList.add("no-scroll");
+      zoomLevel = 1;
+      updateZoomLevel();
+    });
+
+    closeZoomModal?.addEventListener("click", closeZoomModalHandler);
+    zoomModal?.addEventListener("click", (e) => {
+      if (e.target === zoomModal) {
+        closeZoomModalHandler();
+      }
+    });
+
+    function closeZoomModalHandler() {
+      zoomModal?.classList.remove("active");
+      document.body.classList.remove("no-scroll");
+      zoomLevel = 1;
+      updateZoomLevel();
+    }
+
+    zoomInButton?.addEventListener("click", () => {
+      zoomLevel = Math.min(zoomLevel + 0.25, 3);
+      updateZoomLevel();
+    });
+
+    zoomOutButton?.addEventListener("click", () => {
+      zoomLevel = Math.max(zoomLevel - 0.25, 1);
+      updateZoomLevel();
+    });
+
+    function updateZoomLevel() {
+      if (zoomedImage instanceof HTMLElement) {
+        zoomedImage.style.transform = `scale(${zoomLevel})`;
+      }
+
+      if (zoomLevelElement) {
+        zoomLevelElement.textContent = `${Math.round(zoomLevel * 100)}%`;
+      }
+
+      if (zoomOutButton) {
+        zoomOutButton.disabled = zoomLevel <= 1;
+      }
+
+      if (zoomInButton) {
+        zoomInButton.disabled = zoomLevel >= 3;
+      }
+    }
+  });
+</script>
+
+<style>
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin: 2rem 0 4rem;
+  }
+
+  .image-section {
+    position: relative;
+  }
+
+  .image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1rem;
+  }
+
+  .zoom-button {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .zoom-button:hover {
+    background-color: var(--primary-color-500);
+    border-color: var(--primary-color-500);
+    color: white;
+  }
+
+  .info-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .product-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--heading-color);
+    margin: 0;
+  }
+
+  .product-brand {
+    font-size: var(--font-size-base);
+    color: var(--gray-color);
+  }
+
+  .product-brand span {
+    font-weight: var(--font-weight-medium);
+    color: var(--heading-color);
+  }
+
+  .product-description {
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--text-color);
+  }
+
+  .features-section {
+    margin-top: 1rem;
+  }
+
+  .section-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--heading-color);
+    margin: 0 0 1rem 0;
+  }
+
+  .features-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .feature-item {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: var(--font-size-base);
+    color: var(--text-color);
+  }
+
+  .feature-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--primary-color-500);
+    border-radius: 50%;
+  }
+
+  .actions-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .technical-button,
+  .contact-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: 6px;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .technical-button {
+    background-color: white;
+    color: var(--primary-color-500);
+    border: 1px solid var(--primary-color-500);
+  }
+
+  .technical-button:hover {
+    background-color: var(--primary-color-100);
+  }
+
+  .contact-button {
+    background-color: var(--primary-color-500);
+    color: white;
+    border: 1px solid var(--primary-color-500);
+  }
+
+  .contact-button:hover {
+    background-color: var(--primary-color-600);
+  }
+
+  .zoom-modal,
+  .contact-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    opacity: 0.1;
+    visibility: hidden;
+    transition:
+      opacity var(--transition-normal),
+      visibility var(--transition-normal);
+  }
+
+  .zoom-modal.active,
+  .contact-modal.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-content {
+    background-color: white;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(20px);
+    transition: transform var(--transition-normal);
+  }
+
+  .zoom-modal.active .modal-content,
+  .contact-modal.active .modal-content {
+    transform: translateY(0);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .modal-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--heading-color);
+    margin: 0;
+  }
+
+  .close-button {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    color: var(--gray-color);
+    transition: color var(--transition-fast);
+  }
+
+  .close-button:hover {
+    color: var(--heading-color);
+  }
+
+  .modal-body {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .zoomed-image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+    background-color: #f8f8f8;
+    overflow: hidden;
+  }
+
+  .zoomed-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform var(--transition-fast);
+  }
+
+  .zoom-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .zoom-control-button {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .zoom-control-button:hover:not(:disabled) {
+    background-color: var(--primary-color-500);
+    border-color: var(--primary-color-500);
+    color: white;
+  }
+
+  .zoom-control-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .zoom-level {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--heading-color);
+    min-width: 4rem;
+    text-align: center;
+  }
+
+  .contact-form {
+    padding: 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--heading-color);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: var(--font-size-base);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    background-color: white;
+    transition:
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .form-input:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: var(--primary-color-500);
+    box-shadow: 0 0 0 3px var(--primary-color-200);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .cancel-button,
+  .submit-button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .cancel-button {
+    background-color: white;
+    color: var(--gray-color);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .cancel-button:hover {
+    background-color: #f8f8f8;
+  }
+
+  .submit-button {
+    background-color: var(--primary-color-500);
+    color: white;
+    border: 1px solid var(--primary-color-500);
+  }
+
+  .submit-button:hover {
+    background-color: var(--primary-color-600);
+  }
+
+  @media (min-width: 768px) {
+    .product-layout {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .product-title {
+      font-size: var(--font-size-3xl);
+    }
+
+    .actions-section {
+      flex-direction: row;
+    }
+
+    .technical-button,
+    .contact-button {
+      flex: 1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-modal .modal-content {
+      max-width: 500px;
+    }
+  }
+</style>

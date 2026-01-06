@@ -1,0 +1,327 @@
+<section class="heroSection">
+  <div class="container">
+    <div class="content">
+      <h1 class="title">
+        <slot name="title" />
+      </h1>
+
+      <p class="paragraph">
+        <slot name="paragraph" />
+      </p>
+
+      <strong class="slogan">
+        <slot name="slogan" />
+      </strong>
+
+      <div class="ctaWrapper">
+        <slot name="button" />
+        <div class="ctaDecoration"></div>
+      </div>
+    </div>
+
+    <div class="imageWrapper">
+      <div class="imageContainer">
+        <div class="imageBg"></div>
+        <div class="imageContent">
+          <slot name="image" />
+        </div>
+        <div class="imageDecoration"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const heroSection = document.querySelector(".heroSection");
+    if (heroSection) {
+      heroSection.classList.add("loaded");
+    }
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  document
+    .querySelectorAll(".heroSection *")
+    .forEach((el) => observer.observe(el));
+</script>
+
+<style>
+  .heroSection {
+    --hero-padding: 3rem;
+    --content-gap: 2.5rem;
+    --hero-height: 550px;
+    width: 100%;
+    min-height: var(--hero-height);
+    position: relative;
+    display: flex;
+    align-items: center;
+    contain: layout style;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--hero-padding) var(--safe-area-padding) 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    contain: content;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--content-gap);
+    max-width: 650px;
+    opacity: 0.1;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards;
+    animation-delay: 0.2s;
+    will-change: transform, opacity;
+  }
+
+  .title {
+    font-size: 3rem;
+    line-height: 1.1;
+    color: #404742;
+    font-weight: 700;
+    margin: 0;
+    position: relative;
+  }
+
+  .title :global(span) {
+    color: #01b051;
+    position: relative;
+    display: inline-block;
+  }
+
+  .paragraph {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: #545454;
+    margin: 0;
+  }
+
+  .paragraph :global(span) {
+    font-size: 1.25rem;
+    color: #01b051;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+  }
+
+  .slogan {
+    display: block;
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #404742;
+    margin: 0;
+    position: relative;
+  }
+
+  .slogan::before {
+    content: "";
+    position: absolute;
+    width: 3rem;
+    height: 3px;
+    background-color: #01b051;
+    top: -0.75rem;
+    left: 0;
+    border-radius: 2px;
+  }
+
+  .ctaWrapper {
+    margin-top: 0.5rem;
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  .ctaDecoration {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0.5rem;
+    left: 0.5rem;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #01b051,
+      #01b051 5px,
+      transparent 5px,
+      transparent 10px
+    );
+    opacity: 0.15;
+    border-radius: 0.5rem;
+    z-index: -1;
+    transition: transform 0.3s ease;
+  }
+
+  .ctaWrapper:hover .ctaDecoration {
+    transform: translate(2px, 2px);
+  }
+
+  .imageWrapper {
+    position: relative;
+    opacity: 0.1;
+    transform: translateX(20px);
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 0.5s;
+    will-change: transform, opacity;
+  }
+
+  .imageContainer {
+    position: relative;
+    border-radius: 3rem;
+    overflow: hidden;
+    box-shadow: 0 15px 20px rgba(0, 0, 0, 0.1);
+    transform: perspective(1000px) rotateY(-5deg) rotateX(3deg);
+    transition: transform 0.5s ease;
+  }
+
+  .imageContainer:hover {
+    transform: perspective(1000px) rotateY(0) rotateX(0);
+  }
+
+  .imageBg {
+    position: absolute;
+    inset: 0;
+    background-color: #e6f7ee;
+    z-index: 0;
+  }
+
+  .imageContent {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .imageContent :global(img) {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .imageContainer:hover .imageContent :global(img) {
+    transform: scale(1.03);
+  }
+
+  .imageDecoration {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: #01b051;
+    opacity: 0.1;
+    bottom: -50px;
+    right: -50px;
+    z-index: 0;
+  }
+
+  .imageDecoration::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px dashed #01b051;
+    opacity: 0.3;
+    top: -30px;
+    left: -60px;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0.1;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0.1;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .title {
+      font-size: 2.5rem;
+    }
+
+    .slogan {
+      font-size: 1.75rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .content {
+      order: 2;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .imageWrapper {
+      order: 1;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    .slogan::before {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .ctaWrapper {
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .title {
+      font-size: 2rem;
+    }
+
+    .paragraph {
+      font-size: 1rem;
+    }
+
+    .paragraph :global(span) {
+      font-size: 1.125rem;
+    }
+
+    .slogan {
+      font-size: 1.25rem;
+    }
+  }
+</style>

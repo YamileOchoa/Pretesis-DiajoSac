@@ -1,0 +1,349 @@
+---
+import { Icon } from "astro-icon/components";
+import GuideCard from "../components/guide-card/guide-card.astro";
+import type { Guide } from "../types/Guide";
+
+interface Props {
+  guides: Guide[];
+}
+
+const { guides } = Astro.props;
+---
+
+<section class="related-guides">
+  <h2 class="section-title">Otras guías que podrían interesarte</h2>
+
+  <div class="carousel-container">
+    <button
+      class="carousel-button prev-button"
+      aria-label="Ver guías anteriores"
+      id="prevGuideButton"
+      disabled
+    >
+      <Icon name="chevron-left" />
+    </button>
+
+    <div class="carousel-track" id="guidesCarouselTrack">
+      {
+        guides.length > 0 ? (
+          guides.map((guide) => (
+            <div class="guide-card">
+              <GuideCard guide={guide} />
+            </div>
+          ))
+        ) : (
+          <div class="no-guides">
+            <p>No hay guías relacionadas disponibles</p>
+          </div>
+        )
+      }
+    </div>
+
+    <button
+      class="carousel-button next-button"
+      aria-label="Ver más guías"
+      id="nextGuideButton"
+    >
+      <Icon name="chevron-right" />
+    </button>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const carouselTrack = document.getElementById(
+      "guidesCarouselTrack"
+    ) as HTMLElement;
+    const prevButton = document.getElementById(
+      "prevGuideButton"
+    ) as HTMLButtonElement;
+    const nextButton = document.getElementById(
+      "nextGuideButton"
+    ) as HTMLButtonElement;
+
+    if (!carouselTrack || !prevButton || !nextButton) {
+      return;
+    }
+
+    function updateScrollButtons() {
+      const { scrollLeft, scrollWidth, clientWidth } = carouselTrack;
+
+      if (scrollLeft <= 0) {
+        prevButton.setAttribute("disabled", "true");
+        prevButton.classList.add("disabled");
+      } else {
+        prevButton.removeAttribute("disabled");
+        prevButton.classList.remove("disabled");
+      }
+
+      if (scrollLeft + clientWidth >= scrollWidth - 5) {
+        nextButton.setAttribute("disabled", "true");
+        nextButton.classList.add("disabled");
+      } else {
+        nextButton.removeAttribute("disabled");
+        nextButton.classList.remove("disabled");
+      }
+    }
+
+    prevButton.addEventListener("click", () => {
+      const cardWidth =
+        (carouselTrack.querySelector(".guide-card") as HTMLElement)
+          .offsetWidth || 0;
+      const gap = 24;
+      carouselTrack.scrollBy({
+        left: -cardWidth - gap,
+        behavior: "smooth",
+      });
+    });
+
+    nextButton.addEventListener("click", () => {
+      const cardWidth =
+        (carouselTrack.querySelector(".guide-card") as HTMLElement)
+          .offsetWidth || 0;
+      const gap = 24;
+      carouselTrack.scrollBy({
+        left: cardWidth + gap,
+        behavior: "smooth",
+      });
+    });
+
+    carouselTrack.addEventListener("scroll", updateScrollButtons);
+
+    updateScrollButtons();
+
+    window.addEventListener("resize", updateScrollButtons);
+  });
+</script>
+
+<style>
+  .related-guides {
+    margin-top: 3rem;
+  }
+
+  .section-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--heading-color);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .carousel-container {
+    position: relative;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0.5rem 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .guide-card {
+    flex: 0 0 auto;
+    width: calc(100% - 1.5rem);
+    max-width: 280px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    background-color: white;
+    transition:
+      transform var(--transition-normal),
+      box-shadow var(--transition-normal);
+  }
+
+  .guide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .guide-image {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .guide-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+  }
+
+  .guide-card:hover .guide-image img {
+    transform: scale(1.05);
+  }
+
+  .guide-category {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background-color: var(--primary-color-500);
+    color: white;
+    font-size: var(--font-size-xs);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    z-index: 1;
+  }
+
+  .guide-content {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+  }
+
+  .guide-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--heading-color);
+    margin: 0;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .guide-link {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--font-size-sm);
+    color: var(--primary-color-500);
+    margin-top: auto;
+    transition: gap var(--transition-fast);
+  }
+
+  .guide-link [astro-icon] {
+    width: 0.875rem;
+    height: 0.875rem;
+    transition: transform var(--transition-fast);
+  }
+
+  .guide-card:hover .guide-link {
+    gap: 0.5rem;
+  }
+
+  .guide-card:hover .guide-link [astro-icon] {
+    transform: translateX(2px);
+  }
+
+  .carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all var(--transition-fast);
+    color: var(--text-color);
+  }
+
+  .carousel-button [astro-icon] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .carousel-button:hover:not(.disabled) {
+    background-color: var(--primary-color-500);
+    border-color: var(--primary-color-500);
+    color: white;
+  }
+
+  .prev-button {
+    left: 0;
+  }
+
+  .next-button {
+    right: 0;
+  }
+
+  .carousel-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .no-guides {
+    width: 100%;
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    border-radius: 0.75rem;
+  }
+
+  @media (max-width: 768px) {
+    .carousel-container {
+      padding: 0 2.5rem;
+    }
+
+    .guide-card {
+      max-width: 240px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .carousel-container {
+      padding: 0 2rem;
+    }
+
+    .carousel-button {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .carousel-button [astro-icon] {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .guide-card {
+      max-width: 200px;
+    }
+
+    .guide-image {
+      height: 140px;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .guide-card {
+      width: calc(50% - 1.5rem);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .guide-card {
+      width: calc(33.333% - 1.5rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .guide-card {
+      width: calc(25% - 1.5rem);
+    }
+  }
+</style>

@@ -1,0 +1,201 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface FilterItem {
+  id: number;
+  type: "category" | "brand";
+  name: string;
+}
+
+interface Props {
+  filters: FilterItem[];
+  baseUrl: string;
+  className?: string;
+}
+
+const { filters = [], baseUrl, className = "" } = Astro.props;
+---
+
+{
+  filters.length > 0 && (
+    <div class={`active-filters ${className}`}>
+      <div class="filters-header">
+        <h3 class="filters-title">Filtros activos:</h3>
+        <a href={baseUrl} class="clear-all">
+          Limpiar todos
+        </a>
+      </div>
+
+      <div class="filters-list" id="filters-list">
+        {filters.map((filter) => (
+          <button
+            class="filter-tag"
+            id={`active-filter-${filter.type}-${filter.id}`}
+            aria-label={`Quitar filtro ${filter.name}`}
+          >
+            <span class="filter-name">{filter.name}</span>
+            <Icon name="xmark" class="remove-icon" />
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .active-filters {
+    width: 100%;
+    background-color: #f9fafb;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .filters-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  .clear-all {
+    font-size: 0.75rem;
+    color: var(--primary-color-500, #01b051);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .clear-all:hover {
+    color: var(--primary-color-600, #019745);
+    text-decoration: underline;
+  }
+
+  .filters-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .filters-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    color: #4b5563;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .filter-tag:hover {
+    background-color: #f3f4f6;
+    border-color: #d1d5db;
+  }
+
+  .filter-name {
+    font-weight: 500;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .remove-icon {
+    width: 0.75rem;
+    height: 0.75rem;
+    color: #9ca3af;
+    flex-shrink: 0;
+  }
+
+  .filter-tag:hover .remove-icon {
+    color: #6b7280;
+  }
+
+  @media (min-width: 768px) {
+    .active-filters {
+      padding: 0.625rem 0.875rem;
+    }
+
+    .filters-header {
+      margin-bottom: 0.375rem;
+    }
+
+    .filters-list {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    .filter-tag {
+      padding: 0.25rem 0.625rem;
+      font-size: 0.8125rem;
+    }
+
+    .remove-icon {
+      width: 0.8125rem;
+      height: 0.8125rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .active-filters {
+      margin-bottom: 1.25rem;
+    }
+
+    .filters-list {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+  }
+</style>
+
+<script>
+  const filterList = document.getElementById("filters-list");
+  filterList?.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement;
+    const buttonClicked = target.closest("button");
+    if (buttonClicked) {
+      const data = buttonClicked.id.replace("active-filter-", "");
+
+      const type = data.split("-")[0];
+
+      const id = parseInt(data.split("-")[1]);
+
+      const url = new URL(window.location.href);
+      let params = url.searchParams
+        .get(type)
+        ?.split(",")
+        .map(Number)
+        .filter((b) => b !== id)
+        .join(",");
+      console.log(params);
+
+      if (params) {
+        url.searchParams.set(type, params);
+      } else {
+        url.searchParams.delete(type);
+      }
+      window.location.href = url.toString();
+    }
+  });
+</script>

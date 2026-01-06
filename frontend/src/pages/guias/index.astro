@@ -1,0 +1,98 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import HeroSection from "../../components/hero-section/hero-section.astro";
+import SectionContainer from "../../components/section-container/section-container.astro";
+import GuideCard from "../../components/guide-card/guide-card.astro";
+import { getGuides } from "../../libs/api/guideApi";
+import Pagination from "../../components/pagination/pagination.astro";
+
+export const prerender = false;
+const pageTitle = "Guías de Seguridad | DIAJO SAC";
+const pageDescription =
+  "Recursos y guías prácticas para mantener un entorno laboral seguro. Recomendaciones de expertos en seguridad industrial.";
+
+const { searchParams } = Astro.url;
+const currentPage = parseInt(searchParams.get("page") || "1");
+const pageSize = 12;
+const { items: guides, pages: totalPages } = await getGuides(
+  "server",
+  currentPage,
+  pageSize
+);
+
+const baseUrl = `/guias${searchParams.toString() ? `?${searchParams.toString().replace(/&?page=\d+/, "")}` : ""}`;
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <main>
+    <HeroSection>
+      <Fragment slot="title">
+        Conozca nuestras <span>guías</span> de seguridad en el trabajo
+      </Fragment>
+      <Fragment slot="paragraph">
+        En esta sección, encontrarás recursos clave con recomendaciones
+        prácticas para mantener un <span>entorno laboral seguro.</span> Nuestras guías
+        están diseñadas para ayudar a empresas y trabajadores a cumplir con las mejores
+        prácticas en seguridad industrial, garantizando la protección de todos.
+      </Fragment>
+
+      <Fragment slot="image">
+        <Image
+          src="https://res.cloudinary.com/diajosac/image/upload/w_600,f_auto,q_auto/v1741485296/assets/byw1yvhzevr2kplrvug8.webp"
+          alt="Trabajadores usando EPPs de seguridad industrial"
+          width={511}
+          height={383}
+          sizes="(max-width: 768px) 100vw, 511px"
+          loading="eager"
+        />
+      </Fragment>
+    </HeroSection>
+
+    <!-- Guides Section -->
+    <SectionContainer
+      title="RECURSOS DE SEGURIDAD"
+      subtitle="Nuestras Guías de Seguridad"
+      description="Explora nuestra colección de guías especializadas diseñadas para ayudarte a implementar las mejores prácticas de seguridad en tu entorno laboral."
+      align="center"
+    >
+      <div class="guide-list">
+        {guides.map((guide) => <GuideCard guide={guide} />)}
+      </div>
+      <nav class="pagination-nav" aria-label="Pagination">
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          baseUrl={baseUrl}
+        />
+      </nav>
+    </SectionContainer>
+  </main>
+</Layout>
+
+<style>
+  main {
+  }
+
+  .guide-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .guide-list {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .guide-list {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>

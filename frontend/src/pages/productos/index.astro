@@ -1,0 +1,393 @@
+---
+import { Icon } from "astro-icon/components";
+import { getBrands } from "../../libs/api/brandApi";
+import { getCategories } from "../../libs/api/categoryApi";
+import { getProducts } from "../../libs/api/productApi";
+import Layout from "../../layouts/Layout.astro";
+import Pagination from "../../components/pagination/pagination.astro";
+
+import Breadcrumb from "../../components/Breadcrumb.astro";
+
+import ProductCard from "../../components/ProductCard.astro";
+import ActiveFilters from "../../components/active-filters.astro";
+import Filterbar from "../../components/filterbar.astro";
+
+export const prerender = false;
+
+const pageTitle = "DIAJO SAC | Productos de Seguridad Industrial";
+const pageDescription =
+  "Proveemos productos de seguridad industrial para empresas. Alta calidad, fiabilidad y soluciones adaptadas a tus necesidades. Protege a tu equipo ahora.";
+
+const { searchParams } = Astro.url;
+const currentPage = parseInt(searchParams.get("page") || "1");
+const pageSize = 24;
+
+const breadcrumbItems = [
+  { label: "Productos", href: "/productos", current: true },
+];
+
+const allCategories = await getCategories("server");
+
+const allBrands = await getBrands("server");
+
+const categoryParam = searchParams.get("category");
+const brandParam = searchParams.get("brand");
+
+const selectedCategories = categoryParam
+  ? categoryParam.split(",").map((id) => parseInt(id))
+  : [];
+
+const selectedBrands = brandParam
+  ? brandParam.split(",").map((id) => parseInt(id))
+  : [];
+
+const {
+  items: products,
+  total,
+  pages: totalPages,
+} = await getProducts(
+  "server",
+  currentPage,
+  pageSize,
+  selectedBrands,
+  selectedCategories
+);
+
+const baseUrl = `/productos${searchParams.toString() ? `?${searchParams.toString().replace(/&?page=\d+/, "")}` : ""}`;
+const activeFilters = [
+  ...selectedCategories.map((id) => {
+    const category = allCategories.find((c) => c.id === id);
+    return category
+      ? { id, name: category.name, type: "category" as const }
+      : null;
+  }),
+  ...selectedBrands.map((id) => {
+    const brand = allBrands.find((b) => b.id === id);
+    return brand ? { id, name: brand.name, type: "brand" as const } : null;
+  }),
+].filter((filter) => filter !== null);
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <section class="breadcrumb-section" aria-label="Breadcrumb navigation">
+    <Breadcrumb items={breadcrumbItems} />
+  </section>
+
+  <div class="container">
+    <div class="page-title-container">
+      <h1 class="page-title">Productos</h1>
+    </div>
+
+    <div class="products-layout">
+      <div class="products-container">
+        <aside class="sidebar-filters" aria-label="Product filters">
+          <Filterbar
+            categories={allCategories}
+            brands={allBrands}
+            selectedCategories={selectedCategories}
+            selectedBrands={selectedBrands}
+            baseUrl="/productos"
+          />
+        </aside>
+
+        <main class="products-main">
+          <div class="filter-section-mobile md-hidden"></div>
+
+          <section class="active-filters-section" aria-label="Active filters">
+            <ActiveFilters filters={activeFilters} baseUrl="/productos" />
+          </section>
+
+          <header class="products-header">
+            <div class="products-count">
+              <p>
+                Mostrando <strong>{products.length}</strong> de <strong
+                  >{total}</strong
+                > productos
+              </p>
+            </div>
+          </header>
+
+          <section class="products-listing" aria-label="Product listing">
+            {
+              products.length > 0 ? (
+                <>
+                  <div class="products-grid">
+                    {products.map((product) => (
+                      <article class="product-item">
+                        <ProductCard product={product} />
+                      </article>
+                    ))}
+                  </div>
+                  <nav class="pagination-nav" aria-label="Pagination">
+                    <Pagination
+                      currentPage={currentPage}
+                      totalPages={totalPages}
+                      baseUrl={baseUrl}
+                    />
+                  </nav>
+                </>
+              ) : (
+                <div class="no-results-container">
+                  <div class="no-results-icon">
+                    <Icon name="search-x" />
+                  </div>
+                  <h3 class="no-results-title">No se encontraron productos</h3>
+                  <p class="no-results-message">
+                    Intenta con otros filtros o explora todas nuestras
+                    categorías.
+                  </p>
+                  <a href="/productos" class="no-results-button">
+                    Ver todos los productos
+                  </a>
+                </div>
+              )
+            }
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .products-layout {
+    margin: 1.5rem 0 3rem;
+  }
+
+  .products-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .page-title {
+    font-size: var(--font-size-3xl, 1.875rem);
+    font-weight: var(--font-weight-semibold, 700);
+    color: var(--heading-color, #404742);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .breadcrumb-section {
+    margin-bottom: 0.5rem;
+  }
+
+  .filter-section-mobile {
+    margin-bottom: 1rem;
+  }
+
+  .mobile-filters {
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .sidebar-filters {
+    width: 100%;
+    background-color: var(--white-color, #fafafa);
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding: 1rem;
+  }
+
+  .products-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .active-filters-section {
+    margin-bottom: 1rem;
+  }
+
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .products-count {
+    font-size: var(--font-size-sm, 0.875rem);
+    color: var(--text-color, #545454);
+  }
+
+  .products-count p {
+    margin: 0;
+  }
+
+  .products-count strong {
+    color: var(--heading-color, #404742);
+    font-weight: var(--font-weight-medium, 600);
+  }
+
+  .products-listing {
+    margin-bottom: 2rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .product-item {
+    height: 100%;
+    transition: transform var(--transition-normal, 0.3s ease);
+  }
+
+  .pagination-nav {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .no-results-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 1rem;
+    background-color: rgba(0, 0, 0, 0.02);
+    border-radius: 0.75rem;
+  }
+
+  .no-results-icon {
+    font-size: 3rem;
+    color: var(--gray-color, #545454);
+    opacity: 0.5;
+    margin-bottom: 1rem;
+  }
+
+  .no-results-title {
+    font-size: var(--font-size-xl, 1.25rem);
+    font-weight: var(--font-weight-medium, 600);
+    color: var(--heading-color, #404742);
+    margin: 0 0 0.75rem 0;
+  }
+
+  .no-results-message {
+    font-size: var(--font-size-base, 1rem);
+    color: var(--text-color, #545454);
+    max-width: 400px;
+    margin: 0 auto 1.5rem auto;
+    line-height: 1.5;
+  }
+
+  .no-results-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color-500, #01b051);
+    color: var(--white-color, #fafafa);
+    border-radius: 0.5rem;
+    font-weight: var(--font-weight-medium, 600);
+    text-decoration: none;
+    transition: background-color var(--transition-fast, 0.2s ease);
+  }
+
+  .no-results-button:hover {
+    background-color: var(--primary-color-600, #019745);
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .product-item {
+    animation: fadeInUp 0.4s ease forwards;
+    animation-delay: calc(var(--index, 0) * 0.05s);
+  }
+  .md-visible {
+    display: none;
+  }
+
+  @media (max-width: 300px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+  @media (min-width: 480px) {
+    .products-grid {
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .products-grid {
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+  }
+
+  @media (min-width: 769px) {
+    .products-container {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .sidebar-filters {
+      width: 250px;
+      flex-shrink: 0;
+      position: sticky;
+      top: calc(var(--navbar-height, 4.5rem) + 1rem);
+      max-height: calc(100vh - var(--navbar-height, 4.5rem) - 2rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+    }
+
+    .sidebar-filters::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .sidebar-filters::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sidebar-filters::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    .md-hidden {
+      display: none;
+    }
+
+    .md-visible {
+      display: block;
+    }
+
+    .products-grid {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-filters {
+      width: 280px;
+    }
+
+    .products-grid {
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .products-grid {
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+  }
+</style>

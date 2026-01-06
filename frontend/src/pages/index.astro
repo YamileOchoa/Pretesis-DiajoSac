@@ -1,0 +1,216 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Image from "astro/components/Image.astro";
+
+import Button from "../components/buttons/button.astro";
+import HeroSection from "../components/hero-section/hero-section.astro";
+import SectionContainer from "../components/section-container/section-container.astro";
+import FeatureCard from "../components/cards/feature-card/feature-card.astro";
+import CategoriesGrid from "../components/categories-grid/categories-grid.astro";
+import BrandsCarousel from "../components/brands-carousel/brands-carousel.astro";
+import ContactList from "../components/contact-list/contact-list.astro";
+import Map from "../components/map/map.astro";
+import FormSection from "../components/form-section/form-section.astro";
+import { getCategories } from "../libs/api/categoryApi";
+import { getBrands } from "../libs/api/brandApi";
+
+export const prerender = false;
+
+const pageTitle = "DIAJO SAC | Equipos de Seguridad Industrial";
+const pageDescription =
+  "Especialistas en proporcionar equipos de seguridad industrial con más de 16 años de experiencia. Ofrecemos EPPs, herramientas de primeros auxilios y limpieza industrial.";
+
+const categories = await getCategories("server");
+const brands = (await getBrands("server")).filter(
+  (brand) => brand.image_url != ""
+);
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <main class="main">
+    <HeroSection>
+      <Fragment slot="title">
+        Protege a tu equipo de colaboradores con EPPs de calidad
+      </Fragment>
+      <Fragment slot="paragraph">
+        Con más de <span>16 años</span> de experiencia, ofrecemos una amplia gama
+        de productos para la seguridad de tus operarios, desde equipos de protección
+        personal hasta herramientas de primeros auxilios y limpieza industrial.
+      </Fragment>
+      <Fragment slot="slogan">¡Trabajemos más seguros!</Fragment>
+      <Button
+        slot="button"
+        tag="a"
+        variant="normal"
+        color="primary"
+        href="/productos"
+      >
+        Ver Productos
+      </Button>
+      <Fragment slot="image">
+        <Image
+          src="https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto,w_800/v1741146568/assets/aaza7qcov5t2besjshxd.webp"
+          alt="Trabajadores usando EPPs de seguridad industrial"
+          width={511}
+          height={383}
+          sizes="(max-width: 768px) 100vw, 511px"
+          loading="eager"
+          format="webp"
+          srcset="https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto,w_400/v1741146568/assets/aaza7qcov5t2besjshxd.webp 400w, https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto,w_800/v1741146568/assets/aaza7qcov5t2besjshxd.webp 800w, https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto,w_1200/v1741146568/assets/aaza7qcov5t2besjshxd.webp 1200w"
+        />
+      </Fragment>
+    </HeroSection>
+
+    <SectionContainer
+      id="servicios"
+      title="NUESTROS SERVICIOS"
+      subtitle="¿Qué Ofrecemos?"
+      description="Todo lo que tu equipo necesita en seguridad industrial, desde EPPs hasta productos de limpieza y primeros auxilios."
+      align="left"
+    >
+      <div class="servicesGrid">
+        <FeatureCard
+          icon="truck"
+          title="Despacho de Productos"
+          description="Entregamos tus equipos de manera rápida y segura, garantizando su llegada en perfectas condiciones y listos para usar."
+        />
+        <FeatureCard
+          icon="service"
+          title="Servicios Postventas"
+          description="Ofrecemos capacitaciones y mapeos de riesgo para que tu equipo de colaboradores pueda dominar el uso de nuestros equipos y mejorar su desempeño."
+        />
+        <FeatureCard
+          icon="shield"
+          title="Consejos de seguridad"
+          description="Haz click y encontrarás consejos de seguridad para mejorar las prácticas de seguridad en tu empresa. Desde cómo fomentar la cultura de seguridad, los diversos riesgos en la empresa, el uso correcto de las EPPs y otros temas relevantes."
+        />
+      </div>
+    </SectionContainer>
+
+    <SectionContainer
+      title="NUESTRAS CATEGORÍAS"
+      subtitle="Encuentra lo que tu Equipo Necesita"
+      description="Desde seguridad personal hasta productos para primeros auxilios y limpieza, tenemos lo que tu equipo necesita."
+      align="left"
+    >
+      <CategoriesGrid categories={categories} />
+    </SectionContainer>
+
+    <SectionContainer
+      title="MARCAS CON LAS QUE TRABAJAMOS"
+      subtitle="Alianzas con los Mejores del Sector"
+      description="Contamos con el respaldo de marcas líderes en seguridad industrial y protección para garantizar la calidad y confianza de nuestros productos."
+      align="left"
+    >
+      <BrandsCarousel brands={brands} />
+    </SectionContainer>
+
+    <SectionContainer
+      title="CONTACTO"
+      subtitle="Contáctanos Para Cualquier Consulta"
+      description="Si tienes dudas o necesitas más información, por favor envíanos tu consulta y nos pondremos en contacto contigo lo antes posible."
+      align="left"
+    >
+      <FormSection />
+    </SectionContainer>
+
+    <SectionContainer
+      title="NUESTRO EQUIPO"
+      subtitle="Conoce a los Profesionales Detrás de la Empresa"
+      description="Un equipo de profesionales comprometidos con brindarte el mejor servicio y apoyo en todo momento."
+      align="left"
+    >
+      <ContactList />
+    </SectionContainer>
+
+    <SectionContainer
+      id="mapa"
+      title="UBÍCANOS"
+      subtitle="Estamos cerca de ti, listos para ayudarte"
+      description="Visítanos en Av. Mariscal Ramón Castilla Mza L Lt 30, Urb. La Capullana, Santiago de Surco, Lima. ¡Te esperamos!"
+      align="left"
+    >
+      <Map />
+    </SectionContainer>
+  </main>
+</Layout>
+
+<style>
+  .main {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .servicesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2.5rem;
+    width: 100%;
+    justify-items: center;
+  }
+
+  .contactContainer {
+    display: flex;
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  .contactImageWrapper {
+    background-color: var(--primary-color-500, #01b051);
+    max-width: 45%;
+    flex: 0 0 45%;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .contactImageWrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .contactFormWrapper {
+    flex: 1;
+    padding: 2rem;
+    background-color: white;
+  }
+
+  @media (max-width: 1024px) {
+    .contactContainer {
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .contactImageWrapper {
+      max-width: 40%;
+      flex: 0 0 40%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .servicesGrid {
+      gap: 1.75rem;
+    }
+
+    .contactContainer {
+      flex-direction: column;
+      box-shadow: none;
+    }
+
+    .contactImageWrapper {
+      display: none;
+    }
+
+    .contactFormWrapper {
+      padding: 1.5rem 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .servicesGrid {
+      gap: 1.5rem;
+    }
+  }
+</style>

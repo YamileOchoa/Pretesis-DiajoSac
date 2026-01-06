@@ -1,0 +1,19 @@
+---
+import { Image } from "astro:assets";
+import type { Brand } from "../../../types/brand";
+
+type Props = {
+  brand: Brand;
+};
+const { brand } = Astro.props as Props;
+---
+
+<a href={`./productos?brand=${brand.id}`}>
+  <Image
+    src={brand.image_url}
+    alt=`Logo de la marca ${brand.name}`
+    width="100"
+    height="100"
+  />
+  a
+</a>
