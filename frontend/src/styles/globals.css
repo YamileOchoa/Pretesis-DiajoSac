@@ -26,16 +26,26 @@
   --danger-color-700: #b62c22;
 
   /* Font Sizes */
-  --font-size-xs: calc(var(--size) * 3.25); /* 0.8125rem */
-  --font-size-sm: calc(var(--size) * 3.5); /* 0.875rem */
-  --font-size-base: calc(var(--size) * 4); /* 1rem */
-  --font-size-lg: calc(var(--size) * 4.5); /* 1.125rem */
-  --font-size-xl: calc(var(--size) * 5); /* 1.25rem */
-  --font-size-2xl: calc(var(--size) * 6); /* 1.5rem */
-  --font-size-3xl: calc(var(--size) * 7.5); /* 1.875rem */
-  --font-size-4xl: calc(var(--size) * 9); /* 2.25rem */
-  --font-size-5xl: calc(var(--size) * 12); /* 3rem */
-  --font-size-6xl: calc(var(--size) * 15); /* 3.75rem */
+  --font-size-xs: calc(var(--size) * 3.25);
+  /* 0.8125rem */
+  --font-size-sm: calc(var(--size) * 3.5);
+  /* 0.875rem */
+  --font-size-base: calc(var(--size) * 4);
+  /* 1rem */
+  --font-size-lg: calc(var(--size) * 4.5);
+  /* 1.125rem */
+  --font-size-xl: calc(var(--size) * 5);
+  /* 1.25rem */
+  --font-size-2xl: calc(var(--size) * 6);
+  /* 1.5rem */
+  --font-size-3xl: calc(var(--size) * 7.5);
+  /* 1.875rem */
+  --font-size-4xl: calc(var(--size) * 9);
+  /* 2.25rem */
+  --font-size-5xl: calc(var(--size) * 12);
+  /* 3rem */
+  --font-size-6xl: calc(var(--size) * 15);
+  /* 3.75rem */
 
   /* Font Weights */
   --font-weight-normal: 400;
@@ -121,6 +131,7 @@ h6 {
     opacity: 0.1;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -168,6 +179,7 @@ h6 {
     display: none !important;
   }
 }
+
 :global(.no-scroll) {
   overflow: hidden;
 }

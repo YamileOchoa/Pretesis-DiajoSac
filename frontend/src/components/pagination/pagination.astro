@@ -1,96 +1,45 @@
 ---
-import { Icon } from "astro-icon/components";
-
 export interface Props {
   currentPage: number;
   totalPages: number;
   baseUrl: string;
-  showFirstLast?: boolean;
-  maxDisplayedPages?: number;
   className?: string;
 }
 
-const {
-  currentPage,
-  totalPages,
-  baseUrl,
-  showFirstLast = true,
-  maxDisplayedPages = 5,
-  className = "",
-} = Astro.props;
+const { currentPage, totalPages, baseUrl, className = "" } = Astro.props;
 
 const page = Math.max(1, Math.min(currentPage, totalPages));
 
-const getPageRange = () => {
-  if (totalPages <= maxDisplayedPages) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-
-  let start = Math.max(1, page - Math.floor(maxDisplayedPages / 2));
-  let end = start + maxDisplayedPages - 1;
-
-  if (end > totalPages) {
-    end = totalPages;
-    start = Math.max(1, end - maxDisplayedPages + 1);
-  }
-
-  return Array.from({ length: end - start + 1 }, (_, i) => start + i);
-};
-
-const pageRange = getPageRange();
-
 const getPageUrl = (pageNum: number) => {
-  if (pageNum === 1) {
-    return baseUrl;
-  }
+  if (pageNum === 1) return baseUrl;
   return `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}page=${pageNum}`;
 };
 
-const showStartEllipsis = pageRange[0] > 1;
-const showEndEllipsis = pageRange[pageRange.length - 1] < totalPages;
+const pageRange = [1, 2, 3].filter((p) => p <= totalPages);
+const showEllipsis = totalPages > 4;
 ---
-
 {
   totalPages > 1 && (
     <nav class={`pagination ${className}`} aria-label="Navegación de páginas">
       <ul class="pagination-list">
+
+        <!-- Anterior -->
         <li class="pagination-item">
           <a
             href={page > 1 ? getPageUrl(page - 1) : undefined}
-            class={`pagination-link pagination-prev ${page <= 1 ? "disabled" : ""}`}
-            aria-label="Ir a la página anterior"
-            aria-disabled={page <= 1}
-            tabindex={page <= 1 ? -1 : undefined}
+            class={`pagination-link ${page === 1 ? "disabled" : ""}`}
+            aria-disabled={page === 1}
           >
-            <Icon name="chevron-left" />
-            <span class="sr-only">Anterior</span>
+            Anterior
           </a>
         </li>
 
-        {showFirstLast && showStartEllipsis && (
-          <li class="pagination-item">
-            <a
-              href={getPageUrl(1)}
-              class="pagination-link"
-              aria-label="Ir a la primera página"
-            >
-              1
-            </a>
-          </li>
-        )}
-
-        {showStartEllipsis && (
-          <li class="pagination-item pagination-ellipsis">
-            <span aria-hidden="true">...</span>
-          </li>
-        )}
-
+        <!-- 1 2 3 -->
         {pageRange.map((pageNum) => (
           <li class="pagination-item">
             <a
               href={pageNum === page ? undefined : getPageUrl(pageNum)}
               class={`pagination-link ${pageNum === page ? "active" : ""}`}
-              aria-label={`Ir a la página ${pageNum}`}
               aria-current={pageNum === page ? "page" : undefined}
             >
               {pageNum}
@@ -98,36 +47,36 @@ const showEndEllipsis = pageRange[pageRange.length - 1] < totalPages;
           </li>
         ))}
 
-        {showEndEllipsis && (
+        <!-- ... -->
+        {showEllipsis && (
           <li class="pagination-item pagination-ellipsis">
-            <span aria-hidden="true">...</span>
+            <span aria-hidden="true">…</span>
           </li>
         )}
 
-        {showFirstLast && showEndEllipsis && (
+        <!-- última -->
+        {totalPages > 3 && (
           <li class="pagination-item">
             <a
-              href={getPageUrl(totalPages)}
-              class="pagination-link"
-              aria-label={`Ir a la última página, página ${totalPages}`}
+              href={page === totalPages ? undefined : getPageUrl(totalPages)}
+              class={`pagination-link ${page === totalPages ? "active" : ""}`}
             >
               {totalPages}
             </a>
           </li>
         )}
 
+        <!-- Siguiente -->
         <li class="pagination-item">
           <a
             href={page < totalPages ? getPageUrl(page + 1) : undefined}
-            class={`pagination-link pagination-next ${page >= totalPages ? "disabled" : ""}`}
-            aria-label="Ir a la página siguiente"
-            aria-disabled={page >= totalPages}
-            tabindex={page >= totalPages ? -1 : undefined}
+            class={`pagination-link ${page === totalPages ? "disabled" : ""}`}
+            aria-disabled={page === totalPages}
           >
-            <span class="sr-only">Siguiente</span>
-            <Icon name="chevron-right" />
+            Siguiente
           </a>
         </li>
+
       </ul>
     </nav>
   )
@@ -174,7 +123,6 @@ const showEndEllipsis = pageRange[pageRange.length - 1] < totalPages;
   .pagination-link:hover:not(.disabled, .active) {
     background-color: #f9fafb;
     color: var(--primaryColor);
-    border-color: #e5e7eb;
   }
 
   .pagination-link.active {
@@ -190,17 +138,6 @@ const showEndEllipsis = pageRange[pageRange.length - 1] < totalPages;
     pointer-events: none;
   }
 
-  .pagination-prev,
-  .pagination-next {
-    font-size: 1rem;
-  }
-
-  .pagination-prev [astro-icon],
-  .pagination-next [astro-icon] {
-    width: 1rem;
-    height: 1rem;
-  }
-
   .pagination-ellipsis {
     display: flex;
     align-items: center;
@@ -208,37 +145,5 @@ const showEndEllipsis = pageRange[pageRange.length - 1] < totalPages;
     min-width: 2.5rem;
     height: 2.5rem;
     color: var(--text-color, #545454);
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
-
-  @media (max-width: 640px) {
-    .pagination-link {
-      min-width: 2.25rem;
-      height: 2.25rem;
-      padding: 0 0.5rem;
-      font-size: 0.875rem;
-    }
-
-    .pagination-ellipsis,
-    .pagination-item:not(:first-child):not(:last-child):not(.active) {
-      display: none;
-    }
-
-    .pagination-item:first-child,
-    .pagination-item:last-child,
-    .pagination-item.active {
-      display: block;
-    }
   }
 </style>

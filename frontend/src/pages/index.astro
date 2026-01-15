@@ -22,7 +22,7 @@ const pageDescription =
 
 const categories = await getCategories("server");
 const brands = (await getBrands("server")).filter(
-  (brand) => brand.image_url != ""
+  (brand) => brand.image_url != "",
 );
 ---
 

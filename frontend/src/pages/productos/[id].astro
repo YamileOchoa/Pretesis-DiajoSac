@@ -25,7 +25,7 @@ const relatedProducts = await getProducts(
   1,
   10,
   [],
-  [product.category.id]
+  [product.category.id],
 );
 const {
   name,
@@ -242,10 +242,10 @@ const title = `${name} | ${brand.name}`;
     const zoomModal = document.getElementById("zoomModal");
     const closeZoomModal = document.getElementById("closeZoomModal");
     const zoomInButton = document.getElementById(
-      "zoomInButton"
+      "zoomInButton",
     ) as HTMLButtonElement;
     const zoomOutButton = document.getElementById(
-      "zoomOutButton"
+      "zoomOutButton",
     ) as HTMLButtonElement;
     const zoomLevelElement = document.querySelector(".zoom-level");
     const zoomedImage = document.querySelector(".zoomed-image");

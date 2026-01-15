@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import Layout from "../layouts/Layout.astro";
 import HeroSection from "../components/hero-section/hero-section.astro";
+import Layout from "../layouts/Layout.astro";
 import ContactList from "../components/contact-list/contact-list.astro";
 import FeatureCard from "../components/cards/feature-card/feature-card.astro";
 import SectionContainer from "../components/section-container/section-container.astro";
@@ -17,7 +16,8 @@ const description =
 
 <Layout title={title} description={description}>
   <main class="main">
-    <HeroSection>
+    <!-- HeroSection con imagen de fondo dinámica -->
+    <HeroSection backgroundUrl="/images/Nosotros.webp">
       <Fragment slot="title">
         Protegemos lo que más importa:<span>Tu equipo de colaboradores</span>
       </Fragment>
@@ -27,16 +27,8 @@ const description =
         nos hemos ganado la confianza de nuestros clientes y logrado construir una
         sólida reputación en el sector de la seguridad industrial en Perú.
       </Fragment>
-      <Fragment slot="image">
-        <Image
-          src="https://res.cloudinary.com/diajosac/image/upload/c_limit,w_800,q_auto,f_auto/v1741614786/assets/a7gzxhotxmmh7rongxbd.webp"
-          alt="Imagen"
-          width="480"
-          height="360"
-          loading={`eager`}
-        />
-      </Fragment>
     </HeroSection>
+
     <SectionContainer
       title="DIAJO SAC"
       subtitle="Conoce Nuestra Historia y Valores"
@@ -73,6 +65,7 @@ const description =
         />
       </div>
     </SectionContainer>
+
     <SectionContainer
       title="NUESTROS LOGROS"
       subtitle="Lo Que Nos Distingue"
@@ -81,6 +74,7 @@ const description =
     >
       <AchievementsSection />
     </SectionContainer>
+
     <SectionContainer
       title="NOSOTROS"
       subtitle="Seguridad Para Tu Empresa"

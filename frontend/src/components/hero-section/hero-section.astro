@@ -1,4 +1,11 @@
-<section class="heroSection">
+---
+const { backgroundUrl } = Astro.props;
+---
+
+<section
+  class="heroSection"
+  style={`background-image: url('${backgroundUrl}');`}
+>
   <div class="container">
     <div class="content">
       <h1 class="title">
@@ -48,7 +55,7 @@
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.1 },
   );
 
   document
@@ -58,15 +65,33 @@
 
 <style>
   .heroSection {
-    --hero-padding: 3rem;
-    --content-gap: 2.5rem;
-    --hero-height: 550px;
-    width: 100%;
-    min-height: var(--hero-height);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0;
     position: relative;
+    color: #ffffff;
+    min-height: var(--hero-height, 550px);
     display: flex;
     align-items: center;
-    contain: layout style;
+    justify-content: center;
+    overflow: hidden;
+
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+  }
+
+  .heroSection::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 16px;
+  }
+
+  .heroSection > .container {
+    position: relative;
+    z-index: 1;
   }
 
   .container {

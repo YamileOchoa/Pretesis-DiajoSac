@@ -7,14 +7,16 @@ export const getProducts = async (
   page: number = 1,
   size: number = 10,
   brands: number[] = [],
-  categories: number[] = []
-): Promise<{
-  items: Product[];
-  total: number;
-  page: number;
-  size: number;
-  pages: number;
-}> => {
+  categories: number[] = [],
+  search: string = ""
+)
+  : Promise<{
+    items: Product[];
+    total: number;
+    page: number;
+    size: number;
+    pages: number;
+  }> => {
   const axiosInstance = getAxiosInstance(env);
   try {
     const response = await axiosInstance.get("/products/", {
@@ -23,8 +25,10 @@ export const getProducts = async (
         size,
         brand_id: brands,
         category_id: categories,
+        ...(search ? { name: search } : {}),
       },
     });
+
 
     return response.data;
   } catch (error) {
