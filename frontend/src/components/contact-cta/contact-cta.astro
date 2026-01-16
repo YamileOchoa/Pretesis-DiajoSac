@@ -47,20 +47,38 @@ const {
 
 <style>
   .ctaContainer {
-    width: 100%;
-    background-color: var(--primary-color-100, #e6f7ee);
-    border-radius: 1.5rem;
-    padding: 3rem;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+
+    background: linear-gradient(135deg, #01b051 0%, #019e48 60%, #018a3f 100%);
+
+    padding: 2.5rem 2rem;
     position: relative;
     overflow: hidden;
-    margin: 3rem 0;
+  }
+
+  .ctaContainer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at top right,
+      rgba(255, 255, 255, 0.18),
+      transparent 60%
+    );
+    z-index: 1;
   }
 
   .ctaContent {
+    max-width: 1200px;
+    margin: 0 auto;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
+
     position: relative;
     z-index: 2;
   }
@@ -71,17 +89,17 @@ const {
   }
 
   .title {
-    font-size: var(--font-size-3xl, 1.875rem);
-    font-weight: var(--font-weight-semibold, 600);
-    color: var(--heading-color, #404742);
+    font-size: 2rem;
+    font-weight: 600;
+    color: #ffffff;
     margin: 0 0 1rem 0;
     line-height: 1.3;
   }
 
   .description {
-    font-size: var(--font-size-lg, 1.125rem);
+    font-size: 1.125rem;
     line-height: 1.6;
-    color: var(--text-color, #545454);
+    color: rgba(255, 255, 255, 0.9);
     margin: 0;
   }
 
@@ -89,56 +107,45 @@ const {
     flex-shrink: 0;
   }
 
-  .decoration {
+  .decorationCircle {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.15);
+    bottom: -170px;
+    right: -140px;
     z-index: 1;
   }
 
-  .decorationCircle {
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    background-color: var(--primary-color-500, #01b051);
-    opacity: 0.05;
-    bottom: -150px;
-    right: -100px;
+  :global(section:has(.ctaContainer)) {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
   }
 
-  .decorationDots {
-    position: absolute;
-    top: 2rem;
-    left: 2rem;
-    width: 100px;
-    height: 100px;
-    background-image: radial-gradient(
-      var(--primary-color-500, #01b051) 2px,
-      transparent 2px
-    );
-    background-size: 15px 15px;
-    opacity: 0.2;
+  :global(main) {
+    padding-bottom: 0 !important;
   }
 
   @media (max-width: 1024px) {
     .ctaContainer {
-      padding: 2.5rem;
+      padding: 3.5rem 2rem;
     }
 
     .title {
-      font-size: var(--font-size-2xl, 1.5rem);
+      font-size: 1.7rem;
     }
 
     .description {
-      font-size: var(--font-size-base, 1rem);
+      font-size: 1rem;
     }
   }
 
   @media (max-width: 768px) {
     .ctaContent {
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      text-align: center;
       gap: 1.5rem;
     }
 
@@ -152,21 +159,25 @@ const {
     }
 
     .decorationCircle {
-      width: 200px;
-      height: 200px;
-      bottom: -100px;
-      right: -50px;
+      width: 220px;
+      height: 220px;
+      bottom: -110px;
+      right: -70px;
     }
   }
 
   @media (max-width: 480px) {
     .ctaContainer {
-      padding: 2rem 1.5rem;
-      border-radius: 1rem;
+      padding: 2.5rem 1.25rem;
+      border-radius: 1rem 1rem 0 0;
     }
 
     .title {
-      font-size: var(--font-size-xl, 1.25rem);
+      font-size: 1.35rem;
+    }
+
+    .description {
+      font-size: 0.95rem;
     }
   }
 </style>

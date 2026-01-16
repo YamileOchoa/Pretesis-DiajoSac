@@ -30,11 +30,25 @@ const subtitleStyle = subtitleColor ? { color: subtitleColor } : {};
 ---
 
 <section class={sectionClasses} id={id || undefined}>
-  <div class="header">
-    <h2 class="title" style={titleStyle}>{title}</h2>
-    <h3 class="subtitle" style={subtitleStyle}>{subtitle}</h3>
-    {description && <p class="description">{description}</p>}
-  </div>
+  {
+    (title || subtitle || description) && (
+      <div class="header">
+        {title && (
+          <h2 class="title" style={titleStyle}>
+            {title}
+          </h2>
+        )}
+
+        {subtitle && (
+          <h3 class="subtitle" style={subtitleStyle}>
+            {subtitle}
+          </h3>
+        )}
+
+        {description && <p class="description">{description}</p>}
+      </div>
+    )
+  }
 
   <div class="content">
     <slot />

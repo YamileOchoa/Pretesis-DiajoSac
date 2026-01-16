@@ -38,16 +38,13 @@ const { achievements = defaultAchievements } = Astro.props;
 <div class="achievementsContainer">
   {
     achievements.map((achievement, index) => (
-      <div
-        class={`achievementItem ${index === 2 && achievements.length === 3 ? "centerWhenWrapped" : ""}`}
-      >
+      <div class="achievementItem">
         <div class="iconWrapper">
           <Icon name={achievement.icon} class="icon" />
         </div>
-        <div class="content">
-          <h3 class="title">{achievement.title}</h3>
-          <p class="description">{achievement.description}</p>
-        </div>
+
+        <h3 class="title">{achievement.title}</h3>
+        <p class="description">{achievement.description}</p>
       </div>
     ))
   }
@@ -55,39 +52,43 @@ const { achievements = defaultAchievements } = Astro.props;
 
 <style>
   .achievementsContainer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
     width: 100%;
-    margin: 2rem 0;
+    margin: 3rem 0;
+    align-items: start;
   }
 
   .achievementItem {
-    flex: 1 1 calc(50% - 3rem);
-    min-width: 250px;
     display: flex;
-    gap: 1.5rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     position: relative;
   }
 
-  .centerWhenWrapped {
-    margin-left: auto;
-    margin-right: auto;
+  .achievementItem:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.25rem;
+    right: -2rem;
+    width: 4rem;
+    height: 2px;
+    background-color: rgba(0, 0, 0, 0.15);
   }
 
   .iconWrapper {
-    width: 4rem;
-    height: 4rem;
+    width: 4.5rem;
+    height: 4.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background-color: var(--primary-color-100, #e6f7ee);
-    color: var(--primary-color-500, #01b051);
-    flex-shrink: 0;
+    background-color: var(--primary-color-500, #01b051);
+    color: white;
+    margin-bottom: 1.25rem;
     position: relative;
-    overflow: hidden;
   }
 
   .iconWrapper::after {
@@ -96,7 +97,7 @@ const { achievements = defaultAchievements } = Astro.props;
     inset: 0;
     background: radial-gradient(
       circle at center,
-      var(--primary-color-200, #ccf0dd) 0%,
+      rgba(255, 255, 255, 0.25) 0%,
       transparent 70%
     );
     opacity: 0.6;
@@ -109,18 +110,11 @@ const { achievements = defaultAchievements } = Astro.props;
     z-index: 1;
   }
 
-  .content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
   .title {
-    font-size: var(--font-size-xl, 1.25rem);
-    font-weight: var(--font-weight-semibold, 600);
-    color: var(--heading-color, #404742);
-    margin: 0;
-    line-height: 1.3;
+    font-size: var(--font-size-lg, 1.125rem);
+    font-weight: 600;
+    color: var(--primary-color-500, #01b051);
+    margin: 0 0 0.5rem;
   }
 
   .description {
@@ -128,30 +122,32 @@ const { achievements = defaultAchievements } = Astro.props;
     line-height: 1.6;
     color: var(--text-color, #545454);
     margin: 0;
+    max-width: 280px;
   }
 
   @media (max-width: 1024px) {
     .achievementsContainer {
-      gap: 2.5rem;
+      gap: 3rem;
+    }
+
+    .achievementItem:not(:last-child)::after {
+      width: 3rem;
+      right: -1.5rem;
     }
   }
 
   @media (max-width: 768px) {
-    .achievementItem {
-      flex: 1 1 100%;
+    .achievementsContainer {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
     }
 
-    .centerWhenWrapped {
-      margin-left: 0;
-      margin-right: 0;
+    .achievementItem::after {
+      display: none;
     }
   }
 
   @media (max-width: 480px) {
-    .achievementsContainer {
-      gap: 2rem;
-    }
-
     .iconWrapper {
       width: 3.5rem;
       height: 3.5rem;
@@ -163,7 +159,7 @@ const { achievements = defaultAchievements } = Astro.props;
     }
 
     .title {
-      font-size: var(--font-size-lg, 1.125rem);
+      font-size: 1.05rem;
     }
   }
 </style>
