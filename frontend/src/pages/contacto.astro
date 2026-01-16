@@ -1,10 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
-import { Icon } from "astro-icon/components";
 import SectionContainer from "../components/section-container/section-container.astro";
-import ContactForm from "../components/contact-form/contact-form.astro";
-import Map from "../components/map/map.astro";
+import FormSection from "../components/form-section/form-section.astro";
+import LocationInfo from "../components/location-info/location.astro";
 
 const title = "Contacto | DIAJO SAC";
 const description =
@@ -23,66 +22,21 @@ const description =
 
     <SectionContainer
       title="CONTACTO"
-      subtitle="Envíanos tu consulta"
-      description="Completa el formulario y nos pondremos en contacto contigo lo antes posible para resolver todas tus dudas."
-      align="center"
-      className="section-padding"
+      subtitle="Contáctanos Para Cualquier Consulta"
+      description="Si tienes dudas o necesitas más información, por favor envíanos tu consulta y nos pondremos en contacto contigo lo antes posible."
+      align="left"
     >
-      <section class="">
-        <div class="contactGrid">
-          <ContactForm id="contact-page-form" variant="default" />
-          <div class="infoWrapper">
-            <div class="infoCard">
-              <h2 class="infoTitle">Información de Contacto</h2>
-
-              <div class="infoList">
-                <div class="infoItem">
-                  <div class="infoIcon">
-                    <Icon name="location" />
-                  </div>
-                  <div class="infoContent">
-                    <h3>Dirección</h3>
-                    <p>
-                      Av. Mariscal Ramón Castilla Mza L Lt 30 Urb. La Capullana
-                      Santiago de Surco, Lima
-                    </p>
-                  </div>
-                </div>
-
-                <div class="infoItem">
-                  <div class="infoIcon">
-                    <Icon name="phone" />
-                  </div>
-                  <div class="infoContent">
-                    <h3>Teléfono</h3>
-                    <p>(511) 623-4526</p>
-                  </div>
-                </div>
-
-                <div class="infoItem">
-                  <div class="infoIcon">
-                    <Icon name="email" />
-                  </div>
-                  <div class="infoContent">
-                    <h3>Email</h3>
-                    <p>rmendoza@diajosac.com</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FormSection />
     </SectionContainer>
 
     <SectionContainer
       id="mapa"
       title="UBÍCANOS"
       subtitle="Estamos cerca de ti, listos para ayudarte"
-      description="Visítanos en Av. Mariscal Ramón Castilla Mza L Lt 30, Urb. La Capullana, Santiago de Surco, Lima. ¡Te esperamos!"
+      description="Visítanos en Av. El Sauce 567, Surquillo, Lima. ¡Te esperamos!"
       align="left"
     >
-      <Map />
+      <LocationInfo />
     </SectionContainer>
   </main>
 </Layout>
@@ -94,8 +48,8 @@ const description =
     margin: 0 auto;
     padding: 0 0 3rem;
   }
+
   .heroSection {
-    padding: 0;
     position: relative;
     height: 40vh;
     min-height: 300px;
@@ -136,132 +90,13 @@ const description =
     margin: 0;
   }
 
-  .contactGrid {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: 2rem;
-    margin-top: 2rem;
-  }
-
-  .infoWrapper {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .infoCard {
-    background-color: var(--primary-color-500);
-    color: white;
-    border-radius: 1rem;
-    padding: 2rem;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    word-wrap: break-word;
-    word-break: break-word;
-  }
-
-  .infoTitle {
-    font-size: var(--font-size-2xl);
-    margin-bottom: 1rem;
-    position: relative;
-  }
-
-  .infoTitle::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -0.75rem;
-    width: 3rem;
-    height: 3px;
-    background-color: white;
-  }
-
-  .infoList {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .infoItem {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-  }
-
-  .infoIcon {
-    background-color: rgba(255, 255, 255, 0.2);
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .infoIcon [astro-icon] {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  .infoContent h3 {
-    font-size: var(--font-size-base);
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-  }
-
-  .infoContent p {
-    font-size: var(--font-size-sm);
-    margin: 0;
-    line-height: 1.5;
-    opacity: 0.8;
-  }
-
   #mapa {
     padding-top: 3rem;
   }
 
   @media (max-width: 768px) {
-    .heroSection {
-      height: 40vh;
-    }
-
-    .contactGrid {
-      grid-template-columns: 1fr;
-    }
-
     .heroTitle {
       font-size: var(--font-size-4xl);
-    }
-  }
-
-  @media (max-width: 330px) {
-    .contactGrid {
-      grid-template-columns: 1fr;
-    }
-
-    .infoCard {
-      padding: 1.5rem;
-    }
-
-    .infoIcon {
-      width: 2rem;
-      height: 2rem;
-    }
-
-    .infoIcon [astro-icon] {
-      width: 1rem;
-      height: 1rem;
-    }
-
-    .infoTitle {
-      font-size: var(--font-size-xl);
-    }
-
-    .infoContent h3 {
-      font-size: var(--font-size-sm);
-    }
-
-    .infoContent p {
-      font-size: 0.75rem;
     }
   }
 </style>
