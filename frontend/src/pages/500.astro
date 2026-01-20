@@ -4,7 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import Button from "../components/buttons/button.astro";
 ---
 
-<Layout>
+<Layout darkHero={false}>
   <main class="main-container">
     <div class="error-container">
       <div class="error-message">
@@ -17,13 +17,14 @@ import Button from "../components/buttons/button.astro";
         </p>
         <Button tag="a" href="/">Regresar al inicio</Button>
       </div>
+
       <div class="error-image">
         <Image
           src="https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto,w_800/v1741496551/assets/gyd7q97a2k1gf2tfavlj.webp"
           alt="Página en construcción"
           width={511}
           height={341}
-          loading={`eager`}
+          loading="eager"
         />
       </div>
     </div>
@@ -48,23 +49,28 @@ import Button from "../components/buttons/button.astro";
       align-items: start;
       gap: 2rem;
     }
+
     .error-image {
       flex: 1 1 42rem;
       min-width: 50%;
       margin: auto 0;
     }
+
     .error-image img {
       width: 100%;
       height: auto;
     }
+
     .error-message {
       align-items: start;
       font-size: var(--font-size-xl);
     }
+
     .error-message__title {
       font-size: 8rem;
       color: var(--primary-color-500);
     }
+
     .error-message__subtitle {
       font-size: var(--font-size-5xl);
       color: var(--heading-color);
@@ -86,22 +92,27 @@ import Button from "../components/buttons/button.astro";
       align-items: center;
       gap: 1rem;
     }
+
     .error-image {
       width: 100%;
       height: auto;
     }
+
     .error-image img {
       width: 100%;
       height: auto;
     }
+
     .error-message {
       text-align: center;
       font-size: var(--font-size-lg);
     }
+
     .error-message__title {
       font-size: var(--font-size-6xl);
       color: var(--primary-color-500);
     }
+
     .error-message__subtitle {
       font-size: var(--font-size-3xl);
       color: var(--heading-color);
