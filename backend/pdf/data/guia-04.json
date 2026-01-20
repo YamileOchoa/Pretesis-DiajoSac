@@ -1,0 +1,44 @@
+{
+  "titulo": "EPPs para trabajos en Alturas:",
+  "contenido": [
+    {
+      "item": "La correcta utilización de EPPs en trabajos de altura es clave para salvaguardar la salud y seguridad de los operarios. También se consideran en este punto EPPs como cascos y botas de seguridad, pero nos concentraremos en los EPPs que se usan exclusivamente para detener y/o prevenir caídas."
+    },
+    {
+      "item": "Arneses: El arnés es el equipo para detención de caídas que distribuye la fuerza en un área corporal. Debe comprender piernas, tórax y caderas para posicionar correctamente al trabajador en su labor de forma ergonómica y confortable. Siempre debe tener un punto de anclaje en la espalda. Este elemento debe ir relativamente ajustado al cuerpo del operario."
+    },
+    {
+      "item": "Línea de vida: elemento que conecta el arnés del operario con un punto de anclaje. Normalmente cuenta con un absorbedor de impacto que cuando un operario sufre la caída se desenrolla hasta cierto punto y luego detiene la caída, como un resorte. Los más comunes son las líneas simples y las dobles (que permiten ir avanzando por la zona de trabajo estando enganchados en todo momento)."
+    },
+    {
+      "item": "Punto de anclaje: algún tipo de argolla, asa, gancho o elemento similar unido a una estructura sólida que debe ser capaz de soportar, en caso de caída, la fuerza del trabajador y su equipo de seguridad."
+    },
+    {
+      "item": "Línea de posicionamiento: Consiste en una cuerda de una longitud aproximada de 2 metros. En uno de sus extremos tiene un mosquetón de seguridad y en el otro un freno manual con un mosquetón de seguridad. La línea de posicionamiento permite al trabajador ubicarse frente a la zona de trabajo y mantener las manos libres."
+    },
+    {
+      "item": "Bloqueo retráctil: funcionan de forma similar al cinturón de seguridad de los automóviles. Es una línea de vida que viene enrollada en un tambor metálico. Cuando el operario avanza en su zona de trabajo se va desenrollando, pero cuando siente la velocidad de una caída, se detiene."
+    },
+    {
+      "item": "Correa anti trauma: de producirse una caída, normalmente el rescate del operario debe ser rápido ya que por la acción del arnés se tiende a cortar la circulación de sangre lo cual puede producir desmayos entre otros. La correa anti trauma, que la activa el operario en caso de caída, permite que el arnés ya no apriete tanto, permitiendo una mejor circulación de la sangre y por lo tanto mayor tiempo para un rescate."
+    },
+    {
+      "item": "Salva caídas troll o arrestador: El troll o arrestador es el elemento deslizante en un solo sentido, con doble traba de seguridad. Permite asegurarse a la línea de vida que recorre la ruta de ascenso y descenso. Debe detener la caída del trabajador, mediante bloqueo automático sobre la línea de vida."
+    },
+    {
+      "item": "Incorporados a los EPPs para trabajos de altura hay etiquetas indicativas de la norma a la que fue testeada, fecha de fabricación, entre otra información útil."
+    },
+    {
+      "item": "También hay EPPs de caídas para trabajos especiales como equipos aislantes, para soldadura, entre otros. En estos casos, parte del material de fabricación se modifica para cumplir con dicho propósito."
+    },
+    {
+      "item": "Es imperativo que los trabajadores que tengan que realizar trabajos de altura estén debidamente capacitados, tanto para realizar la tarea encomendada como el uso de los EPPs asignados."
+    }
+  ],
+ "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
+  ]
+}

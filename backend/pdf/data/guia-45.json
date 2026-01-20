@@ -1,0 +1,59 @@
+{
+  "titulo": "Requisitos generales de la Ropa de Protección, según la Norma NTP-ISO 13688:2019.",
+  "contenido": [
+    {
+      "item": "La norma NTP-ISO 13688:2019 establece los requisitos generales de la ropa de protección usada como parte de los Equipos de Protección Personal (EPP). Define criterios de ergonomía, seguridad, confort, durabilidad y marcado, asegurando que las prendas protejan sin comprometer la salud ni la comodidad del usuario."
+    },
+    {
+      "item": "1. Objetivo de la norma:",
+      "subitems": [
+        "Proporcionar requisitos generales aplicables a todas las prendas de protección.",
+        "Complementa otras normas específicas de EPP (ejemplo: ropa contra fuego, químicos, etc.), funcionando como base común."
+      ]
+    },
+    {
+      "item": "2. Principales requisitos:",
+      "subitems": [
+        {
+          "item": "Ergonomía y confort:",
+          "subitems": [
+            "Las prendas deben permitir libertad de movimiento y ser lo más ligeras posible sin perder eficacia.",
+            "Diseño que facilite la colocación y permanencia en su sitio durante el uso."
+          ]
+        },
+        {
+          "item": "Inocuidad de materiales:",
+          "subitems": [
+            "Los tejidos y componentes no deben causar efectos adversos en la piel.",
+            "Superficies en contacto con el usuario libres de rugosidades, bordes afilados o salientes."
+          ]
+        },
+        {
+          "item": "Durabilidad y envejecimiento:",
+          "subitems": [
+            "La ropa debe mantener sus propiedades protectoras durante su vida útil.",
+            "Se consideran factores como lavado, exposición a la luz y uso prolongado."
+          ]
+        },
+        "Compatibilidad: Debe poder usarse junto con otros EPP (guantes, cascos, calzado, etc.) sin perder eficacia.",
+        "Marcado y etiquetado: Información clara sobre talla, instrucciones de uso, mantenimiento y advertencias. El marcado debe ser duradero y legible.",
+        "Información del fabricante: Manuales o fichas técnicas que incluyan limitaciones, condiciones de almacenamiento y limpieza."
+      ]
+    },
+    {
+      "item": "3. Beneficios para los operarios:",
+      "subitems": [
+        "Seguridad garantizada: Cumplir con esta norma asegura que la ropa de protección no solo protege, sino que también es segura de usar.",
+        "Confort y productividad: Al ser ergonómica y ligera, mejora la comodidad y reduce la fatiga.",
+        "Confianza en la calidad: El cumplimiento con NTP-ISO 13688:2019 demuestra compromiso con estándares internacionales y nacionales de seguridad laboral."
+      ]
+    }
+  ],
+
+  "imagenes": [
+    "lentes.png",
+    "botas.png",
+    "orejeras.png",
+    "vial.png"
+  ]
+}

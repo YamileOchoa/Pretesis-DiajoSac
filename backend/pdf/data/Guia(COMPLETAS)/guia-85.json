@@ -1,0 +1,59 @@
+{
+  "titulo": "Extintores recomendados para cada tipo de Fuego:",
+  "contenido": [
+    {
+      "item": "Fuego de Clase A:",
+      "subitems": [
+        "Son los fuegos en materiales combustibles comunes como la madera, tela, papel, caucho y muchos tipos de plástico.",
+        "Extintores recomendados: Agua, espuma o polvo químico seco (PQS) / polvo químico ABC."
+      ]
+    },
+    {
+      "item": "Fuego de Clase B:",
+      "subitems": [
+        "Son los fuegos de líquidos inflamables y combustibles, como las grasas de petróleo, alquitrán, bases de aceite para pinturas, solventes, lacas, alcoholes y gases inflamables.",
+        "Extintores recomendados: Dióxido de carbono (CO2), espuma o polvo químico seco (PQS) / polvo químico ABC."
+      ]
+    },
+    {
+      "item": "Fuego de Clase C:",
+      "subitems": [
+        "Derivados del uso de la electricidad. Son incendios que involucran equipos eléctricos energizados.",
+        "Estos incendios pueden ser causados por cortocircuitos, sobrecargas o fallas en la instalación eléctrica. Es crucial usar agentes extintores no conductores de electricidad para combatir este tipo de incendios.",
+        "Extintores recomendados: Dióxido de carbono (CO2) o polvo químico seco (PQS) / polvo químico ABC. Es crucial evitar el agua ne estos casos para prevenir riesgo de electrocución."
+      ]
+    },
+    {
+      "item": "Fuego de Clase D:",
+      "subitems": [
+        "Son aquellos fuegos en metales combustibles como el magnesio, titanio, circonio, litio y potasio.",
+        "Extintores recomendados: Agentes extintores específicos para polvos metálicos."
+      ]
+    },
+    {
+      "item": "Fuego de Clase K:",
+      "subitems": [
+        "Fuegos en aparatos de cocina que involucren un medio combustible para cocinar, como el aceite, minerales, animales y grasas.",
+        "Extintores recomendados: Agente de espuma húmeda específica para clase K."
+      ]
+    },
+    {
+      "item": "Extintores multipropósito:",
+      "subitems": [
+        "Cómo se puede apreciar los extintores de polvo químico seco (PQS) ABC son versátiles y pueden usarse en incendios de clases A, B y C por lo que constituyen la opción más común tanto en los hogares como en las empresas."
+      ]
+    },
+    {
+      "item": "Equipos electrónicos:",
+      "subitems": [
+        "Los extintores de CO2 son ideales para combatir el fuego en equipos electrónicos sensibles porque no dejan residuos, a diferencia del polvo químico seco que puede dañar los circuitos."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "titulo": "¿Serías un buen Supervisor de Seguridad y Salud en el Trabajo (SST)?:",
+  "contenido": [
+    {
+      "item": "Para ser un buen Supervisor de SST se debe reunir ciertas cualidades como conocimientos técnicos, habilidades de liderazgo y comunicación; capacidad para motivar al equipo en el cumplimiento de la normas y cualidades personales como responsabilidad, ética e imparcialidad. Chequea aquí si ser Supervisor de SST en tu empresa es para ti:"
+    },
+    {
+      "item": "Cualidades técnicas:",
+      "subitems": [
+        "Conocimiento de la normativa: Mínimo obligatorio será la Ley de SST 29783 y otras aplicables a su tipo de empresa.",
+        "Identificación de riesgos: Debe saber cómo identificar, evaluar y controlar los diferentes riesgos que enfrentan los operarios.",
+        "Primeros auxilios y emergencias: No se requiere ser experto, pero si tener conocimientos básicos de primeros auxilios y gestionar planes de respuesta a emergencias.",
+        "Gestión de planes de seguridad: Debe ser capaz de desarrollar y gestionar planes de seguridad y salud efectivos."
+      ]
+    },
+    {
+      "item": "Habilidades interpersonales y de liderazgo:",
+      "subitems": [
+        "Comunicación: Capacidad de comunicación de forma clara y efectiva, tanto con los operarios como con la plana directiva.",
+        "Liderazgo: Tiene que motivar e inspirar al equipo, gestionar conflictos y asegurar el cumplimiento de las normas.",
+        "Trabajo en equipo: Debe interactuar con diversas personas en posiciones variadas de su empresa, buscando crear un entorno seguro de trabajo.",
+        "Retroalimentación: Debe proporcionar retroalimentación constante y objetiva para mejorar el rendimiento y la moral del equipo."
+      ]
+    },
+    {
+      "item": "Cualidades personales y éticas:",
+      "subitems": [
+        "Responsabilidad y ética: Debe actuar con responsabilidad y un alto nivel de ética profesional.",
+        "Imparcialidad y discreción: Debe ser justo, imparcial y discreto al manejar la información personal (como expedientes médicos) y resolver situaciones.",
+        "Ejemplo a seguir: Su conducta debe ser ejemplar y reflejar los principios de seguridad que promueve. Por ejemplo, si la norma interna de la empresa indica que toda persona que ingresa a planta debe tener puesto su casco de seguridad, pues esta persona debe ser la primera en cumplir la norma.",
+        "Proactividad: Es importante que sea proactivo en su desarrollo profesional para mantenerse actualizado, ya que las normas se ajustan con el tiempo y los riesgos que se enfrentan también evolucionan de la misma forma."
+      ]
+    },
+    {
+      "item": "En otras palabras, ser Supervisor de SST va mucho más allá de inspeccionar y llenar formatos. Es ser líder, guía y ejemplo dentro del sistema de prevención."
+    },
+    {
+      "item": "Parecen muchos requisitos, pero seguro no necesitas un alto grado de todos ellos desde el primer día, se puede ir aprendiendo sobre todo los referidos a la Cualidades Técnicas que se pueden estudiar."
+    },
+    {
+      "item": "Entonces, ¿te animarías a ser Supervisor de SST?"
+    }
+  ],
+"imagenes": [
+    "guantes.png",
+    "lentes.png",
+    "orejeras.png",
+    "respiradores.png"
+  ]
+}

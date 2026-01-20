@@ -1,0 +1,44 @@
+{
+  "titulo": "¿Qué hacer ante una fuga de gas en la empresa?:",
+  "contenido": [
+    {
+      "item": "Fuga de gas es una filtración o escape no controlado de algún producto gaseoso, generalmente tóxico e inflamable. Esta filtración puede gradualmente convertirse en una concentración explosiva de gas."
+    },
+    {
+      "item": "Medidas preventivas:",
+      "subitems": [
+        "Revisar que en el área de trabajo con gas, exista el equipo de seguridad necesario, de acuerdo con las tareas que se realizan.",
+        "Los contenedores de gas deberán identificarse, señalando su contenido, peligro y medidas de seguridad para su manejo.",
+        "Verificar que las alarmas de alerta estén en correcto funcionamiento.",
+        "Revisar el correcto funcionamiento del equipo de seguridad y capacitación específica sobre su manejo. Su fuera el caso, solicitar mantenimiento preventivo de dicho equipo o incluso su reparación.",
+        "Prever el mantenimiento preventivo o en su defecto correctivo de los contenedores de sustancias.",
+        "Ejecutar periódicamente simulacros de evacuación y de atención de emergencias."
+      ]
+    },
+    {
+      "item": "Pero en caso que se produzca la fuga de gas:",
+      "subitems": [
+        "Mantener la calma.",
+        "Avisar de inmediato al responsable de seguridad.",
+        "Si se está en condiciones de actuar, hágalo usando el equipo de respiración autónomo.",
+        "No conecte ni desconecte la energía eléctrica ya que puede provocar una flama o explosión.",
+        "No golpear metales para evitar chispas.",
+        "No usar teléfonos celulares.",
+        "La seguridad de los operarios es crucial, evitar que alguien intente por si solo detener la fuga.",
+        "Si el olor es reducido, ubicar el origen de la fuga en las conexiones con agua jabonosa para detectar la formación de burbujas.",
+        "Si la fuga proviene de un contenedor pequeño, como un frasco, transporte dicho frasco utilizando el equipo de seguridad adecuado hacia una campana extractora de gases o un lugar muy ventilado.",
+        "Si el olor es fuerte, o se escucha el sonido característico de la fuga, se procederá a cerrar las válvulas principales de los contenedores y se accionará la alarma respectiva.",
+        "Si la fuga proviene de un contenedor grande o de un cilindro a presión, apagar mecheros y aparatos eléctricos que estén operando, evacuar el área y dar aviso al responsable del área de trabajo.",
+        "Si la fuga es grande, se deberá proceder a la evacuación.",
+        "Si la fuga se encuentra en estado líquido, nunca se debe tocar el material, ya que existe el riesgo de quemadura grave por enfriamiento, sólo se colocarán trapos húmedos para formar en lo posible un tapón de helo.",
+        "En caso de expandirse el fuego a dimensiones considerables, se deberá proceder de acuerdo al Protocolo de Incendios."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

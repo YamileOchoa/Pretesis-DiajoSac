@@ -1,0 +1,29 @@
+{
+  "titulo": "Higiene Industrial:",
+  "contenido": [
+    {
+      "item": "La higiene industrial busca identificar, evaluar y controlar factores ambientales en la empresa que puedan afectar la salud de los trabajadores. El objetivo es reducir la exposición a agentes físicos, químicos y biológicos mediante medidas preventivas y correctivas. Un resumen se podría ver así:",
+      "imagen": "guia53.png"
+
+    },
+    {
+      "item": "La implementación de la higiene industrial busca disminuir la probabilidad de enfermedades profesionales y el ausentismo en el trabajo. Al integrar controles técnicos y formativos del personal, eleva la conformidad normativa y la confianza de los operarios hacia su centro laboral."
+    },
+    {
+      "item": "Principios y Objetivos de la Higiene Industrial:",
+      "subitems": [
+        "Los principios se centran en la anticipación, reconocimiento, evaluación y control de peligros. Un enfoque robusto incorpora evaluaciones cuantitativas y cualitativas para priorizar acciones, además de promover la participación de los trabajadores y la formación continua.",
+        "Esto garantiza que las medidas no sean solo técnicas sino también culturales y sostenibles. Esto es muy importante dado que sin cambio cultural las medidas que se tomen no serán sostenibles.",
+        "Entre los objetivos está la reducción de exposiciones por debajo de límites recomendados, la eliminación o sustitución de agentes peligrosos cuando sea posible y el diseño de controles jerarquizados que favorezcan soluciones colectivas antes que la protección individual.",
+        "Abordando el tema de las soluciones colectivas, un componente típico de la higiene industrial incluye la utilización tradicional de los “trapos cosidos” que son pequeños pedazos de tela cosidos entre si. Pero esta solución dista mucho de ser ideal ya que los retazos empleados son de distintos tipos de tela, muchos de ellos no levantan bien la suciedad sino mas bien la “arrastran” a lo largo de la superficie.",
+        "Entonces, desde hace un tiempo existen mejores soluciones como los paños Wypall, por ejemplo, que son una combinación de papel (que absorbe y levanta la suciedad) y una malla delgada plástica (que le da la resistencia que la vuelve reutilizable). Está probado que este tipo de paños proporciona mejores niveles de limpieza a un costo eficiente."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

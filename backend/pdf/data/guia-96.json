@@ -1,0 +1,42 @@
+{
+  "titulo": "Metodología 5S japonesa de Mejora Continua:",
+  "contenido": [
+    {
+      "item": "Para cualquier empresa implementar metodologías de mejora continua para poder posicionarse o mantenerse dentro del mercado, así como optimizar sus procesos e incrementar la calidad de sus productos y servicios resulta mas que adecuado."
+    },
+    {
+      "item": "Una de estas herramientas es la metodología de las 5S, un método japonés diseñado para lograr que una empresa tenga puestos y áreas de trabajo organizados, ordenados, seguros y limpios."
+    },
+    {
+      "item": "Su principal objetivo es lograr el cambio de actitud de los empleados hacia la gestión de sus actividades. De esta manera, se incrementa la productividad y la seguridad laboral."
+    },
+    {
+      "item": "La herramienta 5S toma ese nombre, debido a que cuenta con cinco palabras japonesas que empiezan con la letra “S”: Seiri (Clasificación), Seiton (Orden / poner en orden), Seiso (Limpieza), Seiketsu (Estandarizar) y Shitsuke (Disciplina), que algunos gustan en resumir como “Un lugar para cada cosa y cada cosa en su lugar”."
+    },
+    {
+      "item": "Esta metodología consta de cinco etapas, las cuales son:",
+      "subitems": [
+        "S1: Seiri “Clasificación”: Clasificar cada objeto como necesario o innecesario. Liberar espacio al desechar lo innecesario (o re usarlos).",
+        "S2: Seiton “Organizar, Orden”: Arreglar los objetos necesarios por el propósito y frecuencia de uso. Luego decidir dónde y cómo serán almacenados.",
+        "S3: Seiso “Limpiar”: Mantener todo limpio, es decir, herramientas, equipos, dispositivos, pisos, paredes, ventanas y artículos personales. Mantener los objetos de tal manera que se puedan exhibir todas sus funciones.",
+        "S4: Seiketsu “Estandarizar”: Mantener el estado de los objetos que ya han sido organizados, clasificados y limpiados.",
+        "S5: Shitsuke “Autodisciplina”: Mantener el hábito de cumplir con las 4S anteriores. Establecer un control permanente en el desempeño de cada tarea."
+      ]
+    },
+    {
+      "item": "El Sistema 5S Kaizen tiene como base filosófica la mejora o Kaizen (改善), cuyos ideogramas (kanji) -leídos por separado- significan cambio y bueno. Es decir, es la mejora que implica un cambio por algo bueno."
+    },
+    {
+      "item": "Entonces, esta metodología privilegia el orden, el respeto y la disciplina como principios rectores."
+    },
+    {
+      "item": "Este sistema se enmarca dentro de los sistemas que buscan cambios conductuales del personal a largo plazo, por lo que el liderazgo y ejemplo desde la alta gerencia son imprescindibles."
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "traje.png",
+    "cascos.png",
+    "guantes.png"
+  ]
+}

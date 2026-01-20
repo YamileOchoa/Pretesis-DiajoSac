@@ -1,0 +1,55 @@
+{
+  "titulo": "Protección Colectiva de los trabajadores:",
+  "contenido": [
+    {
+      "item": "La protección colectiva de los riesgos laborales se refiere a las medidas de seguridad que protegen simultáneamente a un conjunto de trabajadores frente a un riesgo laboral común. Se centra en eliminar o minimizar el peligro desde su origen y entonces, constituye, una medida de prevención muy eficaz."
+    },
+    {
+      "item": "Características principales de la protección colectiva:",
+      "subitems": [
+        "Protección simultánea, de un grupo de trabajadores en vez de a un solo operario.",
+        "Eficacia, siendo la primera y más efectiva línea de protección al actuar desde el origen del riesgo.",
+        "No requiere esfuerzo individual, siendo estas medidas de carácter “pasivo” ya que el operario no necesita realizar ninguna acción en particular para que la protección funcione."
+      ]
+    },
+    {
+      "item": "Algunos ejemplos de protección colectiva:",
+      "subitems": [
+        "Prevención de caídas: uso de barandas, pasarelas, andamios y redes de seguridad.",
+        "Protección frente a caídas de objetos: instalación de marquesinas y vallado perimetral.",
+        "Salud ambiental: sistemas de ventilación y extracción para controlar el polvo, humos o gases.",
+        "Seguridad contra incendios: extintores y sistemas de detección de fuegos.",
+        "Protección de maquinaria: carcasas y barreras de protección alrededor de piezas en movimiento, que eviten que los operarios queden atrapados o sufran cortes.",
+        "Señalización de seguridad: que advierte e informa sobre determinados peligros o indica comportamientos a seguir o evitar en determinadas circunstancias.",
+        "Orden y limpieza",
+        "Señalización vial",
+        "Barreras térmicas o acústicas, entre otros."
+      ]
+    },
+    {
+      "item": "Complementariedad con la protección individual:",
+      "subitems": [
+        {
+          "item": "Las medidas de protección colectiva deben ser prioridad sobre la protección individual. Sin embargo, hay muchas situaciones en donde de todas formas se requerirá de la protección individual a través de los denominados EPPs o Equipos de Protección Personal como, por ejemplo:",
+          "subitems": [
+            "Cascos",
+            "Protección respiratoria",
+            "Protección auditiva",
+            "Protección ocular",
+            "Guantes",
+            "Botas de seguridad",
+            "Equipos de prevención de caídas",
+            "Trajes de seguridad (para partículas y/o químicos)",
+            "Bloqueo eléctrico (LOTO), entre otros."
+          ]
+        }
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

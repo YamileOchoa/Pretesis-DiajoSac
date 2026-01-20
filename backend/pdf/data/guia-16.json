@@ -1,0 +1,44 @@
+{
+  "titulo": "Trabajo en Altura:",
+  "contenido": [
+    {
+      "item": "Hay un consenso bastante extendido que el término “trabajo en altura” se refiere a cualquier trabajo que deba ejecutarse a una altura superior a los 1.80 metros. Con respecto a la seguridad industrial, este tipo de trabajo se considera de Alto Riesgo."
+    },
+    {
+      "item": "Adicional a lo obvio que resulta que las caídas desde altitudes generan lesiones y accidentes mortales, los trabajos en altura conllevan otros riesgos asociados como: el contacto eléctrico, golpes o cortes en las manos, caídas de objetos que no podemos esquivar, exposición a temperaturas extremas al hacerse este tipo de trabajos muchas veces a la intemperie, sobresfuerzos, entre otros."
+    },
+    {
+      "item": "Hay dos tipos de condiciones que disminuyen o incrementan el riesgo en los trabajos de altura:",
+      "subitems": []
+    },
+    {
+      "item": "Condiciones materiales:",
+      "subitems": [
+        "Utilizar equipos de trabajo apropiados que garanticen la seguridad de los operarios, tales como barandas de protección, mallas de seguridad receptoras, cercas, andamios, plataformas móviles, entre otros para la protección colectiva. Para la protección personal, se requerirá de arneses, líneas de vida, absorbedores de impacto, anclajes, conectores de anclaje, entre otros que cada circunstancia lo exija.",
+        "Dimensionar de manera correcta los equipos de trabajo tal que permitan la circulación adecuada.",
+        "Verificar que se pueda evacuar el sitio de trabajo en altura con facilidad.",
+        "Prever la instalación de dispositivos de protección adecuados y mantenerlos en perfecto estado.",
+        "Diligenciar el Permiso de Trabajo de ser necesario."
+      ]
+    },
+    {
+      "item": "Condiciones personales: que se refieren al propio trabajador:",
+      "subitems": [
+        "Que esté físicamente apto para este tipo de trabajo que resulta de alto riesgo y muy demandante en lo físico.",
+        "Que estén debidamente capacitados para ejecutar de forma segura este tipo de trabajo, tanto en la ejecución del trabajo en si como en la utilización de los medios de protección."
+      ]
+    },
+    {
+      "item": "Estudios de múltiples fuentes han mostrado qué si se utiliza de forma correcta todos los elementos, pero aun así sobreviene una caída, la parte más peligrosa es justo después de dicha caída conocida como “fase de suspensión” ya que los propios equipos de protección pueden impedir la normal circulación de la sangre, lo que produce desmayos. Por eso se requiere qué si se produce una caída, el operario sea rescatado del aire de manera inmediata."
+    },
+    {
+      "item": "En otro capítulo de esta serie detallaremos el accionar de los EPPs referidos a trabajos de altura como los mencionados arnéses, líneas de vida, anclajes, etc."
+    }
+  ],
+ "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
+  ]
+}

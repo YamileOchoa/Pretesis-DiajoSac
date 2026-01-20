@@ -1,0 +1,71 @@
+{
+  "titulo": "Tipología de los Riesgos Laborales:",
+  "contenido": [
+    {
+      "item": "En cada jornada laboral los trabajadores se exponen a riesgos que podrían y deberían prevenirse con capacitación sobre los actos inseguros y la utilización de Equipo de Protección Personal -EPPs- adecuado."
+    },
+    {
+      "item": "La prevención no depende solo del equipo, sino de una cultura de seguridad que involucre a todos, empezando por la Alta Gerencia, quien tiene que dar el ejemplo a seguir."
+    },
+    {
+      "item": "Entonces, identificar, evaluar y controlar los riesgos es la clave para evitar accidentes laborales. Fomentar una cultura preventiva es invertir en bienestar, productividad y vida."
+    },
+    {
+      "item": "Los riesgos más comunes en el entorno laboral los podemos clasificar como:",
+      "subitems": [
+        {
+          "item": "Riesgo Químico:",
+          "subitems": [
+            "Se presentan al manipular sustancias peligrosas como solventes, gases o ácidos.",
+            "Pueden causar irritaciones, intoxicaciones o quemaduras si no se usan los EPPs adecuados."
+          ]
+        },
+        {
+          "item": "Riesgo Ergonómico:",
+          "subitems": [
+            "Aparecen por malas postura, sobreesfuerzos o movimientos repetitivos. La consecuencia más común son lesiones musculoesqueléticas o fatiga crónica.",
+            "Por ejemplo, en el caso de personas con tareas mas “de oficina”, para mejorar la postura deben tener la espalda recta, hacer pausas activas de tanto en vez y tener la pantalla de la computadora a la altura de los ojos."
+          ]
+        },
+        {
+          "item": "Riesgo Psicosociales:",
+          "subitems": [
+            "Relacionados con el ambiente laboral como es estrés, la sobrecarga de trabajo o la falta de apoyo. Afectan la salud mental el desempeño y la seguridad en el trabajo."
+          ]
+        },
+        {
+          "item": "Riesgo Físico:",
+          "subitems": [
+            "Incluyen exposición al ruido, vibraciones, temperaturas extremas (tanto de frío como de calor), radiaciones o iluminación inadecuada. Pueden causar diversos tipos de daños como auditivo, problemas circulatorios, entre otros."
+          ]
+        },
+        {
+          "item": "Riesgo Biológico:",
+          "subitems": [
+            "Provienen del contacto con virus, bacterias, hongos o fluidos contaminados. Son más comunes en sectores salud, limpieza o alimentario."
+          ]
+        },
+        {
+          "item": "Riesgo Mecánico:",
+          "subitems": [
+            "Surgen del uso de herramientas o maquinaria. Sin una protección adecuada pueden causar cortes, golpes, punciones o atrapamientos."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "El riesgo siempre está al acecho. La prevención marca la diferencia entre distintas tasas de siniestralidad en la empresa, por lo tanto:",
+      "subitems": [
+        "Evalúa los riesgos.",
+        "Contrólalos con los EPPs adecuados a cada tipo de riesgo.",
+        "Capacita a tu personal sobre las conductas seguras, para evitar los actos inseguros que suelen conducir a accidentes. Y, también capacítalos en el uso constante y correcto de los EPPs que le son asignados."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

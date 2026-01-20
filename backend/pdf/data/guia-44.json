@@ -1,0 +1,38 @@
+{
+  "titulo": "Ropa de Alta Visibilidad según norma NTP-ISO 20471:2020",
+  "contenido": [
+    {
+      "item": "La norma NTP-ISO 20471:2020 establece los requisitos y métodos de ensayo para la ropa de alta visibilidad destinada a mejorar la seguridad de los trabajadores en condiciones de riesgo."
+    },
+    {
+      "item": "Define criterios de diseño, materiales y pruebas que garantizan que las prendas permitan una visibilidad óptima tanto de día como de noche, bajo cualquier condición lumínica."
+    },
+    {
+      "item": "Objetivo:",
+      "subitems": [
+        "Garantizar la visibilidad del usuario en entornos laborales con riesgo, como vías públicas, obras de construcción, aeropuertos o actividades industriales.",
+        "Reducir accidentes al facilitar que los trabajadores sean detectados desde cualquier ángulo y distancia."
+      ]
+    },
+    {
+      "item": "Requisitos principales:",
+      "subitems": [
+        "Material fluorescente: asegura visibilidad durante el día.",
+        "Material retrorreflectante: garantiza visibilidad en la noche o con iluminación artificial.",
+        "Diseño de la prenda: debe cubrir áreas mínimas de material visible según la clase de protección (Clase 1, 2 o 3).",
+        "Colocación de bandas reflectantes: deben estar distribuidas estratégicamente para ser visibles desde todos los ángulos.",
+        "Durabilidad: las propiedades de visibilidad deben mantenerse tras lavado, desgaste y exposición ambiental."
+      ]
+    },
+    {
+      "item": "Clasificación de prendas:",
+      "imagen": "guia44.png"
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "guantes.png",
+    "respiradores.png",
+    "soldadura.png"
+  ]
+}

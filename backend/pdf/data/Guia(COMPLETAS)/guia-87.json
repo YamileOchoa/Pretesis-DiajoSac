@@ -1,0 +1,54 @@
+{
+  "titulo": "Cuidado de las manos:",
+  "contenido": [
+    {
+      "item": "Las manos son herramientas esenciales en las actividades diarias, con ellas se manipulan herramientas, se operan equipos, se realizan maniobras delicadas y tareas de fuerza."
+    },
+    {
+      "item": "Por esto, constituyen una de las partes del cuerpo más expuestas a riesgos y accidentes como cortes, rasgados, quemaduras (por frío o caliente), atrapamientos punciones, exposición a agentes tóxicos como químicos o electricidad."
+    },
+    {
+      "item": "Uno de los errores más comunes es subestimar tareas aparentemente simples, como mover un objeto o ajustar una pieza sin protección. Un solo descuido puede provocar lesiones graves, la pérdida de algún dedo o incluso de toda la mano."
+    },
+    {
+      "item": "Por ejemplo, al intentar limpiar una máquina en movimiento o al no usar los guantes apropiados para manipular materiales con filos, se pone en riesgo la integridad física."
+    },
+    {
+      "item": "La prevención comienza por identificar los riesgos específicos de cada tarea y usar el equipo de protección personal adecuado."
+    },
+    {
+      "item": "Los fabricantes de guantes de seguridad los confeccionen, normalmente, teniendo un tipo de riesgo específico que deben disminuir, por lo que no se debe pensar que los guantes sirven para todo tipo de riesgo."
+    },
+    {
+      "item": "Normalmente, dichos fabricantes los clasifican en riesgos como:",
+      "subitems": [
+        "La electricidad",
+        "El corte",
+        "El rasgado",
+        "La exposición a químicos",
+        "El trabajo con temperaturas extremas (tanto de frío como de calor)",
+        "Para manipulación fina de piezas delicadas y/o muy pequeñas",
+        "Para asimilar la vibración de maquinaria.",
+        "Para trabajar con aceites y derivados del petróleo, entre los principales."
+      ]
+    },
+    {
+      "item": "Los guantes de protección se fabrican es distintos materiales, de acuerdo al uso que se les quiera dar, como, por ejemplo: cuero, poliuretano, nitrilo, látex, neoprene, entre otros."
+    },
+    {
+      "item": "Y claro, nunca hay que pensar que el uso de guantes elimina el riesgo de accidentes, solo lo disminuye. Los guantes deben estar en perfectas condiciones de uso, para que puedan proporcionar la protección ofrecida."
+    },
+    {
+      "item": "Cuidar las manos es cuidar nuestra capacidad de trabajar, de escribir, de comer, de abrazar a nuestros seres queridos. La pérdida o lesión de una mano puede cambiarnos la vida de manera permanente."
+    },
+    {
+      "item": "Por eso, la conciencia, la disciplina y el uso correcto del guante son fundamentales para protegerlas en cada jornada de trabajo. Las manos seguras son manos que vuelven a casa tal como salieron de ella."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

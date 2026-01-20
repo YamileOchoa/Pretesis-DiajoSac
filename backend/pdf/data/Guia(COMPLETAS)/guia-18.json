@@ -1,0 +1,67 @@
+{
+  "titulo": "Soluciones para Espacios Confinados:",
+  "contenido": [
+    {
+      "item": "¿Qué es un espacio confinado?: Es un espacio relativamente pequeño que NO fue diseñado para la ocupación humana durante una jornada laboral, por ejemplo de 8 horas continuas. Ejemplos de espacios confinados son:",
+      "subitems": [
+        "Tanques",
+        "Cisternas y pozos",
+        "Excavaciones profundas",
+        "Alcantarillas",
+        "Reactores químicos",
+        "Túneles",
+        "Conductos de aire acondicionado",
+        "Fosos",
+        "Silos",
+        "Sótanos y desvanes",
+        "Cubas y depósitos, entre otros"
+      ]
+    },
+    {
+      "item": "¿Qué riesgos implica trabajar en espacios confinados?:",
+      "subitems": []
+    },
+    {
+      "item": "Riesgos físicos:",
+      "subitems": [
+        "Caída de los operarios, Caídas de objetos, Sumergirse / hundirse, Electrocución, Quemaduras"
+      ]
+    },
+    {
+      "item": "Riesgos atmosféricos:",
+      "subitems": [
+        "Desplazamiento de oxígeno debido a trabajos de soldadura, Sustancias tóxicas, Gases o vapores inflamables, Deficiencia de oxígeno, ya sea por debajo de la respirabilidad o demasiado oxígeno que implique un riesgo de inflamabilidad."
+      ]
+    },
+    {
+      "item": "Peligros de configuración:",
+      "subitems": [
+        "Atrapamientos, Equipos no preparados para la actividad, Rescates complicados y/o peligrosos."
+      ]
+    },
+    {
+      "item": "¿Cómo lo combato?:",
+      "subitems": [
+        "Utilización de equipos de detección multigases, que midan parámetros como el porcentaje de oxígeno en el espacio confinado, el porcentaje del límite inferior de inflamabilidad y/o explosividad, la concentración de contaminantes y otros de acuerdo a la problemática específica.",
+        "Equipos de caídas: arnés, línea de vida para rescate, trípode, silla de suspensión y otros que se consideren adecuados a las circunstancias.",
+        "Equipos de suministro de aire, que permitan que el operario que tenga que laborar en el espacio confinado cuente con un suministro continuo de aire, también denominados Equipos Autónomos.",
+        "Equipos de Protección Personal (EPP) que sean relevantes para la situación específica. Por ejemplo, como se trata de espacios pequeños una buena idea podría ser utilizar casco tipo “de rescate” que al ir más pegados a la cabeza y no tener “ala” facilitarían el movimiento en un espacio confinado"
+      ]
+    },
+    {
+      "item": "¿Cuáles son las etapas críticas para el trabajo en un espacio confinado?:",
+      "subitems": [
+        "Planeamiento del trabajo, que puede incluir el redactar un Permiso de Trabajo.",
+        "Acceso.",
+        "Trabajo en el espacio confinado.",
+        "Recuperación y/o rescate del operario."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

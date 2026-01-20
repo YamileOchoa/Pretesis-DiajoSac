@@ -1,0 +1,42 @@
+{
+  "titulo": "Discos de corte: Normas básicas de seguridad:",
+  "contenido": [
+    {
+      "item": "En muchas empresas se utilizan los discos de corte, que se emplean para cortar diferentes materiales como metal, piedra, hormigón, cerámica y plástico, de forma rápida y segura."
+    },
+    {
+      "item": "Son herramientas abrasivas circulares que se acoplan en herramientas eléctricas (como amoladoras) para realizar cortes limpios y eficientes en diversas aplicaciones industriales, de construcción y bricolaje."
+    },
+    {
+      "item": "Algunas normas básicas de seguridad al emplear los discos de corte son:",
+      "subitems": [
+        "Recepción: realice una inspección visual para identificar daños provocados por transporte inadecuado.",
+        "Almacenamiento: los discos se deben almacenar en posición horizontal, en estantes planos, preferiblemente en su empaque original.",
+        "Antes de montar: verifique las RPM (Revoluciones por minuto) del disco y de la máquina. La rotación del eje, en ningún caso, debe exceder las RPM marcadas en el disco. En caso de dudas o desconocimiento de la rotación del eje, no monte el disco. Realice una medición de las RPM del eje de la máquina con la ayuda de un tacómetro.",
+        "Bridas: use siempre bridas originales proporcionadas por el fabricante de la máquina, estas deben tener depresiones adecuadas y deben estar siempre limpias y planas.",
+        "Montaje: para montar el disco, utilice siempre la llave original del equipo. Para fijarlo, apriete solo lo necesario. Nunca utilice un martillo o cualquier otra herramienta para fijarlo. Al encender la máquina por primera vez, nunca se pare delante del disco y déjelo girar libremente durante un minuto antes de iniciar la operación. Siempre utilice guardas de protección.",
+        "Operación: fije la pieza a trabajar para evitar vibraciones que puedan originar accidentes. Durante el corte debe aplicar una presión media y constante. Nunca golpee el disco contra la pieza a trabajar. Utilice el disco adecuado para el material que desea cortar.",
+        "Aplicaciones: no afile herramientas en la cara del disco. La malla es la garantía de seguridad del disco, si desgasta la tela, el disco se puede romper.",
+        "Ángulos de aplicación: siempre trabaje con los ángulos correctos para un trabajo seguro. Por ejemplo, para el corte el ángulo es de 90”, para discos de desbaste se suele aplicar ángulos de 30” a 45”.",
+        "Capacitación: muy importante es capacitar a los operarios en el correcto uso de los discos y las máquinas."
+      ]
+    },
+    {
+      "item": "Utilice los EPPs que hagan más segura su operación:",
+      "subitems": [
+        "Guantes de seguridad, de materiales resistentes que protejan de cortes y abrasiones.",
+        "Lentes de seguridad, para proteger de las chispas sobretodo.",
+        "Mandil protector, normalmente de cuero o material sintético.",
+        "Protección auditiva, si es que el ruido supera el límite de 85dB.",
+        "Protección respiratoria, que proteja de las partículas generadas.",
+        "Botas de protección"
+      ]
+    }
+  ],
+ "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
+  ]
+}

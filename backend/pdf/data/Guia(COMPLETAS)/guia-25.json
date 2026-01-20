@@ -1,0 +1,39 @@
+{
+  "titulo": "Los Accidentes Laborales: Definiciones",
+  "contenido": [
+    {
+      "item": "En cuanto a Accidentes Laborales hay dos definiciones a tomar en cuenta:",
+      "subitems": [
+        "Accidente de trabajo, es cualquier suceso que interrumpe o interfiere el proceso normal de una actividad. Puede tener como consecuencia, lesiones, daños a los operarios, el medio ambiente, los procesos o las instalaciones.",
+        "Casi accidente, en un suceso no deseado, que no produjo daños, lesiones o pérdidas, pero que potencialmente lo habría hecho de ser este un poco más intenso y/o duradero. Finalmente resulta en un aviso de alerta."
+      ]
+    },
+    {
+      "item": "Las causas de los Accidentes son de dos tipos:",
+      "subitems": []
+    },
+    {
+      "item": "Causas inmediatas, son las que aparecen justo después del accidente y tienen a su vez dos tipos:",
+      "subitems": [
+        "Actos inseguros, son violaciones de un procedimiento seguro y aprobado como: inutilizar los dispositivos de seguridad de una máquina, no utilizar los productos de protección personal, el exceso de confianza, velocidad excesiva para hacer una tarea, etc.",
+        "Condiciones inseguras, son defectos o fallas de diseño, instalación de los equipos productivos, como por ejemplo: iluminación inadecuada, carencia de productos de protección personal, falta de orden y aseo, máquinas con fallas mecánicas, etc."
+      ]
+    },
+    {
+      "item": "Causas básicas. Estas no se identifican como causantes directas de los accidentes, pero han sido parte fundamental de ellas. Pueden ser de dos tipos:",
+      "subitems": [
+        "Factores personales, relacionadas con las características y comportamiento de los operarios como: nivel de motivación, entrenamiento, conocimiento, sobrecarga emocional al trabajar, etc.",
+        "Factores del trabajo, relacionadas con las condiciones y normas del trabajo como: ingeniería inadecuada, herramientas y equipos inadecuados, falta de mantenimiento, etc."      ]
+    },
+    {
+      "item": "Con respecto a la legislación nacional acerca de la investigación de los accidentes, esta se detalla en el Reglamento de la Ley 29783 de la Seguridad y Salud en el Trabajo."
+
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

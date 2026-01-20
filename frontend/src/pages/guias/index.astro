@@ -8,63 +8,108 @@ import { getGuides } from "../../libs/api/guideApi";
 import Pagination from "../../components/pagination/pagination.astro";
 
 export const prerender = false;
-const pageTitle = "Guías de Seguridad | DIAJO SAC";
+const pageTitle = "Blog de Seguridad | DIAJO SAC";
 const pageDescription =
-  "Recursos y guías prácticas para mantener un entorno laboral seguro. Recomendaciones de expertos en seguridad industrial.";
+  "Recursos y artículos prácticos para mantener un entorno laboral seguro. Recomendaciones de expertos en seguridad industrial.";
 
 const { searchParams } = Astro.url;
 const currentPage = parseInt(searchParams.get("page") || "1");
-const pageSize = 12;
+
+const search = searchParams.get("search") || "";
+
+const pageSize = 6; //Paginacion - Paginas
+
+/* LISTADO NORMAL (siempre) */
 const { items: guides, pages: totalPages } = await getGuides(
   "server",
   currentPage,
-  pageSize
+  pageSize,
+  search
 );
 
-const baseUrl = `/guias${searchParams.toString() ? `?${searchParams.toString().replace(/&?page=\d+/, "")}` : ""}`;
+const params = new URLSearchParams(searchParams);
+params.delete("page");
+
+const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
+
 ---
 
 <Layout title={pageTitle} description={pageDescription}>
   <main>
-    <HeroSection>
+    <HeroSection background="/images/portadablog.jpg">
       <Fragment slot="title">
-        Conozca nuestras <span>guías</span> de seguridad en el trabajo
+        CONOZCA NUESTRO <span>BLOG DE SEGURIDAD</span> EN EL TRABAJO
       </Fragment>
       <Fragment slot="paragraph">
         En esta sección, encontrarás recursos clave con recomendaciones
-        prácticas para mantener un <span>entorno laboral seguro.</span> Nuestras guías
+        prácticas para mantener un <span>entorno laboral seguro.</span> Nuestros blogs están diseñados para
         están diseñadas para ayudar a empresas y trabajadores a cumplir con las mejores
-        prácticas en seguridad industrial, garantizando la protección de todos.
+        prácticas en seguridad industrial.
       </Fragment>
 
-      <Fragment slot="image">
-        <Image
-          src="https://res.cloudinary.com/diajosac/image/upload/w_600,f_auto,q_auto/v1741485296/assets/byw1yvhzevr2kplrvug8.webp"
-          alt="Trabajadores usando EPPs de seguridad industrial"
-          width={511}
-          height={383}
-          sizes="(max-width: 768px) 100vw, 511px"
-          loading="eager"
-        />
+        <!-- STATS -->
+      <Fragment slot="stats">
+        <div class="statItem">
+          <span class="statNumber">100+</span>
+          <span class="statLabel">GUÍAS DISPONIBLES</span>
+        </div>
+
+        <div class="statItem">
+          <span class="statNumber">100%</span>
+          <span class="statLabel">GRATIS</span>
+        </div>
       </Fragment>
     </HeroSection>
 
-    <!-- Guides Section -->
-    <SectionContainer
-      title="RECURSOS DE SEGURIDAD"
-      subtitle="Nuestras Guías de Seguridad"
-      description="Explora nuestra colección de guías especializadas diseñadas para ayudarte a implementar las mejores prácticas de seguridad en tu entorno laboral."
-      align="center"
-    >
-      <div class="guide-list">
-        {guides.map((guide) => <GuideCard guide={guide} />)}
-      </div>
-      <nav class="pagination-nav" aria-label="Pagination">
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          baseUrl={baseUrl}
+      <!-- Guides Section -->
+      <SectionContainer
+        title="RECURSOS DE SEGURIDAD"
+        subtitle="Nuestro Blog de Seguridad"
+        description="Explora nuestra colección de blog especializadas diseñadas para ayudarte a implementar las mejores prácticas de seguridad en tu entorno laboral."
+        align="center"
+      >
+      
+      <!-- =========================
+      BUSCADOR (ESTÁTICO)
+      ========================= -->
+      <form method="get" class="searchWrapper">
+        <input
+          type="text"
+          name="search"
+          placeholder="Buscar blog de seguridad..."
         />
+        <button type="submit">Buscar</button>
+      </form>
+
+      <!-- =========================
+      LISTADO NORMAL (ESTÁTICO)
+      ========================= -->
+      {guides.length === 0 ? (
+        <div class="no-results">
+          <img
+            src="/images/no-results.png"
+            alt="No se encontraron resultados"
+          />
+          <p>No se encontraron resultados para tu búsqueda</p>
+        </div>
+      ) : (
+        <div class="guide-list">
+          {guides.map((guide) => (
+            <GuideCard guide={guide} />
+          ))}
+        </div>
+      )}
+
+      
+      <!-- =========================
+      PAGINACIÓN (ESTÁTICA)
+      ========================= -->
+      <nav class="pagination-nav" aria-label="Pagination">
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        baseUrl={baseUrl}
+      />
       </nav>
     </SectionContainer>
   </main>
@@ -72,6 +117,62 @@ const baseUrl = `/guias${searchParams.toString() ? `?${searchParams.toString().r
 
 <style>
   main {
+  }
+
+  .no-results {
+  text-align: center;
+  margin: 4rem auto;
+  max-width: 420px;
+  opacity: 0.9;
+  }
+
+  .no-results img {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto 1.5rem;
+    display: block;
+  }
+
+  .no-results p {
+    font-size: 1rem;
+    color: #6b7280;
+  }
+
+
+  :global(.searchWrapper) {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem auto;  
+    max-width: 620px;     
+    width: 100%;          
+  }
+
+  :global(.searchWrapper input) {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #d0e6da;
+    font-size: 0.95rem;
+    outline: none;
+  }
+
+  :global(.searchWrapper input:focus) {
+    border-color: #01b051;
+    box-shadow: 0 0 0 2px rgba(1, 176, 81, 0.15);
+  }
+
+  :global(.searchWrapper button) {
+    background: #01b051;
+    color: white;
+    border: none;
+    padding: 0 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :global(.searchWrapper button:hover) {
+    background: #019645;
   }
 
   .guide-list {

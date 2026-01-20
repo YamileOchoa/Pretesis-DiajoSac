@@ -17,7 +17,7 @@ const description =
 
 <Layout title={title} description={description}>
   <main class="main">
-    <HeroSection>
+    <HeroSection background="/images/portadablog.jpg">
       <Fragment slot="title">
         Protegemos lo que más importa:<span>Tu equipo de colaboradores</span>
       </Fragment>
@@ -27,14 +27,16 @@ const description =
         nos hemos ganado la confianza de nuestros clientes y logrado construir una
         sólida reputación en el sector de la seguridad industrial en Perú.
       </Fragment>
-      <Fragment slot="image">
-        <Image
-          src="https://res.cloudinary.com/diajosac/image/upload/c_limit,w_800,q_auto,f_auto/v1741614786/assets/a7gzxhotxmmh7rongxbd.webp"
-          alt="Imagen"
-          width="480"
-          height="360"
-          loading={`eager`}
-        />
+      <!-- STATS -->
+      <Fragment slot="stats">
+        <div class="statItem">
+          <span class="statNumber">17+</span>
+          <span class="statLabel">AÑOS PROTEGIENDO</span>
+        </div>
+        <div class="statItem">
+          <span class="statNumber">100%</span>
+          <span class="statLabel">COMPROMISO</span>
+        </div>
       </Fragment>
     </HeroSection>
     <SectionContainer
@@ -90,11 +92,6 @@ const description =
       <ContactList />
     </SectionContainer>
 
-    <SectionContainer
-      title="CONTACTO"
-      subtitle="Estamos Aquí Para Ayudarte"
-      align="center"
-    >
       <ContactCta />
     </SectionContainer>
   </main>

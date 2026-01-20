@@ -1,0 +1,40 @@
+{
+  "titulo": "Fomento de una Cultura de Seguridad en la Empresa:",
+  "contenido": [
+    {
+      "item": "En DIAJO SAC hemos definido nuestro Propósito como empresa como “Velamos por un trabajo seguro de los operarios”. Este propósito nos compromete a ayudar a crear una cultura de seguridad en las empresas a las que atendemos."
+    },
+    {
+      "item": "Es por esto que hemos creado esta serie de “pastillas” sobre la seguridad y salud en el trabajo que, esperamos, sea de su interés y utilidad. Otras acciones en donde expresamos nuestro compromiso institucional con la Cultura de la Seguridad se pueden expresar en el servicio post venta que incluye acciones tales como charlas de seguridad a los operarios de nuestros clientes y mapeos de riesgos para la identificación de los mismos."
+    },
+    {
+      "item": "¿Cómo definimos la Cultura de la Seguridad en DIAJO SAC?:",
+      "subitems": [
+        "Es la suma de las creencias, percepciones y valores colectivos que comparten los miembros de una organización en relación con la seguridad. Comprende las prácticas derivadas de esas actitudes, como aumentar la conciencia del uso de nuestros sentidos y la adecuada capacitación a los operarios para poder mitigar proactivamente cualquier riesgo."
+      ]
+    },
+    {
+      "item": "¿Qué recompensas trae el fomento de la Cultura de Seguridad?:",
+      "subitems": [
+        "Mayor confianza de los trabajadores en la empresa, al sentir estos que pueden trabajar seguros, que pueden regresar a sus hogares luego de la jornada laboral tal y como salieron de dicho hogar.",
+        "Mayor eficacia y productividad, al evitar y reducir accidentes, hay menos tiempo y recursos perdidos en paros operativos, investigaciones de accidentes laborales, costos de seguros, entre otros.",
+        "Mejora en la reputación empresarial como empresa segura, lo cual constituye una fuente de ventaja competitiva."
+      ]
+    },
+    {
+      "item": "¿Cuáles son los pilares de la Cultura de Seguridad en la empresa?:",
+      "subitems": [
+        "Liderazgo desde la Alta Dirección. Sin el pleno involucramiento de Gerentes, Jefes y Supervisores no se podrá lograr inculcar esta cultura de la seguridad. Este involucramiento debe medirse por las acciones de la plana ejecutiva. Por ejemplo, si es obligatorio el uso del casco en la planta, los directivos deben siempre usarlo cuando requieran visitarla.",
+        "Participación de los operarios. Se requiere que los operarios se involucren también con la Cultura de la Seguridad, para ello, es indispensable que todas las normas y procedimientos se comuniquen con oportunidad y claridad y; además, que sientan que realmente puedan ellos expresar sus preocupaciones con respecto a la seguridad y salud en el trabajo sin temor a represalias de ningún tipo.",
+        "Políticas y procedimientos claros. Desarrollar un conjunto claro y bien definido de políticas y procedimientos es clave para crear la cultura de seguridad de la empresa. Las normas y reglamentos internos describen las prácticas y normas de seguridad de la empresa. Así, los operarios comprenden mejor sus funciones y responsabilidades.",
+        "Mejora continua. El devenir de las operaciones hace que lo que era considerado seguro hoy quizá no lo sea mañana, por lo tanto, siempre debe la empresa buscar la forma de mejorar."
+      ]
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "traje.png",
+    "cascos.png",
+    "guantes.png"
+  ]
+}

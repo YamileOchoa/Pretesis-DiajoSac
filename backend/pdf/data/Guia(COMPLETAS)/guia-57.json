@@ -1,0 +1,45 @@
+{
+  "titulo": "Cuñas o Calzas de seguridad:",
+  "contenido": [
+    {
+      "item": "Las cuñas o calzas de seguridad (en nuestro medio también se les conoce como “tacos”) son un método básico, pero altamente efectivo para evitar movimientos no deseados en vehículos durante maniobras de carga, descarga, estacionamiento en pendiente o frente a posibles fallas del freno de estacionamiento.}"
+    },
+    {
+      "item": "En inglés se les denomina “Wheel chocks”."
+    },
+    {
+      "item": "La idea detrás de estos aparatos es bloquear las ruedas de camiones, remolques y maquinaria pesada en general."
+    },
+    {
+      "item": "Propósito principal:",
+      "subitems": [
+        "Prevención de movimiento: Evitan que los vehículos se muevan por sí solos, lo que es crucial para la seguridad del conductor, los trabajadores y las cargas.",
+        "Estabilidad: Aseguran que los vehículos permanezcan estables mientras están estacionados o durante operaciones en muelles de carga.",
+        "Seguridad en mantenimiento: Actúan como una barrera física para impedir la activación accidental de un equipo durante tareas de mantenimiento."
+      ]
+    },
+    {
+      "item": "Uso recomendado:",
+      "subitems": [
+        "Colocación: Deben colocarse contra las ruedas traseras y delanteras del vehículo. La forma más segura es usar cuñas en ambos lados del vehículo, tanto adelante como atrás. Debe privilegiarse colocarlas en dirección opuesta al posible desplazamiento del vehículo.",
+        "Materiales: Generalmente están hechas de materiales resistentes como polietileno de alta densidad, caucho, metal o aluminio, y a menudo están diseñadas para resistir condiciones adversas como aceites, ácidos y rayos UV. En nuestro medio también son muy comunes las cuñas hechas de madera.",
+        "Requisitos legales: En algunos lugares, el uso de cuñas es un requisito legal para ciertos tipos de vehículos, como camiones o transporte público, como por ejemplo en las operaciones mineras."
+      ]
+    },
+    {
+      "item": "Consideraciones importantes:",
+      "subitems": [
+        "No improvisar: No se deben usar objetos improvisados como piedras o trozos de madera, ya que no son lo suficientemente efectivos ni seguros.",
+        "Tamaño adecuado: Es importante que las cuñas sean lo suficientemente grandes para inmovilizar el vehículo de manera segura. La altura de la cuña debe ser al menos el 25% del diámetro de la rueda, y su anchura debe ser aproximadamente igual a la del neumático.",
+        "Calzado de carga: No solo los vehículos necesitan ser calzados; la carga en sí puede necesitar cuñas y tablas para evitar que se mueva.",
+        "En pendientes o pisos irregulares, se debe incrementar el número de cuñas."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

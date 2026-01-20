@@ -1,0 +1,40 @@
+{
+  "titulo": "EPPs para Soldadura:",
+  "contenido": [
+    {
+      "item": "Los trabajos de soldadura presentan una diversidad de riesgos, entre los principales tenemos a la luminosidad propia de la soldadura que afecta la vista; el calor y chispas que suele generar este trabajo; los gases que se desprenden de ella y; el ruido intenso."
+    },
+    {
+      "item": "Contra la luminosidad se requiere que el operario porte siempre lunas con gradación (sombra) específica para la soldadura. Acá no confundir con un simple lente de lunas oscuras. Hay diversas gradaciones (sombras) para los distintos tipos de soldadura. Estas lunas van a ir insertas en:",
+      "subitems": [
+        "Máscaras de soldar “abatibles”, son las clásicas. El operario baja y sube la careta cuando suelda y deja de soldar. Cuentan con un arnés para sujetarlo a la cabeza.",
+        "Máscaras de soldar “para adaptar al casco”, cuando el operario debe usar un casco de seguridad y la máscara se acopla a dicho casco. También supone una acción manual de subir y bajar la careta según la soldadura se prende o se apaga.",
+        "Máscara foto sensible, es similar a la primera pero, cuenta con un sensor electrónico que detecta la luminosidad intensa y entonces enciende la gradación (sombra) de la luna.",
+        "Para procesos menos intensos se suele usar visores de policarbonato que se acoplan bien a un casco de seguridad o a un casquete que va encima de la cabeza. En este caso, el operario debe usar lentes con gradación (sombra) acorde a la tarea."
+      ]
+    },
+    {
+      "item": "Contra el calor y las chispas propias de este trabajo se suele usar ropa de protección de cuero al ser este elemento un excelente absorbedor del calor. Cuando esta ropa, como en el caso de los guantes, lleva costuras, se prefiere que el hilo sea de un material como el Kevlar que es resistente al calor intenso. Así tenemos:",
+      "subitems": [
+        "Guantes de soldar",
+        "Mangas de cuero",
+        "Mandil de cuero",
+        "Para proteger la vida útil de los botines de seguridad, se puede usar encima de estos escarpines de cuero que serían los que reciben la primera ola de calor y las chispas que van generando orificios en las botas de no contar con dichos escarpines.",
+        "En algunos casos, si el proceso lo amerita, los soldadores usan casacas y pantalones de cuero, que ofrecen una protección más integral.",
+        "Cabe mencionar que, en algunos casos de trabajo con calor muy intenso, por ejemplo, en los hornos de fundición, se utilizan los elementos anteriores (guantes, mangas, etc.) pero de rayón aluminizado."
+      ]
+    },
+    {
+      "item": "Contra los gases, se debe usar equipo de protección respiratoria. En este caso se debe tener en cuenta que el operario ya está usando máscaras de soldar por lo que los respiradores y sus cartuchos y/o filtros deben poder ajustarse a ella, por lo que no deben ser voluminosos."
+    },
+    {
+      "item": "Contra el ruido se deben usar las orejeras y/o tapones de oídos que resulten apropiados al nivel de ruido de la propia soldadura y del ambiente de trabajo en general."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

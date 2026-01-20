@@ -1,0 +1,49 @@
+{
+  "titulo": "Selección del Traje de Protección:",
+  "contenido": [
+    {
+      "item": "Para elegir el traje de protección más adecuado, hay una serie de factores que debemos tomar en cuenta, por ejemplo:",
+      "subitems": [
+        {
+          "item": "Análisis de riesgo químico:",
+          "subitems": [
+            "Peligro de la sustancia. Lo primero será saber cuál es la sustancia que podría generar el peligro, y se requiere ser lo más específico posible. Esta información puede provenir de la Ficha técnica y/o de la Hoja de datos de seguridad del material (MSDS).",
+            "Nivel de concentración. En la industria, ciertas sustancias químicas se emplean en una concentración bastante elevada, casi al 100% y otras mas bien muy diluidas, por su alta corrosividad.",
+            "Tiempo de exposición. También hay que determinar los tiempos promedio que el operario estaría en exposición con las sustancias. No es lo mismo una exposición esporádica y otra que dura toda la jornada de trabajo.",
+            "Ante concentraciones muy elevadas, se tendrá que priorizar trajas más gruesos, “robustos”, mientras que ante concentraciones diluidas se puede utilizar trajes más ligeros. Esto teniendo que cuenta que los trajes al ser de material plástico, tienden a generar estrés térmico al operario, por lo que, si la situación lo permite, se debe preferir trajes más livianos y cómodos.",
+            "Forma probable de exposición. Considerar que por ejemplo, una sustancia puede venir a la fábrica en estado sólido, pero se trabaja mezclada con agua. Entonces, de producirse una contaminación está será en estado líquido."
+          ]
+        },
+        {
+          "item": "¿Qué tipo de tela del traje me conviene?:",
+          "subitems": [
+            "Barrera contra químicos. Esto debe resultar del “Análisis de riesgo químico” del apartado anterior.",
+            "Resistencia y durabilidad. Se debe buscar el traje que ofrezca la suficiente resistencia y durabilidad para completar la tarea requerida con seguridad.",
+            "Buscar el máximo confort del operario. Esto se deriva de los dos puntos anteriores. Se debe usar la tela que ejerza una adecuada barrera al contaminante y que dura su suficiente, a la vez que sea lo más ligera posible.",
+            "Ver si aplica, si se requiere Antiestático y/o Alta visibilidad. Todos los trajes de protección están hechos de material plástico, por lo que al frotarlos pueden generar estática, esto podría ser relevante si se trabaja con equipos energizados, por ejemplo. En este caso se pude requerir de una tela que esté normada para tal caso. Y la Alta visibilidad se aplica en condiciones de trabajo oscuras, como por ejemplo el trabajo en minería, entonces, podríamos requerir de un traje normado de Alta visibilidad."
+          ]
+        },
+        {
+          "item": "Según la norma ISO 16602:2007 Ropa de Protección contra Agentes Químicos, los trajes se dividen en 6 categorías:",
+          "subitems": [
+            "Tipo 6: protección limitada contra salpicaduras",
+            "Tipo 5: protección contra partículas sólidas transportadas por el aire",
+            "Tipo 4: protección contra aerosoles líquidos",
+            "Tipo 3: protección contra agentes químicos presentados en chorros",
+            "Tipo 2: protección no impermeable a los gases",
+            "Tipo 1: protección contra partículas tóxicas, vapores y gases"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Entonces, de acuerdo a todo lo anterior, ¿qué tipo de traje de protección es el que más conviene usar en tu empresa?"
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

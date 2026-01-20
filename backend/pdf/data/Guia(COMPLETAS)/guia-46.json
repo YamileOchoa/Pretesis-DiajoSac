@@ -1,0 +1,30 @@
+{
+  "titulo": "Rombo de Seguridad NFPA 704: Clave para la Seguridad Industrial:",
+  "contenido": [
+    {
+      "item": "El Rombo de Seguridad NFPA 704 es un sistema estándar que permite identificar rápidamente los riesgos de sustancias químicas en áreas industriales como plantas, bodegas, tanques y contenedores. Utiliza colores y una escala del 0 al 4, donde un número mayor indica un riesgo más alto.",
+      "imagen": "guia46.png"
+    },
+    {
+      "item": "Significado de los colores y riesgos:",
+      "subitems": [
+        "🔵 Azul – Riesgo a la salud: Indica el nivel de daño que puede causar un material por inhalación, ingestión o contacto con la piel.",
+        "🔴 Rojo – Inflamabilidad: Mide la facilidad con la que una sustancia puede encenderse.",
+        "🟡 Amarillo – Reactividad: Señala la probabilidad de reacciones peligrosas o detonaciones.",
+        "⚪ Blanco – Riesgos especiales: Advierte sobre peligros específicos como materiales corrosivos, oxidantes, reactivos con agua, biológicos o criogénicos."
+      ]
+    },
+    {
+      "item": "👉 Una correcta identificación y señalización es fundamental para prevenir accidentes, proteger al personal y cumplir con normas de seguridad industrial."
+    },
+    {
+      "item": "🔒 La seguridad no es opcional: es parte de la operación. Revise sus áreas, señalice correctamente y fortalezca la seguridad en su empresa."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "titulo": "Riesgos en la Limpieza y Mantenimiento de Instalaciones Industriales:",
+  "contenido": [
+    {
+      "item": "Aunque parece una actividad rutinaria e inofensiva, la limpieza y el mantenimiento pueden implicar sustancias y situaciones altamente peligrosas. El problema puede surgir dado que en la empresa la limpieza y mantenimiento enfrentarán situaciones distintas y muchas veces más complejas a las que se presentan cotidianamente en el hogar."
+    },
+    {
+      "item": "Estos riesgos son causados por falta de orden, equipo defectuoso, improvisación y falta de capacitación, resultando en lesiones musculoesqueléticas, cortes, quemaduras, intoxicaciones y, en casos graves, incendios o electrocuciones."
+    },
+    {
+      "item": "¿Cuáles son los riesgos más comunes?:",
+      "subitems": [
+        "Caídas: a distinto nivel (alturas) o al mismo nivel (resbalones, desorden).",
+        "Golpes, cortes y atrapamiento: por herramientas, objetos, maquinaria o entre objetos.",
+        "Exposición a sustancias químicas: irritaciones y alergias por productos de limpieza o humos de soldadura.",
+        "Riesgos eléctricos: contactos directos o indirectos con fuentes energizadas, cortocircuitos.",
+        "Riesgos ergonómicos: posturas forzadas, movimientos repetitivos (lesiones de columna, várices).",
+        "Ruido y temperatura: hipoacusia por ruido de maquinaria, quemaduras por calor o frío extremo.",
+        "Incendios y explosiones: por falta de ventilación o malas prácticas con inflamables.",
+        "Riesgos biológicos: contacto con bacterias y virus en entornos hospitalarios o de alimentos."
+      ]
+    },
+    {
+      "item": "¿Cuáles serían las principales medidas de control?:",
+      "subitems": [
+        {
+          "item": "Siguiendo la jerarquía de controles:",
+          "subitems": [
+            "Eliminación/sustitución: usar productos menos tóxicos si es posible.",
+            "Controles de ingeniería: buena ventilación en áreas con químicos, diseño ergonómico.",
+            "Controles administrativos: capacitación, señalización, procedimientos de trabajo seguro.",
+            "Uso de EPP: guantes, respiradores, lentes y calzado antideslizante según la tarea."
+          ]
+        },
+        "Realizar mantenimiento preventivo de los equipos y maquinaria.",
+        "Evaluaciones de riesgo (IPER) y monitoreo ambiental (ruido y químicos)."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

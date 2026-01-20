@@ -10,9 +10,9 @@ interface Props {
 }
 
 const {
-  title = "Contáctanos para una asesoría personalizada",
-  description = "Nuestro equipo está listo para ayudarte a encontrar las mejores soluciones en EPPs para tu empresa.",
-  buttonText = "Habla con nosotros",
+  title = "Estamos Aquí Para Ayudarte",
+  description = "Nuestro equipo está listo para ayudarte a encontrar las mejores soluciones en EPPs para tu empresa. Contáctanos para una asesoría personalizada.",
+  buttonText = "Contactar ahora",
   buttonHref = "/contacto",
   buttonIcon = "message-circle",
 } = Astro.props;
@@ -26,16 +26,25 @@ const {
     </div>
 
     <div class="actionContent">
-      <Button
-        tag="a"
-        href={buttonHref}
-        variant="normal"
-        color="primary"
-        size="lg"
-        icon={buttonIcon}
-      >
-        {buttonText}
-      </Button>
+<a href={buttonHref} class="ctaButton">
+  <span class="ctaIcon">
+    <svg
+      class="ctaSvg"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+    </svg>
+  </span>
+
+  <span class="ctaText">{buttonText}</span>
+</a>
+
     </div>
   </div>
 
@@ -46,80 +55,114 @@ const {
 </div>
 
 <style>
-  .ctaContainer {
-    width: 100%;
-    background-color: var(--primary-color-100, #e6f7ee);
-    border-radius: 1.5rem;
-    padding: 3rem;
-    position: relative;
-    overflow: hidden;
-    margin: 3rem 0;
-  }
+.ctaContainer {
+  width: 100%;
+  background: linear-gradient(135deg, #11C564 0%, #039144 100%);
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+  margin: 3rem 0;
+}
 
-  .ctaContent {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    position: relative;
-    z-index: 2;
-  }
 
-  .textContent {
-    flex: 1;
-    max-width: 650px;
-  }
+.ctaContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.75rem;
+  position: relative;
+  z-index: 2;
+}
 
-  .title {
-    font-size: var(--font-size-3xl, 1.875rem);
-    font-weight: var(--font-weight-semibold, 600);
-    color: var(--heading-color, #404742);
-    margin: 0 0 1rem 0;
-    line-height: 1.3;
-  }
 
-  .description {
-    font-size: var(--font-size-lg, 1.125rem);
-    line-height: 1.6;
-    color: var(--text-color, #545454);
-    margin: 0;
-  }
+.textContent {
+  max-width: 720px;
+}
+
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.25;
+}
+
+.description {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
 
   .actionContent {
     flex-shrink: 0;
   }
 
-  .decoration {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-  }
+  /* BOTÓN */
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.75rem;
 
-  .decorationCircle {
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    background-color: var(--primary-color-500, #01b051);
-    opacity: 0.05;
-    bottom: -150px;
-    right: -100px;
-  }
+  background-color: #ffffff;
+  color: #000000;
 
-  .decorationDots {
-    position: absolute;
-    top: 2rem;
-    left: 2rem;
-    width: 100px;
-    height: 100px;
-    background-image: radial-gradient(
-      var(--primary-color-500, #01b051) 2px,
-      transparent 2px
-    );
-    background-size: 15px 15px;
-    opacity: 0.2;
-  }
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+
+  border-radius: 0.75rem;
+  transition: all 0.25s ease;
+}
+
+.ctaSvg {
+  width: 20px;
+  height: 20px;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+}
+
+.ctaButton:active {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Decoración */
+.decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.decorationCircle {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  top: -180px;
+  right: -180px;
+}
+
+.decorationDots {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  width: 120px;
+  height: 120px;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.4) 2px,
+    transparent 2px
+  );
+  background-size: 16px 16px;
+  opacity: 0.35;
+}
 
   @media (max-width: 1024px) {
     .ctaContainer {
@@ -135,29 +178,20 @@ const {
     }
   }
 
-  @media (max-width: 768px) {
-    .ctaContent {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.5rem;
-    }
-
-    .actionContent {
-      width: 100%;
-    }
-
-    .actionContent :global(a) {
-      width: 100%;
-      justify-content: center;
-    }
-
-    .decorationCircle {
-      width: 200px;
-      height: 200px;
-      bottom: -100px;
-      right: -50px;
-    }
+  /* Responsive */
+@media (max-width: 768px) {
+  .ctaContainer {
+    padding: 3rem 1.5rem;
   }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}
 
   @media (max-width: 480px) {
     .ctaContainer {

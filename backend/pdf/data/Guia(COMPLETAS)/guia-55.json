@@ -1,0 +1,46 @@
+{
+  "titulo": "Cuidando de la Alimentación en el Entorno Laboral:",
+  "contenido": [
+    {
+      "item": "El manejo adecuado de los alimentos durante su transporte y almacenamiento es un eslabón decisivo en la cadena de suministro. Estas etapas, a menudo invisibles para el consumidor, determinan si un producto llega en condiciones óptimas al trabajador."
+    },
+    {
+      "item": "Entonces, las Buenas Prácticas de Manufactura (BPM) se posicionan como una herramienta esencial para reducir pérdidas, asegurar la inocuidad y proteger la salud pública."
+    },
+    {
+      "item": "Las BPM ofrecen un marco técnico que orienta a las empresas sobre cómo mantener las condiciones adecuadas de higiene, temperatura y control de riesgos durante el transporte y almacenamiento de alimentos, tanto si es la propia empresa quien administra un comedor o para verificar que un tercero contratado (catering) cumpla con los estándares de higiene e inocuidad."
+    },
+    {
+      "item": "Su aplicación busca preservar la integridad del producto, evitar contaminaciones y cumplir con estándares internacionales. En la práctica, esto significa adaptar los procesos según el tipo de alimento: los frescos, como frutas o pescados, requieren un control térmico estricto, mientras que los secos, como cereales, demandan protección contra la humedad y las plagas."
+    },
+    {
+      "item": "Las regulaciones internacionales coinciden en un mismo objetivo: garantizar que los alimentos lleguen seguros al consumidor. Normas como el 21 CFR 117 y el 21 CFR 1 Subparte O en Estados Unidos, junto con la ISO 22000, establecen lineamientos para prevenir la contaminación cruzada y asegurar el monitoreo continuo de las condiciones de transporte."
+    },
+    {
+      "item": "En este sentido, la capacitación del personal, la supervisión constante y la implementación de sistemas de control se vuelven pilares indispensables para cumplir con las exigencias sanitarias del mercado global."
+    },
+    {
+      "item": "Los principios fundamentales de las BPM incluyen la higiene, el control de temperatura, la prevención de contaminación cruzada y la trazabilidad. Mantener instalaciones limpias y desinfectadas, junto con vehículos adecuados, reduce la posibilidad de proliferación de microorganismos."
+    },
+    {
+      "item": "A su vez, los sensores de temperatura en tiempo real permiten detectar desviaciones y actuar de inmediato. Otro punto clave es la trazabilidad: tecnologías como las etiquetas RFID facilitan el seguimiento de los productos desde su origen hasta el destino final, permitiendo una respuesta rápida ante posibles incidentes o retiros del mercado."
+    },
+    {
+      "item": "Algunas ideas para adaptar a la empresa son:",
+      "subitems": [
+        "Opciones saludables: si hay cafetería, subvenciona menús balanceados.",
+        "Hidratación: instala dispensadores de agua potable accesibles en diferentes áreas de la empresa.",
+        "Educación: organiza talleres con expertos nutricionales que orienten sobre hábitos saludables.",
+        "Espacios para comer: tener zona limpia, cómoda y con equipamiento acorde a las necesidades (microondas, refrigerador, etc.)",
+        "Alternativas: si la empresa no cuenta con comedor propio, asociarse con proveedores locales que ofrezcan comida probadamente comida sana.",
+        "Limpieza: hay que ser muy exigentes en esta materia, para evitar la contaminación cruzada."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

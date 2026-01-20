@@ -1,0 +1,31 @@
+{
+  "titulo": "Doce factores críticos a evitar en Seguridad y Salud en el Trabajo:",
+  "contenido": [
+    {
+      "item": "La seguridad no se circunscribe a las normas sino que debe estar presente en la cultura de la empresa. Sin embargo, existen comportamientos y condiciones que aumentan significativamente la probabilidad de accidentes graves o incluso fatales."
+    },
+    {
+      "item": "¿Cuáles son los doce factores a evitar?:",
+      "subitems": [
+        "Falta de comunicación. No transmitir información clara puede causar malentendidos y errores críticos. Por ejemplo, no dejar a la vista los permisos de trabajo de alto riesgo.",
+        "Complacencia. Sentirse demasiado confiado y bajar la guardia puede llevar a accidentes. Por ejemplo, una racha larga de días sin accidentes puede llevar a pensar que esto continuará así indefinidamente.",
+        "Falta de conocimiento. No estar adecuadamente capacitado para la tarea aumenta el riesgo de errores. Por ejemplo, ante la prisa por reparar una máquina, poner a un trabajador no entrenado en soldadura.",
+        "Distraerse. La falta de concentración en una tarea crítica puede generar situaciones peligrosas. Por ejemplo, trabajar con auriculares de música nos aparta del resto.",
+        "Fatiga. El cansancio reduce la capacidad de reacción y aumenta la posibilidad de accidentes. Por ejemplo, por ley, los conductores de vehículos de transporte solo deben manejar determinada cantidad de horas seguidas.",
+        "Falta de trabajo en equipo. La falta de coordinación con los compañeros, puede llevar a errores y riesgos innecesarios. Por ejemplo, cuando un trabajador cree que puede hacer las tareas sin consultar a nadie.",
+        "Presión. Apresurar un trabajo puede hacer que se pasen por alto medidas de seguridad esenciales. Por ejemplo, cuando por cumplir ciertos plazos, apuramos la tarea.",
+        "Falta de conciencia situacional. No estar atento al entorno de trabajo puede resultar en accidentes. Por ejemplo, no tomar en consideración las señales de advertencia.",
+        "Falta de asertividad. No reportar un peligro potencial pone en riesgo a todo el equipo. Este puede ser un caso típico de falta de cultura de prevención, considerando que, si yo veo un peligro, asumo que alguien mas lo reportará.",
+        "Estrés. Una alta carga de estrés puede afectar el juicio y la capacidad de tomar buenas decisiones. Por ejemplo, si algún trabajador viene soportando presión psicológica o de otra índole por cuestiones laborales o extra laborales.",
+        "Normas laborales mal entendidas. Si las normas de seguridad no se comprenden o no se siguen correctamente, el riesgo aumenta. Por ejemplo, si no me coloco de forma adecuada los Equipos de Protección Personal que se me asignen (respiradores, cascos, guantes, botas, etc.) no me serán de gran ayuda.",
+        "Recursos limitados. La falta de herramientas de trabajo adecuadas puede llevar a los trabajadores a improvisar. Este sería un típico caso de “condición subestándar” en donde es la empresa la que no estaría proporcionando los recursos adecuados para un trabajo seguro."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

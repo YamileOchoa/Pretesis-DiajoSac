@@ -1,0 +1,35 @@
+{
+  "titulo": "La SUNAFIL o Superintendencia Nacional de Fiscalización Laboral:",
+  "contenido": [
+    {
+      "item": "Seguros todos hemos escuchado nombrar a la Sunafil pero quizá tengamos dudas sobre su funcionamiento, competencias, entre otros."
+    },
+    {
+      "item": "Fue creada en enero de 2013 bajo la ley 29981 y es un organismo técnico adscrito al Ministerio de Trabajo y Promoción del Empleo (MTPE)."
+    },
+    {
+      "item": "Según su página web (www.gob.pe/institucion/sunafil/) “Promovemos, supervisamos y fiscalizamos el cumplimiento del ordenamiento jurídico sociolaboral y de seguridad y salud en el trabajo. Además, brindamos asesoría técnica, realizamos investigaciones y proponemos la emisión de normas laborales”."
+    },
+    {
+      "item": "La supervisión y fiscalización aludidas se realizan principalmente fruto de una denuncia laboral a través de esta institución o bien por visitas a las empresas que ellos lo consideren pertinente."
+    },
+    {
+      "item": "Su labor la desarrolla a través de:",
+      "subitems": [
+        "Dirección de Inteligencia Inspectiva. Responsable de elaborar y proponer la Política Institucional en materia de inspección del trabajo, así como los planes, normas y reglamentos; emite directivas, lineamientos y mecanismos; y establece los procedimientos en el marco de sus competencias.",
+        "Dirección de Prevención y Promoción. Responsable de elaborar los planes para fomentar una cultura de prevención y cumplimiento del ordenamiento jurídico sociolaboral y el de seguridad y salud en el trabajo; así como, orientar a la ciudadanía sobre los servicios que presta la inspección del trabajo.",
+        "Dirección de Supervisión y Evaluación. Es el órgano supervisor del correcto funcionamiento del Sistema de Inspección del Trabajo, lo cual incluye a las dependencias de los Gobiernos Regionales encargados de la Inspección del Trabajo. La supervisión comprende la revisión de las actuaciones inspectivas y del procedimiento administrativo sancionador.",
+        "Tribunal de Fiscalización Laboral (TFL). Es un órgano colegiado resolutivo de la SUNAFIL que cuenta con independencia técnica para resolver, como última instancia administrativa, los casos presentados a través de un recurso de revisión que procede cuando se detecta la inaplicación o aplicación e interpretación errónea de las normas del derecho laboral."
+      ]
+    },
+    {
+      "item": "A medida que se le vaya asignando más recursos a esta institución, seguro que las inspecciones laborales serán más frecuentes."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

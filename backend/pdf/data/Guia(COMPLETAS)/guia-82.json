@@ -1,0 +1,73 @@
+{
+  "titulo": "Manejo de Materiales Peligrosos:",
+  "contenido": [
+    {
+      "item": "El manejo de materiales peligrosos (MATPEL o HAZMAT en inglés) es un conjunto de técnicas y procedimientos para prevenir y controlar los riesgos que estos materiales representan para la salud, las instalaciones y el medio ambiente."
+    },
+    {
+      "item": "Incluye la identificación y clasificación de dichos materiales, el uso de EPPs adecuados, el almacenamiento seguro, la manipulación adecuada, el control de derrames, la disposición final de estos materiales (luego de haber sido usados) y un plan de respuesta a las emergencias."
+    },
+    {
+      "item": "Entre los principales MATPEL se incluyen: explosivos, gases, líquidos inflamables, sólidos inflamables, materiales oxidantes, materiales tóxicos, materiales radiactivos, materiales corrosivos y materiales misceláneos peligrosos."
+    },
+    {
+      "item": "Principios clave para el manejo seguro:",
+      "subitems": [
+        {
+          "item": "Identificación y clasificación:",
+          "subitems": [
+            "Es de suma importancia identificar y clasificar correctamente cada material peligroso para entender sus riesgos, según normas internacionales."
+          ]
+        },
+        {
+          "item": "Revisar la Hoja de Datos de Seguridad de Materiales (MSDS):",
+          "subitems": [
+            "En esta se detalla sus principales características, incluyendo sus riesgos, medidas preventivas, cómo desecharlo, etc."
+          ]
+        },
+        {
+          "item": "Uso de EPPs adecuados:",
+          "subitems": [
+            "Estos, van a variar dependiendo del MATPEL específico, pero seguro incluyen algún tipo de guantes, lentes (por las salpicaduras, por ejemplo), respiradores (por los vapores y/o gases que puedan desprender), botas, ropa protectora adecuada, etc."
+          ]
+        },
+        {
+          "item": "Almacenamiento:",
+          "subitems": [
+            "Usar contenedores apropiados, etiquetados correctamente y separados de aquellos incompatibles para evitar cualquier reacción peligrosa. Los almacenes deben contar con buena ventilación y libres de riesgos."
+          ]
+        },
+        {
+          "item": "Manipulación:",
+          "subitems": [
+            "Abra los contenedores con cuidado, en áreas con suficiente ventilación, utilizando las herramientas apropiadas. Prohibido comer, beber o fumar durante la manipulación y obligatorio lavarse bien las manos luego de finalizar la tarea."
+          ]
+        },
+        {
+          "item": "Control de derrames:",
+          "subitems": [
+            "Desarrolle un plan y tenga a la mano los implementos necesarios para contener y limpiar cualquier derrame que se pudiese ocasionar. Por ejemplo, barreras absorbentes y herramientas anti chispa."
+          ]
+        },
+        {
+          "item": "Plan de respuesta a emergencias:",
+          "subitems": [
+            "Se requiere elaborar el plan detallado y realista sobre cómo reaccionar ante cualquier emergencia, incluyendo recursos, responsabilidades, etc."
+          ]
+        },
+        {
+          "item": "Eliminación:",
+          "subitems": [
+            "Los residuos peligrosos deben gestionarse adecuadamente, incluyendo minimización, reciclaje, recolección, tratamiento y disposición final."
+          ]
+        }
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "titulo": "Tips de Seguridad en la Construcción:",
+  "contenido": [
+    {
+      "item": "Por todos lados vemos obras de construcción, casas antiguas dan paso a edificios nuevos, donde vivirán muchas familias. Pero no solo es vivienda familiar, también hay mucha obra constructiva en la minería y en la industria en general -por ejemplo cuando se hacen ampliaciones de planta."
+    },
+    {
+      "item": "En general, la construcción es intensiva en mano de obra y, por lo tanto, sujeta a múltiples riesgos. Muchas veces también se debe afrontar construcciones en condiciones adversas, en sitios inclinados, como laderas de cerros, etc."
+    },
+    {
+      "item": "Aquí presentamos algunos consejos para construir con seguridad:",
+      "subitems": [
+        "Instalar cercos perimetrales, que limiten y aíslen el área de trabajo del entorno, debe incluir pasadizos peatonales y puertas para el ingreso y salida de equipo pesado.",
+        "Protege a las personas que transiten por las distintas áreas de trabajo y alrededores de los peligros que puedan derivarse del trabajo.",
+        "Señalizar las vías de evacuación y de emergencia. Estas deben estar libres de obstáculos y con salida lo más cerca posible a zonas identificadas como seguras.",
+        {
+          "item": "Muy importante cuidar la señalética. Se debe respetar estrictamente los colores normados, los símbolos y claro, lo más importante es hacer cumplir con lo señalado por los carteles . Por ejemplo:",
+          "subitems": [
+            "Rojo: prohibición o peligro. Por ejemplo, en carteles de “Stop” o indicando la ubicación de extintores.",
+            "Azul: obligación de determinado comportamiento, como utilizar los EPPs adecuados.",
+            "Amarillo: atención, precaución, delimitación de áreas.",
+            "Verde: información de emergencia, señalización de pasadizos y salidas de emergencia."
+          ]
+        },
+        "Las áreas de la obra y vías de circulación deben contar con iluminación adecuada, tanto natural o, en su defecto, artificial.",
+        "Evitar la sobre generación de polvo en el área constructiva y disponer de EPPs adecuados para tal fin, como respiradores, filtros, cartuchos, etc.",
+        "Las instalaciones eléctricas provisionales, que se derivan de la propia construcción, deben ser manejadas y mantenidas por personal competente y acreditado para tales fines.",
+        "Prevé el tipo y cantidad de dispositivos de combate de incendios y sistemas de alarma.",
+        "Las obras siempre deben contar con botiquines de primeros auxilios plenamente abastecidos y garantizar un traslado rápido y seguro hacia centros de emergencia médica.",
+        "Instala servicios higiénicos portátiles o servicios higiénicos fijos conectados a la red, así como comedores y vestuarios.",
+        "Tener a la vista directorios con contactos de emergencia, como policía, bomberos, centros médicos, entre otros.",
+        "Capacita a los operarios constantemente sobre el trabajo seguro y las medidas de seguridad a acatar."
+      ]
+    }
+  ],
+ "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
+  ]
+}

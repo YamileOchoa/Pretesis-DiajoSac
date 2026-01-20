@@ -1,0 +1,35 @@
+{
+  "titulo": "Norma de Protección Química para Guantes:",
+  "contenido": [
+    {
+      "item": "La norma principal para guantes de protección química es la EN ISO 374 que se divide en varias partes."
+    },
+    {
+      "item": "Partes clave de la norma EN ISO 374:",
+      "subitems": [
+        "EN ISO 374-1: (Requisitos y Terminología) define los tipos de protección (donde hay tres categorías según la cantidad de químicos contra los que se ha probado dicho guante (A:6 o más químicos, B: 3 o más químicos, C: 1 químico). También define el marcado de los guantes incluyendo el símbolo de protección química y los códigos de los químicos probados.",
+        "EN ISO 374-2: (Penetración): Verifica la resistencia a la penetración de líquidos y microorganismos.",
+        "EN 16523-1 (que reemplazó a la EN 374-3): (Permeación): mide la resistencia a la permeación de químicos específicos, que es el tiempo hasta que el químico atraviesa el guante.",
+        "EN 374-4: (Degradación): evalúa cómo los químicos afectan la integridad física del material del guante a lo largo del tiempo.",
+        "EN 374-5: (Microorganismos): especifica la protección contra bacterias y hongos (símbolo de microorganismos)."
+      ]
+    },
+    {
+      "item": "¿Cómo leer el marcado?:",
+      "subitems": [
+        "Símbolos: un escudo con un matraz y un tubo de ensayo indica protección química. Un escudo con una bacteria indica protección contra microorganismos.",
+        "Letras (Tipo A,B,C) que indica el número de químicos probados, donde como se mencionó hay tres niveles: A: 6 o más químicos, B: 3 o más químicos, C: 1 químico.",
+        "Números (niveles de permeación: del 1 al 6 (donde 6 es el mayor resistencia) para cada químico listado (por ejemplo: metanol, acetona, ácido sulfúrico)."
+      ]
+    },
+    {
+      "imagen": "guia47.png"
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "orejeras.png",
+    "lentes.png",
+    "caidas.png"
+  ]
+}

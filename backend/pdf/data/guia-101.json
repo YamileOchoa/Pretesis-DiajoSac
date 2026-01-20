@@ -1,0 +1,59 @@
+{
+  "titulo": "Alcances sobre la norma de Seguridad y Salud en el Trabajo: ISO 45001:2018",
+  "contenido": [
+    {
+      "item": "El nuestro país, existe la ley 29783 sobre SST (Seguridad y Salud en el Trabajo) y su correspondiente reglamento el Decreto Supremo 005:2012 TR que son de aplicabilidad obligatoria para todo tipo de empresa. A nivel internacional existe la norma ISO 45001:2018 que a diferencia de nuestra ley 29783 es de aplicabilidad voluntaria."
+    },
+    {
+      "item": "¿Qué es la ISO 45001:2018?"
+    },
+    {
+      "item": "Es una norma internacional generada por la ISO que la Organización de Estandarización Internacional, que establece requisitos para un sistema de gestión de la seguridad y salud en el trabajo (SST) con el fin de crear un entorno laboral más seguro y saludable."
+    },
+    {
+      "item": "De esta forma, esta norma es compatible con otras normas ISO como la ISO 9001 sobre Gestión de la Calidad, entre otras."
+    },
+    {
+      "item": "¿Cuál es el propósito de la ISO 45001:2018?"
+    },
+    {
+      "item": "Reducir accidentes y enfermedades laborales. Busca disminuir la incidencia de lesiones, enfermedades y muertes relacionadas con el trabajo."
+    },
+    {
+      "item": "Mejorar el desempeño de la SST. Ayuda a las empresas a mejorar y ser más efectivas en la gestión de la SST."
+    },
+    {
+      "item": "Crear una cultura de prevención. Fomenta una conciencia y cultura preventiva en la empresa, con un fuerte énfasis en el compromiso del liderazgo y la participación de los trabajadores."
+    },
+    {
+      "item": "¿Cuáles son los elementos clave en la norma ISO 45001:2018?"
+    },
+    {
+      "item": "Como en el caso de otras normas ISO, la 45001:2018 utiliza el ciclo de mejora continua:",
+      "subitems": [
+        "Planificar. Establecer la política y los objetivos de SST, identificar peligros y evaluar riesgos.",
+        "Hacer. Implementar las operaciones y los objetivos, asegurando el cumplimiento legal y la planificación de emergencias.",
+        "Verificar. Realizar auditorías y revisiones para evaluar el desempeño del sistema.",
+        "Actuar. Tomar acciones para mejorar el sistema."
+      ]
+    },
+    {
+      "item": "Para poder implementar con éxito esta metodología en el trabajo, es necesario que los auditores:",
+      "subitems": [
+        "Hagan una verificación confiable sobre el cumplimiento de todos los procedimientos en cuanto a SST del personal que labora en la empresa.",
+        "Garanticen que se ejecute todo lo que se indica en los requisitos de la norma ISO 45001:2018",
+        "Realicen un análisis previo, que permite medir el nivel de eficiencia de los procesos sobre SST en la empresa.",
+        "Identifiquen todas aquellas oportunidades de mejora que se puedan encontrar en el sistema."
+      ]
+    },
+    {
+      "item": "Finalmente, hay que decir que dado que esta norma es de carácter voluntario, puede entonces conducir o no a una certificación oficial. Hay empresas que buscan simplemente beneficiarse de su implementación, mientras que otras optan por dar un paso más y buscando la tranquilidad de sus colaboradores, clientes y posiblemente otras partes interesadas, pasan por el proceso de certificación."
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "traje.png",
+    "lentes.png",
+    "orejeras.png"    
+  ]
+}

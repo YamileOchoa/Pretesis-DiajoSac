@@ -1,0 +1,50 @@
+{
+  "titulo": "Oxicorte Riesgos y Medidas preventivas:",
+  "contenido": [
+    {
+      "item": "Inspección de equipos y EPPs (antes del uso):",
+      "subitems": [
+        "Revisar mangueras, conexiones y antorcha por fugas o daños antes de cada uso.",
+        "Verificar que los reguladores y manómetros funcionen correctamente y no tengan aceite o grasa.",
+        "Asegurar que las válvulas arrestallamas estén instaladas en la antorcha y/o reguladores.",
+        "Usar EPP completo: lentes/ pantalla con filtro adecuado, guantes de cuero, ropa de trabajo ignífuga, escarpines para proteger las botas.",
+        "Cuidado: un equipo defectuoso o EPPs inadecuados son causas principales de accidentes."
+      ]
+    },
+    {
+      "item": "Preparación del área y vigilancia:",
+      "subitems": [
+        "Despejar el área de trabajo de todo material combustible (papel, madera, líquidos) en un radio de al menos 10 metros.",
+        "Proteger los materiales combustibles fijos con mantas ignífugas o pantallas.",
+        "Disponer de un extintor de incendios adecuado, tipo ABC y, listo para usar.",
+        "Designar un vigía contra incendios (Fire watch) durante y después de la tarea.",
+        "Cuidado: la prevención de incendios debe ser la prioridad, el área debe estar libre de riesgos."
+      ]
+    },
+    {
+      "item": "Ventilación y atmósfera:",
+      "subitems": [
+        "Asegurar una ventilación adecuada (natural o forzada) para evitar la acumulación de gases y humos tóxicos.",
+        "En espacios confinados, realizar monitoreo atmosférico y utilizar extracción localizada de humos.",
+        "Evitar cortar materiales con recubrimientos peligrosos (plomo, zinc, pintura) sin protección respiratoria adecuada.",
+        "Cuidado: la inhalación de humos es un riesgo silencioso, la ventilación es clave."
+      ]
+    },
+    {
+      "item": "Procedimiento de corte y emergencia:",
+      "subitems": [
+        "Seguir el procedimiento correcto de encendido y apagado de la antorcha (primero gas combustible y luego el oxígeno).",
+        "Mantener la presión de trabajo correcta según el espesor del material.",
+        "En caso de retroceso de llama, cerrar inmediatamente el oxígeno y luego el gas combustible.",
+        "Conocer la ubicación de los equipos de primeros auxilios y duchas de emergencia.",
+        "Cuidado: un procedimiento correcto y una respuesta rápida minimizan las consecuencias."
+      ]
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "traje.png",
+    "lentes.png",
+    "orejeras.png"    
+  ]
+}

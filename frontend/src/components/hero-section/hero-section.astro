@@ -1,4 +1,12 @@
-<section class="heroSection">
+---
+const { background } = Astro.props;
+---
+
+<section
+  class="heroSection"
+  style={background ? `background-image: url(${background})` : ""}
+>
+
   <div class="container">
     <div class="content">
       <h1 class="title">
@@ -9,9 +17,10 @@
         <slot name="paragraph" />
       </p>
 
-      <strong class="slogan">
-        <slot name="slogan" />
-      </strong>
+      <!-- NUEVO SLOT -->
+      <div class="heroStats">
+        <slot name="stats" />
+      </div>
 
       <div class="ctaWrapper">
         <slot name="button" />
@@ -61,12 +70,13 @@
     --hero-padding: 3rem;
     --content-gap: 2.5rem;
     --hero-height: 550px;
-    width: 100%;
-    min-height: var(--hero-height);
-    position: relative;
-    display: flex;
-    align-items: center;
-    contain: layout style;
+      width: 100vw;
+      min-height: var(--hero-height);
+      margin-left: calc(50% - 50vw);
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+      position: relative;
   }
 
   .container {
@@ -121,27 +131,6 @@
     font-weight: 700;
     position: relative;
     display: inline-block;
-  }
-
-  .slogan {
-    display: block;
-    font-size: 2rem;
-    line-height: 1.2;
-    font-weight: 600;
-    color: #404742;
-    margin: 0;
-    position: relative;
-  }
-
-  .slogan::before {
-    content: "";
-    position: absolute;
-    width: 3rem;
-    height: 3px;
-    background-color: #01b051;
-    top: -0.75rem;
-    left: 0;
-    border-radius: 2px;
   }
 
   .ctaWrapper {
@@ -273,10 +262,6 @@
     .title {
       font-size: 2.5rem;
     }
-
-    .slogan {
-      font-size: 1.75rem;
-    }
   }
 
   @media (max-width: 768px) {
@@ -297,11 +282,6 @@
       margin: 0 auto;
     }
 
-    .slogan::before {
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
     .ctaWrapper {
       margin: 0 auto;
     }
@@ -319,9 +299,79 @@
     .paragraph :global(span) {
       font-size: 1.125rem;
     }
-
-    .slogan {
-      font-size: 1.25rem;
-    }
   }
+
+/* ============================= */
+/*         HERO STATS            */
+/* ============================= */
+
+.heroStats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
+/* 👇 ESTOS DEBEN SER GLOBALES */
+.heroStats :global(.statItem) {
+  display: flex;
+  flex-direction: column;
+}
+.heroStats :global(.statNumber) {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #01b051;
+}
+
+.heroStats :global(.statLabel) {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #404742;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.statNumber {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #01b051;
+}
+
+.statLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #404742;
+}
+
+/* ============================= */
+/*    HERO CON IMAGEN DE FONDO   */
+/* ============================= */
+
+.heroSection {
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+/* Mejora contraste */
+.heroSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroSection .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .heroSection {
+    background-position: center;
+  }
+}
 </style>

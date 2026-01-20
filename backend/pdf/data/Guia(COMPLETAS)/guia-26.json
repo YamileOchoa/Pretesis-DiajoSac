@@ -1,0 +1,55 @@
+{
+  "titulo": "Los Accidentes Laborales: Control",
+  "contenido": [
+    {
+      "item": "En 1931, hace ya casi 100 años, el científico W. H. Heinrich desarrolló la llamada Teoría del Dominó, mediante la cual establecía que por cada Accidente Laboral con lesión grave ya se habían producido antes 29 Accidentes Laborales con lesiones menores y aún antes 300 de los denominados cuasi-accidentes, sin lesiones."
+    },
+    {
+      "item": "Esta idea se complementa aun con la noción que aún antes de estos (pero no cuantificados) hubieron un sin número de actos y condiciones subestándar; donde los actos subestándar constituyen malas prácticas de los trabajadores y las condiciones subestándar corresponderían a malas prácticas del empleador."
+    },
+    {
+      "item": "Así, combatiendo primero los actos y condiciones subestándar y luego atendiendo a los accidentes con lesiones menores, se puede reducir e incluso evitar los Accidentes Laborales con lesiones graves e incluso las fatalidades."
+    },
+    {
+      "item": "Los actos subestándar son acciones u omisiones que realicen los trabajadores y que pueden aumentar la probabilidad de un incidente o accidente. Algunos ejemplos de actos subestándar son:",
+      "subitems": [
+        "Trabajar sin autorización",
+        "Trabajar con condiciones inseguras",
+        "Trabajar a velocidades excesivas",
+        "No señalizar las condiciones de peligro",
+        "No utilizar los dispositivos de seguridad de máquinas y herramientas",
+        "Adoptar una postura incorrecta al levantar cargas"
+      ]
+    },
+    {
+      "item": "Las condiciones subestándar son condiciones físicas o materiales en el lugar de trabajo que pueden ser peligrosas para los operarios, los bienes, el medio ambiente o la operación. Algunos ejemplos de condiciones subestándar son:",
+      "subitems": [
+        "Escaleras sin barandas",
+        "Cables energizados sueltos",
+        "Falta de señalización de las zonas de peligro",
+        "Desorden y falta de higiene en el lugar de trabajo",
+        "Fallos en los sistemas de alarmas",
+        "Piso en mal estado: resbaladizos y/o irregulares",
+        "Colocar productos inflamables o combustibles cerca de fuentes de calor.",
+        "Espacio muy reducido para ejecutar el trabajo y para el almacenamiento de bienes."
+      ]
+    },
+    {
+      "item": "Mientras que las condiciones subestándar son fáciles de apreciar a simple vista, los actos inseguros pueden pasar inadvertidos hasta que un accidente o cuasi accidente se produzca."
+    },
+    {
+      "item": "Las causas de los actos y condiciones subestándar (y, por lo tanto, de cómo combatirlas) pueden ser:",
+      "subitems": [
+        "Desconocimiento de cómo realizar la labor",
+        "Falta de formación, capacitación o entrenamiento",
+        "Falta de concientización y sensibilización, por una baja percepción de riesgo."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

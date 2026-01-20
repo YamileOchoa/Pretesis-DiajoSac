@@ -1,0 +1,54 @@
+{
+  "titulo": "Observación de Actos Inseguros:",
+  "contenido": [
+    {
+      "item": "Los actos inseguros son aquellos comportamientos que incrementan la probabilidad de ocurrencia de un accidente."
+    },
+    {
+      "item": "Algunos ejemplos de actos inseguros pueden ser el no usar (o usarlos de forma incorrecta) los Equipos de Protección Personal asignados, dada la naturaleza del riesgo que el operario enfrenta; iniciar un trabajo de alto riesgo sin el permiso correspondiente; manipular herramientas de forma incorrecta; realizar trabajos sin respetar el procedimiento establecido; modificar las barreras de protección de los equipos; entre otros."
+    },
+    {
+      "item": "Por su lado, las condiciones inseguras son deficiencias desde la propia empresa, al tener, por ejemplo, máquinas en mal estado, iluminación deficiente, falta de señalización, cables energizados sueltos, sustancias químicas mal almacenadas, etc."
+    },
+    {
+      "item": "Cuando se observa tanto actos inseguros por parte de los operarios como condiciones inseguras en la empresa, el riesgo de accidentes y su severidad se multiplican."
+    },
+    {
+      "item": "¿Porqué es importante observar los actos inseguros?:",
+      "subitems": [
+        "Para evitar accidentes.",
+        "Así se pueden detectar patrones de comportamiento inseguro, es decir, repeticiones constantes de ciertos comportamientos.",
+        "Se fortalece la cultura preventiva en la empresa.",
+        "Nos alineamos con la norma ISO 45001.",
+        "Para evitar respuestas precipitadas ante alguna situación.",
+        "Se apoya al sistema de mejora continua.",
+        "Se protegen los activos de la empresa."
+      ]
+    },
+    {
+      "item": "¿Cuáles son los métodos de observación?:",
+      "subitems": [
+        "Planeadas: es un proceso sistemático que ayuda a detectar los actos inseguros, deben haber personas capacitadas y responsables dentro de la empresa para ejecutar esta observaciones planeadas, cuyos resultados deben ser plasmados en formatos de evaluación y retroalimentación .",
+        "No planeadas: son observaciones del día a día y que pueden ser realizadas por cualquier trabajador que verifica y reporta algún acto inseguro.",
+        "Según la metodología de Seguridad Basada en el Comportamiento (SBC): para mejorar la seguridad general.",
+        "Rutina operativa: por ejemplo, se utilizan cuando se hace trabajo de alto riesgo y en donde, probablemente, se requiera de permisos de trabajo específicos según un proceso de trabajo ya delimitado en la empresa."
+      ]
+    },
+    {
+      "item": "¿Cuáles son algunas buenas prácticas en la observación de actos inseguros?",
+      "subitems": [
+        "Enfoque no punitivo y respetuoso: la observación no debe ser para señalar culpables, sino para identificar puntos de mejora.",
+        "Observar antes de intervenir: para no tomar medidas apresuradas y entender mejor qué fue lo que generó el acto inseguro.",
+        "Aplicar el ciclo O-S-E-A: es decir, Observar, Seleccionar la desviación, Evaluar el riesgo y Actuar.",
+        "Reconocer actos seguros: se ha identificado que es más efectivo el reconocimiento de actos seguros por parte de los trabajadores que el señalamiento o castigo al detectar actos inseguros.",
+        "Registrar con claridad: para identificar tendencias, tomar decisiones y hacer seguimiento de dichas decisiones."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

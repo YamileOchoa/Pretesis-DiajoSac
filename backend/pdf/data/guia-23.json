@@ -1,0 +1,30 @@
+{
+  "titulo": "Lugares y Espacios de Trabajo Seguros:",
+  "contenido": [
+    {
+      "item": "Según el reglamento de la ley 29783 de SST, en el Glosario se define Lugar de trabajo como “todo sitio o área donde los trabajadores permanecen y desarrollan su trabajo o adonde tienen que acudir para desarrollarlo”. Adicionalmente el Art. 93 del referido reglamento lo complementa precisando que “….o el desplazamiento (hacia el lugar de trabajo) se realice en un medio de transporte brindado por el empleador, de forma directa o a través de terceros”."
+    },
+    {
+      "item": "Entonces, algunos consejos para lograr que los lugares y espacios de trabajo sean seguros serían:",
+      "subitems": [
+        "Verificar que el diseño y características de construcción del lugar de trabajo facilite el control de situaciones de emergencia y la rápida y segura evacuación, cuando sea necesario.",
+        "En dicho diseño y características constructivas deben preverse entonces la altura, la superficie de trabajo, la separación entre elementos, entre otros.",
+        "Los pisos deben ser planos en lo posible y de forma tal que se minimice la posibilidad de resbalones y/o caídas.",
+        "Las barandas deben estar debidamente ancladas a la estructura.",
+        "Para trabajos de altura, deben considerarse puntos de anclaje para el enganche de líneas de vida y otros EPPs relativos.",
+        "En la medida de lo posible, las vías de circulación para peatones y vehículos motorizados deben estar separados y debidamente señalizados.",
+        "Para la circulación de las personas y materiales están los pasillos, las rampas y las puertas. Estos se deben encontrar libres de obstáculos y tener las dimensiones y diseño adecuados y; la iluminación debida.",
+        "De contar con puertas translúcidas, están deben contar cintas o bandas de colores que hagan contraste visual y por lo tanto evitar que el personal se golpee contra ellas.",
+        "Debe considerarse la instalación de medidas de prevención colectivas como las señales de seguridad en todo el lugar de trabajo, ya sean visuales, sonoras u de otro tipo.",
+        "Si existieran espacios confinados en el lugar de trabajo, estos deben estar debidamente señalizados y solo se debe acceder a ellos con el debido Permiso de trabajo y capacitación correspondiente.",
+        "Por eso, nunca será suficiente la insistencia sobre la capacitación a los operarios sobre las medidas de seguridad tanto colectivas como individuales para la realización de sus tareas."
+      ]
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "orejeras.png",
+    "lentes.png",
+    "caidas.png"
+  ]
+}

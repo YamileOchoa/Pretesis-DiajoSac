@@ -1,0 +1,35 @@
+{
+  "titulo": "Tipos de Calzado de Seguridad:",
+  "contenido": [
+    {
+      "item": "La principal distinción entre los distintos tipos de calzado de seguridad viene dada por el riesgo o riesgos que pretenden minimizar, como caídas de objetos, contacto con electricidad, superficies resbaladizas o condiciones climáticas adversas. De esta forma tenemos:",
+      "subitems": [
+        "Con puntera de protección: cuentan con una puntera reforzada, de acero o de composite (es un tipo de plástico), que resiste impactos de hasta 200 joules. Estas punteras son necesarias cuando existe riesgo de caída de objetos.",
+        "Dieléctricas: diseñadas para aislar al operario de descargas eléctricas. Cabe indicar que, el componente Dieléctrico no es la puntera sino la Planta del calzado. Esto es relevante dado que existe todavía la creencia que un calzado dieléctrico no puede tener la puntera de acero, lo cual no es cierto. La puntera también puede ser de acero pero debe estar totalmente recubierta por el cuero.",
+        "Antiestáticas (ESD): disipan la energía electroestática hacia el piso, protegiendo al operario y el equipo en ambientes inflamables o al manipular componentes electrónicos sensibles.",
+        "Antiperforación: incluyen una plantilla (como de Kevlar o acero) que protege el pie de objetos punzantes, como clavos o vidrio. Son muy valoradas en obras de construcción y talleres.",
+        "Aislantes / Térmicas: protegen contra temperaturas extremas tanto de frío como de calor. Por ejemplo, hay botas de seguridad para trabajo en fundiciones (calor) y también para frigoríficos (frío). Cuando también hay riesgo de salpicadura de chispas como en la soldadura, se suele recubrir el calzado con un “escarpín” de cuero (que se adquiere aparte del calzado).",
+        "Impermeables: fabricada para resistir al agua, manteniendo los pies secos en trabajos agrícolas, de construcción, en temporadas de lluvia o en contacto con líquidos. Cuando son de cuero reciben un tratamiento especial para resistir mejor al agua (hidro fugados), pero también pueden ser de material impermeable en sí como el jebe o el PVC.",
+        "Antideslizantes: fabricadas con suela de alto agarre para prevenir resbalones en superficies húmedas o resbaladizas.",
+        "Metatarsal: las placas de proyección metatarsal proporcionan una capa adicional de seguridad contra lesiones agudas y aplastamientos. Se usan sobre todo en tareas que impliquen riesgo de levantar o mover objetos pesados como bidones cargados, vehículos en movimiento, andamios, herramientas pesadas o materiales de construcción.",
+        "También mencionar que lo típico es que el calzado de seguridad cuente con varias de las características mencionadas antes."
+      ]
+    },
+    {
+      "item": "Por el material principal con el cual están fabricados tenemos:",
+      "subitems": [
+        "Calzado de cuero",
+        "Calzado de material como el jebe o PVC"      ]
+    },
+    {
+      "item": "Finalmente, mencionar que últimamente se viene ofreciendo calzado de seguridad tipo “zapatilla” que cuentan con mayor comodidad y diseño moderno, sin descuidar la parte protectiva."
+
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

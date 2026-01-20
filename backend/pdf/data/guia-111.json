@@ -1,0 +1,56 @@
+{
+  "titulo": "Utilización de Equipos de Protección de Tela Aluminizada:",
+  "contenido": [
+    {
+      "item": "La tela aluminizada es un material diseñado para reflejar la radiación térmica. Sus aplicaciones incluyen trajes de proximidad al fuego, mantas especiales de emergencia, protección para trabajo con metales fundidos y aislamiento para edificaciones y contenedores."
+    },
+    {
+      "item": "Este tipo de EPP se recomienda cuando el operario se encuentra en/con:",
+      "subitems": [
+        "Breve contacto con llamas pequeñas",
+        "Focos de calor convectivo",
+        "Focos de calor radiante",
+        "Salpicaduras de hierro y aluminio fundido",
+        "Pequeñas salpicaduras de metal fundido"
+      ]
+    },
+    {
+      "item": "La ropa aluminizada más común es:",
+      "subitems": [
+        "Cubre botas",
+        "Casaca",
+        "Capucha",
+        "Pantalón",
+        "Mangas",
+        "Cubre nuca"
+      ]
+    },
+    {
+      "item": "Inspección previa al uso:",
+      "subitems": [
+        "Dado el peligro inminente para la salud y vida del operario que representa trabajar con altas temperaturas, se requiere que se realice siempre una inspección visual.",
+        "En caso de descubrir defectos importantes hay que retirarlos a tiempo. La mayoría de las veces estos defectos están causados por roturas o desgastes de la capa exterior, o rasgones de las puntadas exteriores.",
+        "La vida del producto se reduce en caso de producirse defectos significativos en la superficie exterior. Estos defectos se producen cuando calor mayor que el permitido actúa mucho tiempo sobre la superficie del material. En caso de presentar estas anomalías, hay que retirar los equipos y sustituirlos por otros en perfectas condiciones."
+      ]
+    },
+    {
+      "item": "Mantenimiento de la ropa aluminizada:",
+      "subitems": [
+        "El tejido externo de esta prenda contiene una superficie altamente reflejante, y es extremadamente importante mantener limpia esta superficie para que actúe con la mayor eficacia. Limpiar la superficie con un trapo húmedo, frotando suavemente. Secar bien a continuación colgando la prenda en un lugar ventilado y resguardado.",
+        "La ropa sucia puede llevar a una reducción de la protección. No limpiar con productos que contengan amoniaco, clorhídrico u otros productos oxidantes o con agentes abrasivos. No lavar a máquina."
+      ]
+    },
+    {
+      "item": "Almacenamiento:",
+      "subitems": [
+        "No guardar o almacenar en un lugar con contaminantes químicos, o cuando el tejido esté mojado. Evitar la exposición a la luz del día, a la humedad y al polvo. En caso de que los equipos se mojen, dejar secar en lugar ventilado."
+      ]
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "orejeras.png",
+    "cascos.png",
+    "botas.png"
+  ]
+}

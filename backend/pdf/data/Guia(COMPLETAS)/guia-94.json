@@ -1,0 +1,94 @@
+{
+  "titulo": "Las Brigadas de Emergencia en la empresa:",
+  "contenido": [
+    {
+      "item": "La Ley 29783 de SST obliga a las empresas a contar con un Sistema de Gestión que incluya la organización y capacitación de brigadas de emergencia para responder a situaciones de crisis. Estas brigadas se componen de trabadores voluntarios, capacitados y organizados que se encargan de prevenir, responder y manejar emergencias. Las brigadas más comunes son:"
+    },
+    {
+      "item": "Brigada de Lucha contra Incendios:",
+      "subitems": [
+        {
+          "item": "Objetivo: Controlar y extinguir incendios en su fase inicial para evitar su propagación."
+        },
+        {
+          "item": "Funciones principales:",
+          "subitems": [
+            "Activar la alarma y alertar al personal",
+            "Usar extintores y equipos contra incendios",
+            "Guiar a las personas hacia las zonas seguras",
+            "Coordinar con los bomberos y seguridad"
+          ]
+        },
+        {
+          "item": "Equipo básico:",
+          "subitems": [
+            "Casco de seguridad apropiado",
+            "Guantes",
+            "Botas dieléctricas",
+            "Extintores",
+            "Manguera",
+            "Radio"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Brigada de Evacuación:",
+      "subitems": [
+        {
+          "item": "Objetivo: Conducir a una zona segura a los trabajadores en caso de una emergencia."
+        },
+        {
+          "item": "Funciones principales:",
+          "subitems": [
+            "Alertar y movilizar a los trabajadores",
+            "Guiar hacia las rutas de evacuación",
+            "Ayudar a personas con movilidad reducida",
+            "Verificar que no hayan rezagados"
+          ]
+        },
+        {
+          "item": "Equipo básico:",
+          "subitems": [
+            "Insignia de evacuación",
+            "Megáfonos",
+            "Linterna",
+            "Chaleco distintivo reflectante"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Brigada de Primeros Auxilios:",
+      "subitems": [
+        {
+          "item": "Objetivo: Brindar atención inmediata a personas lesionadas o enfermas en situaciones de emergencia."
+        },
+        {
+          "item": "Funciones principales:",
+          "subitems": [
+            "Evaluar el estado de los afectados",
+            "Administrar los primeros auxilios",
+            "Solicitar ayuda médica adicional, si fuera necesario",
+            "Mantener la calma y tranquilizar"
+          ]
+        },
+        {
+          "item": "Equipo básico:",
+          "subitems": [
+            "Distintivo de cruz sanitaria",
+            "Guantes",
+            "Botiquín debidamente implementado",
+            "Radio"
+          ]
+        }
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

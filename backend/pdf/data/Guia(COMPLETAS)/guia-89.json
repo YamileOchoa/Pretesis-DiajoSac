@@ -1,0 +1,58 @@
+{
+  "titulo": "¿Cómo ejecutar los Simulacros de Emergencia en la empresa?:",
+  "contenido": [
+    {
+      "item": "Un esquema fácil de ejecutar para los simulacros de emergencia en la empresa puede ser el ciclo PHVA (en inglés) o Planear, Ejecutar, Verificar, Actuar."
+    },
+    {
+      "item": "Planeación:",
+      "subitems": [
+        "Definir claramente los objetivos: ¿Qué riesgo o escenario se quiere simular (por ejemplo, incendio, evacuación, derrame de sustancias tóxicas, etc.)",
+        "Conformar el comité organizador: involucrando a SST, brigadistas, líderes de áreas, comunicaciones, etc.",
+        "Elaborar cronograma a aplicar: considerando fechas, responsables y recursos.",
+        "Diseñar los guiones y roles: quién hará qué, considerando todos los pasos necesarios, desde la alarma hasta los puntos de encuentro.",
+        "Comunicación previa: informando a todo el personal, para evitar sorpresas y pánico innecesario.",
+        "Preparar: plantillas de asistencia, mapas de evacuación, etc. para clarificar todo el proceso."
+      ]
+    },
+    {
+      "item": "Ejecutar:",
+      "subitems": [
+        "Llevar a cabo el simulacro en sí mismo, ejecutando todas las tareas previstas, desde hacer sonar la alarma, movilizar primero a los responsables y luego a todo el personal, utilizar los megáfonos y cualquier otro medio de comunicación, hacer que el todo el personal acuda a las zonas designadas como seguras, etc."
+      ]
+    },
+    {
+      "item": "Verificar:",
+      "subitems": [
+        "Evaluar con datos: tiempo de evacuación, personas en zonas seguras, incidentes ocurridos.",
+        "Aplicar listas de chequeo: cumplimento de rutas, funcionamiento de las alarmas y adecuación de los puntos de encuentro.",
+        "Recolectar retroalimentación de forma inmediata: preguntar a brigadistas y colaboradores qué funcionó y qué no.",
+        "Documentar: grabar en fotos y/o videos para tener evidencia y facilitar el análisis posterior."
+      ]
+    },
+    {
+      "item": "Actuar:",
+      "subitems": [
+        "Generar un informe del simulacro: incluyendo hallazgos, estadísticas y observaciones.",
+        "Elaborar un plan de mejora: ajusta rutas, señalización o protocolos según los resultados.",
+        "Socializar las conclusiones a todo el personal: reconoce las buenas prácticas y motiva la participación.",
+        "Reforzar los siguientes simulacros: haciendo un taller para reforzar las lecciones aprendidas con los principales involucrados."
+      ]
+    },
+    {
+      "item": "Algunos consejos prácticos, para una mejor ejecución:",
+      "subitems": [
+        "Empezar simple: no intentar hacer un “mega-simulacro” la primera vez.",
+        "Involucrar a la Alta Dirección, para asegurar recursos y respaldo.",
+        "Usa lenguaje claro y visual (mapas, roles) para clarificar rutas y roles.",
+        "Reconocer públicamente la participación para mejorar la cultura preventiva."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "titulo": "Gestión de Permisos de Trabajo:",
+  "contenido": [
+    {
+      "item": "Los permisos de trabajo se requieren sobre todo cuando se realiza una tarea de alto riesgo y/o fuera de la rutina diaria de los operarios. Así, se convierte en una herramienta de seguridad industrial que puede ser la diferencia entre un trabajo seguro y un accidente."
+    },
+    {
+      "item": "El permiso de trabajo debe permitir que antes de ejecutar un trabajo de alto riesgo y/o fuera de rutina se verifiquen las posibles contingencias que puedan desencadenar un accidente. Deben estar debidamente llenados y firmados por el responsable."
+    },
+    {
+      "item": "Algunos de los principales tipos de trabajo que requieren de permisos son:",
+      "subitems": [
+        "Permisos de trabajo en frío. Sobre todo al hacer mantenimiento a los equipos del sistema; a las tuberías y líneas conductoras de productos y líquidos utilizados en los procesos; limpieza y mantenimiento de tanques; cambio, retiro de equipos y sistemas.",
+        "Permisos de trabajo en caliente. En donde haya presencia de vapores, gases o líquidos inflamables o combustibles y que produzcan o puedan producir llama, calor, reacción calórica, etc. Por ejemplo, cuando se produzca arco de soldadura, limpieza de tanques con chorro de arena; esmerilado, entre otros.",
+        "Permisos para trabajos eléctricos. Cualquier labor que se realice en equipos eléctricos o energizados y en líneas o sistemas conductores de electricidad o en donde por falta de planos o de información veraz, se crea que puedan estar instalados conductores eléctricos. Una recomendación sería utilizar siempre elementos de bloqueo eléctrico, como candados, tarjetas de no operar, etc.",
+        "Permisos para excavaciones. Este permiso debe emplearse cuando las excavaciones se realicen en donde existan o haya dudas de que existan líneas y sistemas de tuberías y conductores de productos o de cables y líneas energizadas. Cuando se trate de excavaciones es posible que se necesiten adicionalmente permisos de otros tipos de trabajo como eléctricos.",
+        "Permisos para trabajos en altura. En este caso la idea es verificar que los operarios cuentan con los equipos de protección adecuados a la tarea y en buen estado, como líneas de vida y arneses. Además, que las instalaciones tengan los anclajes adecuados. Que los operarios estén debidamente entrenados en este tipo de trabajo, entre otros aspectos."
+      ]
+    },
+    {
+      "item": "Responsabilidades del área de operaciones:",
+      "subitems": [
+        "Entregar los equipos y sistemas en buenas condiciones de control de riesgos",
+        "Vigilar que el trabajo se realice bajo todas las medidas de seguridad que sean necesarias a dicho trabajo.",
+        "Cumplir con las condiciones del permiso, como tipo de trabajo, exposición de los operarios, horarios de trabajo, etc.",
+        "Colocar el permiso de trabajo en lugar visible."
+      ]
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "botas.png",
+    "orejeras.png",
+    "primerosauxilios.png"
+  ]
+}

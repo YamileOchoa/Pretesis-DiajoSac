@@ -1,0 +1,38 @@
+{
+  "titulo": "EPPs indispensables para trabajos seguros en altura:",
+  "contenido": [
+    {
+      "item": "¿Cuáles son los componentes indispensables de un sistema de seguridad para trabajos en altura?:"
+    },
+    {
+      "item": "Anclaje:",
+      "subitems": [
+        "Constituye un punto de conexión para un sistema personal de protección contra caídas que soporta la carga de un trabajador en caso de caída. Este punto puede ser estructural (viga, columna, concreto, riel) o un dispositivo certificado diseñado para anclaje (argollas, rieles, postes, sistemas horizontales o verticales). Este punto de conexión debe resistir, según la normativa ANSI, por lo menos: 22.2 KN, 5000 libras o 2270 kilos, para la caída de solo una persona.",
+        "En muchos casos, las tuberías, barandas, instalaciones eléctricas, etc. NO se deben considerar como puntos de anclaje puesto que han sido concebidas para otros usos y no necesariamente cuentan con la resistencia adecuada."
+      ]
+    },
+    {
+      "item": "Arnés Corporal:",
+      "subitems": [
+        "Un arnés es un equipo de protección personal que suele tener materiales textiles, plásticos y metálicos que nos permiten fijarnos, mediante un conector a puntos fijos (anclaje). Normalmente vienen con 3 o 4 argollas.",
+        "Los arneses tienen como función principal dispersar la carga del golpe que recibe un operario cuando cae desde su punto de trabajo. Esta distribución de la fuerza se realiza hacia los hombros, espalda, pecho, hasta las piernas.",
+        "El material más común es el poliéster pero también hay otros materiales para situaciones específicas como el Kevlar (que resiste al calor y se usaría para trabajos en altura de soldadura, por ejemplo); el uretano o Nomex (que se usaría para trabajos en altura de pintura, con mucha presencia de grasa, etc.). Cuentan con sistemas de ajuste de las bandas, para que el arnés ajuste adecuadamente al cuerpo del trabajador que lo usa. También cuentan con varias argollas de anclaje, siendo la principal la que va en la parte de la espalda que sirve para conectar dicho arnés con una línea de vida.",
+        "Según la normativa vigente, los arneses deben contar con una indicación visual de desgarre cuando se produce una caída. Si se observa el desgarre de estas costuras, esto implica que el arnés debe desecharse de inmediato."
+      ]
+    },
+    {
+      "item": "Líneas de Vida:",
+      "subitems": [
+        "Sirven para conectar el arnés de cuerpo completo con el punto de anclaje. Suelen tener un absorbedor de impacto o amortiguador. Este amortiguador sirve para absorber la fuerza de la caída y desacelerar la velocidad de caída (evitando el efecto “latigazo” o rebote, desde una caída violenta).",
+        "Hay líneas de vida simples (cuando no necesito desplazarme de mi punto de trabajo) o dobles (con dos ganchos, que permiten ir desplazándose desde su punto original de trabajo).",
+        "También hay lo que se conoce como bloque retráctil, que tiene la cinta enrollada en un tambor. Si uno se desplaza a velocidad “normal” la cinta sigue fluyendo pero si se detecta una caída a velocidad, entonces la cinta se detiene. Este mecanismo funciona de forma similar a los cinturones de seguridad de los vehículos."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

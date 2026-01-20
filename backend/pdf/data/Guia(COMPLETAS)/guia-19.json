@@ -1,0 +1,45 @@
+{
+  "titulo": "Normas y Señales de Seguridad:",
+  "contenido": [
+    {
+      "item": "Las normas de seguridad y las señales de seguridad forman parte de lo que se denomina “protección colectiva” de los trabajadores, puesto que están dirigidas no a una persona en particular sino a un grupo o incluso a todos los trabajadores."
+    },
+    {
+      "item": "Las normas son recomendaciones preventivas que indican las formas apropiadas de actuar en determinadas circunstancias. Entonces estas normas pueden ser:",
+      "subitems": [
+        "Normas de carácter general: están dirigidas a todo el personal de una institución.",
+        "Normas de carácter específico: regulan una función, tarea u operación específica, como por ejemplo el trabajo con electricidad."
+      ]
+    },
+    {
+      "item": "Las señales de seguridad, son una combinación de figuras geométricas, patrones de color y pictogramas que, en conjunto, denotan un significado particular en temas de prevención de accidentes laborales."
+    },
+    {
+      "item": "Dichas señales pueden ser:",
+      "subitems": [
+        "De prohibición: para prohibir determinados comportamientos que pudieran derivar en accidentes laborales.",
+        "De obligación: denotan la obligación de actuar de determinada manera.",
+        "De advertencia: para prevenir a los trabajadores sobre la posibilidad de un riesgo particular.",
+        "De información: para proporcionar una indicación de seguridad o de salvamento (como la ruta de evacuación, por ejemplo)."
+      ]
+    },
+    {
+      "item": "Los tipos de señalizaciones más comunes son: Visual, Luminosa y, Acústica."
+    },
+    {
+      "item": "Según el Real Decreto 485/1997 español, las principales funciones de las señales son:",
+      "subitems": [
+        "Llamar la atención de los trabajadores sobre la existencia de determinados riesgos, prohibiciones u obligaciones.",
+        "Alertar a los trabajadores cuando se produzca una determinada situación de emergencia que requiera medidas urgentes de protección o evacuación.",
+        "Facilitar a los trabajadores la localización e identificación de determinados medios o instalaciones de protección, evacuación, emergencia o primeros auxilios.",
+        "Orientar o guiar a los trabajadores que realicen determinadas maniobras peligrosas."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "titulo": "Seguridad Basada en el Comportamiento (SBC):",
+  "contenido": [
+    {
+      "item": "Es una estrategia para mejorar la seguridad en el trabajo mediante la observación y análisis de los comportamientos de los empleados, a fin de reducir los accidentes promoviendo una cultura de seguridad. El foco está en identificar los comportamientos inseguros y modificar dichos comportamientos para prevenir accidentes."
+    },
+    {
+      "item": "Aunque siempre hablamos del “cambio”, los humanos somos reacios al cambio. Cuando llegamos a una edad adulta y somos parte de una fuerza laboral, nuestros hábitos y costumbres están bastante arraigados y son de difícil (aunque no imposible) modificación."
+    },
+    {
+      "item": "Esta metodología propone cinco pasos para su implementación:",
+      "subitems": [
+        "Liderazgo y compromiso, de la Alta Gerencia, identificado como el factor más importante. Es tarea de los líderes dar el ejemplo con su propio comportamiento.",
+        "Observación conductual. La idea es observar el comportamiento REAL de los trabajadores para detectar prácticas inseguras. Es decir, observar lo que realmente se hace mas que preguntar qué se hace.",
+        "Diagnóstico. Para obtener un entendimiento de los comportamientos y percepciones de los trabajadores sobre las normas de seguridad que la empresa ha establecido.",
+        "Capacitación. Al identificar los comportamientos inseguros, se diseña e implementa programas de capacitación que se enfoquen en la modificación de los hábitos y prácticas inseguras.",
+        "Retroalimentación. Se crea un sistema de retroalimentación continua que permita evaluar la eficacia del programa en reducir la tasa de accidentalidad y hacer los ajustes en el tiempo que se consideren necesarios."  
+      ]
+    },
+    {
+      "item": "La SBC busca modificar los comportamientos inseguros a través de la retroalimentación, la capacitación continua y el refuerzo positivo (premiar los comportamientos seguros, mas que castigar los inseguros)."
+    },
+    {
+      "item": "Estos son programas a largo plazo, puesto que la modificación de los comportamientos no se dará de un día para el otro. Y deben ser constantes en el tiempo, ya que si se deja de analizar los comportamientos inseguros, capacitar para la toma de conciencia y retroalimentar sobre lo que realmente está ocurriendo, los comportamientos inseguros o sub estándar regresarán. Y con ello el incremento en la tasa de accidentes en la empresa."
+    },
+    {
+      "item": "La SBC no busca reemplazar a los sistemas de gestión de seguridad existentes, sino que se debe acoplar a ellos para potenciar su efectividad."
+    },
+    {
+      "item": "Los beneficios que se esperan obtener de la SBC son:",
+      "subitems": [
+        "Reducción de los accidentes y lesiones",
+        "Mayor participación de los operarios en la gestión de seguridad",
+        "Desarrollo de una cultura de seguridad positiva en la empresa",
+        "Mejora de la reputación de la empresa, por lo menos en cuanto a seguridad y salud en el trabajo se refiere",
+        "Reducción de costos asociados a accidentes laborales"
+      ]
+    }
+  ],
+ "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
+  ]
+}

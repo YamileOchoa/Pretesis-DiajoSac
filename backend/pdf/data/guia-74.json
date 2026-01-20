@@ -1,0 +1,101 @@
+{
+  "titulo": "Funciones del Supervisor de Seguridad y Salud en el Trabajo (SST):",
+  "contenido": [
+    {
+      "item": "Representar a los trabajadores en temas de SST:",
+      "subitems": [
+        "Ser la voz de los trabajadores frente al empleador.",
+        "Canalizar reclamos, observaciones y propuestas de mejora.",
+        "Vigilar que los derechos en SST se respeten."
+      ]
+    },
+    {
+      "item": "Verificar el cumplimiento del sistema de gestión de SST:",
+      "subitems": [
+        "Supervisar que se apliquen los procedimientos, normas y estándares de seguridad.",
+        "Observar el adecuado uso de los EPPs asignados.",
+        "Identificar condiciones y actos subestándar en las áreas de trabajo."
+      ]
+    },
+    {
+      "item": "Participar en la realización de la IPERC:",
+      "subitems": [
+        "Colaborar en la actualización del IPERC por actividad.",
+        "Notificar nuevos peligros o cambios en el proceso.",
+        "Verificar que se implementen las medidas de control."
+      ]
+    },
+    {
+      "item": "Investigar incidentes, casi accidentes y accidentes:",
+      "subitems": [
+        "Ser parte del equipo investigador",
+        "Revisar las causas básicas e inmediatas",
+        "Elaborar o participar en la propuesta de acciones correctivas."
+      ]
+    },
+    {
+      "item": "Realizar inspecciones periódicas:",
+      "subitems": [
+        "Revisar maquinaria, equipos, herramientas y áreas de trabajo.",
+        "Identificar riesgos eléctricos, ergonómicos, químicos, etc.",
+        "Levantar hallazgos y verificar el cierre de acciones."
+      ]
+    },
+    {
+      "item": "Proponer mejoras en la prevención:",
+      "subitems": [
+        "Presentar sugerencias para reducir riesgos y accidentes.",
+        "Proponer capacitaciones, procedimientos, señalización, orden y limpieza, etc."
+      ]
+    },
+    {
+      "item": "Promover la cultura de la seguridad en la empresa:",
+      "subitems": [
+        "Impulsar campañas de SST",
+        "Fomentar el reporte de actos y condiciones inseguras.",
+        "Participar activamente en capacitaciones y charlas."
+      ]
+    },
+    {
+      "item": "Verificar la entrega, uso y estado de los EPPs:",
+      "subitems": [
+        "Confirmar que los operarios cuenten con el EPP adecuado para los riesgos que vayan a enfrentar.",
+        "Notificar deterioro, falta de tallas o ausencia de equipos."
+      ]
+    },
+    {
+      "item": "Participar en el Plan de Emergencias y Simulacros:",
+      "subitems": [
+        "Apoyar en la organización y ejecución de los simulacros.",
+        "Velar por rutas, puntos de reunión y equipos de emergencia."
+      ]
+    },
+    {
+      "item": "Llevar registro de actividades de supervisión:",
+      "subitems": [
+        "Informar los resultados de inspecciones.",
+        "Levantar actas, listas de verificación o formularios de supervisión.",
+        "Comunicar periódicamente al empleador y a los trabajadores."
+      ]
+    },
+    {
+      "item": "Participar en reuniones del Comité de SST:",
+      "subitems": [
+        "Asistir a las reuniones del Comité, presentando informes, sugerencias y observaciones.",
+        "Coordinar seguimiento de acciones de mejora."
+      ]
+    },
+    {
+      "item": "Velar por el cumplimiento de los derechos laborales relativos a la SST:",
+      "subitems": [
+        "Como derecho a ser capacitado, a ser informado, a tener la protección adecuada y a participar activamente en la SST."
+      ]
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "cascos.png",    
+    "lentes.png",
+    "guantes.png"
+  ]
+}

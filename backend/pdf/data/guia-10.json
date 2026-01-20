@@ -1,0 +1,52 @@
+{
+  "titulo": "Protección Craneal:",
+  "contenido": [
+    {
+      "item": "En la cabeza se encuentran órganos esenciales de los individuos y está expuesta a una diversidad de riesgos, entre los principales tenemos:",
+      "subitems": [
+        "Instalaciones con objetos sobresalientes",
+        "Ambientes de trabajo estrechos",
+        "Salpicadura de material incandescente",
+        "Contacto con elementos a elevada temperatura",
+        "Contacto con flama",
+        "Salpicadura de sustancias químicas",
+        "Contacto con electricidad, entre otros"
+      ]
+    },
+    {
+      "item": "De producirse algún accidente, las principales consecuencias podrían ser: heridas, inconsciencia, pérdida de la memoria, incapacidad temporal o permanente y hasta el fallecimiento."
+    },
+    {
+      "item": "Según la norma norteamericana ANSI Z89.1 2014 que regula el uso de los cascos de protección, hay tres clases de cascos: C, G y, E. Los de clase E son de tipo Aislante y son los que en general comercializan las distintas marcas que operan en nuestro mercado."
+    },
+    {
+      "item": "Asimismo, también se distingue entre cascos de tipo I y tipo II. Los de tipo II ofrecen protección contra golpes desde arriba y por los costados, pero este tipo de casco no se suele comercializar en nuestro mercado. Los que sí se encuentran en distintas marcas son los de tipo I que ofrecen protección contra golpes desde arriba pero no laterales."
+    },
+    {
+      "item": "Los principales componentes de un casco de protección son:",
+      "subitems": [
+        "El casquete, que es la parte dura que recibiría primero el impacto de producirse un incidente. Es de algún material plástico que al tiempo de cumplir con la resistencia mínima que manda la norma, sea lo más ligero posible para incomodar lo menos que se pueda al operario.",
+        "El arnés que sirve primero para sujetar el casquete a la cabeza, pero que también tiene la función de amortiguar y disipar cualquier posible golpe. Es por esto que en verdad se puede considerar la parte principal del casco.",
+        "La banda de sudor, que va acoplada al arnés",
+        "El sistema de ajuste que antes solía ser tipo “correa de pantalón” y ahora se puede usar algún tipo de perilla que suele ajustar en mejor forma el arnés a la cabeza.",
+        {
+          "item": "Los cascos suelen tener en los casquetes ciertos espacios que sirven para que se puedan acoplar elementos como:",
+          "subitems": [
+            "Una orejera reductora de ruido",
+            "Barbiquejos, que cumplen la función de ajustar mejor al mentón el casco para que este no se mueva. Por ejemplo, si el operario debe subir y bajar escaleras como en una construcción.",
+            "Algún mecanismo de enganche en la parte delantera para colocar lámparas de iluminación y en la parte trasera para colocar correas porta lámparas."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "En el mercado se suele comercializar cascos “jockey” de seguridad que tienen una víscera en la parte delantera; cascos “mineros” que tienen la víscera alrededor de todo el casco; cascos tipo “montañero” que no tienen víscera y van muy pegados a la cabeza; y también gorros de protección que no están normados y constan de un gorro que tiene adosado en su interior una cubierta plástica que brinda cierto nivel de protección y se suele usar sobre todo en espacios de trabajo muy estrechos."
+    }
+  ],
+  "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "limpieza.png",
+    "botas.png"
+  ]
+}

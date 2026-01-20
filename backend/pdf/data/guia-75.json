@@ -1,0 +1,40 @@
+{
+  "titulo": "Escogiendo calzado de seguridad:",
+  "contenido": [
+    {
+      "item": "¿Porqué necesitamos calzado de seguridad? Es porque nuestras extremidades inferiores están expuestas a una serie de riesgos en el trabajo: impactos y aplastamientos; perforaciones y cortes; resbalones y caídas; electrocución; incomodidad (ergonomía)."
+    },
+    {
+      "item": "Las consecuencias pueden ser fracturas; heridas; lesiones musculares y óseas en la cabeza, columna y otras partes del cuerpo; electrocución y; fatiga innecesaria, que disminuya la productividad."
+    },
+    {
+      "item": "¿Qué normas rigen la fabricación de calzado de seguridad en nuestro mercado?:",
+      "subitems": [
+        "En el Perú, se ha adoptado la norma internacional ISO 20345 a nuestra normativa. Entonces en nuestro mercado rige la Norma Técnica Peruana: NTP -ISO 20345.",
+        {
+          "item": "Entre los principales requisitos para que un calzado pueda ser considerado “de seguridad”, tenemos, por ejemplo:",
+          "subitems": [
+            "Puntera, que debe ser de un material resistente como el acero y/o composite (plástico). Debe superar por lo menos una resistencia al impacto de 200 joules y resistencia a la compresión de 15KN.",
+            "La capellada o material de corte que puede ser de cuero o de algún material textil apropiado (que es la parte que viene encima de la suela) debe aprobar ciertos factores, entre ellos el de espesor.",
+            "La suela, también pasa ciertas pruebas según los requerimientos específicos de cada marca/modelo en base a los riesgos que intenta atenuar. Así, tenemos que los principales son: antideslizante; resistencia a hidrocarburos y; resistencia dieléctrica. También se considera la resistencia a la perforación (para lo cual se le incorpora una “planchuela” metálica o sintética, siendo esta última la preferida por ser más ligera y flexible)."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Entonces, ¿en base a qué características elijo el calzado de seguridad?",
+      "subitems": [
+        "Evaluar los riesgos a los que el operario estará expuesto: como riesgo de perforación en la construcción; riesgo dieléctrico, cuando realizo trabajos de instalación y mantenimiento de redes eléctricas; riesgo de calor, como cuando hago trabajos de soldadura, en donde muchas veces utilizo encima del calzado los denominados “escarpines de cuero” para proteger al calzado del calor extremo y de la salpicadura de chispas",
+        "Material de la puntera. Que puede ser de acero o de composite. El acero es más resistente, pero más pesado y conductor de electricidad, del frío y del calor. El composite, es más ligero, menos resistente y no conductor.",
+        "Suela. Dependiendo de los riesgos, puede que se necesite que sea antideslizante y/o anti perforación. Cuando el riesgo sea dieléctrico, es la suela la que aísla al operario de las descargas eléctricas, es por esto, que muchas veces encontramos calzado de seguridad dieléctrico con puntera de acero (en este caso, la puntera va forrada dentro del cuero, evitando ser conductiva).",
+        "Confort/ ergonomía. Un elemento principal en este aspecto será el peso del calzado y la flexibilidad del mismo. Las técnicas modernas y la utilización de materiales “nuevos” como punteras de composite y planchuela de material textil, ayudan en este propósito."
+      ]
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "orejeras.png",
+    "cascos.png",
+    "botas.png"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "titulo": "Protección Ocular y Facial según norma NTP-ISO 16321-1:2021.",
+  "contenido": [
+    {
+      "item": "La norma NTP-ISO 16321-1:2021 establece los requisitos generales de protección ocular y facial en entornos ocupacionales, asegurando que los equipos brinden seguridad frente a riesgos comunes como impactos, radiación, polvo, líquidos, calor y gases."
+    },
+    {
+      "item": "Objetivo:",
+      "subitems": [
+        "Define los criterios generales que deben cumplir los protectores oculares y faciales utilizados en el trabajo.",
+        "Busca garantizar la seguridad y salud de los trabajadores frente a múltiples peligros ocupacionales."
+      ]
+    },
+    {
+      "item": "Alcance:",
+      "subitems": [
+        "Aplica a todos los protectores oculares y faciales destinados al uso laboral."
+      ]
+    },
+    {
+      "item": "Complementa con normas específicas:",
+      "subitems": [
+        "ISO 16321-2: protectores para soldadura y técnicas relacionadas.",
+        "ISO 16321-3: protectores de malla."
+      ]
+    },
+    {
+      "item": "Principales riesgos cubiertos:",
+      "subitems": [
+        "Impactos mecánicos: partículas y fragmentos voladores.",
+        "Radiación óptica: luz intensa, rayos UV o infrarrojos.",
+        "Agentes químicos: polvos, vapores, aerosoles, salpicaduras de líquidos.",
+        "Agentes térmicos: metales fundidos, calor, llamas, sólidos calientes.",
+        "Agentes gaseosos: gases nocivos y vapores."
+      ]
+    },
+    {
+      "item": "Requisitos generales:",
+      "subitems": [
+        "Resistencia y durabilidad: materiales capaces de soportar condiciones de uso prolongado.",
+        "Compatibilidad: deben integrarse con otros equipos de protección personal (EPP).",
+        "Confort y ergonomía: diseño que permita un uso continuo sin afectar la productividad.",
+        "Visibilidad y transparencia: asegurar visión clara y sin distorsiones.",
+        "Marcado y trazabilidad: identificación clara de cumplimiento normativo."
+      ]
+    },
+    {
+      "item": "Beneficios para las empresas:",
+      "subitems": [
+        "Cumplimiento con estándares internacionales de seguridad.",
+        "Reducción de accidentes laborales relacionados con ojos y rostro.",
+        "Mayor confianza de los trabajadores en el uso de EPP.",
+        "Facilita auditorías y certificaciones en seguridad ocupacional."
+      ]
+    },
+    {
+      "item": "En nuestra empresa contamos con equipos certificados bajo NTP-ISO 16321-1:2021, diseñados para brindar la máxima seguridad y comodidad."
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "botas.png",
+    "orejeras.png",
+    "primerosauxilios.png"
+  ]
+}

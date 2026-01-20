@@ -1,0 +1,53 @@
+{
+  "titulo": "Riesgos Psicosociales en el Trabajo:",
+  "contenido": [
+    {
+      "item": "Son condiciones laborales que, dado una mala gestión u organización, afectan negativamente la salud física, emocional y social de los empleados. Si no se gestionan adecuadamente, son causa de problemas de salud como el estrés, ansiedad y depresión y, a largo plazo, problemas físicos como hipertensión o trastornos digestivos."
+    },
+    {
+      "item": "¿Por qué ocuparse de los riesgos psicosociales en la salud y la productividad?:",
+      "subitems": [
+        "Salud mental y física: prevenir estrés, burnout, ansiedad y enfermedades asociadas.",
+        "Mejora del clima laboral: fomentar un ambiente de trabajo positivo y colaborativo.",
+        "Aumentar la productividad: reducir el absentismo y mejorar el rendimiento.",
+        "Prevención de accidentes: el estrés aumenta los errores y promueve conductas subestándar.",
+        "Cumplimiento legal: de la normativa de prevención de riesgos laborales.",
+        "Retención del talento: operarios sin tanto estrés tienden a permanecer más tiempo en la empresa."
+      ]
+    },
+    {
+      "item": "¿Cuáles son los factores más relevantes de riesgo psicosocial?:",
+      "subitems": [
+        "Carga de trabajo: excesiva, insuficiente o, con exigencias contradictorias y poco claras.",
+        "Control y participación: cuando se tiene poca autonomía en la toma de decisiones y en cómo se realiza el trabajo. Es lo que llaman el “micromanagement”, donde el jefe tiene que decidir por absolutamente todo.",
+        "Horario de trabajo: jornadas excesivas, irregulares o, turnos nocturnos que interfieren con la vida personal.",
+        "Liderazgo y relaciones: estilos de dirección inadecuados, falta de apoyo de la gerencia y/o de los compañeros y, relaciones interpersonales deficientes.",
+        "Acoso: acoso psicológico y/o sexual en el lugar de trabajo.",
+        "Seguridad laboral: inseguridad en el empleo por inestabilidad laboral o informalidad en el trabajo.",
+        "Comunicación: falta de comunicación o comunicación ineficaz.",
+        "Desarrollo profesional: poca claridad en el rol o falta de oportunidades de desarrollo."
+      ]
+    },
+    {
+      "item": "¿Qué consecuencias concretas puede tener para la salud?:",
+      "subitems": [
+        "Psicológicas: estrés, ansiedad, depresión y agotamiento (síndrome de burnout).",
+        "Físicas: hipertensión arterial, trastornos gastrointestinales, problemas musculoesqueléticos e insomnio.",
+        "Conductuales: consumo excesivo de sustancias incompatibles con el quehacer laboral (alcohol, drogas), adopción de conductas riesgosas que pongan en peligro tanto al propio trabajador, a sus compañeros y incluso a las instalaciones y equipos de la empresa."
+      ]
+    },
+    {
+      "item": "Importancia de la prevención de estos riesgos:",
+      "subitems": [
+        "Por un lado, es una obligación del empleador garantizar un ambiente de trabajo saludable.",
+        "Se sugiere, entonces, analizar las condiciones de trabajo para detectar posibles áreas de estrés excesivo."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

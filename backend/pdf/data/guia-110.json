@@ -1,0 +1,22 @@
+{
+  "titulo": "Actualización de la noma contra riesgos mecánicos en guantes de seguridad:",
+  "contenido": [
+    {
+      "item": "La norma europea para guantes de seguridad ha sufrido una actualización y ahora muchos guantes ya vienen con el nuevo pictograma EN388:2016:",
+      "imagen": "guia109.png",
+      "subitems": [
+        "En el caso de Abrasión, Desgarro y Punción se mantiene la misma nomenclatura. Los valores van del 1 al 4 y cuanto mayor sea el valor, mayor será la protección que ofrece dicho guante.",
+        "La prueba “antigua” de corte que es el segundo valor, sigue yendo del 1 al 5 y a mayor valor mayor protección",
+        "En el caso de la prueba para corte, en muchos guantes ahora el valor de “Corte (Test coup o Conforme a ISO 13997)” figura solo una “X” ya que ahora se suele hacer la nueva prueba de Corte que es la “(Test TDM-100)” que ya no incluye números sino mas bien letras, que van de la “A” a la “F”. Como en el caso de los otros valores, mientras mayor sea el valor de la letra, mayor será la protección ofrecida.",
+        "En algunos casos, se presentan los dos valores de la protección anti corte. Hay que advertir que como son dos pruebas distintas que miden la reducción de que un operario se corte, no hay una clara correlación entre ambas medidas.",
+        "La última característica, la protección contra Impacto, solo suele aparecer una “P” si es que el guante ha sido testeado y ha aprobado dicho test. Si no, no suele aparecer ningún valor."
+      ]
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "cascos.png",    
+    "lentes.png",
+    "guantes.png"
+  ]
+}

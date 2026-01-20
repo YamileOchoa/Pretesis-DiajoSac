@@ -1,0 +1,66 @@
+{
+  "titulo": "Pausas activas:",
+  "contenido": [
+    {
+      "item": "Son recesos cortos durante la jornada laboral para hacer ejercicios de movilidad, estiramientos y respiración. La idea es reducir la fatiga, liberar estrés y mejorar la concentración. No requiere de ningún equipo ni ropa especial y la idea es hacerlas varias veces al día."
+    },
+    {
+      "item": "Algunos de estos ejercicios pueden ser:"
+    },
+    {
+      "item": "Manteniendo las piernas semi flexionadas:",
+      "subitems": [
+        "Se realiza un ligero movimiento de flexión y extensión de cuello (cabeza arriba y abajo), de forma lenta para evitar el mareo.",
+        "Se realiza un ligero movimiento de inclinaciones laterales de cuello (la cabeza va de lado a lado).",
+        "Se realizan movimientos rotacionales de cuello (intentar girar la cabeza hacia atrás de lado a lado).",
+        "Se realizan movimientos semi circulares (llevar el mentón al hombro en forma de movimiento pendular).",
+        "Se realiza elevación lateral del hombro, solo hasta la altura del mismo."
+      ]
+    },
+    {
+      "item": "Llevar suavemente los brazos extendidos hacia arriba y luego a la posición de inicio."
+    },
+    {
+      "item": "Llevar suavemente los brazos extendidos hacia atrás y luego a la posición de inicio."
+    },
+    { 
+      "item": "Colocar las manos sobre los hombros y posteriormente, realizar movimientos circulares con los hombros."
+    },
+    {
+      "item": "Flexionar los codos hasta un ángulo de 90´ y devolverse suavemente hacia la posición inicial."
+    },
+    {
+      "item": "Entrelazando los dedos de las manos, llevar los brazos extendidos por encima de la cabeza (posición de inicio); posteriormente, realizar movimiento de flexión de codos de manera suave."
+    },
+    {
+      "item": "Realizar inclinaciones de tronco hacia los lados con la espalda recta. Volver a la posición inicial lentamente."
+    },
+    {
+      "item": "Inclinación de tronco: realizar inclinaciones de tronco hacia adelante con la espalda recta. Volver a la posición inicial de manera lenta."
+    },
+    {
+      "item": "Con las manos sobre la cabeza, girar lentamente hacia un lado, volver a posición neutra y luego girar hacia el otro lado."
+    },
+    {
+      "item": "Apoyarse en una pierna, levantar levemente la otra y realizar movimientos de balanceo hacia adelante y luego a la posición de inicio."
+    },
+    {
+      "item": "Extensión de cadera: apoyarse en una pierna, levantar suavemente la otra hacia atrás y realizar movimientos de balanceo hacia atrás y luego hacia la posición de inicio."
+    },
+    {
+      "item": "Apoyarse en una pierna manteniendo el equilibrio:",
+      "subitems": [
+        "Flexionar la rodilla de la otra pierna hasta un ángulo de 90´ y devolverse suavemente hacia la posición inicial.",
+        "Flexionar y extender la otra pierna como en una marcha.",
+        "Levantar suavemente la otra pierna con rodilla flexionada y realizar movimiento circular hacia afuera y hacia adentro; posteriormente, cambiar de pierna.",
+        "Con la otra pierna extendida, realizar movimientos con la punta del pie hacia arriba y hacia abajo y, también, hacia afuera y hacia adentro."
+      ]
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "traje.png",
+    "cascos.png",
+    "guantes.png"
+  ]
+}

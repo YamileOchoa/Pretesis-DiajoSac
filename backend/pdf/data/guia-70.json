@@ -1,0 +1,58 @@
+{
+  "titulo": "Riesgos de las Partículas en Suspensión:",
+  "contenido": [
+    {
+      "item": "¿Qué son las partículas en suspensión? Son partículas que al ser muy pequeñas no caen al suelo inmediatamente, sino que se quedan en “suspensión” un cierto tiempo, para luego ya llegar al nivel inferior. Estas partículas pueden ser, por ejemplo, polvo, el hollín, las micropartículas químicas, entre otras."
+    },
+    {
+      "item": "Mientras más pequeñas las partículas, más peligrosas ya que por un lado permanecen en suspensión por más tiempo, dando más chance que ingresar a nuestro cuerpo. Y de otro, a ser muy finas, pueden penetrar profundamente en nuestro organismo."
+    },
+    {
+      "item": "Es probable que en tu día a día de trabajo, sobre todo si trabajas en un ambiente “limpio”, no prestes mucha atención al aire que respiras, pero estas micropartículas pueden representar un peligro silencioso para tu salud."
+    },
+    {
+      "item": "Para comprobarlo, haz esta prueba, prende una linterna en tu oficina y si te acercas lo suficiente a la fuente de luz, podrás ver que en el aire hay muchas partículas flotando."
+    },
+    {
+      "item": "Estas partículas son tan pequeñas que, al inhalarlas, llegan directamente a tus pulmones e incluso pueden ingresar al torrente sanguíneo."
+    },
+    {
+      "item": "El problema no solo está en la cantidad de estas micropartículas, sino en su composición ya que, algunas contienen sustancias tóxicas que dañan tu sistema respiratorio y afectan tu sistema inmunológico."
+    },
+    {
+      "item": "Cuando estas partículas ingresan a tu cuerpo, generan inflamación en los pulmones y liberan radicales libres que afectan tus células. Esto puede hacer que tu sistema inmune trabaje de forma excesiva para combatir estas sustancias extrañas."
+    },
+    {
+      "item": "Con el tiempo, esta sobrecarga puede debilitar tus defensas haciéndote más susceptible a infecciones respiratorias, alergias e incluso enfermedades más graves como el asma o enfermedades cardiovasculares. Con el tiempo también se puede producir cáncer pulmonar."
+    },
+    {
+      "item": "¿Qué medidas puedo adoptar para evitar las micropartículas en mi organismo?:",
+      "subitems": [
+        "Si tiene que estar en una zona muy contaminada de la ciudad, utilice mascarillas, incluso al aire libre.",
+        "Revise que su entorno de trabajo esté adecuadamente ventilado.",
+        "Evite fuentes de contaminación, como fumar, encender fuegos, quemar basura, entre otros.",
+        "Limpieza húmeda. Limpie las superficies con un paño húmedo y trapee el piso frecuentemente para evitar que el polvo y las partículas acumuladas vuelvan a flotar.",
+        {
+          "item": "En su trabajo, utilice protección respiratoria adecuada, como por ejemplo:",
+          "subitems": [
+            "Respiradores descartables tipo N95. Estos están certificados para filtrar por lo menos el 95% de la partículas.",
+            "Respiradores de media cara, con su filtro respectivo para material particulado."
+          ]
+        },
+        {
+          "item": "En su vida diaria, utilice estas técnicas:",
+          "subitems": [
+            "Hidratación y dieta saludable rica en antioxidantes, que ayudan al organismo a combatir los efectos inflamatorios de la contaminación.",
+            "Monitoreo de salud. Si experimenta síntomas como tos frecuente, náuseas o mareos durante episodios de alta contaminación ambiental, busque ayuda médica de inmediato."
+          ]
+        }
+      ]
+    }
+  ],
+  "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "limpieza.png",
+    "botas.png"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "titulo": "Protección para los pies:",
+  "contenido": [
+    {
+      "item": "¿Cuándo se necesita protección para los pies?: Donde exista peligro de lesiones en los pies debido a objetos rodantes, o que caen, o a objetos que perforen la suela, o cuando los pies están expuestos a riesgos eléctricos."
+    },
+    {
+      "item": "El calzado de seguridad es muy variado y podemos señalar algunos como: botines con punta reforzada (de acero o de acrílico), botines de caña alta (por ejemplo las denominadas “camperas”), botines con planta aislante, botines de PVC o de jebe, botines con protección metatarsal, botines antiestáticos (no son aislantes), etc."
+    },
+    {
+      "item": "Recomendaciones de uso del calzado de protección:",
+      "subitems": [
+        "Los artículos de cuero se adaptan a la forma del pie del primer usuario. Por este motivo, al igual que por cuestiones de higiene, debe evitarse su reutilización por otra persona.",
+        "La comodidad es una cualidad irrenunciable, y el calzado debe ser todo lo ligero que permita su utilidad. La comodidad se puede mejorar mediante la incorporación de una almohadilla en la zona de la plantilla, relleno en la lengüeta y un tratamiento antimicrobiano.",
+        "Es conveniente probarse los dos zapatos, pues un pie suele ser un poco más grande que el otro.",
+        "La vida útil del calzado de seguridad guarda relación con las condiciones de empleo y la calidad de su mantenimiento. El calzado debe ser objeto de un control regular. Si su estado es deficiente (por ejemplo: suela desgarrada, mantenimiento defectuoso de la puntera, deterioro, deformación o caña descosida), se deberá dejar de utilizar.",
+        "Se aconseja al empresario que precise en la medida de lo posible el plazo de utilización (vida útil) en relación con las condiciones de trabajo y del entorno, y que lo haga constar en las instrucciones de trabajo junto con las normas de almacenamiento, mantenimiento y utilización."
+      ]
+    },
+    {
+      "item": "Mantenimiento del calzado de seguridad:",
+      "subitems": [
+        "Los zapatos de cuero no se lavan, si por algún accidente terminan mojados no los seques directamente al sol, ni cerca de alguna fuente de calor como una cocina o el horno, ya que se resecará la piel, se endurecerá, resquebrajará. Lo mejor es dejarlos secar al aire bajo sombra y colocarles papel de diario dentro para que absorban la humedad.",
+        "Los zapatos deben límpialos regularmente, cada vez que te los saques, frótenlos con un cepillo suave para quitarle el polvo y pásele un trapo húmedo de esa forma le quitan el sucio y los residuos que se le pegaron durante el día y están adheridas al cuero.",
+        "Cuando se trabaja en condiciones de mucho calor y/o presencia de chispas, como en la soldadura, la acería, se suele emplear “escarpines” de cuero para que absorban el daño del calor y las chispas, prolongando la vida útil del botín."
+      ]
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "botas.png",
+    "orejeras.png",
+    "primerosauxilios.png"
+  ]
+}

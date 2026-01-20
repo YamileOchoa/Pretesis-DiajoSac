@@ -1,0 +1,50 @@
+{
+  "titulo": "Protección de la Piel ante Agentes Químicos:",
+  "contenido": [
+    {
+      "item": "En el trabajo existen muchas situaciones con riesgo de exposición por vía dérmica gracias al contacto con químicos. Dichos químicos pueden ser sustancias por sí solas o en mezcla con otros químicos."
+    },
+    {
+      "item": "La selección de la protección adecuada de la piel dada una situación de posible riesgo químico, se basa en la identificación clara de la situación de riesgo."
+    },
+    {
+      "item": "El primer paso debe ser la identificación de la/s sustancia/s presente/s y de su peligrosidad y riesgo específico a través de la etiqueta y ficha de datos de seguridad (M.S.D.S)."
+    },
+    {
+      "item": "El segundo paso debe identificar las partes del cuerpo expuestas y la magnitud de la exposición basándose en la cantidad de producto con la que se va a entrar en contacto, el tiempo de exposición y la forma en que éste puede llegar a nuestro cuerpo."
+    },
+    {
+      "item": "El tercer paso debe, finalmente, correlacionar la situación de riesgo identificada con los tipos de guantes y trajes de protección química existentes así como el tipo de protección que ofrecen según su material y su diseño."
+    },
+    {
+      "item": "Los guantes de protección química serán siempre impermeables, aunque la resistencia a la permeación frente a los productos químicos esté limitada en el tiempo y sea dependiente de la sustancia química con la que se entra en contacto."
+    },
+    {
+      "item": "La medida de esta resistencia relativa se expresa en minutos a través del parámetro “Breakthrough Time” o “Tiempo de Paso”. Según este parámetro, el material se clasifica en seis clases, desde la 1 a la 6, siendo la 6 la mejor, según la norma europea (EN) vigente."
+    },
+    {
+      "item": "Los materiales de los guantes de protección química deben alcanzar al menos clase 2 con tres productos de una lista que incluye la norma EN correspondiente. Si no se alcanza esta situación, serán considerados como guantes de baja protección química."
+    },
+    {
+      "item": "Los trajes de protección química se clasifican básicamente en seis tipos, desde el tipo 1 hasta el tipo 6, siendo el de tipo 1 el más hermético y el de tipo 6 el que menor protección ofrece."
+    },
+    {
+      "item": "Los diseños se basan en la hermeticidad ofrecida frente a productos químicos en forma de gas o vapor, líquidos que puedan proyectarse sobre el cuerpo con distinta intensidad o partículas sólidas."
+    },
+    {
+      "item": "Los materiales de los trajes de tipo 1, 2, 3 y 4 serán impermeables, aunque la resistencia a la permeación frente a los productos químicos esté, al igual que en guantes, limitada en el tiempo y sea dependiente de la sustancia química con la que se entra en contacto. La medida de esta resistencia relativa se expresa en minutos a través del parámetro “Breakthrough Time” o “Tiempo de Paso."
+    },
+    {
+      "item": "Según el mismo, el material se clasifica en seis clases, desde la 1 a la 6, siendo la 6 la mejor. No existe, para los tipos de trajes mencionados, una lista de productos de ensayo obligatoria como en guantes. Los materiales de los trajes de tipo 5 y 6 no son impermeables y su resistencia a la penetración de partículas sólidas y líquidas se basa en el tamaño de poro u orificios del entramado del material y además en el tratamiento superficial recibido en el caso de estar indicado para impedir la penetración de líquidos. La medida de esta resistencia a la penetración se expresa en porcentajes de penetración y repelencia."
+    },
+    {
+      "item": "Los guantes de protección química se fabrican en materiales como el nitrilo, neopreno, vinil, butano, entre otros."
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "cascos.png",    
+    "lentes.png",
+    "guantes.png"
+  ]
+}
