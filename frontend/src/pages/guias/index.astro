@@ -34,9 +34,9 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
 
 ---
 
-<Layout title={pageTitle} description={pageDescription}>
+<Layout title={pageTitle} description={pageDescription} hasHero={true} darkHero={false}>
   <main>
-    <HeroSection background="/images/portadablog.jpg">
+    <HeroSection backgroundUrl="/images/Nosotros.webp" darkHero={false}>
       <Fragment slot="title">
         CONOZCA NUESTRO <span>BLOG DE SEGURIDAD</span> EN EL TRABAJO
       </Fragment>
