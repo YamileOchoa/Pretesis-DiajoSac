@@ -10,10 +10,20 @@
   align-items: center;
   height: var(--navbar-height);
   padding: 0 var(--navbar-padding);
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   max-width: 1600px;
   margin: 0 auto;
+  background-color: white;
+  z-index: 1000;
+  transition: background-color var(--transition-speed) ease;
+}
+
+.navbar-scrolled {
   background-color: var(--white-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .logoContainer {
@@ -95,6 +105,18 @@
   flex-shrink: 0;
 }
 
+/* Flecha al lado de "Nosotros" */
+.arrowIcon {
+  display: inline-block;
+  transition: transform var(--transition-speed) ease;
+}
+
+.navLink:active .arrowIcon,
+.navLink:hover .arrowIcon {
+  transform: rotate(180deg);
+}
+
+/* Responsive */
 @media (max-width: 1023px) {
   .menuToggle {
     display: block;

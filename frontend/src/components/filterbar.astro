@@ -29,7 +29,7 @@ const totalSelectedFilters = selectedCategories.length + selectedBrands.length;
 const getFilterUrl = (
   type: "category" | "brand",
   id: number,
-  isSelected: boolean
+  isSelected: boolean,
 ) => {
   const url = new URL(baseUrl, Astro.url);
 
@@ -659,7 +659,7 @@ const getClearFiltersUrl = () => {
 <script>
   const mobileFilterButton = document.getElementById("mobile-filter-button");
   const mobileDrawerContainer = document.getElementById(
-    "mobile-drawer-container"
+    "mobile-drawer-container",
   );
   const closeFilterButton = document.getElementById("close-filter-button");
   const applyFiltersButton = document.getElementById("apply-filters-button");

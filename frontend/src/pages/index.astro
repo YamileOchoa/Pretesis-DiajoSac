@@ -9,7 +9,7 @@ import FeatureCard from "../components/cards/feature-card/feature-card.astro";
 import CategoriesGrid from "../components/categories-grid/categories-grid.astro";
 import BrandsCarousel from "../components/brands-carousel/brands-carousel.astro";
 import ContactList from "../components/contact-list/contact-list.astro";
-import Map from "../components/map/map.astro";
+import LocationInfo from "../components/location-info/location.astro";
 import FormSection from "../components/form-section/form-section.astro";
 import { getCategories } from "../libs/api/categoryApi";
 import { getBrands } from "../libs/api/brandApi";
@@ -22,7 +22,7 @@ const pageDescription =
 
 const categories = await getCategories("server");
 const brands = (await getBrands("server")).filter(
-  (brand) => brand.image_url != ""
+  (brand) => brand.image_url != "",
 );
 ---
 
@@ -127,10 +127,10 @@ const brands = (await getBrands("server")).filter(
       id="mapa"
       title="UBÍCANOS"
       subtitle="Estamos cerca de ti, listos para ayudarte"
-      description="Visítanos en Av. Mariscal Ramón Castilla Mza L Lt 30, Urb. La Capullana, Santiago de Surco, Lima. ¡Te esperamos!"
+      description="Visítanos en Av. El Sauce 567, Surquillo, Lima. ¡Te esperamos!"
       align="left"
     >
-      <Map />
+      <LocationInfo />
     </SectionContainer>
   </main>
 </Layout>

@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import Layout from "../layouts/Layout.astro";
 import HeroSection from "../components/hero-section/hero-section.astro";
+import Layout from "../layouts/Layout.astro";
 import ContactList from "../components/contact-list/contact-list.astro";
 import FeatureCard from "../components/cards/feature-card/feature-card.astro";
 import SectionContainer from "../components/section-container/section-container.astro";
@@ -17,7 +16,7 @@ const description =
 
 <Layout title={title} description={description}>
   <main class="main">
-    <HeroSection background="/images/portadablog.jpg">
+    <HeroSection backgroundUrl="/images/Nosotros.webp">
       <Fragment slot="title">
         Protegemos lo que más importa:<span>Tu equipo de colaboradores</span>
       </Fragment>
@@ -27,18 +26,8 @@ const description =
         nos hemos ganado la confianza de nuestros clientes y logrado construir una
         sólida reputación en el sector de la seguridad industrial en Perú.
       </Fragment>
-      <!-- STATS -->
-      <Fragment slot="stats">
-        <div class="statItem">
-          <span class="statNumber">17+</span>
-          <span class="statLabel">AÑOS PROTEGIENDO</span>
-        </div>
-        <div class="statItem">
-          <span class="statNumber">100%</span>
-          <span class="statLabel">COMPROMISO</span>
-        </div>
-      </Fragment>
     </HeroSection>
+
     <SectionContainer
       title="DIAJO SAC"
       subtitle="Conoce Nuestra Historia y Valores"
@@ -75,6 +64,7 @@ const description =
         />
       </div>
     </SectionContainer>
+
     <SectionContainer
       title="NUESTROS LOGROS"
       subtitle="Lo Que Nos Distingue"
@@ -83,6 +73,7 @@ const description =
     >
       <AchievementsSection />
     </SectionContainer>
+
     <SectionContainer
       title="NOSOTROS"
       subtitle="Seguridad Para Tu Empresa"
@@ -92,6 +83,7 @@ const description =
       <ContactList />
     </SectionContainer>
 
+    <SectionContainer>
       <ContactCta />
     </SectionContainer>
   </main>

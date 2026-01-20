@@ -1,26 +1,26 @@
 ---
 import { Icon } from "astro-icon/components";
 import Button from "../buttons/button.astro";
-
 export interface ContactFormProps {
   variant?: "default" | "compact" | "minimal";
   className?: string;
 }
-
 const { variant = "default", className = "" } = Astro.props as ContactFormProps;
-
 const formClasses = ["form", `form-${variant}`, className]
   .filter(Boolean)
   .join(" ");
-
 const id = "contact-form";
 ---
 
 <form class={formClasses} id={id} novalidate>
   <div class="formHeader">
-    <slot name="header" />
+    <slot name="header">
+      <h2 class="formTitle">Envíanos tu Consulta</h2>
+      <p class="formSubtitle">
+        Completa el formulario y te responderemos pronto.
+      </p>
+    </slot>
   </div>
-
   <div class="formFields">
     <div class="formGroup">
       <label for={`${id}-first-name`} class="label">
@@ -32,6 +32,7 @@ const id = "contact-form";
           type="text"
           id={`${id}-first-name`}
           name="sender_first_name"
+          placeholder="Juan"
           required
         />
         <div class="inputIcon">
@@ -40,7 +41,6 @@ const id = "contact-form";
         <div class="errorMessage" data-error="sender_first_name"></div>
       </div>
     </div>
-
     <div class="formGroup">
       <label for={`${id}-last-name`} class="label">
         Apellidos <span class="required">*</span>
@@ -51,6 +51,7 @@ const id = "contact-form";
           type="text"
           id={`${id}-last-name`}
           name="sender_last_name"
+          placeholder="Pérez García"
           required
         />
         <div class="inputIcon">
@@ -59,10 +60,9 @@ const id = "contact-form";
         <div class="errorMessage" data-error="sender_last_name"></div>
       </div>
     </div>
-
     <div class="formGroup">
       <label for={`${id}-email`} class="label">
-        Correo <span class="required">*</span>
+        Correo Electrónico <span class="required">*</span>
       </label>
       <div class="inputWrapper">
         <input
@@ -70,6 +70,7 @@ const id = "contact-form";
           type="email"
           id={`${id}-email`}
           name="sender_email"
+          placeholder="juan@gmail.com"
           required
         />
         <div class="inputIcon">
@@ -78,7 +79,6 @@ const id = "contact-form";
         <div class="errorMessage" data-error="sender_email"></div>
       </div>
     </div>
-
     <div class="formGroup">
       <label for={`${id}-phone`} class="label">
         Teléfono <span class="required">*</span>
@@ -89,6 +89,7 @@ const id = "contact-form";
           type="tel"
           id={`${id}-phone`}
           name="sender_phone"
+          placeholder="999 999 999"
           maxlength="9"
           pattern="^(9\d{8})$|(^\d{1,2}\d{6,7})$"
           required
@@ -99,7 +100,6 @@ const id = "contact-form";
         <div class="errorMessage" data-error="sender_phone"></div>
       </div>
     </div>
-
     <div class="formGroup" data-full-width>
       <label for={`${id}-company`} class="label">
         Empresa <span class="required">*</span>
@@ -110,6 +110,7 @@ const id = "contact-form";
           type="text"
           id={`${id}-company`}
           name="sender_company"
+          placeholder="Nombre de tu empresa"
           required
         />
         <div class="inputIcon">
@@ -118,7 +119,6 @@ const id = "contact-form";
         <div class="errorMessage" data-error="sender_company"></div>
       </div>
     </div>
-
     <div class="formGroup" data-full-width>
       <label for={`${id}-message`} class="label">
         Consulta <span class="required">*</span>
@@ -128,7 +128,7 @@ const id = "contact-form";
           class="textarea"
           name="message"
           id={`${id}-message`}
-          placeholder="Escriba su consulta..."
+          placeholder="Escribe aquí tu consulta o mensaje..."
           required></textarea>
         <div class="inputIcon">
           <Icon name="message-square" />
@@ -137,7 +137,6 @@ const id = "contact-form";
       </div>
     </div>
   </div>
-
   <div class="formFooter">
     <div class="formStatus">
       <div class="successMessage" id={`${id}-success`}>
@@ -151,7 +150,6 @@ const id = "contact-form";
         </span>
       </div>
     </div>
-
     <Button
       tag="button"
       variant="normal"
@@ -165,37 +163,28 @@ const id = "contact-form";
     </Button>
   </div>
 </form>
-
 <style>
   .form {
     --form-bg: white;
-    --form-border-radius: 0.75rem;
-    --form-padding: 1.5rem;
-    --form-gap: 1rem;
-    --form-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-    --form-border-color: rgba(0, 0, 0, 0.08);
-
-    --input-bg: transparent;
-    --input-border: 2px solid rgba(0, 0, 0, 0.1);
-    --input-border-focus: 2px solid var(--primary-color-500);
-    --input-border-error: 2px solid var(--danger-color-500);
-    --input-padding: 0.5rem 0.75rem 0.5rem 2.25rem;
-    --input-radius: 0.375rem;
-    --input-shadow: none;
-    --input-shadow-focus: 0 0 0 3px var(--primary-color-200);
-
-    --label-color: var(--text-color, #4a4a4a);
+    --form-border-radius: 1rem;
+    --form-padding: 2.5rem;
+    --form-gap: 1.5rem;
+    --form-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --input-bg: #f9fafb;
+    --input-border: 1px solid #e5e7eb;
+    --input-border-focus: 1px solid var(--primary-color-500, #01b051);
+    --input-border-error: 1px solid var(--danger-color-500);
+    --input-padding: 0.875rem 1rem 0.875rem 3rem;
+    --input-radius: 0.5rem;
+    --input-shadow-focus: 0 0 0 3px rgba(1, 176, 81, 0.1);
+    --label-color: #374151;
     --label-focus-color: var(--primary-color-500);
     --label-error-color: var(--danger-color-500);
-
-    --icon-color: rgba(0, 0, 0, 0.3);
+    --icon-color: #9ca3af;
     --icon-focus-color: var(--primary-color-500);
     --icon-error-color: var(--danger-color-500);
-
     --transition-duration: 0.2s;
-
     width: 100%;
-    background-color: #1a1a1a;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -212,7 +201,7 @@ const id = "contact-form";
   .form-compact {
     background-color: var(--form-bg);
     border-radius: var(--form-border-radius);
-    padding: 1.25rem;
+    padding: 2rem;
     box-shadow: var(--form-shadow);
   }
 
@@ -223,13 +212,27 @@ const id = "contact-form";
   }
 
   .formHeader {
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .formTitle {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .formSubtitle {
+    font-size: 0.9375rem;
+    color: #6b7280;
+    margin: 0;
   }
 
   .formFields {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem 0.75rem;
+    gap: 1.5rem;
     width: 100%;
   }
 
@@ -237,7 +240,8 @@ const id = "contact-form";
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.5rem;
+    width: 100%;
   }
 
   .formGroup[data-full-width] {
@@ -245,64 +249,87 @@ const id = "contact-form";
   }
 
   .label {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
     color: var(--label-color);
-    font-weight: 500;
-    font-size: var(--font-size-sm, 0.875rem);
+    font-weight: 600;
+    font-size: 0.875rem;
     transition: color var(--transition-duration) ease;
     margin: 0;
   }
 
   .required {
-    color: var(--danger-color-500, #e53935);
-    margin-left: 0.125rem;
+    color: #ef4444;
+    font-weight: 700;
   }
 
   .inputWrapper {
     position: relative;
     width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
   }
 
   .input,
   .textarea {
     width: 100%;
-    background-color: var(--input-bg);
-    border: none;
-    border-bottom: var(--input-border);
-    border-radius: 0;
+    background-color: white;
+    border: var(--input-border);
+    border-radius: var(--input-radius);
     padding: var(--input-padding);
-    font-size: var(--font-size-base, 1rem);
-    color: var(--text-color, #1a1a1a);
+    font-size: 0.9375rem;
+    color: #1f2937;
     transition: all var(--transition-duration) ease;
+    font-family: inherit;
+  }
+
+  .input::placeholder,
+  .textarea::placeholder {
+    color: #9ca3af;
   }
 
   .textarea {
-    min-height: 100px;
+    min-height: 120px;
     resize: vertical;
     padding-top: 0.875rem;
+    line-height: 1.6;
   }
 
   .inputIcon {
     position: absolute;
-    left: 0.625rem;
-    top: 1.375rem;
+    left: 1rem;
+    top: 50%;
     transform: translateY(-50%);
+    width: 1.25rem;
+    height: 1.25rem;
     color: var(--icon-color);
     pointer-events: none;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .inputIcon svg {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   .textarea + .inputIcon {
-    top: 0rem;
-    transform: translateY(50%);
+    top: 1.125rem;
+    transform: none;
   }
 
   .input:focus,
   .textarea:focus {
     outline: none;
-    border-bottom: var(--input-border-focus);
-    backface-visibility: var(--primary-color-400);
+    background-color: white;
+    border: var(--input-border-focus);
     box-shadow: var(--input-shadow-focus);
   }
+
   .input:focus + .inputIcon,
   .textarea:focus + .inputIcon {
     color: var(--icon-focus-color);
@@ -313,24 +340,33 @@ const id = "contact-form";
     outline: none;
   }
 
+  .input.invalid,
+  .textarea.invalid {
+    border-color: var(--danger-color-500, #ef4444);
+    background-color: #fef2f2;
+  }
+
   .input.invalid + .inputIcon,
   .textarea.invalid + .inputIcon {
     color: var(--icon-error-color);
   }
 
   .errorMessage {
-    font-size: var(--font-size-xs, 0.75rem);
-    color: var(--danger-color-500, #e53935);
-    margin-top: 0.125rem;
-    min-height: 0.875rem;
+    font-size: 0.75rem;
+    color: var(--danger-color-500, #ef4444);
+    margin-top: 0.25rem;
+    min-height: 0;
+    font-weight: 500;
+    width: 100%;
+    text-align: left;
   }
 
   .formFooter {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
-    margin-top: 0.75rem;
+    gap: 1rem;
+    margin-top: 0.5rem;
   }
 
   .formStatus {
@@ -339,66 +375,91 @@ const id = "contact-form";
 
   .successMessage,
   .errorSummary {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.625rem 0.875rem;
-    border-radius: 0.375rem;
-    font-size: var(--font-size-lg);
+    padding: 0.875rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
     margin-bottom: 0.75rem;
-    display: none;
     max-height: 0;
     overflow: hidden;
     transition: all 0.3s ease;
   }
 
   .successMessage {
-    background-color: rgba(46, 204, 112, 0.25);
-    color: var(--primary-color-700);
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
   }
 
   .errorSummary {
-    background-color: rgba(229, 57, 53, 0.1);
-    color: #e53935;
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
   }
 
   .successMessage [astro-icon],
   .errorSummary [astro-icon] {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.25rem;
+    height: 1.25rem;
     flex-shrink: 0;
   }
 
   .successMessage.visible,
   .errorSummary.visible {
-    display: block;
+    display: flex;
     max-height: 100px;
     margin-bottom: 0.75rem;
   }
 
   @media (max-width: 768px) {
-    .formFields {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
+    .form-default {
+      padding: 1.5rem;
     }
 
-    .form-default {
-      padding: 1.25rem;
+    .form-compact {
+      padding: 1.5rem;
+    }
+
+    .formTitle {
+      font-size: 1.5rem;
+    }
+
+    .formFields {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
     }
   }
 
   @media (max-width: 480px) {
     .form-default,
     .form-compact {
-      padding: 1rem;
+      padding: 1.25rem;
+    }
+
+    .formTitle {
+      font-size: 1.25rem;
+    }
+
+    .formSubtitle {
+      font-size: 0.875rem;
+    }
+
+    .formFields {
+      gap: 1.25rem;
     }
 
     .input,
     .textarea {
-      font-size: var(--font-size-base);
+      padding: 0.75rem 0.875rem 0.75rem 2.75rem;
+      font-size: 0.875rem;
     }
+
     .inputIcon {
-      top: 1.3em;
+      left: 0.875rem;
+      width: 1.125rem;
+      height: 1.125rem;
     }
   }
 </style>
@@ -408,20 +469,16 @@ const id = "contact-form";
   document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("contact-form") as HTMLFormElement;
     if (!form) return;
-
-    const submitButton = form.querySelector(`button[type="submit"]`);
-    const successMessage = document.getElementById(`contact-form-success`);
-    const errorSummary = document.getElementById(`contact-form-error`);
-
+    const submitButton = form.querySelector('button[type="submit"]');
+    const successMessage = document.getElementById("contact-form-success");
+    const errorSummary = document.getElementById("contact-form-error");
     const inputs = form.querySelectorAll("input, textarea") as NodeListOf<
       HTMLInputElement | HTMLTextAreaElement
     >;
-
     const patterns = {
       email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
       phone: /^(9\d{8})|(^\d{1,2}\d{6,7})$/,
     };
-
     const errorMessages = {
       required: "Este campo es obligatorio",
       email: "Por favor, ingrese un correo electrónico válido",
@@ -429,32 +486,26 @@ const id = "contact-form";
       minLength: (min: number) =>
         `Este campo debe tener al menos ${min} caracteres`,
     };
-
     inputs.forEach((input) => {
       input.addEventListener("input", () => {
         validateInput(input);
         if (errorSummary) errorSummary.classList.remove("visible");
       });
-
       input.addEventListener("blur", () => {
         validateInput(input);
       });
     });
-
     function validateInput(input: HTMLInputElement | HTMLTextAreaElement) {
       const errorElement = form?.querySelector(
-        `[data-error="${input.name}"]`
+        `[data-error="${input.name}"]`,
       ) as HTMLElement;
       if (!errorElement) return true;
-
       input.classList.remove("invalid");
       errorElement.textContent = "";
-
       if (input.hasAttribute("required") && !input.value.trim()) {
         showError(input, errorElement, errorMessages.required);
         return false;
       }
-
       if (
         input.type === "email" &&
         input.value.trim() &&
@@ -463,7 +514,6 @@ const id = "contact-form";
         showError(input, errorElement, errorMessages.email);
         return false;
       }
-
       if (
         input.name === "sender_phone" &&
         input.value.trim() &&
@@ -472,55 +522,44 @@ const id = "contact-form";
         showError(input, errorElement, errorMessages.phone);
         return false;
       }
-
       if (input.minLength && input.value.length < input.minLength) {
         showError(
           input,
           errorElement,
-          errorMessages.minLength(input.minLength)
+          errorMessages.minLength(input.minLength),
         );
         return false;
       }
-
       return true;
     }
-
     function showError(
       input: HTMLInputElement | HTMLTextAreaElement,
       errorElement: HTMLElement,
-      message: string
+      message: string,
     ) {
       input.classList.add("invalid");
       errorElement.textContent = message;
     }
-
     function validateForm() {
       let isValid = true;
-
       inputs.forEach((input) => {
         if (!validateInput(input)) {
           isValid = false;
         }
       });
-
       return isValid;
     }
-
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-
       if (successMessage) successMessage.classList.remove("visible");
       if (errorSummary) errorSummary.classList.remove("visible");
-
       if (!validateForm()) {
         return;
       }
-
       if (submitButton) {
         submitButton.setAttribute("disabled", "true");
         submitButton.classList.add("loading");
       }
-
       const formData = new FormData(form);
       const formValues = Object.fromEntries(formData.entries());
       const contactData: ContactForm = {
@@ -531,16 +570,12 @@ const id = "contact-form";
         sender_company: formValues["sender_company"] as string,
         message: formValues["message"] as string,
       };
-
       try {
         await sendContactForm(contactData);
-
         if (successMessage) successMessage.classList.add("visible");
-
         form.reset();
       } catch (error) {
         console.error("Error submitting form:", error);
-
         if (errorSummary) errorSummary.classList.add("visible");
       } finally {
         if (submitButton) {

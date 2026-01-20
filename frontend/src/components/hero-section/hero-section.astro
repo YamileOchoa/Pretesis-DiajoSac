@@ -1,12 +1,11 @@
 ---
-const { background } = Astro.props;
+const { backgroundUrl } = Astro.props;
 ---
 
 <section
   class="heroSection"
-  style={background ? `background-image: url(${background})` : ""}
+  style={`background-image: url('${backgroundUrl}');`}
 >
-
   <div class="container">
     <div class="content">
       <h1 class="title">
@@ -17,10 +16,9 @@ const { background } = Astro.props;
         <slot name="paragraph" />
       </p>
 
-      <!-- NUEVO SLOT -->
-      <div class="heroStats">
-        <slot name="stats" />
-      </div>
+      <strong class="slogan">
+        <slot name="slogan" />
+      </strong>
 
       <div class="ctaWrapper">
         <slot name="button" />
@@ -57,7 +55,7 @@ const { background } = Astro.props;
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.1 },
   );
 
   document
@@ -67,16 +65,33 @@ const { background } = Astro.props;
 
 <style>
   .heroSection {
-    --hero-padding: 3rem;
-    --content-gap: 2.5rem;
-    --hero-height: 550px;
-      width: 100vw;
-      min-height: var(--hero-height);
-      margin-left: calc(50% - 50vw);
-      background-size: cover;
-      background-position: center right;
-      background-repeat: no-repeat;
-      position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0;
+    position: relative;
+    color: #ffffff;
+    min-height: var(--hero-height, 550px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+  }
+
+  .heroSection::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 16px;
+  }
+
+  .heroSection > .container {
+    position: relative;
+    z-index: 1;
   }
 
   .container {
@@ -131,6 +146,27 @@ const { background } = Astro.props;
     font-weight: 700;
     position: relative;
     display: inline-block;
+  }
+
+  .slogan {
+    display: block;
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #404742;
+    margin: 0;
+    position: relative;
+  }
+
+  .slogan::before {
+    content: "";
+    position: absolute;
+    width: 3rem;
+    height: 3px;
+    background-color: #01b051;
+    top: -0.75rem;
+    left: 0;
+    border-radius: 2px;
   }
 
   .ctaWrapper {
@@ -262,6 +298,10 @@ const { background } = Astro.props;
     .title {
       font-size: 2.5rem;
     }
+
+    .slogan {
+      font-size: 1.75rem;
+    }
   }
 
   @media (max-width: 768px) {
@@ -282,6 +322,11 @@ const { background } = Astro.props;
       margin: 0 auto;
     }
 
+    .slogan::before {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
     .ctaWrapper {
       margin: 0 auto;
     }
@@ -299,79 +344,9 @@ const { background } = Astro.props;
     .paragraph :global(span) {
       font-size: 1.125rem;
     }
+
+    .slogan {
+      font-size: 1.25rem;
+    }
   }
-
-/* ============================= */
-/*         HERO STATS            */
-/* ============================= */
-
-.heroStats {
-  display: flex;
-  gap: 3rem;
-  margin-top: 1.5rem;
-}
-
-/* 👇 ESTOS DEBEN SER GLOBALES */
-.heroStats :global(.statItem) {
-  display: flex;
-  flex-direction: column;
-}
-.heroStats :global(.statNumber) {
-  font-size: 2rem;
-  font-weight: 800;
-  color: #01b051;
-}
-
-.heroStats :global(.statLabel) {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #404742;
-}
-
-.statItem {
-  display: flex;
-  flex-direction: column;
-}
-
-.statNumber {
-  font-size: 2rem;
-  font-weight: 800;
-  color: #01b051;
-}
-
-.statLabel {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #404742;
-}
-
-/* ============================= */
-/*    HERO CON IMAGEN DE FONDO   */
-/* ============================= */
-
-.heroSection {
-  background-size: cover;
-  background-position: center right;
-  background-repeat: no-repeat;
-}
-
-/* Mejora contraste */
-.heroSection::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.heroSection .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .heroSection {
-    background-position: center;
-  }
-}
 </style>
