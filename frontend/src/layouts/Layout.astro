@@ -7,12 +7,16 @@ export interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  hasHero?: boolean;
+  darkHero?: boolean;
 }
 
 const {
   title = "DIAJO SAC | Equipos de Seguridad Industrial",
-  description = "DIAJO S.A.C. es una empresa peruana especializada en la distribución de equipos de protección personal e higiene, ofreciendo soluciones efectivas para la seguridad laboral",
-  ogImage = "https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto,w_800/v1741484790/assets/esvdg3gvrjpjjzz1k4kg.webp",
+  description = "DIAJO S.A.C. es una empresa peruana especializada...",
+  ogImage = "https://res.cloudinary.com/...",
+  hasHero = true,
+  darkHero = true,
 } = Astro.props;
 ---
 
@@ -60,7 +64,7 @@ const {
     <slot name="head" />
   </head>
   <body>
-    <Header />
+    <Header hasHero={hasHero} darkHero={darkHero} />
     <slot />
     <Footer />
   </body>
@@ -76,7 +80,7 @@ const {
 
     const handleIntersection = (
       entries: IntersectionObserverEntry[],
-      observer: IntersectionObserver
+      observer: IntersectionObserver,
     ) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -88,7 +92,7 @@ const {
 
     const observer = new IntersectionObserver(
       handleIntersection,
-      observerOptions
+      observerOptions,
     );
 
     document.querySelectorAll(".section").forEach((section) => {

@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
+import HeroSection from "../components/hero-section/hero-section.astro";
 import SectionContainer from "../components/section-container/section-container.astro";
 import FormSection from "../components/form-section/form-section.astro";
 import LocationInfo from "../components/location-info/location.astro";
@@ -10,15 +10,20 @@ const description =
   "Contáctanos en DIAJO S.A.C. para obtener información sobre nuestros equipos de protección personal. Estamos disponibles para atenderte en Lima, Perú, a través de nuestro formulario, teléfono o correo electrónico.";
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} hasHero={true} darkHero={true}>
   <main class="main">
-    <div class="heroSection">
-      <div class="heroOverlay"></div>
-      <div class="heroContent">
-        <h1 class="heroTitle">Contáctanos</h1>
-        <p class="heroSubtitle">Estamos aquí para responder tus consultas</p>
-      </div>
-    </div>
+    <HeroSection backgroundUrl="/images/contacto.webp">
+      <Fragment slot="title">
+        Contáctanos y elige las <span>mejores soluciones de protección</span> para
+        tu equipo
+      </Fragment>
+      <Fragment slot="paragraph">
+        Estamos listos para asesorarte y resolver tus consultas. Nuestro equipo
+        te ayudará a encontrar las soluciones en seguridad industrial más
+        adecuadas para tu empresa, garantizando protección, confianza y
+        cumplimiento.
+      </Fragment>
+    </HeroSection>
 
     <SectionContainer
       title="CONTACTO"
@@ -49,54 +54,7 @@ const description =
     padding: 0 0 3rem;
   }
 
-  .heroSection {
-    position: relative;
-    height: 40vh;
-    min-height: 300px;
-    width: 100%;
-    background-image: url("https://res.cloudinary.com/diajosac/image/upload/f_auto,q_auto/v1/Categories/uaehqqdrsr7jc4jhqyuf.webp");
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    text-align: center;
-    overflow: hidden;
-  }
-
-  .heroOverlay {
-    position: absolute;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-  }
-
-  .heroContent {
-    position: relative;
-    z-index: 2;
-    max-width: 800px;
-    padding: 0 1.5rem;
-  }
-
-  .heroTitle {
-    font-size: var(--font-size-5xl);
-    font-weight: 700;
-    margin: 0 0 1rem;
-  }
-
-  .heroSubtitle {
-    font-size: var(--font-size-xl);
-    opacity: 0.9;
-    margin: 0;
-  }
-
   #mapa {
     padding-top: 3rem;
-  }
-
-  @media (max-width: 768px) {
-    .heroTitle {
-      font-size: var(--font-size-4xl);
-    }
   }
 </style>

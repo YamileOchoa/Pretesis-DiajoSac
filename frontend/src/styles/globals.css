@@ -87,7 +87,6 @@ html {
 
 body {
   background-color: var(--primary-background);
-  padding-top: var(--navbar-height);
   color: var(--primary-text);
   line-height: 1.5;
   font-weight: var(--font-weight-normal);
