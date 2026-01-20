@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guía</title>
+
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+    }
+    
+    /* ===== CONTENEDOR PRINCIPAL ===== */
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      padding: 0 20mm 20mm 20mm;
+      box-sizing: border-box;
+      overflow: hidden; /* ahora sí es seguro */
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+
+      column-gap: 55px; /* SEPARACION DEL logo y título */
+
+      /* salir del padding de la página */
+      margin-left: -25mm;
+      margin-right: -20mm;
+
+      padding-left: 20mm;
+      background: white;
+    }
+
+    .titulo-verde {
+      background: #0a8f3c;
+      color: #fff;
+
+      height: 100px;
+      display: flex;
+      align-items: center;
+
+      padding-left: 40px;
+
+      /* curva */
+      border-top-left-radius: 50px;
+      border-bottom-left-radius: 50px;
+
+      /* ocupar todo */
+      width: 100%;
+      justify-self: stretch;
+
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .logo img {
+      height: 70px;
+    }
+
+
+    .logo-text {
+      line-height: 1.1;
+    }
+
+    .logo-text strong {
+      font-size: 18px;
+    }
+
+    .logo-text span {
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .title {
+      text-align: left;
+      font-size: 25px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    
+    /* ===== CUERPO ===== */
+.content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 40px;
+  margin-top: 30px;
+  margin-left: -10mm;
+  margin-right: -30mm;
+}
+/* FIX: fondo SOLO en la columna derecha */
+.content::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -2mm;/*ES PARA MOVER A LA IZQUIERDA LA IMGEN DE FONDO DE CIRCULOS DEFORMES DISEÑO*/
+  width: 55mm;
+  height: 220mm;   /* ALTURA FIJA DEL FONDO */
+  background-image: url("{{img 'circulosfondo.png'}}");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* FIX: capas correctas sobre el fondo */
+
+
+    /* Texto izquierda */
+    .text {
+      font-size: 13px; /* Tamaño de la letra del texto / contenido */
+      line-height: 1.4;
+      text-align: justify;
+    }
+
+    .text ul {
+      padding-left: 18px;
+      margin: 10px 0;
+    }
+
+    .text ul ul {
+      list-style-type: circle;
+      margin-top: 5px;
+    }
+    .text li {
+      margin-bottom: 4px;
+    }
+/* ===== FALTA QUE LAS IMAGENES pequeñasQUE VAN A SER VARIABLES NO DEPENDAN DEL CONTENIDO QQUE SEAN FICAJAS COMO EL FONDO EN SU POSISICION ===== */
+       /* ===== EL CONECTE CONTIENDE LA INFO E IAMGENS ESO ESTA PARA SEPARAR ===== */
+
+       /* ===== IMÁGENES DERECHA ===== */
+
+    /* ===== IMÁGENES DERECHA ===== */
+.images {
+  position: absolute;
+  top: 0;
+  right: 10mm;        /* ajusta según diseño */
+  width: 50mm;
+  height: 220mm;      /* MISMA ALTURA QUE EL FONDO */
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+.images img {
+  position: absolute;
+  width: 90px;
+}
+
+.images img:nth-child(1) { top: 10mm;  right: 5mm;}
+.images img:nth-child(2) { top: 70mm;  right: 5mm;}
+.images img:nth-child(3) { top: 130mm; right: 7mm;}
+.images img:nth-child(4) { top: 178mm; right: 7mm;}
+
+
+    /* ===== MARCA DE AGUA ===== */
+    .watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(-80px); /* mueve a la izquierda */
+      z-index: 0;
+      pointer-events: none;
+    }
+
+
+    .layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .watermark img {
+      width: 40%;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+        position: absolute;
+        bottom: 8mm;  /* Desender el footer */
+        left: 20mm;
+        right: 20mm;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+
+        font-size: 11px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+
+
+    /* Item */
+    .footer-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* Ícono circular */
+    .footer .icon {
+        width: 36px;
+        height: 36px;
+        background-color: #038640;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Ícono blanco */
+    .footer .icon img {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* Texto */
+    .footer .text {
+        line-height: 1.2;
+    }
+
+    .footer .text strong {
+        display: block;
+        font-size: 13px;
+        color: #0a8f3c;
+    }
+
+    .footer .text span,
+    .footer .text a {
+        font-size: 12px;
+        color: #000;
+        text-decoration: none;
+    }
+
+    /* Separador vertical */
+    .footer .divider {
+        width: 1px;
+        height: 35px;
+        background-color: #000000;
+    }
+
+
+
+
+
+
+.item-image {
+  margin: 10px 0;
+  text-align: center;
+}
+
+.item-image img {
+  max-width: 85%;
+  border-radius: 6px;
+}
+
+
+
+
+
+
+
+
+
+  </style>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+<body>
+  <div class="page">
+
+    <!-- MARCA DE AGUA -->
+    <div class="watermark">
+      <img src="{{img 'marcadeagua.png'}}">
+    </div>
+
+    <!-- CONTENIDO VISIBLE -->
+    <div class="layer">
+
+      <!-- HEADER -->
+      <div class="header">
+        <div class="logo">
+          <img src="{{img 'logoverde.png'}}">
+        </div>
+        <div class="titulo-verde">
+          {{titulo}}
+        </div>
+      </div>
+      <!-- CUERPO -->
+      <div class="content">
+
+        <div class="text">
+          {{{renderList contenido}}}
+
+        </div>
+
+        <div class="images">
+          {{#each imagenes}}
+            <img src="{{img this}}">
+          {{/each}}
+        </div>
+
+      </div><!-- FIN content -->
+
+    </div><!-- FIN layer -->
+
+    <!-- FOOTER -->
+    <div class="footer">
+              <div class="footer-item">
+            <div class="icon">
+              <img src="{{img 'email.png'}}">
+            </div>
+            <div class="text">
+            <strong>Email</strong>
+            <a href="mailto:info@diajosac.com">rmendoza@diajosac.com</a>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="footer-item">
+            <div class="icon">
+              <img src="{{img 'contacto.png'}}">
+            </div>
+            <div class="text">
+            <strong>Contacto</strong>
+            <span>(01) 623-4526</span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="footer-item">
+            <div class="icon">
+              <img src="{{img 'paginaweb.png'}}">
+            </div>
+            <div class="text">
+            <strong>Visítanos en</strong>
+            <a href="https://diajosac.com/">diajosac.com</a>
+            </div>
+        </div>
+
+    </div>
+  </div>
+</body>
+
+</html>

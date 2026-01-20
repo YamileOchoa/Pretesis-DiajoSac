@@ -1,0 +1,34 @@
+{
+  "titulo": "Trabajando con Contratistas (Externos):",
+  "contenido": [
+    {
+      "item": "Cuando trabajamos con contratistas, es decir, entidades externas a la nuestra, enfrentamos una serie de riesgos distintos a los que se presentan con nuestra propia plantilla, sobre todo porque:",
+      "subitems": [
+        "Pueden desconocer la cultura preventiva de la empresa en la que van a trabajar como externos.",
+        "Falta de formación en estándares de seguridad, sobre todo al ser trabajadores “estacionales”.",
+        "Falta de responsabilidad directa en las cuestiones de seguridad de la empresa donde están prestando sus servicios.",
+        "Mala comunicación entre la empresa contratante y los “externos”.",
+        "Plazos y prioridades no alineados entre el contratante y la empresa prestadora de los servicios, donde el contratista puede simplemente favorecer la terminación rápida de las tareas sobre cualquier otra característica.",
+        "Alta rotación de operarios de la contrata por no sentirse parte del equipo, entre otros factores."
+      ]
+    },
+    {
+      "item": "Entonces, ¿cómo disminuir el riesgo en el trabajo con contratistas externos?:",
+      "subitems": [
+        "Establecer buenos procesos de selección y homologación de contratistas, comprobando la validez de un sistema de gestión de la seguridad y salud propio del contratista, atendiendo a su historial comprobable de accidentes y medidas correctivas, sistematización de procedimientos tanto del trabajo propio como sobre la seguridad y salud.",
+        "Capacitación al personal de la contrata, de forma práctica, específica y contextualizada, incluyendo la identificación de riesgos específicos del entorno de la empresa contratante; procedimientos de evacuación y emergencia; uso de EPPs obligatorios, alertas sobre las barreras de seguridad establecidas y sobre la señalética, etc.",
+        "Supervisión y evaluación constante, que incluya: reuniones de coordinación periódicas; revisiones de cumplimiento; sistemas de reportes de incidentes, entre otros.",
+        "Entregar información de manera oportuna al contratista sobre cambios relevantes en el entorno de trabajo, como, por ejemplo, nuevas tareas a realizar, nuevas disposiciones de seguridad, cambios en rutas de evacuación, cambios de maquinaria, cambio de personal supervisor, etc.",
+        "Establecer un marco claro de responsabilidades a nivel contractual, que aborde los compromisos en materia de prevención (quién hace qué): quién capacita y supervisa, qué normas se aplican, cómo se gestionan las incidencias, etc.",
+        "Considerar el posible uso de señales visibles en la indumentaria de estos trabajadores externos, que permita visualizar rápidamente si por ejemplo se encuentran en un área no permitida de trabajo, etc.",
+        "Uso de tecnología para mejorar la trazabilidad de los puntos planteados anteriormente."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

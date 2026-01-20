@@ -1,0 +1,50 @@
+{
+  "titulo": "Los Accidentes Laborales: Investigación",
+  "contenido": [
+    {
+      "item": "Si ocurre un Accidente Laboral, hay seis preguntas que requieren respuesta:",
+      "subitems": [
+        "¿Quién o quiénes resultaron heridos?",
+        "¿Dónde ocurrió el accidente?",
+        "¿Cuándo sucedió el accidente?",
+        "¿Qué sucedió en el momento del accidente?",
+        "¿Cómo ocurrió el accidente?",
+        "¿Porqué ocurrió el accidente, cuáles fueron sus causas?"
+      ]
+    },
+    {
+      "item": "La idea central detrás de la investigación de accidentes laborales no es tanto encontrar culpables sino mas bien, identificar los aspectos organizativos, estructurales o humanos que dieron lugar a dicho accidente."
+    },
+    {
+      "item": "Por eso se dice que estas investigaciones son tanto reactivas como preventivas. Reactivas en el sentido que la investigación solo sucede luego de un accidente. Y preventivas ya que al averiguar sus causas, se busca corregir las fallas que dieron paso al accidente, para que no vuelva a ocurrir."
+    },
+    {
+      "item": "Dado un accidente laboral se debe conformar al equipo investigador conformado por el jefe inmediato, el encargado de del Sistema de Gestión de la Seguridad y Salud en el Trabajo y los inspectores."
+    },
+    {
+      "item": "El equipo de investigación debe reunir evidencias o medios de prueba que pueden ser:",
+      "subitems": [
+        "Evidencias testimoniales, proporcionada por los mismos operarios.",
+        "Evidencias físicas, que pueden incluir entre otros, piezas de maquinaria, muestras de polvo o químicos y equipamiento de protección personal como guantes utilizados, cascos, etc.",
+        "Evidencias documentales, como por ejemplo: manuales de uso de los fabricantes de maquinaria y equipo, los expedientes de la empresa con especificaciones de procesos de trabajo, entre otros, las hojas de datos de seguridad (MSDS), fotografías y videos de seguridad."
+      ]
+    },
+    {
+      "item": "Una vez concluida la investigación, según el Artículo 82 de la ley 29783 Ley de Seguridad y Salud en el Trabajo se debe informar al Ministerio de Trabajo y Promoción del Empleo:",
+      "subitems": [
+        "Todo accidente de trabajo mortal",
+        "Incidentes peligrosos que pongan en riesgo la salud y la integridad física de los trabajadores o la población",
+        "Cualquier otro tipo de situación que altere o ponga en riesgo la vida, integridad física y psicológica del trabajador suscitado en el ámbito laboral. También los centros médicos que atiendan a dichos trabajadores deben informar a la autoridad."
+      ]
+    },
+    {
+      "item": "Asimismo, el Artículo 87 de dicha ley aclara que las entidades empleadoras deben contar con un registro de accidentes de trabajo, enfermedades ocupacionales e incidentes peligrosos ocurridos en el centro de labores. Dicho registro debe ser exhibido en los procedimientos de inspección, por ejemplo, a cargo de la SUNAFIL y deben permanecer por ley por espacio de diez años posteriores al suceso."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "titulo": "Capacitaciones obligatorias según la Ley 29783 de SST:",
+  "contenido": [
+    {
+      "item": "La Ley N° 29783 de Seguridad y Salud en el Trabajo del Perú establece la obligatoriedad de realizar no menos de cuatro capacitaciones al año en materia de seguridad y salud en el trabajo para todos los empleados."
+    },
+    {
+      "item": "Si bien la ley no especifica rígidamente cuáles deben ser los cuatro temas exactos (estos deben basarse en los riesgos específicos de la empresa), existe un consenso generalizado en el ámbito de la seguridad y salud ocupacional (SST) sobre los temas fundamentales que toda empresa debe cubrir anualmente."
+    },
+    {
+      "item": "Las cuatro capacitaciones obligatorias SST comúnmente requeridas e implementadas son:",
+      "subitems": [
+        "Legislación en Seguridad y Salud en el Trabajo: Cubre los fundamentos de la Ley 29783, sus reglamentos y las responsabilidades tanto del empleador como del trabajador.",
+        "Identificación de Peligros y Evaluación de Riesgos y Controles (IPERC): Capacitación esencial para que los trabajadores identifiquen, evalúen y controlen los riesgos inherentes a sus puestos de trabajo.",
+        "Plan de Emergencias y Primeros Auxilios: Formación crucial sobre cómo actuar en situaciones de emergencia (incendios, sismos, accidentes) y cómo brindar primeros auxilios básicos.",
+        "Investigación de Accidentes de Trabajo y Enfermedades Ocupacionales: Instrucción sobre el reporte y análisis de incidentes y accidentes para prevenir recurrencias, o temas específicos como Ergonomía Laboral, manejo de sustancias químicas, o riesgos psicosociales, dependiendo de la actividad de la empresa."
+      ]
+    },
+    {
+      "item": "Estas capacitaciones deben ser impartidas por profesionales competentes y con experiencia en la materia, según lo estipulado en el artículo 29 del Reglamento de la Ley (D.S. 005-2012-TR). Al respecto, abe anotar que en nuestro medio existen múltiples instituciones que ofrecen el dictado de estas capacitaciones al personal."
+    },
+    {
+      "item": "Entonces, la pregunta es ¿cómo está tu empresa en cuanto al cumplimiento de estas capacitaciones?"
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "orejeras.png",
+    "cascos.png",
+    "botas.png"
+  ]
+}

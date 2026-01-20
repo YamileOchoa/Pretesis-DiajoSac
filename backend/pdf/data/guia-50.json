@@ -1,0 +1,40 @@
+{
+  "titulo": "Prevención de la violencia en el lugar de trabajo:",
+  "contenido": [
+    {
+      "item": "La violencia en el lugar de trabajo es cualquier incidente en donde algún trabajador es objeto de abuso ya sea físico o verbal por parte de otro trabajador, el jefe o un tercero relacionado (como un cliente, por ejemplo)."
+    },
+    {
+      "item": "Su prevención es esencial para garantizar un ambiente seguro y saludable y, se puede lograr con políticas claras, capacitación y un sistema de denuncia efectivo."
+    },
+    {
+      "item": "Las principales estrategias para su prevención serían:",
+      "subitems": [
+        "Desarrollo de políticas claras: se deben establecer políticas que prohíban cualquier forma de violencia, incluyendo el acoso verbal, físico y psicológico. Estas políticas deben ser comunicadas a todos los trabajadores para asegurar su conocimiento y cumplimiento. Estas políticas deben ser muy específicas en cuanto a los comportamientos que son inaceptables y sobre las consecuencias de su ocurrencia.",
+        "Involucramiento de la Alta Dirección: esto es muy relevante para que toda la plana laboral perciba la importancia que la empresa otorga a crear un clima laboral libre de violencia.",
+        "Capacitación y sensibilización: la capacitación constante sobre el respeto y la resolución pacífica de conflictos es clave para lograr un clima laboral adecuado. Así, se reduce la probabilidad de incidentes que escalen hacia una mayor violencia.",
+        "Sistema de denuncia confidencial: implementar un sistema que permita a las víctimas y testigos reportar actos de violencia en forma anónima y sin miedo a sufrir represalias es fundamental. Esto permite a los responsables (por ejemplo, RRHH) actuar a tiempo.",
+        "Evaluación del ambiente laboral: al realizar evaluaciones periódicas del clima laboral se pueden identificar fuentes de estrés o factores que generan tensión entre los trabajadores y así poder implementar acciones preventivas más adaptadas a la realidad específica de la empresa.",
+        "Fomento de la comunicación abierta: mientras más clara y efectiva sea la comunicación de las políticas, procedimientos y todo lo relacionado con el trato entre el personal, menos oportunidades habrá de que surjan malentendidos que deriven en violencia laboral.",
+        "Apoyo psicológico y legal: idealmente se deberían ofrecer niveles de apoyo psicológico e incluso legal a los trabajadores afectados ante la aparición de estos casos."
+      ]
+    },
+    {
+      "item": "La creación de un clima laboral libre de todo acto de violencia genera entre los trabadores:",
+      "subitems": [
+        "Mayor apego y lealtad hacia la empresa.",
+        "Mayor productividad al sentir que pueden trabajar tranquilos.",
+        "Menor probabilidad de cometer actos inseguros que luego conduzcan a incidentes y accidentes laborales."
+      ]
+    },
+    {
+      "item": "Entonces, ¿cómo es el clima laboral en tu organización y qué puedes aportar tu para mejorar dicho clima?"
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "cascos.png",    
+    "lentes.png",
+    "guantes.png"
+  ]
+}

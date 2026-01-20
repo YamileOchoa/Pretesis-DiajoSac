@@ -1,0 +1,53 @@
+{
+  "titulo": "¿Cómo nos pueden afectar las Nanopartículas en el ambiente?",
+  "contenido": [
+    {
+      "item": "Las nanopartículas son partículas microscópicas en el rango de 1 a 100 nanómetros. Dado su muy reducido tamaño, estos materiales pueden tener propiedades físicas y químicas únicas, incluso mejoradas, diferentes de otras partículas de los mismos materiales, pero de escala a granel o macroscópicas, como una mayor reactividad, conductividad, resistencia o propiedades ópticas únicas."
+    },
+    {
+      "item": "Las propiedades únicas de las nanopartículas se deben sobre todo a:",
+      "subitems": [
+        "Alta relación superficie-volumen. Una porción significativa de sus átomos se encuentra en la superficie, lo que aumenta su área superficial y por ende, su reactividad química y capacidad de interacción con otras moléculas.",
+        "Efectos cuánticos. Lo que puede alterar las propiedades eléctricas, ópticas y magnéticas. Por ejemplo, las nanopartículas de oro pueden mostrar diferentes colores según su tamaño. Pero el oro a granel siempre es amarillo."
+      ]
+    },
+    {
+      "item": "Beneficios y riesgos de las nanopartículas:",
+      "subitems": [
+        "Beneficios: permite el desarrollo de materiales más fuertes, ligeros y duraderos, dando paso a avances significativos en campos como la medicina y la eficiencia energética.",
+        "Riesgos: su tamaño reducido plantea preocupaciones sobre su posible toxicidad y su impacto ambiental a largo plazo, ya que pueden evitar barreras biológicas y acumularse en órganos humanos."
+      ]
+    },
+    {
+      "item": "Las nanopartículas tienen una alta probabilidad de estar presentes en entornos laborales y de investigación de laboratorio. Por eso, para protegerse de ellas es importante:",
+      "subitems": [
+        {
+          "item": "Implementar controles de ingeniería:",
+          "subitems": [
+            "Resulta la medida más efectiva de todas. Incluye implementar sistemas de ventilación por extracción local (LEV, por sus siglas en inglés) diseñadas para capturar las partículas en su origen; el uso de campanas de flujo lamilar o cabinas de bioseguridad."
+          ]
+        },
+        {
+          "item": "Uso de EPPs:",
+          "subitems": [
+            "Se deben usar respiradores certificados (como los N95, FFP2 o FFP3, dependiendo del nivel de concentración de las partículas), que han demostrado ser eficaces para filtrar nanopartículas en el aire. Muy importante es usar este equipo de forma que se logre un ajuste facial adecuado, justamente para evitar que ingresen las nanopartículas.",
+            "Ropa de protección. Batas, guantes (nitrilo o látex, que son impermeables) y lentes de seguridad para evitar el contacto dérmico o la ingestión accidental."
+          ]
+        },
+        {
+          "item": "Capacitación y procedimientos adecuados:",
+          "subitems": [
+            "Seguir protocolos de seguridad estrictos, que incluyen la manipulación cuidadosa, la limpieza regular de superficies de trabajo con métodos húmedos (para evitar que las partículas vuelvan a flotar en el aire) y la higiene personal rigurosa (lavado de manos, evitar comer o beber en áreas de trabajo, etc.)."
+          ]
+        }
+      ]
+    }
+  ],
+
+  "imagenes": [
+    "lentes.png",
+    "botas.png",
+    "orejeras.png",
+    "vial.png"
+  ]
+}

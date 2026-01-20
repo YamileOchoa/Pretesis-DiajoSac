@@ -1,0 +1,41 @@
+{
+  "titulo": "El fuego: ¿cómo se origina?",
+  "contenido": [
+    {
+      "item": "Si un fuego se está recién originando, este puede ser aplacado de forma relativamente fácil, con los recursos adecuados. Pero, si no tomamos las acciones correctas y a tiempo, este se podrá convertir en un gran incendio con consecuencias mortales y económicas."
+    },
+    {
+      "item": "A partir de los años setenta del siglo pasado se consideran cuatro elementos necesarios para la presencia de fuego:",
+      "subitems": [
+        {
+          "item": "Material combustible: cualquier sustancia que sea capaz de arder en las condiciones adecuadas. Este material puede ser:",
+          "subitems": [
+            "Sólidos, productos como papel, madera, corcho, plástico, textiles; metales que arden como el aluminio, magnesio, sodio, acero, entre otros.",
+            "Líquidos, como por ejemplo el petróleo y sus derivados (gasolina, aceites, etc.), alcoholes, acetonas y los productos fabricados en base a acetona, pinturas, barnices, esmaltes, entre otros.",
+            "Gaseosos, como el gas natural, el metano y etano, el propano en la atmosfera, el hidrógeno, acetileno, entre otros."
+          ]
+        },
+        "Temperatura adecuada: al suministrar a los materiales combustibles una determinada cantidad de calor, estos producen vapor que arde y este origina el fuego.",
+        "Elemento oxidante: para que un material entre en combustión, se requiere de la presencia de un agente oxidante, el cual suele ser el oxígeno.",
+        "Reacción en cadena: la presencia al mismo tiempo de los tres elementos anteriores, genera la reacción en cadena, que es lo que origina el fuego."
+      ]
+    },
+    {
+      "item": "Por ejemplo, se considera que el algodón se incendia a partir de los 230C, el papel a partir de 230C también; y el petróleo desde los 210C."
+    },
+    {
+      "item": "El fuego se transfiere por los siguientes medios:",
+      "subitems": [
+        "Conducción: por contacto directo entre dos cuerpos sólidos. Por ejemplo, si calentamos un tubo por un extremo, y colocamos una madera en el otro extremo, la madera adquirirá el calor del tubo.",
+        "Convección: es la transmisión del calor mediante un agente gaseoso o químico, generalmente el aire. Se ahí la importancia de los sistemas de ventilación en toda infraestructura.",
+        "Radiación: proceso de transferir calor a través de ondas electromagnéticas, como luz visible, radiación infrarroja, o microondas. Por ejemplo, cuando el sol calienta a la tierra o cuando nos calentamos por estar cerca de una fogata."
+      ]
+    }
+  ],
+  "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "limpieza.png",
+    "botas.png"
+  ]
+}

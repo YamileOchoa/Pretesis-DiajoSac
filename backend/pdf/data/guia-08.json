@@ -1,0 +1,39 @@
+{
+  "titulo": "Riesgos Oculares:",
+  "contenido": [
+    {
+      "item": "Los riesgos en la vista a los que está expuestos los trabajadores se verifican como:"
+    },
+    {
+      "item": "Riesgos mecánicos:",
+      "subitems": [
+        "Hay riesgos mecánicos en todos aquellos trabajos donde se producen: proyección de partículas, choque con objetos estáticos, cortes de maleza o follaje en trabajos agrícolas y forestales, o quemaduras debidas al contacto con materias sólidas en fusión.",
+        "En operaciones de mecanizado de metales hay proyección de partículas que pueden convertirse en proyectiles, cuando desarrollan velocidades altas. En las fundiciones y acerías hay riesgos potenciales de proyección de metal en fusión, riesgos por caídas de objetos y por contacto con aristas vivas. En las canteras, en el sector de la construcción, de explotación minera, de la escultura y de mantenimiento de edificios hay riesgos relacionados con la proyección de fragmentos y con la emisión de nubes de polvo.",
+        "Las actividades forestales y de acondicionamiento del terreno tienen riesgos debidos a la hojarasca cortante, al rebote de las sierras de cadena y a la proyección de fragmentos de las herramientas de motor y las máquinas. La explosión de frascos en los laboratorios, las nubes de polvo emitidas durante el decapado de pintura en automóviles y las areniscas creadas en la limpieza por chorro de arena son otros ejemplos de riesgos mecánicos."
+      ]
+    },
+    {
+      "item": "Riesgos químicos:",
+      "subitems": [
+        "Se presentan en forma de polvo fino, aerosoles, líquidos, humos, vapores y gases. Son menos evidentes que los riesgos mecánicos. Por ejemplo, una pequeña cantidad de polvo de cemento que penetra en el ojo puede no representar ningún riesgo mecánico serio, pero su fuerte alcalinidad puede causar graves quemaduras corneales.",
+        "Las pulverizaciones agrícolas en forma de aerosoles presentan riesgos de este tipo. La pintura a pistola, el barnizado y otros procedimientos de lacado y tratamiento superficial, donde se emplean sustancias químicas en forma de aerosoles, no sólo presentan la nocividad de la sustancia en sí misma, sino que hay que pensar en que ésta puede ser vehiculada por un disolvente químico aún más peligroso.",
+        "Un número importante de vapores y gases pueden tener un efecto perjudicial sobre el ojo, inclusive si son sustancias de uso normal como la acetona, cloro, formaldehído, sulfuro de hidrógeno, dióxido de azufre o tolueno. Los riesgos biológicos causados por la proyección de sangre y tejidos corporales infectados por virus constituyen otro riesgo evidente en hospitales y consultas médicas, siendo considerados como que forman parte de los riesgos químicos."
+      ]
+    },
+    {
+      "item": "Radiaciones:",
+      "subitems": [
+        "La soldadura es fuente de emisión de radiación ultravioleta (UV) e infrarroja (IR). Los hornos, los trenes de laminación de metal y el soplado de vidrio también emiten radiación IR. Las emisiones UV están relacionadas con fuentes como las lámparas germicidas y bactericidas, las usadas en hospitales para desinfección de instrumental y otros usos médicos."
+      ]
+    },
+    {
+      "item": "La idea, siempre, será primero identificar el o los riesgos asociados a cada actividad para poder seleccionar el tipo de protección ocular más apropiado."
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "guantes.png",
+    "respiradores.png",
+    "soldadura.png"
+  ]
+}

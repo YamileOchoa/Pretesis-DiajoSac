@@ -1,0 +1,32 @@
+{
+  "titulo": "Uso de Maquinaria:",
+  "contenido": [
+    {
+      "item": "La maquinaria de trabajo es un conjunto de partes o componentes vinculados entre sí, de los cuales al menos uno es móvil. Todo el conjunto de partes está asociado para una aplicación determinada."
+    },
+    {
+      "item": "El contar con partes móviles hace que el riesgo de accidentes aumente, por lo que es necesario que por un lado el fabricante de dicha maquinaria la haga de forma que sea inherentemente segura para su utilización y, de otro lado, el empresario debe adoptar también medidas para que el uso de dicha maquinaria sea seguro para los operarios."
+    },
+    {
+      "item": "Desde el punto de vista de la empresa, es conveniente tener en cuenta medidas como:",
+      "subitems": [
+        "Verificar que las máquinas sean adecuadas al trabajo que deba realizarse y convenientemente adaptadas al mismo.",
+        "Asegurar las condiciones óptimas desde la instalación y antes de la puesta en marcha por primera vez. Si la maquinaria debe ser montada luego en otro lugar distinto, volver a realizar las comprobaciones como si fuera la primera vez.",
+        "Para garantizar el uso adecuado de la maquinaria es necesario las acciones de mantenimiento, donde debe privilegiarse el de tipo “preventivo periódico”. Debe verificarse entonces las condiciones de lubricación, limpieza, ajuste adecuado de partes, entre otros específicos de cada maquinaria.",
+        "Debe asegurarse que la maquinaria sea utilizada solo por “personas competentes”, que corresponde a operarios con una formación apropiada y conocimientos, experiencia y aptitudes suficientes para realizar el trabajo no solo de forma eficiente sino también con seguridad.",
+        "Se debe vigilar entonces que los operarios trabajen respetando las propias medidas de seguridad de las máquinas como los resguardos.",
+        "Implementar medidas de seguridad que abarquen también al personal que no necesariamente trabaja directamente operando la maquinaria como la señalética de advertencia.",
+        "Complementar la seguridad con técnicas de emergencia, como las “paradas de emergencia” cuando se manifieste un riesgo inminente en el uso de la maquinaria.",
+        "Si a pesar de las medidas que se puedan adoptar para reducir los riesgos del uso de la maquinaria, dicho riesgo persiste, entonces también se deberá normar que los operarios dispongan de EPPs apropiados al accidente que podrían sufrir.",
+        "Por ejemplo, si hay riesgo de corte en las manos deberán utilizar guantes con protección normada contra dichos cortes o si hubiera riesgo de caída de objetos contundentes, deberán entonces utilizar cascos apropiados.",
+        "Asegurar que la adquisición de maquinaria sea a través de canales de distribución óptimos y legítimos, para garantizar el correcto funcionamiento."
+      ]
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "cascos.png",    
+    "lentes.png",
+    "guantes.png"
+  ]
+}

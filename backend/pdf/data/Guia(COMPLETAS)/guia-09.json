@@ -1,0 +1,46 @@
+{
+  "titulo": "Tipos de Protección Auditiva:",
+  "contenido": [
+    {
+      "item": "Los tipos de protección auditiva pueden ser:",
+      "subitems": [
+        "Pasivos: son los tradicionales en el mercado comercial, cuya atenuación depende de sus características físicas, como la presión que ejercen sobre la cabeza del operario.",
+        "No pasivos: son aquellos que incorporan algún tipo de circuito electrónico que los hace comportarse de una forma específica. Como, por ejemplo, que permita la comunicación mediante el mismo dispositivo de reducción de ruido entre distintos operarios, al mismo tiempo que se reduce el ruido ambiental."
+      ]
+    },
+    {
+      "item": "Centrándonos en los protectores pasivos que dominan prácticamente todo el mercado comercial de protección auditiva, estos se pueden dividir en:",
+      "subitems": [
+        {
+          "item": "Orejeras: se utilizan por encima de las orejas de los operarios, siendo indispensable para su buen funcionamiento que se acoplen con un cierto nivel de ajuste. Los principales tipos de orejeras son:",
+          "subitems": [
+            "Orejeras para acoplar al casco: en este caso las orejeras además de ajustarse a las propias orejas de los usuarios van enganchadas a unas ranuras que para tal fin suelen tener los cascos de seguridad. Puesto que no cualquier orejera de cualquier marca engancha adecuadamente en cualquier marca de casco de seguridad, es necesario verificar dicha compatibilidad.",
+            "Orejeras “tipo vincha”: Se les denomina comúnmente así a aquellas orejeras que se van a usar cuando el operario no va a usar un casco de protección. En este caso, hay una banda que une a los dos casquetes o copas. En algunos modelos dicha banda va encima de la cabeza y en otros va atrás de la nuca."
+          ]
+        },
+        {
+          "item": "Tapones auditivos: en este caso los tapones se deben colocar dentro del canal auditivo, bloqueando así el paso del exceso de ruido. Los principales tipos de tapones son:",
+          "subitems": [
+            "Tapones no reutilizables: que pueden ser con cordones que los unen entre sí o sin ellos. Estos tapones se utilizan sobre todo para visitas externas a la planta productiva o trabajadores que solo deban estar por un tiempo muy limitado en dicha planta.",
+            {
+              "item": "Tapones reutilizables: estos siempre vienen con un cordón que los une entre ellos y para poder usarlos más de una vez, traen un contenedor individual para que luego del uso se les pueda almacenar adecuadamente. Este contenedor suele ser o bien una bolsa o una cajita plástica que se puede enganchar o bien en el casco de protección o bien en el cinturón del pantalón del operario. Estos tapones se dividen a su vez entre:",
+              "subitems": [
+                "Tapones de espuma, que el operario aprieta con sus manos y luego lo introduce en el canal auditivo.",
+                "Tapones de forma cónica, fija."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Hay una tendencia a pensar que las orejeras son mejores para proteger del ruido, quizá por sus grandes dimensiones en contraste que el tamaño de los tapones. Sin embargo, tanto las orejeras como los tapones vienen en diferentes rangos de atenuación del ruido, por lo que es indispensable verificar cuál es el nivel de cada uno en particular."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

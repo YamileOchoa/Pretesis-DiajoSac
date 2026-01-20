@@ -1,0 +1,69 @@
+{
+  "titulo": "Trabajos de Alto Riesgo, generalidades:",
+  "contenido": [
+    {
+      "item": "Los trabajos de alto riesgo son aquellos que presentan mayor probabilidad de causar accidentes graves e incluso la muerte debido a las condiciones o la naturaleza de la tarea. Por ejemplo:"
+    },
+    {
+      "item": "Trabajos en altura:",
+      "subitems": [
+        "Cualquier actividad realizada a una altura superior a 1.80 metros con riesgo de caída."
+      ]
+    },
+    {
+      "item": "Trabajos en espacios confinados:",
+      "subitems": [
+        "Actividades realizadas en sitios cuya atmósfera y configuración no son adecuados para una permanencia prolongada de los operarios."
+      ]
+    },
+    {
+      "item": "Trabajos con electricidad:",
+      "subitems": [
+        "Actividades con contacto directo o indirecto con electricidad, que pueden producir electrocución de los operarios."
+      ]
+    },
+    {
+      "item": "Trabajos en caliente:",
+      "subitems": [
+        "Son trabajos en los que se genera calor excesivo para los operarios que están cerca y suponen un riesgo potencial de incendio o explosión. Por ejemplo, trabajos de soldadura o con calderas."
+      ]
+    },
+    {
+      "item": "Excavaciones:",
+      "subitems": [
+        "Trabajos que por sus características pueden soterrar o asfixiar a quien se encuentre trabajando. Muy común en construcción y minería."
+      ]
+    },
+    {
+      "item": "Maniobras e izajes:",
+      "subitems": [
+        "Uso de equipos para levantar cargas, con riesgo de caídas o aplastamiento."
+      ]
+    },
+    {
+      "item": "Manipulación de sustancias químicas:",
+      "subitems": [
+        "Trabajos con productos químicos peligrosos que pueden causar intoxicaciones, envenenamiento u otros daños a la salud."
+      ]
+    },
+    {
+      "item": "Cuando se deban de realizar este tipo de trabajos denominados de Alto Riesgo, hay que tener en cuenta:",
+      "subitems": [
+        "Planificación de las tareas a realizar.",
+        "Contar con personal competente, capacitado para dichas tareas.",
+        "Identificación de las condiciones de riesgo existentes y las predecibles.",
+        "Comunicación antes, durante y después de la tarea.",
+        "Capacitación constante a los operarios.",
+        "Tramitar el correspondiente Permiso de Trabajo, de ser necesario.",
+        "Plan de emergencia y contingencia a seguir, si es necesario.",
+        "Estar en contacto y permanente colaboración con las autoridades especializadas como bomberos, defensa civil, policía, etc."
+      ]
+    }
+  ],
+    "imagenes": [
+    "guantes.png",
+    "cascos.png",
+    "lentes.png",
+    "bloqueo.png"
+  ]
+}

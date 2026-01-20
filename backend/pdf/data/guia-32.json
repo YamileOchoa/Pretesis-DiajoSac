@@ -1,0 +1,35 @@
+{
+  "titulo": "El Seguro Complementario de Accidentes de Trabajo (SCTR):",
+  "contenido": [
+    {
+      "item": "Según la página web del Gobierno del Perú, https://www.gob.pe/12887-cotizar-poliza-de-seguro-complementario-de-trabajo-de-riesgo-sctr Si eres empleador o persona natural con negocio y realizas alguna actividad de riesgo, estás obligado a contratar el seguro para proteger a tus trabajadores que están expuestos a algún riesgo debido a sus funciones."
+    },
+    {
+      "item": "Estas actividades de riesgo comprenden la pesca, extracción de madera, extracción de minerales, producción de petróleo y gas natural, fabricación de textiles, fabricación de sustancias químicas, construcción de maquinarias, entre otros, que figuran en el Anexo 5 del Decreto Supremo No 003-98-SA."
+    },
+    {
+      "item": "El SCTR ofrece dos tipos de cobertura, los cuales deben ser asumidos en su totalidad por el empleador: SCTR - Salud y SCTR - Pensión. El primero incluye la atención médica por accidentes laborales o enfermedades ocupacionales, la cual será contratada a través de EsSalud o una Entidad Prestadora de Salud (EPS) que son los “brazos” que utilizan las empresas de seguros para estos fines."
+    },
+    {
+      "item": "El SCTR - Salud se activa cuando un trabajador sufre un accidente laboral o desarrolla alguna enfermedad laboral, cubriendo los gastos de atención médica, rehabilitación y readaptación laboral, abordando todos los niveles de complejidad. Sin embargo, no comprende los subsidios económicos que son por cuenta del Seguro Social de Salud."
+    },
+    {
+      "item": "El SCTR - Pensión brinda coberturas económicas por invalidez, sobrevivencia y gastos de sepelio, generadas por accidentes de trabajo y/o enfermedades profesionales, para trabajadores que realizan actividades de riesgo. Las prestaciones económicas deben ser contratadas por la entidad empleadora, quien puede elegir libremente entre una compañía de seguros o la Oficina de Normalización Previsional (ONP)."
+    },
+    {
+      "item": "Este seguro lo ofrecen las distintas aseguradoras que operan en nuestro medio y sus coberturas son similares ya que se rigen por lo que dicta la ley. Se podrían diferenciar por prestaciones adicionales que cada aseguradora pueda ofrecer y por el precio que están dispuestas a cobrar."
+    },
+    {
+      "item": "En verdad ahora, este seguro es exigido por prácticamente todas las empresas que bien reciben mercadería en sus almacenes o bien reciben trabajadores externos que van a realizar determinados trabajos en las instalaciones de la empresa."
+    },
+    {
+      "item": "Entonces, el no contar con dicho seguro podría ocasionar que la empresa contratante de bienes y/o servicios no reciba al personal de la contrata. Además, de sufrir el personal accidentes y no estar cubiertos por el SCTR la empresa empleadora será sujeta a fuertes multas."
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "guantes.png",
+    "respiradores.png",
+    "soldadura.png"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "titulo": "Tipos de Equipos de Protección Personal (EPPs):",
+  "contenido": [
+    {
+      "item": "¿Qué es un Equipo de Protección Personal (EPP)?:",
+      "subitems": [
+        "Es un equipo o a veces también cierto tipo de ropa que ha sido diseñado especialmente para reducir la exposición de los trabajadores a riesgos propios de su trabajo como los biológicos, químicos, físicos y cualquier otro que se pueda presentar. En su fabricación se debe seguir determinadas normas de cumplimiento para garantizar su correcto funcionamiento, el nivel mínimo de protección que establece la ley y la adecuada comodidad y ergonomía en su uso diario."
+      ]
+    },
+    {
+      "item": "Los principales EPPs los podemos clasificar como:",
+      "subitems": [
+        "Protección facial y ocular: incluye lentes de seguridad y protectores faciales y se usan para labores que puedan causar daño ocular o pérdida de la visión, aerosoles de líquidos tóxicos, salpicaduras y quemaduras.",
+        "Protección respiratoria: incluye respiradores de cara completa o de media cara, aparatos de respiración autónomos, respiradores descartables y mascarillas que se utilizan para una tarea que pueda causar que la inhalación de materiales nocivos ingrese en el cuerpo. Esto incluye gases nocivos, productos químicos, grandes gotículas, aerosoles, salpicaduras o rociadores que puedan contener virus y bacterias como el COVID-19, infecciones virales y otros.",
+        "Protección auditiva: comprende orejeras y tapones auditivos y se usan en lugares donde el nivel de ruido sobrepasa lo permitido por ley, que en nuestro caso son 85 decibeles.",
+        "Protección para las manos: comprende guantes y mangas que sirven para mitigar riesgos de cortaduras, abrasión, temperatura extrema (fría o caliente), químicos, entre otros.",
+        "Protección para pies: incluye diversos tipos de botas y calzado que sirve para la jornada de trabajo en general y también para trabajos específicos como botas aislantes para electricidad.",
+        "Protección contra caídas: involucra equipo como arnés, líneas de vida, bloques retráctiles, etc. y sirven para evitar la caída de operarios cuando se trabaja a más de 1.80mt sobre el nivel del piso.",
+        "Bloqueo: incluye tarjetas de No Operar, candados, entre otros y sirven para impedir que en un área donde se esté haciendo mantenimiento alguien más cierre el circuito y electrocute a los operarios.",
+        "Visibilidad: incluye diverso equipo como chalecos y ropa con cintas reflectivas, cintas que indican algún tipo de peligro, mallas demarcadoras, conos, entre otros cuyo objetivo principal es que se pueda distinguir con claridad y a una distancia prudente algún tipo de riesgo para el operario que la lleva puesta y/o para operarios en general que deben transitar por determinada área de trabajo.",
+        "Piel: aquí podemos considerar a los bloqueadores solares y repelentes que nos protegen de las posibles quemaduras por el sol o de picaduras de mosquitos, respectivamente.",
+        "Trajes de protección: son trajes enterizos fabricados con algún derivado plástico como el polipropileno que sirven para proteger al trabajador de salpicaduras de diversas partículas sólidas y líquidas, incluyendo las químicas."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "titulo": "Riesgos Biológicos:",
+  "contenido": [
+    {
+      "item": "El riesgo biológico aparece cuando un trabajador tiene contacto con microorganismos (virus, bacterias, hongos o parásitos) o con materiales contaminados como sangre, fluidos, heces, basura o excremento de animales. Estos pueden causar enfermedades sino se toman medidas de protección."
+    },
+    {
+      "item": "Los cuatro tipos de agentes biológicos son:",
+      "subitems": [
+        "Virus: son agentes microscópicos infecciosos que sólo pueden replicarse dentro de las células de otros organismos. Por ejemplo, el virus de la gripe y el del COVID-19.",
+        "Bacterias: son microorganismos unicelulares que pueden ser patógenos o beneficiosos. Bacterias patógenas son, por ejemplo, la que cusan el tétano o la tuberculosis.",
+        "Hongos: incluyen levaduras y mohos que pueden causar infecciones (como el pie de atleta) o alergias.",
+        "Parásitos: son organismos que viven en o sobre otro organismo, que se denomina “huésped” y de benefician a expensas de él. Los parásitos pueden ser unicelulares (como los protozoos) o multicelulares (como los helmintos o gusanos)."
+      ]
+    },
+    {
+      "item": "Ejemplos prácticos de riesgo biológico, tanto en la casa como en el lugar de trabajo:",
+      "subitems": [
+        "Bolsas rotas o con objetos punzocortantes (vidrios, jeringas, agujas).",
+        "Presencia de plagas, como las ratas palomas, cucarachas, entre otros.",
+        "Residuos mezclados con excrementos de mascotas o pañales.",
+        "Limpieza de áreas con humedad, por los hongos y moho.",
+        "Contacto con sangre o vómitos, durante emergencias."
+      ]
+    },
+    {
+      "item": "Las vías de transmisión más comunes son:",
+      "subitems": [
+        "Vía respiratoria: inhalación de aerosoles, como cuando se estornuda, se tose o se centrifuga muestras.",
+        "Vía dérmica: contacto directo con la piel.",
+        "Vía digestiva: ingesta de elementos contaminados.",
+        "Vía parenteral: lesiones causadas por pinchazos o cortes."
+      ]
+    },
+    {
+      "item": "Los tipos de trabajo más expuestos a riesgos biológicos son:",
+      "subitems": [
+        "Hospitales y centros de salud.",
+        "Operarios agropecuarios y de frigoríficos o mataderos.",
+        "Veterinarios y experimentación con animales.",
+        "Trabajadores que recogen, transportan o procesan residuos.",
+        "Personal de laboratorios."
+      ]
+    },
+    {
+      "item": "Algunas medidas básicas de protección son:",
+      "subitems": [
+        "Usar siempre los EPPs asignados.",
+        "No manipular basura sin guantes ni romper las bolsas.",
+        "Laver las manos y desinfectar las herramientas.",
+        "Evitar comer o beber en el área de trabajo.",
+        "Mantener los espacios de trabajo limpios y ventilados.",
+        "Vacunarse y reportar cualquier situación de riesgo."
+      ]
+    },
+    {
+      "item": "Si te llegaras a exponer, entonces:",
+      "subitems": [
+        "Lávate inmediatamente con agua y jabón.",
+        "Reporta el incidente de inmediato.",
+        "Acude al servicio médico para evaluación y seguimiento."
+      ]
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "botas.png",
+    "orejeras.png",
+    "primerosauxilios.png"
+  ]
+}

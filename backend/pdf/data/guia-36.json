@@ -1,0 +1,34 @@
+{
+  "titulo": "Control y extinción del fuego:",
+  "contenido": [
+    {
+      "item": "Para extinguir un incendio por lo menos uno de los 4 elementos del fuego debe eliminarse:",
+      "subitems": [
+        "Material combustible, por ejemplo si es madera lo que se está quemando, al quemarse la madera o removerla del incendio, el fuego desaparece.",
+        "Material oxidante, para apagar el fuego tendríamos que reducir el oxígeno del medio ambiente de forma significativa o en su defecto aumentarlo tal que salga del límite de inflamabilidad. Esto se podría lograr con el uso de agentes sofocantes que priven de material oxidante (oxígeno) al fuego como arena, talco, grafito, cenizas de carbón, entre otros.",
+        "Temperatura, se debe reducir la temperatura del fuego por debajo de su punto de ignición y si es posible por debajo del punto de inflamación. El método más tradicional es el AGUA ya que esta absorbe el calor. También son muy útiles los extintores de PQS (polvo químico seco). Incluso es muy eficaz la combinación de Agua y extintores de PQS.",
+        "Interrupción de la rección en cadena, lo cual ocurre justamente cuando uno de los tres elementos anteriores (reducción del material combustible, del material oxidante o temperatura) se presenta."
+      ]
+    },
+    {
+      "item": "Los extintores portátiles:",
+      "subitems": [
+        "Los más comunes usados tanto en el hogar como en la empresa son los de PQS (polvo químico seco).",
+        "Se recomienda recargarlos de forma anual.",
+        "Deben ser inspeccionados periódicamente por una persona entrenada para tal fin.",
+        "Los posibles usuarios (en el hogar, los familiares; en la empresa, los operarios) deben ser periódicamente entrenados en su uso.",
+        "Deben ser colocados en lugares especiales, donde estén a la mano de los posibles usuarios, sin que nada los oculte u obstaculice.",
+        "Los hay de diferente volumen de carga, por lo que se deberá determinar cuál es la carga adecuada para extinguir un incendio que se pueda producir en las proximidades del extintor."
+      ]
+    },
+    {
+      "item": "Siempre hay que destacar que aun los grandes incendios inician como algo muy pequeño cuyo control puede ser muy fácil, de tomar a tiempo las medidas correctas, como aplicar agua (entonces debemos tener cubos de agua para tal fin), aplicar extintores (tenerlos cerca, apropiadamente recargados y con el personal entrenado), tener a la mano agentes sofocantes como arena, etc."
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "traje.png",
+    "cascos.png",
+    "guantes.png"
+  ]
+}

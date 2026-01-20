@@ -1,0 +1,66 @@
+{
+  "titulo": "Incorporando la Ergonomía en nuestro trabajo diario:",
+  "contenido": [
+    {
+      "item": "La ergonomía es la disciplina que adapta el trabajo a las capacidades del trabajador, con el objetivo de prevenir lesiones y fatiga física."
+    },
+    {
+      "item": "Por ejemplo, en la construcción, la minería donde se realizan tareas exigentes como levantar cargas, operar maquinaría, permanecer de pie por largos periodos o trabajar en posturas incómodas, la ergonomía es clave para cuidar la salud musculoesquelética y prevenir lesiones como lumbalgias, tendinitis o hernias discales."
+    },
+    {
+      "item": "Uno de los errores más comunes es levantar cargas sin técnica o doblar la espalda en lugar de flexionar las rodillas. Esto genera una presión innecesaria sobre la columna vertebral."
+    },
+    {
+      "item": "También es frecuente el uso de herramientas que no están adaptadas al cuerpo, lo cual provoca tensiones en las muñecas, hombros o cuello."
+    },
+    {
+      "item": "La acumulación de estas malas prácticas, día tras día, lleva al desgaste físico, disminuye el rendimiento y aumenta el riesgo de accidentes."
+    },
+    {
+      "item": "Para aplicar la ergonomía en nuestro trabajo es necesario:",
+      "subitems": [
+        {
+          "item": "Adoptar posturas físicas correctas."
+        },
+        {
+          "item": "Usar herramientas adecuadas al tipo de tarea."
+        },
+        {
+          "item": "Organizar el área de trabajo para evitar movimientos forzados."
+        },
+        {
+          "item": "Realizar pausas activas que ayuden a relajar los músculos:",
+          "subitems": [
+            "Estos son descansos cortos y breves durante la jornada laboral que consisten en realizar ejercicios de movilidad, estiramientos y respiración para mejorar el bienestar físico y mental, reducir la fatiga y la tensión y aumentar la productividad y la concentración."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Cuando se trata de levantar peso, se debe mantener la carga cerca del cuerpo, usar la fuerza de las piernas y, evitar giros bruscos."
+    },
+    {
+      "item": "En tareas repetitivas o de precisión, el ritmo debe ser moderado, con descansos breves pero frecuentes."
+    },
+    {
+      "item": "Nuestro cuerpo nos da señales de que estamos haciendo sobreesfuerzo, por ejemplo:",
+      "subitems": [
+        "Dolor de espalda",
+        "Hormigueo en brazos",
+        "Rigidez muscular, entre los principales"
+      ]
+    },
+    {
+      "item": "Ignorar estos síntomas puede llevar a una lesión crónica. Por eso, debemos reportar cualquier molestia a tiempo y participar en las capacitaciones de ergonomía."
+    },
+    {
+      "item": "La empresa también debe garantizar que los puestos de trabajo estén diseñados para minimizar el esfuerzo y el riesgo físico."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

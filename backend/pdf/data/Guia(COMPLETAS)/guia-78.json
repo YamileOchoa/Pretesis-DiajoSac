@@ -1,0 +1,57 @@
+{
+  "titulo": "La IA (Inteligencia Artificial) y la gestión de Seguridad y Salud en el Trabajo (SST):",
+  "contenido": [
+    {
+      "item": "La IA está transformando la SST al permitir una gestión más proactiva, eficiente y precisa. La IA no busca reemplazar a los profesionales de la SST sino mas bien, complementar su labor, automatizar tareas repetitivas ofreciendo soluciones más eficientes."
+    },
+    {
+      "item": "Algunas aplicaciones posibles con la IA en SST:",
+      "subitems": [
+        {
+          "item": "Análisis predictivo de riesgos:",
+          "subitems": [
+            "Mediante el análisis de grandes volúmenes de datos históricos (“Big data”) y en tiempo real (provenientes de sensores y dispositivos de Internet de las Cosas “IoT”), los algoritmos de IA pueden identificar patrones y predecir posibles accidentes o fallos en equipos antes de su ocurrencia real."
+          ]
+        },
+        {
+          "item": "Capacitación y formación:",
+          "subitems": [
+            "La IA, combinada con la realidad virtual, permite simular escenarios de riesgo en entornos controlados. Los trabajadores pueden practicar sus respuestas a emergencias una y otra vez, mejorando así su capacidad de reacción si es que la situación real se presentara."
+          ]
+        },
+        {
+          "item": "Gestión documentaria eficiente:",
+          "subitems": [
+            "La IA agiliza y mejora la calidad de la gestión documentaria de SST mediante la automatización de tares de creación, almacenamiento, búsqueda y validación de documentos, asegurando que la información esté siempre actualiza y accesible."
+          ]
+        },
+        {
+          "item": "Monitoreo en tiempo real:",
+          "subitems": [
+            "Sensores y cámaras conectados a sistemas de IA permiten supervisar las condiciones del lugar de trabajo y el comportamiento de los operarios en tiempo real. Esto ayuda a detectar peligros inmediatos, garantizar el correcto uso de los Equipos de Protección Personales asignados y así, asegurar el cumplimiento de las normas de seguridad establecidas por la empresa."
+          ]
+        },
+        {
+          "item": "Auditorías y cumplimiento normativo:",
+          "subitems": [
+            "La IA puede automatizar las tareas de monitoreo y generación de informes, facilitando que las empresas cumplan con las normas aplicables y minimizando los riesgos legales."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Beneficios que el uso de IA puede aportar a la SST:",
+      "subitems": [
+        "Mayor eficiencia y productividad: la automatización de tareas administrativas y de monitoreo libera tiempo para que los encargados de la SST se centren en decisiones estratégicas de mayor alcance en el largo plazo.",
+        "Reducción de la accidentalidad: la capacidad de predecir y prevenir riesgos de manera proactiva reduce la probabilidad de incidentes y accidentes laborales.",
+        "Mejora de la toma de decisiones: la IA proporciona información valiosa basada en datos, lo que permite tomar decisiones mejor informadas y efectivas en materia de prevención."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "titulo": "Primeros Auxilios:",
+  "contenido": [
+    {
+      "item": "Los primeros auxilios pueden salvar muchas vidas, si es que se sabe actuar y a tiempo. Constituyen la atención inmediata y provisional hasta que llegue la ayuda profesional."
+    },
+    {
+      "item": "Su objetivo principal es preservar la vida, aliviar el dolor y evitar que la condición empeore. Es crucial actuar con calma y rapidez, asegurando primero la seguridad del lugar."
+    },
+    {
+      "item": "Actuación básica:",
+      "subitems": [
+        "Verifica la seguridad: antes de acercarte, asegúrate que la zona es segura para ti y para la víctima.",
+        "Llama a emergencias: contacta a los servicios de emergencia indicando con precisión el lugar, la cantidad de víctimas y el estado de los mismos.",
+        "No muevas a la víctima: salvo que haya un peligro inminente, no muevas a la persona herida para evitar agravar las lesiones.",
+        "Mantén la calma: tranquiliza a la persona afectada y mantenla abrigada.",
+        "No le des nada por la boca: no le ofrezcas alimento, bebidas ni medicamentos.",
+        "Protege tu salud: usa precauciones, como guantes y mascarillas filtrantes si es posible, para evitar el contacto directo con fluidos corporales como sangre, saliva."
+      ]
+    },
+    {
+      "item": "Técnicas de aplicación de primeros auxilios:",
+      "subitems": [
+        "Reanimación cardiopulmonar (RCP): si la persona no tiene pulso, la RCP combina compresiones torácicas y respiración boca a boca para mantener la sangre oxigenada circulando hasta que llegue la ayuda profesional.",
+        "Maniobra de Heimlinch: es un procedimiento que se puede realizar cuando la víctima se está atragantando, pero es necesario recibir capacitación para aplicarla de forma correcta.",
+        "Cuidado de heridas: limpia y venda cortes y laceraciones básicas. En caso de hemorragia, se puede usar un torniquete con cuidado.",
+        "Lesiones leves: aplica frío o compresión en esguinces y torceduras."
+      ]
+    },
+    {
+      "item": "Muchas veces se recomienda seguir un protocolo básico de actuación, de tres pasos Proteger, Avisar y Socorrer:",
+      "subitems": [
+        "Proteger: antes de actuar, asegúrese de que tanto la víctima como usted mismo estén fuera de peligro. Evalúe la zona la identificar y eliminar riesgos como tráfico, incendios o posibles descargas eléctricas.",
+        "Avisar: detectada la emergencia, active el sistema de emergencias de forma inmediata. Contacte con los servicios médicos y proporcione información clara sobre la ubicación del accidente, la cantidad de víctimas y su estado aparente.",
+        "Socorrer: una vez garantizada la seguridad y solicitada la ayuda, comience a asistir a la víctima según sus propios conocimientos y grado de preparación. Priorice evaluar el estado de conciencia y la respiración."
+      ]
+    },
+    {
+      "item": "En tu empresa, ¿quiénes están capacitados para atender emergencias de primeros auxilios?, ¿se podría ubicar a este personal entrenado rápidamente?"
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "orejeras.png",
+    "lentes.png",
+    "caidas.png"
+  ]
+}

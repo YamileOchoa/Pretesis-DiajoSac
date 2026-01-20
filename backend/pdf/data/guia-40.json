@@ -1,0 +1,43 @@
+{
+  "titulo": "NTP que regula los Cascos de Seguridad:",
+  "contenido": [
+    {
+      "item": "La NTP 399.018:2022 es la Norma Técnica Peruana que regula los cascos de seguridad industrial, estableciendo requisitos de diseño, desempeño y ensayos para garantizar la protección efectiva de los trabajadores frente a la caída de objetos y riesgos de traumatismos."
+    },
+    {
+      "item": "Objeto de la norma: Define los requisitos físicos y de desempeño, los métodos de ensayo y el marcado obligatorio para cascos de seguridad industrial."
+    },
+    {
+      "item": "Ámbito de aplicación: Aplica a cascos de uso general en la industria, especialmente en sectores como construcción, minería, energía y manufactura."
+    },
+    {
+      "item": "Requisitos técnicos principales:",
+      "subitems": [
+        "Resistencia a impactos y penetración.",
+        "Estabilidad y ajuste ergonómico.",
+        "Ensayos de desempeño bajo condiciones específicas (temperatura, humedad, etc.).",
+        "Marcado visible con información del fabricante, modelo, fecha de producción y normas cumplidas."
+      ]
+    },
+    {
+      "item": "Opcionales adicionales:El fabricante puede declarar requisitos de desempeño extra (ej. resistencia eléctrica, protección lateral), que deben ser probados y certificados."
+    },
+    {
+      "item": "Riesgos de no cumplir:",
+      "subitems": [
+        "Posibles sanciones administrativas por incumplir la Ley de SST No. 29783",
+        "Accidentes laborales con consecuencias legales y económicas.",
+        "Pérdida de confianza de clientes y trabajadores."
+      ]
+    },
+    {
+      "item": "En conclusión, la NTP 399.018:2022 es esencial para empresas industriales que adquieren o comercializan cascos de seguridad, ya que asegura que los equipos cumplan estándares técnicos y legales, protegiendo tanto a los trabajadores como a la organización."
+    }
+  ],
+ "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
+  ]
+}

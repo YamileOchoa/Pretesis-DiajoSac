@@ -1,0 +1,40 @@
+{
+  "titulo": "Hogar seguro, familia segura!",
+  "contenido": [
+    {
+      "item": "Cuando se piensa en accidentes mucha gente lo relaciona con el lugar de trabajo, pero las estadísticas muestran que muchos de ellos ocurren en el hogar. De hecho, los bomberos acuden mucho más a hogares que a empresas."
+    },
+    {
+      "item": "En el hogar viven las personas que más queremos y están los bienes materiales que tanto nos han costado conseguir. Sin embargo, las campañas de prevención se orientan sobre todo a las empresas."
+    },
+    {
+      "item": "Entre los principales riesgos en nuestros hogares podemos citar:",
+      "subitems": [
+        "El aire que respiramos, que se contamina por el medio ambiente y actividades como fumar, el monóxido de carbono de motores, cocinar con gas, etc.",
+        "Sobrecargas de electricidad",
+        "Manipulación de herramientas",
+        "Fuego, que se puede originar por actividades como cocinar, las mencionadas sobrecargas de electricidad, dejar velas prendidas, etc.",
+        "Fenómenos naturales, como sismos, incendios, huaycos, etc."
+      ]
+    },
+    {
+      "item": "¿Cómo estar más seguros en casa?:",
+      "subitems": [
+        "Como si fuera una empresa, podemos elaborar un IPERC (Identificación de Peligros Evaluación de Riesgos y Controles) simplificado que permita identificar nuestros propios riesgos, probabilidad de ocurrencia y daños potenciales en nuestro hogar.",
+        "Identificar las zonas seguras de la vivienda: hogar, edificio. Y si se requiere de evacuación, también debemos identificar las zonas seguras del vecindario.",
+        "No debemos dejar a niños y ancianos solos en casa, sin vigilancia.",
+        "Utilizar focos de luz de baja intensidad o ahorradores, que además de ayudarnos a bajar el consumo, generan menos calor.",
+        "Cuidado con las bolsas plásticas, dado que a los niños les gusta jugar con ellas y pueden dar lugar a asfixia.",
+        "Evitar tener armas de fuego en el hogar.",
+        "Evitar que en el piso se encuentren elementos punzantes y/o resbaladizos, como clavos, jabón, etc.",
+        "Participe con toda la familia de los simulacros de desastres organizados por las autoridades e identifique los puntos seguros de su entorno (hogar, edificio, lugar de trabajo)."
+      ]
+    }
+  ],
+  "imagenes": [
+    "guantes.png",
+    "cascos.png",
+    "lentes.png",
+    "bloqueo.png"
+  ]
+}

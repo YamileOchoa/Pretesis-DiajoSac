@@ -1,0 +1,59 @@
+{
+  "titulo": "Cultura Empresarial Saludable 5Z",
+  "contenido": [
+    {
+      "item": "Es una iniciativa de la Fundación Internacional ORP (FiORP). Constituye un enfoque integral que busca promover la salud y el bienestar en el lugar de trabajo. Se basa en cinco principios fundamentales para llevar a nivel Zero los obstáculos que impiden el bienestar y la productividad en la empresa."
+    },
+    {
+      "item": "¿Cuáles son los 5 principios de la Cultura Empresarial Saludable 5Z?:",
+      "subitems": [
+        "Zero Desconocimiento: La eliminación de la falta de conocimiento y la promoción de la educación y la formación continua para mejorar la salud y la seguridad en el lugar de trabajo.",
+        "Zero Desigualdad: La eliminación de las desigualdades y la promoción de la igualdad de oportunidades para todos los empleados, independientemente de su cargo o posición.",
+        "Zero Enfermedad: La promoción de la salud y el bienestar, y la eliminación de las enfermedades y los riesgos para la salud en el lugar de trabajo.",
+        "Zero Accidentes: La eliminación de los accidentes y los riesgos para la seguridad en el lugar de trabajo, y la promoción de un entorno de trabajo seguro.",
+        "Zero Residuos: La eliminación de los residuos y la promoción de la gestión sostenible de los recursos y el medio ambiente en la empresa."
+      ]
+    },
+    {
+      "item": "¿Cómo implementar la Cultura 5Z?:",
+      "subitems": [
+        "La implementación de la Cultura Empresarial Saludable 5Z requiere un compromiso firme de la alta dirección y la participación activa de todos los empleados. Es importante establecer objetivos claros y medibles, y desarrollar un plan de acción para implementar los cinco principios de la cultura 5Z. También es fundamental monitorear y evaluar el progreso, y realizar ajustes según sea necesario.",
+        {
+          "item": "Algunos pasos que se pueden seguir para implementar la Cultura 5Z incluyen:",
+          "subitems": [
+            "Evaluar la situación actual: Realizar una evaluación de la situación actual de la organización e identificar áreas de mejora.",
+            "Establecer objetivos: Establecer objetivos claros y medibles para la implementación de la Cultura 5Z.",
+            "Desarrollar un plan de acción: Desarrollar un plan de acción para implementar la Cultura 5Z y asignar responsabilidades a los empleados.",
+            "Monitorear y evaluar: Monitorear y evaluar el progreso de la implementación de la Cultura 5Z y realizar ajustes según sea necesario."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "¿Qué beneficios se esperan lograr de la Cultura Empresarial Saludable 5Z?:",
+      "subitems": [
+        "Mejora la salud y el bienestar de los empleados, Aumenta la productividad y la eficiencia en el lugar de trabajo, Reduce los costos asociados con la enfermedad y la discapacidad, Mejora la imagen y la reputación de la empresa, Fomenta una cultura de responsabilidad y compromiso con la salud y la seguridad en el lugar de trabajo."
+      ]
+    },
+    {
+      "item": "Cada una de las cinco dimensiones se evalúan considerando dos dimensiones:",
+      "subitems": [
+        "La dimensión de liderazgo, que hace referencia al compromiso, impulso y coherencia en la toma de decisiones desde los niveles directivos, La dimensión de procesos, que se vincula con procedimientos, actividades técnicas y operativas desplegadas en la organización."
+      ]
+    },
+    {
+      "item": "Si está interesado es obtener más información sobre esta iniciativa:",
+      "subitems": [
+        "Puede ir al sitio web de la fundación: https://fiorp.org",
+        "Puede descargar el libro sobre esta metodología en la página web."
+      ]
+    }
+  ],
+ 
+  "imagenes": [
+    "respiradores.png",
+    "traje.png",
+    "cascos.png",
+    "guantes.png"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "titulo": "Procedimientos básicos ante emergencias Químicas:",
+  "contenido": [
+    {
+      "item": "En la mayoría de las empresas productivas se trabaja con alguna o varias sustancias químicas, en diferentes grados de concentración. Dichas sustancias son necesarias para las actividades de la industria pero de ocurrir emergencias, son potencialmente mortales."
+    },
+    {
+      "item": "Objetivo de estos “tips”: Capacitar a vuestro personal sobre las acciones inmediatas que deben tomar ante una emergencia con productos químicos para proteger la vida y salud de los trabajadores y minimizar daños. Entonces:"
+    },
+    {
+      "item": "¿Qué situaciones se consideran una emergencia química?",
+      "subitems": [
+        "Derrames de productos tóxicos o corrosivos",
+        "Incendios originados por sustancias inflamables",
+        "Explosiones",
+        "Exposición accidental a productos químicos",
+        "Inhalación de vapores peligrosos"
+      ]
+    },
+    {
+      "item": "¿Qué acciones inmediatas se deben tomar ante una emergencia por productos químicos?:",
+      "subitems": [
+        "Utilizar duchas de emergencia (se considera un EPP: hay portátiles y también estacionarias)",
+        "Aplicar primeros auxilios",
+        "Informar al equipo de respuesta de emergencias de la empresa",
+        "Colaborar solo si cuenta con capacitación adecuada para lidiar con este tipo de situaciones",
+        "Esperar instrucciones del personal autorizado"
+      ]
+    },
+    {
+      "item": "¿Qué errores debemos evitar?",
+      "subitems": [
+        "No tener diseñado un Plan de Emergencia o de respuesta, esto nos llevará a la improvisación con resultados quizá peores.",
+        "Intentar controlar la situación sin saber los procedimientos adecuados. Solo deben intervenir las personas capacitadas para tal fin, los demás siguen las instrucciones de los capacitados.",
+        "Ocultar la emergencia por miedo a sanciones",
+        {
+          "item": "Tener contacto con productos químicos sin utilizar los EPPs adecuados. Al respecto, cabe precisar que:",
+          "subitems": [
+            "En el caso de guantes de seguridad, los materiales adecuados son el nitrilo, neoprene, vinilo, entre otros. Los guantes para protección química vienen en distintos grosores (calibre) y largos (según quieran proteger de salpicaduras leves o posiblemente más intensas).",
+            "En el caso de los trajes, los de protección química suelen ser de color amarillo, y son de material mucho más resistente y grueso que los trajes comunes como los que se utilizan en vaciado de cemento en las construcciones.",
+            "En el caso de respiradores, se deben utilizar en combinación con filtros y/o cartuchos adecuados a los químicos en exposición. Los respiradores pueden ser de media cara o de cara completa (que fungen a la vez de respirador y de protección ocular, como lentes).",
+            "También se requerirá de protección ocular (lentes), ante posibles salpicaduras de los químicos."
+          ]
+        }
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

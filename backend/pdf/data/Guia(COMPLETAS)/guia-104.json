@@ -1,0 +1,39 @@
+{
+  "titulo": "Señalización Vial:",
+  "contenido": [
+    {
+      "item": "La señalización es un conjunto de estímulos que condicionan la actuación de los individuos frente a diferentes situaciones que se pretendan resaltar o informar."
+    },
+    {
+      "item": "La señalización puede ser:",
+      "subitems": [
+        "Visual (como un letrero que informe la velocidad máxima en la vía)",
+        "Auditiva (como el sonido de una circulina en un tractor)",
+        "Olfativa (como los olores que se adicionan a los gases para que se advierta de una posible fuga)",
+        "Táctil (como en el lenguaje Braille, para personas con discapacidad visual)"
+      ]
+    },
+    {
+      "item": "Una buena señalización debe considerar:",
+      "subitems": [
+        "Que exista la necesidad de dicha señalética, para no llenar de señales una vía y que exista un riesgo cierto, como de la posibilidad de derrumbes, neblina densa, curvas peligrosas, entre otros.",
+        "Que llame la atención, es decir, que sea visible, utilice colores normados, que considere la correcta utilización de contornos y contrastes (por ejemplo, sobre un fondo oscuro usar letras de tonalidad clara), ubicar en lugares visibles y que el tamaño de la señal esté de acuerdo a la distancia a la que deba ser vista.",
+        "Que encierre un mensaje conciso, por ejemplo, se debe preferir los pictogramas a los textos, usar símbolos claros y universales",
+        "Que su ubicación permita un tiempo adecuado de acción y respuesta, por ejemplo, ante un señal de salida de una vía como una carretera el chofer debe poder ver dicha señal para poder ajustar su velocidad y carril para tomar dicha salida sin que sea un peligro para él u otros vehículos que circulen en ese momento. Entonces hay que considerar temas como velocidades máximas y mínimas, el número de carriles, altura de la señal para que sea visible (ni muy bajo ni muy alto).",
+        "Que infunda respeto para que sea obedecida, basado entonces en reglamentos y normas vigentes.",
+        "Uniformidad, para la aplicación de los reglamentos, usar los colores normados y considerar el uso y costumbres (para ayudar a una mejor y rápida interpretación del mensaje a comunicar).",
+        "La señalización deberá permanecer en tanto que persista el riesgo y/o la motivación de información",
+        "La información deberá ser eficaz, pero siempre considerando que ninguna señalética elimina el riesgo que la provoca.",
+        "Para que la señalética sea considerada y obedecida debe ser entendida por la población para lo cual se requiere que las autoridades/responsables capaciten y difundan. Por ejemplo, ahora en las construcciones se exige que haya personas con letreros de “Siga” o “Pare” según sea el caso para el pase de vehículos delante de dicha construcción."      ]
+    },
+    {
+      "item": "En cuanto a seguridad vial, la señalética suele acompañarse de ciertos productos que sirven para reducir la accidentalidad como, conos reflectivos (con o sin cintas reflectivas), barras retráctiles (que sirven para unir dos conos o postes, para crear una barrera física y/o camino para que transiten peatones), topes de estacionamiento (para que un vehículo no sobrepase un área determinada), entre otros."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

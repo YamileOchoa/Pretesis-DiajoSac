@@ -1,0 +1,37 @@
+{
+  "titulo": "Inspecciones propias:",
+  "contenido": [
+    {
+      "item": "Más allá de las inspecciones que puedan hacer organismos como la SUNAFIL (Superintendencia Nacional de Fiscalización Laboral), abordaremos aquí las inspecciones que puedan ser llevadas a cabo por el personal de la empresa."
+    },
+    {
+      "item": "La propia utilización de equipos, materiales, herramientas, procesos e infraestructura hace que con el tiempo las cosas se vayan deteriorando y dejen eventualmente de estar en condiciones óptimas de utilización. De ahí la importancia de una supervisión periódica al estado de las cosas."
+    },
+    {
+      "item": "Es entonces que la empresa debería nombrar en cada área crítica, supervisores o cuadrilla de supervisores, de acuerdo a la criticidad de lo inspeccionado. Normalmente, suele ser fuente de motivación y orgullo para los trabajadores el ser seleccionado como supervisores."
+    },
+    {
+      "item": "La supervisión debe dar cuenta, por escrito, de cualquier anomalía que merezca ser corregida, para evitar casi-accidentes y accidentes. Para esto es importante considerar que el supervisor debe ir (estar presente), ver (mirada crítica y detallista), oír (estar atento a cualquier anomalía) y analizar (juzgar lo visto y escuchado para determinar si merece alguna observación)."
+    },
+    {
+      "item": "La supervisión puede tener carácter informal, en el sentido de no planificado, sino como producto del contacto del día a día con el ambiente de trabajo. Pero sería necesario implementar, también, un sistema de supervisión formal, planificado."
+    },
+    {
+      "item": "Los sistemas formales o planificados implican:",
+      "subitems": [
+        "Primero, la selección de los supervisores idóneos, en base a su experiencia en la empresa y el conocimiento de los factores de riesgo más relevantes.",
+        "La capacitación y motivación de estas personas en detectar factores de riesgo, anomalías en los procesos, falta de motivación y/o capacitación de otros operarios tal que se ponga en riesgo la seguridad.",
+        "La fijación de una periodicidad adecuada de las supervisiones.",
+        "El registro de cualquier eventualidad de forma inmediata, para no depender de la memoria, que nunca es un buen aliado para estos fines.",
+        "La elaboración y presentación de informes, ojalá sucintos, que detallen los riesgos encontrados y formule las posibles soluciones.",
+        "La cadena de mando, que clarifique las responsabilidades de solución y remediación de contingencias encontradas."
+      ]
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "traje.png",
+    "lentes.png",
+    "orejeras.png"    
+  ]
+}

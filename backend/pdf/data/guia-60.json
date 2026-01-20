@@ -1,0 +1,40 @@
+{
+  "titulo": "La Curva de la Seguridad o Curva de Bradley:",
+  "contenido": [
+    {
+      "item": "La curva de seguridad o curva de Bradley es un modelo que ilustra cómo la cultura de seguridad en una empresa evoluciona desde una fase reactiva hasta fases de mayor madurez, que deviene en una disminución progresiva de la accidentalidad a medida que se avanza por dicha curva."
+    },
+    {
+      "item": "El modelo desarrollado en la empresa química DuPont sugiere que muchos accidentes son causados por el comportamiento humado (también llamados “actos subestándar”) y que, al mejorar la cultura de seguridad se puede reducir progresivamente la tasa de incidentes."
+    },
+    {
+      "item": "El modelo ayuda, entonces, a las organizaciones a evaluar su estado actual en materia de cultura de seguridad y esbozar un camino para avanzad hacia niveles superiores de compromiso y responsabilidad compartida."
+    },
+    {
+      "item": "El modelo tiene cuatro etapas:",
+      "subitems": [
+        "Reactiva: es la etapa inicial y la seguridad se percibe como una obligación. Los trabajadores actúan sin una verdadera conciencia de los riesgos y se rehúsan a utilizar los Equipos de Protección Personal, ya que no están motivados intrínsicamente hacia la seguridad.",
+        "Dependiente: los trabajadores empiezan a seguir las reglas, pero la motivación para hacerlo es extrínseca: lo hacen porque saben que se les está supervisando y porque se les dice que lo hagan",
+        "Independiente: los trabajadores se vuelven más conscientes y asumen la responsabilidad de su propia seguridad. La motivación es intrínseca, basada en el cuidado personal, al valor que le dan a sus propias vidas y a llegar sanos y salvos de vuelta a sus hogares.",
+        "Interdependiente: constituye el nivel más alto de madurez. Los trabajadores no solo cuidan de si mismos, sino que también velan por la seguridad de sus compañeros. La seguridad se convierte en un valor colectivo y en un esfuerzo de equipo, buscando la meta, quizá utópica, de cero accidentes."
+      ]
+    },
+    {
+      "item": "¿Cómo utilizar este concepto en la empresa?",
+      "subitems": [
+        "Evaluación: las empresas pueden usar la Curva de Bradley para identificar la etapa en la que se encuentran actualmente, comparando la tasa de accidentes con su nivel de cultura de seguridad.",
+        "Planificación: permite visualizar la evolución de la cultura de seguridad y establecer objetivos para avanzar a etapas de mayor madurez y así rir reduciendo la tasa de accidentalidad.",
+        "Mejora: al comprender las motivaciones de cada etapa, las empresas pueden implementar estrategias de comunicación, capacitación y participación (por ejemplo en el Comité de SST de la empresa, en la realización de simulacros de emergencia, etc.) para fortalecer su desempeño en seguridad."
+      ]
+    },
+    {
+      "item": "Las preguntas relevantes son, entonces, ¿en qué etapa esta tu empresa? y ¿qué acciones están emprendiendo para avanzar a etapas de mayor madurez?"
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "traje.png",
+    "cascos.png",
+    "guantes.png"
+  ]
+}

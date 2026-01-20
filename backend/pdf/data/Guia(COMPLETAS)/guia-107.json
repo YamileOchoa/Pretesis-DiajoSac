@@ -1,0 +1,62 @@
+{
+  "titulo": "Factores a Considerar para Escoger Guantes de Seguridad:",
+  "contenido": [
+    {
+      "item": "Lo primero siempre será identificar la necesidad/riesgo. Ante riesgos diferentes, existen soluciones diferentes. También tomar en cuenta que los guantes nunca harán que el riesgo desaparezca por completo, solo lo reducirán y si es el guante adecuado, lo reducirá considerablemente."
+    },
+    {
+      "item": "Factor Económico:",
+      "subitems": [
+        {
+          "item": "No solo considerar el precio de guantes alternativos, será bueno considerar el “costo de uso”, por ejemplo:",
+          "subitems": [
+            "Guante modelo Z, cuesta $1.- el par y dura un día",
+            "Guante modelo Y, cuesta $3.- el par pero dura una semana",
+            "El guante Y es “más caro” pero por día de uso cuesta $0.43, mientras que el día de uso de Z está a $1 ¿cuál es más caro?"
+          ]
+        },
+        {
+          "item": "También hay costos indirectos asociados, por ejemplo:",
+          "subitems": [
+            "¿Cuál es la productividad de cada modelo de guante?",
+            "¿Cuál es el impacto en accidentes (por no ser la mejor opción para el riesgo) y enfermedades profesionales?"
+          ]
+        },
+        "Otros factores como el crédito a la hora de comprar guantes, si el proveedor tiene un mix relativamente completo de EPPs como cascos, botas, lentes, etc."
+      ]
+    },
+    {
+      "item": "Factor Técnico:",
+      "subitems": [
+        {
+          "item": "Identificar en un Mapeo de Riesgos, los riesgos y requisitos para usar guantes en determinada función productiva. Podemos distinguir tres tipos de requisitos:",
+          "subitems": [
+            "Mandatorios/ obligatorios, como que si se va a trabajar con electricidad, los guantes deben ser del tipo “aislantes”. En general, hay varias normas para el uso de guantes, según el riesgo principal a considerar como riesgos mecánicos, químicos, eléctricos, térmicos, entre otros.",
+            "Deseables, es mejor que tengan esta característica, pero no obligatorio (ejemplo: que sean de “color oscuro” para encubrir la suciedad).",
+            "Indiferente, como el caso de ciertos guantes de “cuero badana” que a veces vienen en color blanco y en otros en amarillo. Estos colores no implican nada, es solo la tintura del cuero."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Factor Logístico:",
+      "subitems": [
+        "Considerar que la mayoría de guantes de seguridad son importados y vienen de Asia. Esto significa que pueden haber “quiebres de stock”, como sucedió mucho durante la pandemia del Covid-19.",
+        "Sería adecuado compartir con su proveedor los planes de abastecimiento para para planificar la demanda de una forma más precisa, dado que la importación es un proceso que suele durar más de un mes.",
+        "Solicitar a su proveedor información técnica relevante sobre los guantes a usar, como la que contiene la Ficha Técnica de cada producto."
+      ]
+    },
+    {
+      "item": "Factor de Sustentabilidad:",
+      "subitems": [
+        "Hacia futuro, más empresas estarán inmersas en el ISO 14000 (impacto ambiental y sostenibilidad) lo cual va ejercer presión sobre aspectos como “reducir la huella de carbón”, o que los guantes tengan una mayor durabilidad, para que generen menos desechos."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

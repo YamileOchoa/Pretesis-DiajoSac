@@ -1,0 +1,42 @@
+{
+  "titulo": "“Beneficios para el Bienestar Integral”",
+  "contenido": [
+    {
+      "item": "Este es el título de un estudio realizado por la consultora PWC en mayo de este año a una muestra de 216 trabajadores de empresas."
+    },
+    {
+      "item": "¿Por qué es importante pensar sobre el “bienestar integral”?: Diversas investigaciones revelan que un individuo con un alto grado de satisfacción en su trabajo, es más propenso a seguir las pautas de la empresa sobre el trabajo seguro y así evitar la ocurrencia de accidentes laborales."
+    },
+    {
+      "item": "¿Qué se encontró en este estudio?: Se midió la importancia y el grado de satisfacción con cinco dimensiones laborales, en una escala del 1 a 10 donde 10 indica la máxima importancia y máxima satisfacción:",
+      "subitems": [
+        {
+          "item": "Importancia:",
+          "subitems": [
+            "Bienestar mental y emocional (8.71): salud mental, manejo del estrés, equilibrio emocional y seguridad psicológica.",
+            "Bienestar financiero (8.46): seguridad económica, planificación financiera, apoyo en situaciones de crisis.",
+            "Bienestar profesional y de carrera (8.32): crecimiento personal y profesional, oportunidades de desarrollo.",
+            "Bienestar físico (8.05): salud física, actividad física, nutrición.",
+            "Bienestar social (7.62): relaciones interpersonales, diversidad, inclusión y sentido de pertenencia."
+          ]
+        }
+      ],
+      "imagen": "guia109.png"
+    },
+    {
+      "item": "Como Conclusión del estudio, indican:",
+      "subitems": [
+        "“Se observa una tendencia creciente en la valoración del bienestar mental y emocional, lo que indica un cambio cultural….. desde enfoques más tradicionales centrados en lo económico o físico, hacia una visión más integral y humana del bienestar”."
+      ]
+    },
+    {
+      "item": "¿Si hicieran la encuesta en tu empresa, obtendrían resultados similares?, ¿Cómo crees que se podrían cerrar las brechas entre la importancia de cada dimensión y el grado de satisfacción que los colaboradores obtienen?"
+    }
+  ],
+"imagenes": [
+    "guantes.png",
+    "lentes.png",
+    "orejeras.png",
+    "respiradores.png"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "titulo": "Norma NTP-ISO 16321-2:2022 para Protectores Oculares y Faciales en Soldadura:",
+  "contenido": [
+    {
+      "item": "La norma NTP-ISO 16321-2:2022 establece requisitos adicionales de diseño, materiales, desempeño y marcado para protectores oculares y faciales utilizados en trabajos de soldadura y actividades relacionadas, garantizando mayor seguridad frente a radiación óptica, impactos de partículas y fragmentos calientes."
+    },
+    {
+      "item": "1. Objeto de la norma:",
+      "subitems": [
+        "Define requisitos específicos para protectores oculares y faciales ocupacionales.",
+        "Complementa la ISO 16321-1, que contiene los requisitos generales.",
+        "Sustituye la antigua NTP 399.045:1977 (revisada en 2014)."
+      ]
+    },
+    {
+      "item": "2. Alcance:",
+      "subitems": [
+        {
+          "item": "Aplicable a equipos de protección personal (EPP) diseñados para proteger ojos y rostro en:",
+          "subitems": [
+            "Trabajos de soldadura.",
+            "Procesos relacionados como corte térmico, esmerilado y técnicas afines."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "3. Principales requisitos:",
+      "subitems": [
+        "Materiales: deben resistir radiación óptica, calor y partículas proyectadas.",
+        "Diseño: asegurar cobertura adecuada del área ocular y facial, evitando filtraciones de luz peligrosa.",
+        "Desempeño: pruebas de resistencia a impactos, fragmentos sólidos calientes y radiación.",
+        "Marcado: identificación clara en el producto sobre nivel de protección, fabricante y cumplimiento normativo."
+      ]
+    },
+    {
+      "item": "4. Beneficios para los usuarios:",
+      "subitems": [
+        "Mayor seguridad: reduce riesgos de lesiones oculares y faciales.",
+        "Confiabilidad: garantiza que los EPP cumplen estándares internacionales.",
+        "Compatibilidad: facilita la selección de equipos adecuados según el tipo de soldadura o técnica."
+      ]
+    },
+    {
+      "item": "5. Impacto en el mercado de EPP:",
+      "subitems": [
+        "Refuerza la importancia de ofrecer productos certificados.",
+        "Permite a las empresas demostrar cumplimiento con la Ley de Seguridad y Salud en el Trabajo (Ley N°29783) en Perú.",
+        "Genera confianza en clientes al asegurar que los equipos cumplen con normas actualizadas y reconocidas internacionalmente."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

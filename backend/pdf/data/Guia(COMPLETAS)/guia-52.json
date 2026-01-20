@@ -1,0 +1,51 @@
+{
+  "titulo": "Izaje seguro de cargas:",
+  "contenido": [
+    {
+      "item": "El izaje seguro de cargas es el proceso controlado de levantar y mover objetos pesados con maquinaria, muy utilizado en tareas de construcción, minería e industria en general. La estabilidad es la clave de toda la tarea."
+    },
+    {
+      "item": "El izaje requiere mucha planificación, capacitación al personal, inspección de equipos (grúas, eslingas, ganchos), delimitación del área de trabajo, cumplimiento de cálculos de peso, uso de señales normadas y nunca superar la capacidad de carga, para prevenir accidentes que pueden ser mortales."
+    },
+    {
+      "item": "Consideraciones para un izaje seguro:",
+      "subitems": [
+        "Planificación: elaborar un plan de izaje detallado, incluyendo cálculos de masa, centro de gravedad y análisis de riesgos.",
+        "Inspección de equipos: revisar grúas, cables, eslingas, ganchos y grilletes antes de cada uso; nunca usar equipos dañados o sin etiquetas certificadas.",
+        "Superficie y entorno: asegurar que la grúa esté en terreno firme y nivelado. Mantener una distancia segura de las líneas energizadas.",
+        "Delimitación del área: acordonar el perímetro de la maniobra para evitar el ingreso de personal no autorizado.",
+        "Carga y equipo: nunca exceder la capacidad nominal de la grúa y sus accesorios. La carga debe estar bien sujeta y equilibrada. Usar eslingas con el ángulo correcto.",
+        "Comunicación: utilizar un rigger/señalero para guiar la operación mediante señales estandarizadas.",
+        "Capacitación: todo el personal (operadores, riggers/señaleros) debe estar certificado y capacitado en el lenguaje estándar de señales y procedimientos.",
+        "Supervisión: contar con un supervisor de maniobras y un técnico de seguridad. Nunca permitir que alguien se coloque justo debajo de una carga suspendida.",
+        "Definición de roles: todos los involucrados deben tener muy claro que es lo que deben hacer y lo que NO deben de hacer.",
+        "Asegurarse que todos los involucrados cuenten y usen sus EPPs asignados según los riesgos identificados, por ejemplo: cascos, guantes de seguridad, botas, lentes, entre otros."
+      ]
+    },
+    {
+      "item": "Peligros comunes:",
+      "subitems": [
+        "Sobrecarga del equipo.",
+        "Fallo de eslingas o accesorios.",
+        "Proximidad a líneas eléctricas energizadas.",
+        "Movimientos bruscos o no controlados.",
+        "Falta de capacitación y procedimientos."
+      ]
+    },
+    {
+      "item": "Documentación necesaria:",
+      "subitems": [
+        "Plan de izaje firmado",
+        "Certificados de inspección de equipos",
+        "Si aplica, permiso de trabajo",
+        "Análisis de riesgos, firmado por todo el personal."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

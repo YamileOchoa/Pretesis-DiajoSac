@@ -19,6 +19,8 @@ if (!idIsValid) {
 const randomNumber = Math.floor(Math.random() * 3) + 1;
 const guide = await getGuideById("server", parseInt(id));
 const { items: guides } = await getGuides("server", randomNumber, 8);
+const pdfUrl = `${import.meta.env.PUBLIC_API_URL}/api/guides/${guide.id}/pdf`;
+
 ---
 
 <Layout title={`${guide.title} | DIAJO SAC`}>
@@ -61,21 +63,27 @@ const { items: guides } = await getGuides("server", randomNumber, 8);
 
           <div class="extra-controls">
             <Button
-              tag="a"
-              href={guide.file_name}
-              variant="ghost"
-              color="primary"
-              size="sm"
-              target="_blank"
-              icon="download"
-            >
-              <span>Descargar</span>
-            </Button>
+  tag="a"
+  href={`${import.meta.env.PUBLIC_API_URL}/api/guides/${id}/pdf`}
+  target="_blank"
+  variant="ghost"
+  color="primary"
+  size="sm"
+  icon="download"
+>
+  Descargar
+</Button>
+
+
           </div>
         </div>
 
         <div class="pdf-wrapper">
-          <div id="pdf-container" class="pdf" data-file-name={guide.file_name}>
+<div
+  id="pdf-container"
+  class="pdf"
+  data-file-name={`${import.meta.env.PUBLIC_API_URL}/api/guides/${id}/pdf`}
+>
             <div class="pdf-loader">
               <div class="loader-spinner"></div>
               <p>Cargando documento...</p>
@@ -123,7 +131,14 @@ const { items: guides } = await getGuides("server", randomNumber, 8);
   if (pdfUrl) {
     pdfContainer.classList.add("loading");
 
-    getDocument(pdfUrl)
+getDocument({
+  url: pdfUrl,
+  withCredentials: false,
+  disableStream: true,
+  disableAutoFetch: true,
+})
+
+
       .promise.then((pdf: PDFDocumentProxy) => {
         pdfDoc = pdf;
         totalPages = pdf.numPages;

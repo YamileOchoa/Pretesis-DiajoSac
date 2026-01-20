@@ -1,0 +1,35 @@
+{
+  "titulo": "Uso de guantes aislantes de Electricidad:",
+  "contenido": [
+    {
+      "item": "Los guantes aislantes (también denominados Dieléctricos) están fabricados con materiales como el caucho natural (jebe) y sirven para proteger al operario contra descargas eléctricas."
+    },
+    {
+      "item": "Deben cumplir con normativas internacionales como la EN 60903 y son clasificados según el voltaje que deben soportar desde la categoría de menor resistencia (clase 00) a la de mayor resistencia (clase 4), según el siguiente cuadro:",
+      "imagen": "guia48.png"
+    },
+    {
+      "item": "Características principales de los guantes aislantes:",
+      "subitems": [
+        "Materiales: comúnmente se fabrican en látex o caucho natural, lo que los hace flexibles, pero con poca resistencia mecánica.",
+        "Protección mecánica: la electricidad puede penetrar fácilmente a través de los guantes aislantes si estos presentan alguna rasgadura. Por eso, estos guantes se recomiendan utilizar en combinación con “sobreguantes de cuero” que más que proteger al trabajador, protegen al guante aislante de posibles cortes y/o rasgaduras.",
+        "Normativa: deben cumplir con normativas internacionales de seguridad como la EN 60903."
+      ]
+    },
+    {
+      "item": "Uso y mantenimiento:",
+      "subitems": [
+        "Inspección: por lo delicado de estos guantes, es fácil que presenten rasgaduras que lo inutilicen para protección contra la electricidad. Es por eso que, es necesario siempre hacer inspección visual minuciosa del estado de los guantes.",
+        "Almacenamiento: deben guardarse en lugares protegidos de la luz solar directa, que no presenten temperaturas extremas ni gran humedad.",
+        "Limpieza: no deben limpiarse con materiales aceitosos, derivados del petróleo o cremas. Deben lavarse con jabón suave y enjuagarse con agua. Para la zona de la etiqueta, utilizar solo agua jabonosa o alcohol desnaturalizado.",
+        "Reemplazo: si presentan algún tipo de daño, deben ser descartados inmediatamente."
+      ]
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "traje.png",
+    "cascos.png",
+    "guantes.png"
+  ]
+}

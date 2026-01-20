@@ -1,0 +1,32 @@
+{
+  "titulo": "¿Qué hacer en caso de derrame de sustancias peligrosas?:",
+  "contenido": [
+    {
+      "item": "Los derrames son muy peligrosos tanto para los operarios en una fábrica como, cuando suceden en áreas abiertas donde adicionalmente contaminan el medio ambiente."
+    },
+    {
+      "item": "Los derrames pueden ser tanto de derivados de hidrocarburos (petróleo, gasolina, etc.) como de sustancias químicas que pueden estar en estado puro o mezcladas. También hay derrames que involucran tanto hidrocarburos como químicos."
+    },
+    {
+      "item": "Las acciones que se pueden tomar ante un derrame son:",
+      "subitems": [
+        "Evaluar el derrame y su peligro. Evalúe el derrame identificando el tipo de líquido (hidrocarburo, químico o ambos) y su cantidad potencial. De ser necesario, invoque a autoridades competentes como Defensa Civil, Bomberos.",
+        "Use los EPPs adecuados al tipo y cantidad de derrame, evaluando otros riesgos potenciales como inflamabilidad, explosión, gases tóxicos, entre otros.",
+        "Parar el derrame y delimitarlo. Detenga el derrame en su origen. Preste especial atención a evitar que las sustancias entren en alcantarillas y suelos permeables. Utilice EPPs especializados en derrames como “salchichones o gusanos” absorbentes, almohadillas, granulados, etc.",
+        "Identificar el lugar del accidente. Acordone el área afectada para evitar que los empleados entren en contacto con el derrame o lo propaguen. Utilice señalización adecuada para indicar el peligro.",
+        "Analizar la situación y tomar medidas complementarias. Con la situación bajo control, toma medidas adicionales para eliminar el líquido derramado de manera segura y eficaz.",
+        "Absorber el líquido derramado. Utilizando los EPPs especializados para derrames, asegúrese de absorber todo el líquido.",
+        "Descontaminar el área y al personal. Verifique si quedan restos del derrame. Si es necesario, descontamine el área y al personal implicado. Utilice los productos y procedimientos de limpieza adecuados.",
+        "Gestionar los residuos generados. Gestione los absorbentes utilizados según la normativa aplicable y el líquido absorbido. Consulte a su gestor de residuos para conocer el procedimiento correcto. Use recipientes apropiados para recoger los absorbentes empapados.",
+        "Documentar e informar la emergencia. Documente el incidente y las acciones realizadas en un informe detallado. Informe al personal involucrado. Este informe ayudará a aprender de la experiencia y a prevenir futuras emergencias.",
+        "Reponer los equipos de emergencia. Reponga los equipos de emergencia de nuevo y reemplace los EPPs usados, las barreras de contención, los contenedores de recuperación y seguridad, etc."
+      ]
+    }
+  ],
+  "imagenes": [
+    "guantes.png",
+    "lentes.png",
+    "orejeras.png",
+    "respiradores.png"
+  ]
+}

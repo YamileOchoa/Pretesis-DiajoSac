@@ -1,0 +1,57 @@
+{
+  "titulo": "Metodología de Investigación de Incidentes de los “5 Por Qué?”:",
+  "contenido": [
+    {
+      "item": "La metodología de los 5 Porqués, introducida en la empresa automovilística Toyota de Japón, por Sakichi Toyoda."
+    },
+    {
+      "item": "Permite analizar incidentes más allá de las causas inmediatas, detectando fallas en los procesos, sistemas de gestión y cultura organizacional que contribuyen a que se presenten los accidentes."
+    },
+    {
+      "item": "Aplicada correctamente, ayuda a prevenir recurrencias en los accidentes y fortalecer la seguridad laboral."
+    },
+    {
+      "item": "Objetivo: identificar la causa raíz de un incidente laboral preguntando sucesivamente “¿Por qué?” hasta llegar al origen del problema."
+    },
+    {
+      "item": "Ejemplo en Seguridad y Salud en el Trabajo:",
+      "subitems": [
+        {
+          "item": "Incidente: Operario se resbala en la zona de producción",
+          "subitems": [
+            "¿Por qué se resbaló?: porque había aceite en el piso",
+            "¿Por qué había aceite en el piso?: porque una máquina tenía una fuga de aceite",
+            "¿Por qué la máquina tenía la fuga de aceite?: porque no se le dio mantenimiento preventivo",
+            "¿Por qué no se le dio mantenimiento preventivo?: porque no se actualizó tras el cambio de equipo",
+            "Causa Raíz: El plan de mantenimiento preventivo está desactualizado"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Beneficios de esta metodología:",
+      "subitems": [
+        "Identifica la causa raíz real",
+        "Previene la reiteración de accidentes",
+        "Facilita la toma de decisiones para evitar otros incidentes similares en el futuro",
+        "Se complementa fácilmente con otras metodologías de investigación de incidentes",
+        "Fomenta la mejora continua y la cultura de prevención"
+      ]
+    },
+    {
+      "item": "Consideraciones generales:",
+      "subitems": [
+        "Esta técnica es una herramienta útil, pero puede resultar limitada en casos complejos, donde muchas veces no se trata de una sola causa raíz, sino de varias causas de un mismo incidente. Se recomienda utilizarla en conjunto con otras técnicas de investigación de incidentes. En nuestro ejemplo del trabajador que resbala por la presencia de aceite en el piso, también pudieran ser causas raíz la falta de señalización adecuada, la falta de capacitación a los operarios sobre qué hacer en presencia de aceite derramado, entre otras.",
+        "Es importarte enfocarse en identificar las causas del problema dentro de los procesos y sistemas de la empresa, mas que en tratar de culpar a un operario en particular.",
+        "La investigación debe ser realizada por supervisores con experiencia en el área donde se produjo el incidente.",
+        "La metodología habla de 5 porqués o 5 preguntas, pero muchas veces puede ser necesario realizar más de 5 preguntas para descubrir las verdaderas causas raíz de los incidentes."
+      ]
+    }
+  ],
+  "imagenes": [
+    "lentes.png",
+    "botas.png",
+    "orejeras.png",
+    "vial.png"
+  ]
+}

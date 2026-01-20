@@ -1,0 +1,30 @@
+{
+  "titulo": "Normas Técnicas Peruanas aplicables a la gestión de SST:",
+  "contenido": [
+    {
+      "item": "El INACAL aprobó un conjunto de Normas Técnicas Peruanas referidas a la gestión de Seguridad y Salud en el Trabajo (SST). Si requiere profundizar en los requisitos de alguna de ellas, aquí dejamos una lista:",
+      "subitems": [
+        "NTP-ISO 45001:2018. Sistemas de gestión de la seguridad y salud en el trabajo. Requisitos con orientación para su uso.",
+        "NTP-ISO 45003:2022. Gestión de la seguridad y salud en el trabajo. Seguridad y salud psicológicas en el trabajo. Directrices para la gestión de los riesgos psicosociales.",
+        "EDP-ISO/PAS 45005:2022. Gestión de la seguridad y salud en el trabajo. Directrices generales para el trabajo seguro durante la pandemia de COVID-19.",
+        "NTP-ISO 13688:2019. Ropa de protección. Requisitos generales.",
+        "NTP-ISO 20471:2020. Ropa de alta visibilidad. Requisitos y métodos de ensayo.",
+        "NTP-ISO 16321-1:2021. Protección ocular y facial para uso ocupacional. Parte 1: Requisitos generales.",
+        "NTP-ISO 16321-2:2022. Protección ocular y facial para uso ocupacional. Parte 2: Requisitos adicionales para los protectores utilizados durante la soldadura y técnicas relacionadas.",
+        "NTP-ISO 19734:2023. Protección ocular y facial. Orientación sobre selección, uso y mantenimiento.",
+        "NTP 399.018:2022.SALUD Y SEGURIDAD OCUPACIONAL. Cascos de seguridad industrial. Requisitos y ensayos.",
+        "NTP 399.032:2020.SALUD Y SEGURIDAD OCUPACIONAL. Cascos de protección y sus visores para motociclistas y sus acompañantes. Requisitos y ensayos.",
+        "NTP 329.300:2020. EQUIPO DE PROTECCIÓN PERSONAL. Cascos de protección para ciclistas y usuarios de monopatines y patines de ruedas. Requisitos y ensayos.",
+        "NTP 329.301:2020.EQUIPO DE PROTECCIÓN PERSONAL. Cabezas de ensayo para uso en los ensayos de cascos de protección. Requisitos.",
+        "NTP 851.002:2016. SALUD Y SEGURIDAD OCUPACIONAL. Sistemas de protección contra caídas. Requisitos y ensayos.",
+        "NTP 851.003:2014 (revisada el 2021). SALUD Y SEGURIDAD OCUPACIONAL. Definiciones y nomenclatura utilizadas para protección y prevención de caídas."
+      ]
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "traje.png",
+    "lentes.png",
+    "orejeras.png"    
+  ]
+}

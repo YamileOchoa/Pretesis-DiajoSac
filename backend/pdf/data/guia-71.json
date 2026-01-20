@@ -1,0 +1,48 @@
+{
+  "titulo": "¿Cómo saber qué cartucho/ filtro de protección respiratoria debo usar?:",
+  "contenido": [
+    {
+      "item": "La codificación por colores de los cartuchos respiratorios, según las normas de NIOSH (es el Instituto Nacional de Salud y Seguridad Ocupacional de USA, organismo que regula las normas aplicables a una diversidad de EPPs, entre ellos, los de protección respiratoria). Principalmente esta clasificación se encuentra en la norma: 42 CFR Parte 84."
+    },
+    {
+      "item": "La tabla respectiva luce así:",
+      "imagen": "guia71.png"
+    },
+    {
+      "item": "A tener en cuenta:",
+      "subitems": [
+        "No solo mirar el color: Siempre leer la etiqueta del cartucho para asegurarte de que es el adecuado para el contaminante específico y las condiciones de trabajo.",
+        "Combinación de cartuchos: Si necesitas protección contra múltiples contaminantes, es posible que debas combinar cartuchos de diferentes colores en el respirador.",
+        "Filtros de partículas vs. cartuchos de vapor: Los filtros de partículas no son adecuados para gases y vapores, y viceversa. Asegúrate de usar el tipo de protección correcto para la tarea."
+      ]
+    },
+    {
+      "item": "Clasificaciones de NIOSH: NIOSH también clasifica los filtros de partículas según su resistencia al aceite y eficacia de filtración (N, R, P y los números 95, 99, 100), lo cual se especifica en la etiqueta.",
+      "subitems": [
+        {
+          "item": "Resistencia al aceite: se establecen tres categorías de acuerdo a si el filtro es efectivo cuando en el ambiente hay partículas aceitosas:",
+          "subitems": [
+            "N: No aprueba. Este tipo de filtro No debe usarse cuando haya presencia de partículas aceitosas en el ambiente.",
+            "R: Aprobado. Si se puede usar con partículas aceitosas, pero el filtro debe desecharse después de un turno de trabajo, ya que se satura rápidamente.",
+            "P: Probado. Si se puede usarlo contra partículas aceitosas y puede durar por más de un turno de trabajo."
+          ]
+        },
+        {
+          "item": "Nivel de filtración: se establecen tres categorías comerciales principales:",
+          "subitems": [
+            "95: Significa que filtra por lo menos el 95% de las partículas",
+            "99: Significa que filtra por lo menos el 99% de las partículas",
+            "100: significa que filtra prácticamente todas las partículas (en verdad el 99.97%)"
+          ]
+        },
+        "Así, se generan combinaciones comerciales como N95, R99, P100 según si debe o no filtrar partículas aceitosas y el nivel de filtrado requerido."
+      ]
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "orejeras.png",
+    "lentes.png",
+    "caidas.png"
+  ]
+}

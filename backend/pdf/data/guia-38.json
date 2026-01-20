@@ -1,0 +1,43 @@
+{
+  "titulo": "Riesgos Biológicos en el Trabajo de Oficina:",
+  "contenido": [
+    {
+      "item": "En una oficina sí existen riesgos biológicos, aunque suelen pasar desapercibidos: provienen principalmente de la exposición a microorganismos, al contacto con personas enfermas y a la acumulación de polvo y humedad."
+    },
+    {
+      "item": "¿Cuáles son los principales riesgos biológicos en la oficina?:",
+      "subitems": [
+        "Contagio de enfermedades respiratorias: virus como influenza, COVID-19 o adenovirus pueden transmitirse fácilmente en espacios cerrados compartidos.",
+        "Bacterias en superficies comunes: teclados, teléfonos, impresoras y manijas pueden albergar bacterias como Staphylococcus aureus o E. coli.",
+        "Hongos y mohos: la humedad en paredes, techos o sistemas de aire acondicionado favorece la proliferación de esporas que pueden causar alergias y problemas respiratorios.",
+        "Exposición a toxinas biológicas: endotoxinas y micotoxinas presentes en polvo orgánico acumulado pueden provocar irritaciones o reacciones alérgicas.",
+        "Residuos biológicos: aunque menos frecuente en oficinas, el manejo inadecuado de basura (restos de comida, papeles contaminados) puede atraer plagas y generar riesgos indirectos."
+      ]
+    },
+    {
+      "item": "Medidas preventivas en la oficina:",
+      "subitems": [
+        "Ventilación adecuada para reducir concentración de microorganismos en el aire.",
+        "Limpieza y desinfección frecuente de superficies de uso común.",
+        "Promoción de higiene personal: lavado de manos, uso de gel antibacterial.",
+        "Políticas de salud laboral: fomentar quedarse en casa si se presentan síntomas de enfermedad contagiosa.",
+        "Mantenimiento de sistemas de aire acondicionado para evitar acumulación de mohos, hongos y bacterias.",
+        "Limpieza frecuente de los servicios higiénicos de uso común."
+      ]
+    },
+    {
+      "item": "¿Cuáles son los principales retos y consideraciones?:",
+      "subitems": [
+        "Los riesgos biológicos en oficinas suelen subestimarse porque no resultan tan evidentes como en los entornos de hospitales y laboratorios.",
+        "La densidad de las personas en espacios cerrados aumenta la probabilidad de contagio y propagación.",
+        "La falta de cultura preventiva puede derivar en brotes de enfermedades respiratorias que afectar la salud y seguridad de los trabajadores."
+      ]
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "cascos.png",    
+    "lentes.png",
+    "guantes.png"
+  ]
+}

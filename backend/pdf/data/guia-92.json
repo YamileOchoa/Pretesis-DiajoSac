@@ -1,0 +1,71 @@
+{
+  "titulo": "Lista de Verificación Rápida sobre una eventual Homologación del SST:",
+  "contenido": [
+    {
+      "item": "Probablemente en tu empresa ya cuenten con un SST (Sistema de Salud y Seguridad en el Trabajo) al mandato de la Ley 29783."
+    },
+    {
+      "item": "Pero, ¿qué pasa si es que ha pasado cierto tiempo desde su creación y hay que hacer una auditoría del sistema?."
+    },
+    {
+      "item": "Los siguientes puntos constituyen un checklist práctico para asegurar que el sistema sigue cumpliendo su objetivo y no tener observaciones mayores:",
+      "subitems": [
+        {
+          "item": "Matriz IPERC actualizada:",
+          "subitems": [
+            "Documento base que identifica los peligros y riesgos de cada puesto de trabajo.",
+            "Debe tener fecha del año vigente, firma, responsable y evidencias de control aplicadas."
+          ]
+        },
+        {
+          "item": "Registro de capacitaciones:",
+          "subitems": [
+            "Demuestra que el personal fue entrenado en los riesgos de su labor.",
+            "Debe incluir temas, firmas tanto de los capacitadores como del personal capacitado y evaluaciones de antes/ después."
+          ]
+        },
+        {
+          "item": "Plan anual SST:",
+          "subitems": [
+            "Es el “mapa” de toda la gestión preventiva del año.",
+            "Debe contar con evidencia de las actividades ejecutadas (fotos, reportes, actas firmadas, etc.)"
+          ]
+        },
+        {
+          "item": "Exámenes médicos ocupacionales (EMO):",
+          "subitems": [
+            "Aseguran que cada trabajador esté apto para realizar las tareas encomendadas."
+          ]
+        },
+        {
+          "item": "Uso de EPPs:",
+          "subitems": [
+            "Para asegurar que a cada trabajador se le entregan los EPPs acordes a los riesgos que enfrentan.",
+            "Además, se le debe capacitar en el adecuado uso y mantenimiento de cada uno de ellos. Por ejemplo, si es protección respiratoria, que los respiradores estén debidamente ajustados al entorno de su rostro para que no penetren partículas y/o gases y vapores.",
+            "Se debe registrar actas tanto de entrega/ recepción de los EPPs como de capacitación en el uso y mantenimiento."
+          ]
+        },
+        {
+          "item": "Actas del Comité de SST o Supervisor:",
+          "subitems": [
+            "Reflejan el seguimiento al sistema y las decisiones del equipo de seguridad designado.",
+            "Idealmente debe hacerse de forma trimestral y con seguimiento evidenciado."
+          ]
+        },
+        {
+          "item": "Evidencias de implementación:",
+          "subitems": [
+            "Son las pruebas de que las medidas y controles realmente se aplicaron.",
+            "Se evidencia con fotos o registros/ actas que demuestran acciones reales del sistema."
+          ]
+        }
+      ]
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "guantes.png",
+    "respiradores.png",
+    "soldadura.png"
+  ]
+}

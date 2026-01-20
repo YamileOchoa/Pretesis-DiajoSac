@@ -1,0 +1,87 @@
+{
+  "titulo": "Estrés por Calor:",
+  "contenido": [
+    {
+      "item": "El estrés por calor es una condición que puede afectar a los operarios, especialmente en entornos donde las temperaturas son elevadas, como en el caso de trabajos al aire libre en época de calor o talleres sin la ventilación adecuada."
+    },
+    {
+      "item": "Este ocurre porque el cuerpo no puede regular su temperatura interna de forma efectiva, lo que puede llevar a un aumento de la temperatura corporal y provocar efectos adversos en la salud."
+    },
+    {
+      "item": "Factores como la humedad, la exposición directa al sol y la carga de trabajo físico pueden agravar esta situación."
+    },
+    {
+      "item": "Los síntomas del estrés por calor incluyen: sudoración excesiva, fatiga, mareos, dolor de cabeza y, en casos severos, desmayos o golpes de calor, que son situaciones críticas y potencialmente mortales."
+    },
+    {
+      "item": "Es importante que los trabajadores reconozcan estos síntomas y puedan entonces tomar medidas preventivas para evitar este tipo de estrés. Algunas de estas estrategias incluyen:",
+      "subitems": [
+        {
+          "item": "Hidratación:",
+          "subitems": [
+            "Mantenerse bien hidratados, bebiendo suficiente agua antes, durante y después del trabajo. También ayudaría mucho a este propósito la reducción de la ingesta de alcohol."
+          ]
+        },
+        {
+          "item": "Pausas regulares:",
+          "subitems": [
+            "Programar pausas regulares en áreas frescas o sombreadas para permitir que el cuerpo se recupere."
+          ]
+        },
+        {
+          "item": "Usar ropa adecuada:",
+          "subitems": [
+            "Usar ropa adecuada, que sea ligera y de colores claros que permitan la transpiración (por ejemplo, de algodón)."
+          ]
+        },
+        {
+          "item": "Capacitación:",
+          "subitems": [
+            "Educar a los empleados sobre los peligros del estrés por calor, cómo reconocer los síntomas y qué hacer en caso de emergencia."
+          ]
+        },
+        {
+          "item": "Ajustes en el horario:",
+          "subitems": [
+            "Evitar turnos dobles y horas extras cuando sea posible."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Si le llegara a suceder a algún operario, los primeros auxilios requeridos serían:",
+      "subitems": [
+        {
+          "item": "Detener la actividad:",
+          "subitems": [
+            "Suspender el trabajo y trasladarse a un lugar fresco."
+          ]
+        },
+        {
+          "item": "Hidratarse:",
+          "subitems": [
+            "Beber líquidos como agua o jugo ligero."
+          ]
+        },
+        {
+          "item": "Buscar atención médica:",
+          "subitems": [
+            "Si los síntomas como los calambres no mejoran o si hay problemas cardiacos, buscar atención médica de inmediato."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Es fundamental recordar que el estrés por calor no solo afecta la salud física, sino también el rendimiento laboral y la seguridad en el trabajo."
+    },
+    {
+      "item": "Mantener un entorno laboral seguro y saludable es responsabilidad de todos."
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "orejeras.png",
+    "lentes.png",
+    "caidas.png"
+  ]
+}

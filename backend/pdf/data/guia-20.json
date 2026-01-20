@@ -1,0 +1,43 @@
+{
+  "titulo": "Manipulación de productos en almacenes:",
+  "contenido": [
+    {
+      "item": "Prevención de lesiones:",
+      "subitems": [
+        "Las más comunes en almacenes son esguinces, disloques, fracturas, hematomas y cortes. Las causas más comunes son el levantamiento inadecuado de productos, acarreo de excesivo peso, agarre manual incorrecto, falta de seguimiento a espacios libres para pies y manos y no usar los Equipos de Protección Personal adecuados como guantes, botas con punta de acero, casco, lentes, etc.",
+        "Si lo vemos en su conjunto, se requiere de adecuado entrenamiento y capacitación a los operarios en la manipulación de objetos en almacén."
+      ]
+    },
+    {
+      "item": "Factores a considerar para un levantamiento correcto de cargas:",
+      "subitems": [
+        "Posición correcta de los pies",
+        "Espalda recta",
+        "Brazos pegados al cuerpo",
+        "Agarre correcto de la carga",
+        "Barbilla metida",
+        "Empleo de todo el peso del cuerpo"
+      ]
+    },
+    {
+      "item": "Si se cuenta con accesorios para la manipulación como, herramientas de mano, gatos y elevadores, carretillas portátiles, etc. estas deberán contar con un Programa de Mantenimiento Preventivo que verifique con la regularidad requerida (trimestral, semestral, etc. dependiendo de cada empresa) su correcto estado y funcionalidad. Este Programa deberá constar por escrito y se deberá asignar a un responsable específico su seguimiento en el tiempo."
+    },
+    {
+      "item": "En el almacén deberá asignarse espacios libres para extintores, cajas de electricidad, interruptores y demás elementos de protección general."
+    },
+    {
+      "item": "Entre los principales Equipos de Protección Personal requeridos para un almacén se encuentran los guantes, botas de seguridad, lentes, orejeras, entre otros de acuerdo a cada caso."
+
+    },
+    {
+      "item": "La correcta identificación y rotulado de productos ayuda tanto a ubicarlos fácilmente como a prevenir accidentes. Un ejemplo de esto son los rombos que se utilizan en los camiones cisterna:",
+      "imagen": "guia20.png"
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "guantes.png",
+    "respiradores.png",
+    "soldadura.png"
+  ]
+}

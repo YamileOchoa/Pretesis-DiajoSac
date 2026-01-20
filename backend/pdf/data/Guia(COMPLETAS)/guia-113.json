@@ -1,0 +1,46 @@
+{
+  "titulo": "Seguridad Trabajando con Andamios:",
+  "contenido": [
+    {
+      "item": "¿Cómo define la NTP (Norma Técnica Peruana) 400.033 los andamios?: “Estructura provisional de madera o metal, que permite mantener plataformas horizontales y elevadas utilizadas para sostener personas, materiales y herramientas necesarias para la ejecución de trabajos de altura”. Esta norma y otras norman el trabajo en altura con andamios, cuyos lineamientos son de observancia obligatoria."
+    },
+    {
+      "item": "Andamios de madera:",
+      "subitems": [
+        "Eran la “norma anterior” a los andamios metálicos (estructurales) y presentan como Ventajas la flexibilidad, la versatilidad, el fácil acceso a ciertos lugares. Pero presentan Desventajas claras como la ausencia de rodapiés, la dependencia en la capacidad de las personas que confeccionan dichos andamios, las uniones más débiles, entre otras."
+      ]
+    },
+    {
+      "item": "Andamios metálicos o estructurales:",
+      "subitems": [
+        {
+          "item": "Se diseñan de acuerdo a las normas vigentes y se puede calcular matemáticamente la resistencia de la estructura y se consideran aspectos como:",
+          "subitems": [
+            "Carga muerta: el peso propio de los materiales del andamio",
+            "Carga viva: es el peso de las personas, los equipos y materiales que se emplean en el trabajo de altura propio.",
+            "Carga de viento: se debe considerar matemáticamente la intensidad del viento en el sitio de trabajo, para que tenga una estabilidad adecuada. Se puede considerar la utilización de contrapesos para tal fin.",
+            "Verificación de la resistencia: siempre considerar que la fuerza permitida (teórica) del andamio debe ser MAYOR a la fuerza actuante (sumatoria de las cargas totales: muerta, viva y el viento). Por ejemplo, si la carga a soportar fuera de 100 kilos, la resistencia del andamio debería ser alrededor de 120 kilos."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Principios para el trabajo seguro con andamios:",
+      "subitems": [
+        "Simplicidad: los andamios deben ser lo más simple posible, de fácil armado y desarmado. Piezas que encajan “naturalmente” y fácilmente entre ellas.",
+        "Seguridad: como por ejemplo contar con superficies antideslizantes, contar con horizontales o largueros, contar con rodapiés para evitar que caigan las herramientas y equipos utilizados. Deben considerarse también la utilización de escaleras de acceso amplias, quizá de doble vía, etc.",
+        "Flexibilidad: para asegurar una buena conectividad entre sus diferentes piezas y materiales y la posible utilización de “voladizos” que permita ampliar el área de trabajo.",
+        "Eficiencia: con la utilización de tecnología la idea es tener la mayor versatilidad con la menor cantidad y peso de los elementos., y que permita el montaje muy rápido."
+      ]
+    },
+    {
+      "item": "Finalmente, considerar que los andamios deben, muchas veces, constituir puntos de anclaje para los Equipos de Protección Personal para el trabajo en altura, como por ejemplo, las líneas de vida, los bloques retractiles, entre otros, para lo cual también debe de preverse la resistencia y conectividad adecuadas."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

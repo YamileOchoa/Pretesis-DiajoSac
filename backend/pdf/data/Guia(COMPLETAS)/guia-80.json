@@ -1,0 +1,42 @@
+{
+  "titulo": "EPPs para protección del tronco humano:",
+  "contenido": [
+    {
+      "item": "En el cuerpo humano, el tronco ocupa la mayor parte de la superficie, por lo que está constantemente expuesto a diversos riesgos, como por ejemplo:",
+      "subitems": [
+        "Físicos: golpes e impactos",
+        "Químicos: salpicaduras",
+        "Térmicos: calor, fuego, frío",
+        "Biológicos: salpicaduras de patógenos"
+      ]
+    },
+    {
+      "item": "Algunos de estos EPPs podrían ser, siempre en base a los riesgos específicos que se desea evitar:",
+      "subitems": [
+        "Chalecos: protegen contra riesgo de impactos, chispas y muchas veces sirven para logar una alta visibilidad del trabajador para evitar accidentes como atropellamientos de vehículos en movimiento.",
+        "Fajas lumbares: proporcionan soporte lumbar y protección abdominal, para prevenir lesiones musculoesqueléticas.",
+        "Arneses: es la parte de los EPPs para trabajos en altura que va justamente sujeto en todo el tronco del operario, para disipar el impacto de una posible caída, desde los hombros, el pecho y espalda y las piernas.",
+        "Delantales y mandiles: diseñados para proteger contra salpicaduras de productos químicos o para tareas donde exista el riesgo de calor radiante.",
+        "Overoles y trajes: cubren todo el cuerpo, resultan ideales para la protección contra sustancias peligrosas, químicos o para mantener la higiene en industrias como la farmacéutica, laboratorios, entre otros.",
+        "Ropa ignífuga: diseñada para proteger contra el fuego y el calor. Su acción consiste en retardar la combustión.",
+        "Ropa de alta visibilidad: ropa con elementos reflectivos y chalecos fluorescentes para que el operario pueda ser visto en condiciones de poca luminosidad.",
+        "Ropa térmica: se utiliza en condiciones de bajas temperaturas y suele incluir lo que se denomina “ropa interior” (en el caso de los EPPs se les suele denominar “primera capa”) y ropa denominada como “tercera capa” que suelen ser casacas y chaquetas térmicas.",
+        "Batas de aislamiento: se usan en entornos médicos para proteger del contacto con líquidos corporales y patógenos transmitidos por el aire."
+      ]
+    },
+    {
+      "item": "A tomar en cuenta:",
+      "subitems": [
+        "Riesgo específico: la elección del EPP correcto va a depender siempre del tipo de riesgo a evitar: físico, químico, térmico, biológico, etc.",
+        "Normativa y calidad: siempre verificar que los EPPs a utilizar cumplan con la normativa correspondiente y que no presenten daños como cortes o quemaduras para garantizar su eficacia.",
+        "Uso combinado: en muchos casos, es necesario combinar varios tipos de EPPs, como un arnés junto con una línea de vida y punto de anclaje, para asegurar una protección integral."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "titulo": "Una Metodología para Investigar Incidentes: MORT",
+  "contenido": [
+    {
+      "item": "¿Qué es la metodología MORT (Management Oversight and Risk Tree?:",
+      "subitems": [
+        "MORT (Supervisión de la Gestión y Árbol de Riesgos) establece las causas raíces de los accidentes y las vuelca en un árbol de fallos, de una forma gráfica. Permite profundizar en el análisis de sistemas para adecuar los elementos de control y seguridad de cara a eventos futuros y así prevenir incidentes o accidentes."
+      ]
+    },
+    {
+      "item": "Análisis de accidentes:",
+      "subitems": [
+        "Los accidentes son sucesos no planeados y no intencionados que dan lugar a daños o pérdidas personales, materiales o medioambientales de valor. Suponen, entonces, un incremento en los costos de operación de la empresa y así como una disminución de la eficiencia.",
+        "Rara vez los accidentes son sencillos y resultado de una única causa. Hay tantas causas como controles y barreras existan para impedir dicho accidente. En la mayoría de accidentes intervienen múltiples causas, muchas veces interrelacionadas entre sí.",
+        {
+          "item": "Etapas de la metodología MORT",
+          "subitems": [
+            "Definir los sucesos que posteriormente serán analizados. Se identifica el listado completo de sucesos que comprendieron el accidente.",
+            "Caracterizar cada suceso en términos de flujos de energía no deseados (por ejemplo: una persona que cae desde una baranda en un segundo piso). Se analiza cómo fue el intercambio de energía con la persona u objetos afectados. El propósito de esta etapa es entender cómo se ha producido el daño.",
+            "Evaluar la hipótesis de que las transferencias de energía no deseadas sean resultado de cómo se gestionaron los riesgos de la actividad o proceso donde se produjo el accidente. El análisis se debe realizar “hacia arriba”, es decir, subiendo en los puestos de responsabilidad y la jerarquía, para encontrar decisiones administrativas o de diseño sobre personas, equipos, procesos y procedimientos que hayan sido relevantes en el accidente."
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Los ingredientes clave que define MORT para que se produzca un accidente son:",
+      "subitems": [
+        "Flujo de energía o condición ambiental adversa.",
+        "Personas vulnerables u objetos que pueden ser dañados por ese flujo de energía o condición ambiental.",
+        "Ausencia o fallo de barreras y controles diseñados para separar los anteriores (1 y 2).",
+        "Sucesos y flujos de energía que permiten llegar hasta el final del accidente. Estos cuatro “ingredientes” deben estar siempre presentes para que se dé el accidente. Si alguno de los anteriores no se cumple, entonces dicho accidente no llegará a producirse."
+      ]
+    },
+    {
+      "item": "En nuestro ejemplo de la persona que cae desde la baranda del segundo piso, puede ser:",
+      "subitems": [
+        "Que la baranda está a un nivel muy bajo",
+        "Que no está adecuadamente “anclada”",
+        "Que el piso haya estado resbaloso",
+        "Que la persona vaya a velocidad excesiva",
+        "Que no haya señalización adecuada",
+        "Que por esquivar a otra persona y/o equipo haya perdido el equilibrio, entre otras causas posibles y/o una combinación de varias de las anteriores."
+      ]
+    }
+  ],
+  "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
+  ]
+}

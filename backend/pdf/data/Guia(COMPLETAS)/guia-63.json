@@ -1,0 +1,45 @@
+{
+  "titulo": "Exámenes Médicos Ocupacionales:",
+  "contenido": [
+    {
+      "item": "En el Perú la Ley 29783 de SST obliga a los empleadores a realizar exámenes médicos ocupacionales periódicos para evaluar la salud del trabajador frente a los riesgos de su puesto de trabajo."
+    },
+    {
+      "item": "Estos exámenes deben hacerse cada dos años para trabajos sin riesgo y antes, durante y al finalizar la relación laboral para aquellos expuestos a alto riesgo, donde se exige que sea el empleador quien asuma el costo de estos exámenes."
+    },
+    {
+      "item": "Tipos de exámenes y frecuencia:",
+      "subitems": [
+        "Pre ocupacional: antes de iniciar labores para conocer el estado de salud basal del trabajador. Determina el estado de salud al momento del ingreso y su aptitud al puesto de trabajo, considerando los riesgos inherentes a dicho tipo de trabajo.",
+        "Periódico: se realiza cada dos años para actividades de bajo riesgo (por ejemplo, puestos administrativos). Para actividades de alto riesgo (construcción, minería, etc.), se debe realizar anualmente. Tiene la finalidad de monitorear la exposición a factores de riesgo e identificar en forma precoz posibles alteraciones temporales, permanentes o agravadas del estado de salud del trabajador, que se asocien al puesto de trabajo y los estados pre-patológicos.",
+        "De retiro (o al término de la relación laboral): es facultativo y puede ser solicitado por el empleador o el trabajador. Sin embargo, es obligatorio para quienes realizan actividades de alto riesgo. Se realiza al trabajador respecto de su estado y condición de salud días previos al cese laboral. Detecta enfermedades relacionadas al trabajo, secuelas de accidentes de trabajo y en general, lo agravado por el trabado."
+      ]
+    },
+    {
+      "item": "Obligaciones del empleador:",
+      "subitems": [
+        "Costo: el empleador es quien debe asumir el costo de cualquier examen médico ocupacional, tanto de ingreso, el periódico como el de salida.",
+        "Implementación: debe implementar programas de prevención y promoción de la salud y seguridad, lo cual incluye estos exámenes.",
+        "Registro: debe llevar un registro de los exámenes médicos ocupacionales, dicho registro se debe conservar al menos por cinco años.",
+        "Confidencialidad: cuando el empleador encarga estos exámenes a una institución especializada y acreditada, solo recibe un informe que indica si el trabajador es apto para el puesto, con las posibles observaciones, pero no los detalles médicos confidenciales. Si no se pudiera acreditar la confidencialidad de los resultados, el trabajador podría negarse a participar en ellos."
+      ]
+    },
+    {
+      "item": "Relevancia de los exámenes médicos ocupacionales:",
+      "subitems": [
+        "Prevención: ayudan a prevenir enfermedades y detectar de manera temprana posibles patologías relacionadas con el trabajo.",
+        "Seguridad: permiten asegurar que el trabajador pueda desempeñar sus labores en condiciones seguras.",
+        "Control: facilitan la implementación y evaluación de medidas de protección y control para reducir riesgos."
+      ]
+    },
+    {
+      "item": "En nuestro mercado hay una serie de instituciones que brindan el servicio de exámenes médicos ocupacionales. ¿Cuál de ellas me brindará el mejor costo beneficio?."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

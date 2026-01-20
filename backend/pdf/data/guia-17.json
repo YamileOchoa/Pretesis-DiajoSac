@@ -1,0 +1,49 @@
+{
+  "titulo": "Trabajando con Montacargas:",
+  "contenido": [
+    {
+      "item": "Los montacargas son maquinaria motorizada que se utiliza para mover, levantar, tirar y colocar mercadería de un sitio a otro. Por ejemplo, llevar productos de un lugar a otro dentro de un almacén; o bien desde un almacén hacia vehículos de transporte o viceversa."
+    },
+    {
+      "item": "Los principales riesgos que se corre al utilizar los montacargas son:",
+      "subitems": [
+        "Caída de personas",
+        "Caída de objetos por desplome",
+        "Caída de objetos desprendidos",
+        "Golpes y contactos con elementos móviles de la máquina",
+        "Atrapamiento entre objetos acarreados",
+        "Sobreesfuerzo físico o mecánico",
+        "Contactos eléctricos"
+      ]
+    },
+    {
+      "item": "Un cuidado especial al utilizar montacargas es conservar el centro de gravedad, por lo tanto:",
+      "subitems": [
+        "La carga debe ser a lo sumo la capacidad máxima del montacargas",
+        "La carga debe estar centrada en la maquinaria",
+        "No se debe conducir a excesiva velocidad y no se debe frenar de improviso",
+        "Hay que insertar la carga correctamente en las horquillas"
+      ]
+    },
+    {
+      "item": "En general, para un manejo seguro del montacargas se debe tener en cuenta:",
+      "subitems": [
+        "No conducirlo con las horquillas elevadas",
+        "Llevar la carga lo más cercano posible al suelo",
+        "Elevar y bajar la carga con un movimiento continuo y suave",
+        "No elevar o bajar la carga mientras se conduce",
+        "Asegurarse que las cargas no interrumpen entradas, salidas, cables eléctricos u otros obstáculos",
+        "No usar el montacargas para elevar personas",
+        "Tener mucho cuidado si se tiene que avanzar por una pendiente. Por ejemplo, evitar girar en una pendiente.",
+        "Entrenar adecuadamente al personal que puede operar un montacargas",
+        "Tener un programa de mantenimiento preventivo, para prevenir fallos en su funcionamiento."
+      ]
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "traje.png",
+    "lentes.png",
+    "orejeras.png"    
+  ]
+}

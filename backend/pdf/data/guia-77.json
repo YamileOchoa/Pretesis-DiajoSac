@@ -1,0 +1,40 @@
+{
+  "titulo": "Software para la Gestión de Seguridad y Salud en el Trabajo (SST):",
+  "contenido": [
+    {
+      "item": "Las empresas buscan dejar atrás los procesos manuales y se enfocan en soluciones digitales para todo tipo de procesos. La gestión de SST no es la excepción y aunque como no hacemos publicidad de empresas o marcas particulares en estos Tips no vamos a mencionar ninguna marca en particular, hay varias en el mercado que ofrecen soluciones que pueden ser de utilidad para la empresa."
+    },
+    {
+      "item": "Los paquetes de software que ayudan en la gestión de SST pueden ser del tipo:",
+      "subitems": [
+        "“Dedicado” donde uno compra la licencia de funcionamiento que se instala en un equipo local, dentro de la empresa.",
+        "“SaaS” (Software como Servicio) donde uno alquila un espacio en la “nube”, para utilizarlo en las operaciones diarias."
+      ]
+    },
+    {
+      "item": "El software para la gestión de la SST es una herramienta que permite gestionar la política, los roles, responsabilidades, la planificación e implementación, evaluación, auditoría y acciones de mejora del sistema de SST con fines previsionales."
+    },
+    {
+      "item": "Las principales características y ventajas que ofrecen estos paquetes de software las podemos englobar en:",
+      "subitems": [
+        "Gestión de riesgos: identificación, evaluación y control de riesgos ocupacionales (IPERC)",
+        "Planificación y seguimiento: asiste en la planeación, medición y mejora del sistema de gestión, definiendo metas e indicadores de desempeño. Como por ejemplo, días sin accidentes laborales, exámenes ocupacionales tomados al personal, entre otros.",
+        "Cumplimiento normativo: facilita el cumplimiento de estándares nacionales (como la Ley 29783) e internacionales, como la norma ISO 45001.",
+        "Registro de incidentes y accidentes: facilita el registro, investigación y análisis de incidentes, accidentes y enfermedades ocupacionales que generen planes de mejora.",
+        "Auditorías e inspecciones: facilita la realización de inspecciones y auditorías, muchas veces desde dispositivos móviles (celular o Tablet, por ejemplo), reemplazando los procesos en papel.",
+        "Gestión de la documentación: permite una más fácil centralización y organización de la documentación que exige la normativa.",
+        "Formación y capacitación: ayuda a gestionar y registrar la capacitación y formación de los operarios en temas de SST, de acuerdo al calendario y temática establecida por la propia empresa.",
+        "Informes y estadísticas: genera automáticamente informes y gráficos sobre el desempeño de la gestión de SST, facilitando la comunicación y la toma de decisiones."
+      ]
+    },
+    {
+      "item": "¿Cómo es la gestión de SST en tu centro de labores, manual o automatizada?. En esta guía, espero encuentren argumentos que les sirvan para decidir."
+    }
+  ],
+  "imagenes": [
+    "botas.png",
+    "traje.png",
+    "lentes.png",
+    "orejeras.png"    
+  ]
+}

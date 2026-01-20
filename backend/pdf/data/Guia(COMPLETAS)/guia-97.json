@@ -1,0 +1,68 @@
+{
+  "titulo": "Breve guía sobre cómo elaborar el IPERC en la empresa:",
+  "contenido": [
+    {
+      "item": "El IPERC (Identificación de Peligros, Evaluación de Riesgos y Control) es una herramienta necesaria en la gestión de la Seguridad y Salud en el Trabajo para minimizar la tasa de accidentalidad en el trabajo."
+    },
+    {
+      "item": "Su realización, ejecución y control son de carácter obligatorio en la empresa, según la ley de SST 29783 y su respectivo reglamento."
+    },
+    {
+      "item": "Podemos, entonces, descomponer su realización en 5 pasos consecutivos."
+    },
+    {
+      "item": "Paso1 Identificación de Actividades y Tareas:",
+      "subitems": [
+        "Antes de evaluar los riesgos, identifica todas y cada una de las actividades que forman parte del trabajo.",
+        "Descompón el proceso paso a paso: preparar herramientas, ingresar al área y ejecutar la tarea.",
+        "Involucra al personal operativo para reconocer cada action con precisión."
+      ]
+    },
+    {
+      "item": "Paso 2 Identificación de Peligros:",
+      "subitems": [
+        "Identifica los peligros presentes en cada actividad o tarea.",
+        "Observa qué puede causar daño: superficies irregulares, partes móviles, electricidad, sustancias químicas, posturas forzadas, ruido, etc.",
+        "Considera todos los tipos de peligro: físicos, mecánicos, eléctricos, químicos, biológicos, ergonómicos y psicosociales."
+      ]
+    },
+    {
+      "item": "Paso 3 Evaluación del Riesgo:",
+      "subitems": [
+        "Evalúa el nivel de riesgo combinando la probabilidad, la severidad y la exposición.",
+        "Determina qué tan grave podría ser el daño y con qué frecuencia podría ocurrir.",
+        "Clasifica los riesgos en niveles: Bajo, medio, alto o crítico, para priorizar las acciones preventivas."
+      ]
+    },
+    {
+      "item": "Paso 4 Determinación de Medidas de Control:",
+      "subitems": [
+        "Define las medidas necesarias para eliminar o reducir los riesgos.",
+        {
+          "item": "Se puede aplicar, por ejemplo, la Jerarquía de Controles",
+          "subitems": [
+            "Eliminación del riesgo",
+            "Sustitución",
+            "Controles de ingeniería",
+            "Controles administrativos",
+            "Uso de EPPs"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "Paso 5 Verificación y Seguimiento:",
+      "subitems": [
+        "Asegura que las medidas de control se cumplan y sean efectivas.",
+        "Supervisa regularmente el área de trabajo y verifica que los peligros estén controlados",
+        "Actualiza el IPERC cuando haya cambios en procesos, equipos o condiciones, o cuando ocurra un incidente o accidente."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

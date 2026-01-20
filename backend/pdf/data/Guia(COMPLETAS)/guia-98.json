@@ -1,0 +1,63 @@
+{
+  "titulo": "¿Cómo evitar el dolor lumbar en el trabajo?:",
+  "contenido": [
+    {
+      "item": "El dolor lumbar es un dolor común en la parte baja de la espalda, que puede ser causado por factores como:",
+      "subitems": [
+        "Distensiones musculares",
+        "Malas posturas",
+        "Hernias de disco",
+        "Estenosis raquídea",
+        "Artritis"
+      ]
+    },
+    {
+     "item": "De hecho, es una de las causas más frecuentes de atención médica en el trabajo, solo después del resfriado."
+    },
+    {
+     "item": "Levantar, tirar, empujar cargas requiere de técnicas que cualquier operador (por ejemplo, de un almacén) debe conocer y cumplir. De lo contrario, el levantamiento de cargas puede desencadenar lesiones."
+    },
+    {
+      "item": "Presentamos, entonces, algunos consejos para el levantamiento de cargas en el trabajo:",
+      "subitems": [
+        "Comprobar si hay ayudas mecánicas de levantamiento de carga disponibles.",
+        "Evaluar e identificar el peso total de la carga.",
+        "Obtener ayuda si se requiere levantar cargas pesadas incómodas.",
+        "Asegurarse que la carga se pueda mover libremente, sin elementos obstructivos.",
+        "Asegurarse que uno mismo puede levantar la carga sin realizar un sobre esfuerzo.",
+        "Verificar que el recorrido que se hará con la carga esté libre de sustancias resbaladizas como aceite, grasas, agua, etc.",
+        "Calentar músculos antes de levantar cargas pesadas, a modo de preparación.",
+        "Usar asas o alguna ayuda de este tipo, cuando sea apropiado.",
+        "Levantar la carga lo más cerca y los más centrado posible al cuerpo.",
+        "Levantar la carga con la fuerza de las piernas y peso corporal, no con la espalda."
+      ]
+    },
+    {
+     "item": "En este punto cabe mencionar que las conocidas “Fajas lumbares” que tradicionalmente se venden como parte de los EPPs pueden ayudar a controlar el dolor lumbar. Sin embargo, también hay que mencionar que dichas Fajas lumbares no están normadas como EPPs como tal, dado que no están suscritas a una normativa específica."
+    },
+    {
+      "item": "Como prevención general",
+      "subitems": [
+        "Mantener la actividad física.",
+        "Fortalecer el tronco.",
+        "Mantener un peso saludable.",
+        "Evitar fumar."
+      ]
+    },
+    {
+      "item": "Si de todas formas sobreviene el dolor lumbar como consecuencia del levantamiento de cargas, inicialmente se debe:",
+      "subitems": [
+        "Hacer reposo.",
+        "Tratamiento con hielo y calor.",
+        "Ingesta de medicamentos de venta libre para el dolor como ibuprofeno o paracetamol.",
+        "Dormir en posición fetal con una almohada entre las piernas."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

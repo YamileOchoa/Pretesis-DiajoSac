@@ -1,0 +1,45 @@
+{
+  "titulo": "Protección Respiratoria:",
+  "contenido": [
+    {
+      "item": "Identificación del riesgo: idealmente deberíamos respirar en una atmósfera con 21% de oxígeno de forma continua, pero en la situación actual es muy difícil que ello suceda. Entonces, los principales riesgos respiratorios son:",
+      "subitems": [
+        "Polvos: se forman cuando un material sólido se quiebra, muele o tritura. Cuanto menor es la partícula, más tiempo queda suspendida en el aire, siendo entonces mayor la probabilidad de ser inhalada y entrar a nuestros pulmones.",
+        "Humos: ocurre cuando un metal se funde (calienta), vaporiza y enfría rápidamente.",
+        "Neblinas: son pequeñas gotas de líquido producidas por operaciones de pintura con pistola o condensaciones que quedan en el aire.",
+        "Gases: son sustancias que a la presión y temperatura están en estado gaseoso y siempre son invisibles.",
+        "Vapores: son sustancias que se evaporan de un líquido o sólido, de la misma forma en que el agua se transforma en vapor. Se caracterizan por su olor.",
+        "Deficiencia de oxígeno: esto se puede producir en los lugares denominados “espacios confinados” sin una buena ventilación o donde ocurre un desplazamiento del oxígeno por la presencia de otros gases."
+      ]
+    },
+    {
+      "item": "Nuestro organismo cuenta con defensas naturales como la tos, la flema, los mocos, pero estas resultan insuficientes en un ambiente industrial y entonces se pueden desarrollar afecciones a los pulmones que llegan hasta el cáncer."
+    },
+    {
+      "item": "Para ayudar a frenar la entrada de contaminantes a los pulmones, hay varios tipos de respiradores, por ejemplo:",
+      "subitems": [
+        "Descartables: para usar en principio solo durante una jornada de trabajo.",
+        "Respiradores de media cara, que usan filtros y/o cartuchos según sea el riesgo a evitar.",
+        "Respiradores de cara completa, similares a los anteriores pero que además funcionan como lentes de protección normados.",
+        "Equipos autónomos, para operaciones de rescate.",
+        "Auto rescatadores, que utilizan operarios que trabajan sobre todo cuando hay riesgo repentino de falta de oxígeno y es el propio usuario quien acciona el auto rescatador que convierte una mala atmósfera en una respirable.",
+        "De flujo continuo, donde el operario obtiene oxígeno respirable desde mangueras y tuberías que se conectan con un generador."
+      ]
+    },
+    {
+      "item": "¿Cómo identificamos un buen respirador? En este caso debemos fijarnos en estos atributos:",
+      "subitems": [
+        "Eficiencia del filtro: diversos filtros tienen diverso nivel de “filtrabilidad”. Hay que escoger uno que se adecúe al nivel de exposición de contaminantes.",
+        "Ajuste al rostro: si el respirador no se ajusta adecuadamente al rostro no funcionará correctamente y los contaminantes entrarán en su sistema pulmonar.",
+        "Comunicación: el respirador debe permitir que un operario se comunique con los demás y que pueda apreciar cualquier señal de peligro en su entorno.",
+        "Comodidad: los fabricantes siempre están viendo la forma de que, cumpliendo las normas relativas al uso de respiradores, estos sean lo más livianos posibles y ergonómicos. Aquí hay que considerar que el operario deberá usarlos durante toda su jornada laboral."
+      ]
+    }
+  ],
+  "imagenes": [
+    "guantes.png",
+    "cascos.png",
+    "lentes.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "titulo": "Protección contra insectos y roedores:",
+  "contenido": [
+    {
+      "item": "Estos animales pueden ser portadores de enfermedades graves, además de causar daños materiales, por lo que es fundamental que estemos alertas y tomemos las medidas para prevenir su presencia."
+    },
+    {
+      "item": "Los insectos como mosquitos, cucarachas y hormigas pueden representar un peligro para la salud. Los mosquitos pueden transmitir enfermedades como el dengue, el zika y la malaria. Mientras que las cucarachas pueden contaminar los alimentos y las superficies con bacterias que causan enfermedades digestivas o respiratorias."
+    },
+    {
+      "item": "Los roedores, por su parte, también pueden causar grandes problemas de salud. Pueden transmitir enfermedades como la leptospirosis, la salmonella, o el hantavirus, a través de sus excrementos, orina o mordedura. Además, pueden dañar equipos, cables y mercadería en general."
+    },
+    {
+      "item": "Los principales métodos de prevención se dividen en: Barreras físicas, métodos mecánicos y trampas, control químico y; repelentes naturales:"
+    },
+    {
+      "item": "Barreras físicas:",
+      "subitems": [
+        "Selle puntos de entrada: tape agujeros en paredes, techos y suelos",
+        "Elimine fuentes de alimento y agua: guarde alimentos en recipientes herméticos, disponga eficazmente de los residuos sólidos y no deje agua estancada.",
+        "Orden: no acumule objetos como cajas donde los animales puedan anidar. Cuide particularmente el área de Almacén.",
+        "Ajuste puertas y ventanas: asegure que no hayan huecos, espacios vacíos en las puertas y ventanas por donde estos animales puedan entrar."
+      ]
+    },
+    {
+      "item": "Métodos mecánicos y trampas:",
+      "subitems": [
+        "Trampas de resorte: son las “clásicas” de toda la vida, que se utilizan con cebos como crema de maní, entre otros",
+        "Limpieza: limpie las trampas a diario hasta eliminar por completo la plaga.",
+        "Mallas y rejillas: use mallas y rejillas en desagües y otras aberturas para impedir la entrada."
+      ]
+    },
+    {
+      "item": "Control químico:",
+      "subitems": [
+        "Elija el producto correcto: usa insecticidas y rodenticidas específicos. Los productos en forma de cebo o para aplicar en grietas suelen ser más seguros que los aerosoles de aplicación general.",
+        "Siga las instrucciones: lea y cumpla las instrucciones de uso contenidas en el propio empaque del producto.",
+        "Considere la ayuda profesional: siempre hay empresas especializadas en este tipo de servicio, por lo que se puede recurrir a ellas.",
+        "Aplique en áreas específicas: no rocíe los productos químicos en forma indiscriminada, sino más bien focalizada en donde se haya observado la presencia o paso de estos animales."
+      ]
+    },
+    {
+      "item": "Repelentes naturales:",
+      "subitems": [
+        "Aceites esenciales: use aceites esenciales como menta, eucalipto, gaulteria, bergamota o geranio. Estos desprenden olores que resultan desagradables para los roedores.",
+        "Empape bolas de algodón con estos aceites y colóquelas en áreas de supuesto tránsito. Estos repelentes son solo efectivos a corto plazo, mientras desprenden bastante olor."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "titulo": "Trabajando con Electricidad, sin tensión:",
+  "contenido": [
+    {
+      "item": "Cuando se manipula las instalaciones eléctricas de la empresa, es necesario que el trabajo se realice sin tensión eléctrica. Hay cinco pasos para esto:",
+      "subitems": []
+    },
+    {
+      "item": "Desconectar:",
+      "subitems": [
+        "La idea es desconectar toda posible fuente que pueda alimentar el circuito, tanto entradas como salidas. Esto se realiza con aparatos que aseguren la imposibilidad de su cierre intempestivo como seccionadores, interruptores automáticos, etc."
+      ]
+    },
+    {
+      "item": "Prevenir cualquier posible realimentación:",
+      "subitems": [
+        "Se realiza sobre todo con elementos de bloqueo mecánico. Son los EPPs de bloqueo que también se denominan “lock-out” como: candados, tarjetas de no operar, etc. que constituyen una barrera física en los interruptores para impedir su cierre intempestivo."
+      ]
+    },
+    {
+      "item": "Verificar la ausencia de tensión:",
+      "subitems": [
+        "Este tipo de verificación se debe hacer inmediatamente antes de efectuar la puesta a tierra y en cortocircuito de la instalación. En esta fase es muy importante respetar las distancias de seguridad que regulen las normas respectivas para proteger la seguridad y salud de los operarios."
+      ]
+    },
+    {
+      "item": "Poner a tierra y en cortocircuito:",
+      "subitems": [
+        "Debe ponerse a tierra y en cortocircuito antes de iniciar los trabajos, cuando exista el riesgo de que se dispare accidentalmente la tensión durante el desarrollo de dichos trabajos.",
+        "La puesta a tierra y en cortocircuito debe hacerse mediante el empleo de equipos especialmente fabricados para tal fin y en concordancia con las normas técnicas respectivas."
+      ]
+    },
+    {
+      "item": "Proteger frente a elementos próximos en tensión y delimitar la zona de trabajo:",
+      "subitems": [
+        "Si hay elementos de una instalación que estén próximos a la zona de trabajo a permanecer en tensión, se procederá a colocar elementos protectores como pantallas, aislamientos u obstáculos que permitan considerar el área de trabajo fuera de toda zona de peligro."
+      ]
+    },
+    {
+      "item": "Cuando se requiera reponer la tensión, se considerarán estos cinco pasos pero en sentido contrario:",
+      "subitems": [
+        "Retirar las protecciones adicionales y la señalización que indican los límites de la zona de trabajo.",
+        "Retirar la puesta a tierra y en cortocircuito, empezando por retirar las pinzas de los elementos más próximos.",
+        "Desbloquear y retirar la señalización de los dispositivos de corte.",
+        "Cerrar los circuitos y desbloquear los aparatos desconectados.",
+        "Reponer la tensión."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

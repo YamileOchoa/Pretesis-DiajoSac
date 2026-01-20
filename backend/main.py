@@ -5,6 +5,7 @@ from routes.products import product
 from routes.brands import brand
 from routes.guides import guide
 from routes.contact_messages import contact_form_router
+from fastapi.middleware.cors import CORSMiddleware
 
 # Use venv: python -m venv venv
 # Activate venv: .\venv\Scripts\activate

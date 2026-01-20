@@ -1,0 +1,39 @@
+{
+  "titulo": "Cuidados con los Gases:",
+  "contenido": [
+    {
+      "item": "Los gases son materia sin forma ni volumen, se componen de partículas muy pequeñas y suelen estar presentes en muchos puntos de nuestras vidas. Por ejemplo, en casa se suele cocinar con gas. En el transporte, muchos vehículos utilizan ahora GLP o GNV. Y en el trabajo, la industria utiliza diversos gases para múltiples propósitos."
+    },
+    {
+      "item": "Medidas preventivas para un manejo seguros de los gases:",
+      "subitems": [
+        "Cuidar el aumento de la presión, ya que de esta forma los gases se expanden por el calor y esto puede originar fugas o roturas de los recipientes que los contienen.",
+        "Cuidar la ventilación para que si hay alguna fuga de gas este se pueda disipar fácilmente.",
+        "Instalar detectores de gas que alerten tempranamente sobre escapes.",
+        "Controlar cualquier fuente de generación eléctrica cerca de un punto de manejo y/o almacenamiento de gases.",
+        "Los recipientes contenedores de gases deben ser siempre elaborados de acuerdo a las normas técnicas aprobadas para tal fin.",
+        "Asegurarse que los gases que normalmente son incoloros o inodoros, se les haya añadido un odorizante para que nuestro sentido del olfato nos muestre de forma inmediata la presencia de una fuga.",
+        "Instalar sistemas de rociadores de productos enfriadores y reductores de calor y fuego, que sean adecuados a los riesgos probables.",
+        "Reducir la gravedad de las explosiones mediante estructuras que se puedan deformar hasta cierto punto al impacto de una explosión, mientras otras estructuras si permanecen rígidas.",
+        "Para cada tipo de gas que se utilice, se debe tener y dar a conocer a los operarios la respectiva M.S.D.S. (Hoja de Datos de Seguridad de Materiales). Cada M.S.D.S. incluye información como: Composición química, Uso, Almacenamiento, Manejo, Procedimientos de emergencia, Riesgos potenciales a la salud, Identificación, Transporte, Disposición final, Medidas de protección personal, entre otros.",
+        "Capacitar permanentemente al personal sobre las medidas de seguridad para trabajar de forma segura con los gases y, sobre los pasos a seguir si es que se producen fugas, incendios y explosiones."
+      ]
+    },
+    {
+      "item": "Algunos de los gases más usados en la industria son:",
+      "subitems": [
+        "Acetileno. Muy utilizado en procesos de soldadura. Tienen riesgo de explosión e incendio.",
+        "Amoníaco. Su utiliza en fertilizantes y como refrigerante. Además de explosión e incendio, también resulta tóxico.",
+        "Bióxido de carbono. Utilizado como preservante para bebidas. Puede producir asfixia y también quemaduras y congelación.",
+        "Cloro. Se utiliza por ejemplo como blanqueador y purificador de agua. Puede ser tóxico y corrosivo.",
+        "Hidrógeno. Se utiliza en soldadura de oxicorte, en tratamiento térmico de metales y refrigerante. Es propenso a incendios y explosiones."
+      ]
+    }
+  ],
+  "imagenes": [
+    "cascos.png",
+    "orejeras.png",
+    "lentes.png",
+    "caidas.png"
+  ]
+}

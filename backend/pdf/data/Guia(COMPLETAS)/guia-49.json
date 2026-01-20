@@ -1,0 +1,58 @@
+{
+  "titulo": "Medidas preventivas para soldar de forma segura:",
+  "contenido": [
+    {
+      "item": "La soldadura expone a los trabajadores a múltiples riesgos, por ejemplo, el calor que irradia, la altísima luminosidad, las chispas que genera -y que por ejemplo, pueden ser causantes de incendios-, el humo del metal, etc."
+    },
+    {
+      "item": "Esto remarca la importancia de tomar medidas preventivas para evitar accidentes y daños personales. Entre las principales tenemos:",
+      "subitems": [
+        "Realizar inspecciones periódicas del material y la maquinaria.",
+        "Mantener la zona de trabajo limpia y ordenada.",
+        "Asegurar que el lugar de trabajo esté libre de materiales inflamables.",
+        "Evitar la acumulación en el suelo de clavos, fragmentos y recortes.",
+        "Conectar el equipo de soldadura únicamente en tomas de corriente con conexión a tierra.",
+        "Colocar la pinza sobre el porta-pinzas, nunca sobre elementos metálicos.",
+        "Tener siempre un extintor a mano y en buen estado.",
+        "Utilizar extracción localizada de humos en todo momento.",
+        "No emplear oxígeno para labores de limpieza."
+      ]
+    },
+    {
+      "item": "Equipo de protección personal (EPP) para labores de soldadura:",
+      "subitems": [
+        {
+          "item": "Máscara de soldar. Las cuales se presentan en diversos tipos, como:",
+          "subitems": [
+            "Máscara estándar o típica, que el operario sube y baja la careta según el equipo de soldadura esté apagada o encendida, respectivamente.",
+            "Máscara adaptable al casco, similar a la anterior, pero se usa enganchada a un casco estándar de seguridad.",
+            "Máscara foto sensible, que se prende y apaga de forma automática según la soldadura esté encendida o no, respectivamente."
+          ]
+        },
+        "Orejeras y/o tapones de oídos, dado que el trabajo de soldadura implica normalmente niveles de ruido por encima del límite permitido.",
+        "Lentes de seguridad, con sombra especial para soldadura.",
+        "Botas de seguridad, preferentemente de cuero y probablemente protegidos por “escarpines” de cuero que absorban las chispas.",
+        "Protección respiratoria, especial para absorber los humos de la soldadura.",
+        "Guantes específicos de soldadura, particularmente los de cuero con hilo Kevlar o similar (retardante del fuego)."
+      ]
+    },
+    {
+      "item": "Ropa adecuada para el calor y las chispas, en material de cuero o rayón aluminizado, por ejemplo:",
+      "subitems": [
+        "Mangas",
+        "Mandil",
+        "Casacas",
+        "Pantalón"
+      ]
+    },
+    {
+      "item": "Finalmente, los operarios no deben portar pulseras, collares, anillos u otros objetos de este tipo."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

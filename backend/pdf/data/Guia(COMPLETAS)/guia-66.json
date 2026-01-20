@@ -1,0 +1,58 @@
+{
+  "titulo": "¿Cómo vamos en SST?: Indicadores Reactivos contra Indicadores Proactivos:",
+  "contenido": [
+    {
+      "item": "En las empresas se vienen creando lo que se denomina Tableros de Control (Dashboard, en inglés) que muestran de una forma muy gráfica los principales indicadores para medir la salud de la empresa, como ventas del mes, rotación de inventarios, margen de utilidad, liquidez, entre otros."
+    },
+    {
+      "item": "Estos indicadores se suelen caracterizar por medir situaciones del pasado reciente (indicadores reactivos), situaciones donde ya no se puede modificar el desempeño y; del futuro posible, donde si podemos intentar mejorar el desempeño (indicadores proactivos)."
+    },
+    {
+      "item": "En el caso de la gestión de SST, también se puede pensar en un Tablero de Control que nos muestre de forma gráfica y muy rápida los principales indicadores en esta importante área."
+    },
+    {
+      "item": "Los indicadores reactivos de SST miden eventos pasados como accidentes o incidentes, mientras que los proactivos se enfocan en la prevención, midiendo acciones y condiciones que podrían causar un problema futuro."
+    },
+    {
+      "item": "Los indicadores proactivos son cruciales para la mejora continua y se centran en actividades como capacitaciones, inspecciones y observación del comportamiento, mientras que los reactivos analizan los resultados de eventos que ya sucedieron."
+    },
+    {
+      "item": "Algunos ejemplos de indicadores Proactivos:",
+      "subitems": [
+        "Número de inspecciones de seguridad realizadas y su calidad.",
+        "Número de capacitación promedio de seguridad que recibe cada operario y porcentaje de dichas capacitaciones completadas.",
+        "Número de observaciones de comportamiento seguro.",
+        "Implementación de acciones correctivas y preventivas.",
+        "Participación de los empleados en comités de seguridad.",
+        "Resultados de simulacros de emergencia."
+      ]
+    },
+    {
+      "item": "Algunos ejemplos de indicadores Reactivos.",
+      "subitems": [
+        "Índice de frecuencia de accidentes.",
+        "Índice de gravedad de accidentes.",
+        "Tasa de accidentalidad (con y sin baja de trabajadores)",
+        "Costos de los accidentes, por indemnizaciones, gastos médicos, sobre tasas de los seguros, etc.",
+        "Número de cuasi accidentes reportados.",
+        "Índice de enfermedades laborales."      
+      ]
+    },
+    {
+      "item": "La mayor diferencia entre estos dos conjuntos de indicadores es el enfoque temporal:",
+      "subitems": [
+        "Los reactivos miran hacia el pasado, lo que ya falló.",
+        "Los proactivos miran hacia el futuro, las acciones que podemos tomar para prevenir nuevos accidentes."
+      ]
+    },
+    {
+      "item": "Un sistema de gestión de SST eficaz requiere un equilibrio de ambos, con un enfoque creciente en los indicadores proactivos que ayuden a crear y fortalecer la cultura de prevención."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "titulo": "Uso de herramientas eléctricas portátiles:",
+  "contenido": [
+    {
+      "item": "Es imperativo que los operarios que usen herramientas eléctricas portátiles estén adecuadamente capacitados en su uso y que estén debidamente familiarizados con el manual de instrucciones."
+    },
+    {
+      "item": "Algunas de las fallas más comunes en su operación son:",
+      "subitems": []
+    },
+    {
+      "item": "Herramienta queda encendida o girando sola:",
+      "subitems": [
+        "No la agarres directamente, desconecta la energía desde el tomacorriente o breaker."
+      ]
+    },
+    {
+      "item": "La herramienta falla o se dispara:",
+      "subitems": [
+        "Desconecta la fuente eléctrica de inmediato",
+        "No intentes reparar la herramienta tu mismo, mas bien reporta el hecho para que un técnico especializado lo haga."
+      ]
+    },
+    {
+      "item": "La herramienta genera chispa:",
+      "subitems": [
+        "No intentes reparar la herramienta tu mismo, mas bien reporta el hecho para que un técnico especializado lo haga.",
+        "Desconecta la fuente eléctrica de inmediato."
+      ]
+    },
+    {
+      "item": "Se produce un cortocircuito:",
+      "subitems": [
+        "Desconecta la fuente eléctrica de inmediato."
+      ]
+    },
+    {
+      "item": "Lineamientos para un uso correcto de estas herramientas:",
+      "subitems": [
+        "Usar estas herramientas solo para el propósito para el cual fueron fabricadas.",
+        "Antes de usar, revisa el cableado, enchufe, interruptor.",
+        "Mantener, en lo posible, la herramienta con ambas manos, o anclada a una estructura. No soltar la herramienta cuando esté encendida.",
+        "Remover el enchufe del tomacorrientes cuando la herramienta no esté en uso.",
+        "Informar inmediatamente de cualquier defecto en su funcionamiento y revisarlas después de cada utilización",
+        "Guardarlas siempre en el mismo lugar, lejos de factores contaminantes como la humedad."
+      ]
+    },
+    {
+      "item": "Seguridad en el uso de herramientas eléctricas portátiles:",
+      "subitems": [
+        "Usarlas siempre con los Equipos de Protección Personal adecuados a cada situación, como guantes de seguridad, lentes, orejeras (si el ruido producido lo amerita), respiradores (si el uso va a producir y/o liberar vapores orgánicos, gases o partículas) etc. asimismo, en algunos casos, puede ser necesario que las botas de seguridad sean del tipo Aislantes o Dieléctricas.",
+        "Conocer las herramientas, partiendo de la capacitación adecuada y la lectura del manual de instrucciones.",
+        "Al conectar a la fuente de poder, considerar la conexión a tierra.",
+        "En lo personal, no manipulemos estas herramientas usando pelo suelto, ropa muy holgada, etc., que pueda ser atrapada por el uso de la herramienta.",
+        "No pongamos las manos o brazos debajo del elemento cortante cuando esté conectado a la red eléctrica.",
+        "Al desenchufar, no jalar del cable y asegurarse que las piezas móviles se hayan detenido.",
+        "Mantener limpia toda la herramienta, en particular la tapa del motor."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

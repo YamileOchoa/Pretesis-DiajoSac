@@ -1,0 +1,42 @@
+{
+  "titulo": "¿Qué hacer el primer día como encargado de SST?:",
+  "contenido": [
+    {
+      "item": "Lo que debes considerar (el contexto):",
+      "subitems": [
+        "El trabajo en campo es dinámico y riesgoso. No es como la oficina.",
+        "El papel aguanta todo, la realidad no.",
+        "Prioriza la vida y la salud por sobre los plazos."
+      ]
+    },
+    {
+      "item": "¿Cómo partir? (tus primeros pasos):",
+      "subitems": [
+        "Conoce al Residente y Capataces y gánate su confianza.",
+        "Recorre la obra e instalaciones y OBSERVA, no solo mires.",
+        "Lee el Plan de SST y el IPERC base."
+      ]
+    },
+    {
+      "item": "Recomendaciones para tu primer día:",
+      "subitems": [
+        "Escucha más, habla menos.",
+        "Saluda a todos, para romper el hielo.",
+        "Usa tu EPP completo, ¡tienes que dar el ejemplo!",
+        "Pregunta sin miedo, es mejor que suponer.",
+        "Toma fotos de cualquier situación crítica.",
+        "No paralices por paralizar (negocia).",
+        "Anota todo, tu cuaderno es ley y la memoria muy efímera.",
+        "Identifica a los líderes naturales.",
+        "Mantente hidratado y alerta.",
+        "Respira hondo, es un proceso de adaptación y aprendizaje mutuo."
+      ]
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "orejeras.png",
+    "cascos.png",
+    "botas.png"
+  ]
+}

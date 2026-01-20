@@ -1,0 +1,45 @@
+{
+  "titulo": "Bloqueo y Etiquetado para trabajos de mantenimiento (LOTO):",
+  "contenido": [
+    {
+      "item": "“Lock out, tag out” o bloqueo y etiquetado es un procedimiento de seguridad industrial para aislar y desenergizar equipos peligrosos en mantenimiento o reparación."
+    },
+    {
+      "item": "Etapas del procedimiento LOTO:",
+      "subitems": [
+        "Notificar a los empleados afectados: informar a todo el personal sobre la próxima intervención en los equipos.",
+        "Detener el equipo: apagar la máquina siguiendo los procedimientos de operación normales.",
+        "Aislar todas las fuentes de energía: desconectar y aislar todas las fuentes de energía, como la electricidad, el vapor o los sistemas hidráulicos o neumáticos.",
+        "Bloquear y etiquetar: instalar dispositivos de bloqueo (por ejemplo, candados) y etiquetas en cada punto de aislamiento de energía. La etiqueta debe incluir el nombre del operario que realiza el bloqueo. Si más de un operario está trabajando al mismo tiempo, cada uno debe colocar su propio candado.",
+        "Liberar energía residual: desactivar cualquier energía almacenada, como la presión en tuberías o la carga en capacitadores.",
+        "Verificar el aislamiento: intentar arrancar el equipo de manera segura para chequear que esté completamente desenergizado y que no se puede operar.",
+        "Ejecución del trabajo: realizar las tareas de mantenimiento o servicio previstas.",
+        "Restauración del servicio: antes de retirar el bloqueo, retirar las herramientas, verificar que todos los operarios estén fuera del área de peligro y retirar los dispositivos LOTO."
+      ]
+    },
+    {
+      "item": "Puntos clave:",
+      "subitems": [
+        "Bloqueo (Lockout): usando dispositivos físicos, como candados, para inmovilizar dispositivos de aislamiento de energía.",
+        "Etiquetado (Tagout): uso de etiquetas de emergencia, también conocidas como “Etiquetas de No Trabajar”. Estas deben comunicar claramente que el equipo está en mantenimiento y no debe operarse.",
+        "Responsabilidad del trabajador: solo la persona que bloqueó el equipo puede retirar su candado. Y el bloqueo debe ser de tal forma que basta un solo candado para que el equipo no pueda ser encendido de nuevo.",
+        "Llaves maestras: para situaciones de emergencia, los supervisores pueden usar llaveas maestras para retirar candados, pero dichas llaves maestras deben guardarse en un lugar seguro."
+      ]
+    },
+    {
+      "item": "Implementación y responsabilidad: un programa LOTO requiere de:",
+      "subitems": [
+        "Programa escrito: documentar un programa que incluya los procedimientos específicos a implementar.",
+        "Capacitación: formar a los operarios que aplicarán el bloqueo y a los operarios afectados (que trabajan cerca del área) sobre el procedimiento y sus responsabilidades.",
+        "Inspecciones periódicas: auditorías para asegurar que los procedimientos se siguen de forma adecuada, los dispositivos de LOTO estén en buen estado y los operarios tiene claro la forma de trabajar.",
+        "Dispositivos adecuados: proporcionar dispositivo LOTO que sean duraderos, estandarizados e identificables para uso exclusivo de tareas de bloqueo."
+      ]
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

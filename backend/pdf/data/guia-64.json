@@ -1,0 +1,41 @@
+{
+  "titulo": "Gestión de Residuos Sólidos:",
+  "contenido": [
+    {
+      "item": "La gestión de residuos sólidos es fundamental para la salud de la población ya que es fuente directa de contaminación personal y medio ambiental. Esta gestión se divide en:",
+      "imagen": "guia64.png"
+    },
+    {
+      "item": "El Decreto Legislativo 1278 y su reglamento regula esta actividad. Centrándonos en la Gestión NO Municipal."
+    },
+    {
+      "item": "Así, los residuos sólidos peligrosos son aquellos que, debido a sus características o al manejo al que deben ser sometidos, representan un riesgo significativo para la salud o el ambiente por tener al menos una de estas características: auto combustibilidad, explosividad, corrosividad, reactividad, toxicidad, radioactividad o patogenicidad."
+    },
+    {
+      "item": "Las principales obligaciones de las empresas que generan residuos sólidos no municipales son, según el reglamento de la Ley 1278:",
+      "subitems": [
+        "Manejar dichos residuos sólidos",
+        "Crear un registro sobre la generación y gestión de los residuos sólidos que ellos produzcan.",
+        "Contratar a una EO-RS (Empresa Operadora de Residuos Sólidos) debidamente acreditada para el manejo de dichos residuos fuera de las instalaciones propias de la empresa generadora.",
+        "Adoptar medidas para restaurar, rehabilitar, reparar y/o compensar por cualquier manejo inadecuado de los residuos sólidos.",
+        "Priorizar la valorización de los residuos sólidos, por sobre cualquier otra medida. Dicha valorización implica medidas como el reciclaje, la recuperación, la reutilización o la transformación en energía. La idea es llegar a desechar la menor cantidad de residuos y mas bien impulsar su aprovechamiento, apoyando al denominado concepto de “economía circular”.",
+        {
+          "item": "A través del SIGERSOL (Sistema de Información para la Gestión de Residuos Sólidos, plataforma del Ministerio del Ambiente) deberán:",
+          "subitems": [
+            "Presentar la declaración anual sobre minimización y gestión de residuos sólidos no municipales.",
+            "Presentar el manifiesto de manejo de residuos sólidos peligrosos."
+          ]
+        },
+        "Asegurar el tratamiento y/o disposición final de los residuos sólidos mediante el seguimiento de las obligaciones y compromisos asumidos en el Plan de Minimización de Residuos Sólidos.",
+        "Brindar las facilidades necesarias a cualquier autoridad competente para el adecuado cumplimiento de sus funciones, en temas de fiscalización, entre otros.",
+        "Si acaso la empresa generadora de residuos sólidos se ubicara en una zona donde no hallan las facilidades adecuadas para la gestión y disposición de dichos residuos, deberán de igual forma implementar medidas alternativas para tal gestión."
+      ]
+    }
+  ],
+ "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
+  ]
+}

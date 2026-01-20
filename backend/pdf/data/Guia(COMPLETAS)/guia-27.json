@@ -1,0 +1,35 @@
+{
+  "titulo": "Las escaleras portátiles:",
+  "contenido": [
+    {
+      "item": "Se busca que sean construidas de materiales ligeros para facilitar su portabilidad, sobre todo de madera y de aleación de aluminio."
+    },
+    {
+      "item": "Cuando son de madera, se debe preferir las de fibra larga, sin nudos. Por seguridad es mejor no pintar estas escaleras para que puedan ser inspeccionadas por posibles grietas. En todo caso, si se les recubre con barniz, que este sea transparente."
+    },
+    {
+      "item": "Muy importante es considerar el apoyo de la escalera sobre la base. Por lo tanto, deberán tener bases anti deslizantes, sobre todo si se van a apoyar sobre superficies muy lisas como baldosas, cemento pulido, etc. Por ningún motivo se debe apoyarlas sobre maderas, ladrillos o cualquier material que no sea la propia superficie de trabajo."
+    },
+    {
+      "item": "No deben colorarse delante de puertas o ventanas que puedan ser abiertas durante el trabajo a realizar, a menos que dichas puertas y ventanas estén cerradas con llave."
+    },
+    {
+      "item": "Cuando las escaleras sean metálicas, se debe tener especial cuidado cuando se manipulan cerca de cables de electricidad no aislados."
+    },
+    {
+      "item": "Se debe evitar la mala costumbre en algunos lugares de trabajo de construir o armar escaleras improvisadas, puesto no que representan ninguna garantía de calidad y durabilidad."
+    },
+    {
+      "item": "Como en el caso de otros elementos de trabajo, las escaleras requieren de revisión e inspección periódica para comprobar su estado de conservación. Particularmente hay que revisar que no presenten grietas en su estructura, que los peldaños estén bien asegurados y que no presenten arcos o curvaturas y que las bases sigan teniendo la condición de anti deslizantes."
+    },
+    {
+      "item": "Cuando sean de tipo “tijera” hay que procurar el peso esté adecuadamente distribuido entre las dos patas."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "titulo": "Jerarquía de Controles para Mitigación del Riesgo:",
+  "contenido": [
+    {
+      "item": "Un esquema fácil de entender y aplicar para la mitigación de riesgos es el denominado “Jerarquía de Controles”. Básicamente, lo que propone es primero tratar con medidas colectivas de mitigación que, si se logran aplicar adecuadamente, resultan más efectivas."
+    },
+    {
+      "item": "Dicha Jerarquía va de esta forma:",
+      "subitems": [
+        "Eliminación: eliminar físicamente el peligro. Ejemplo: eliminar un proceso muy ruidoso cambiándolo por otro con ruido controlado por debajo del máximo permitido (85Db para una jornada de 8 horas).",
+        "Sustitución: si no se puede eliminar el peligro, se busca sustituirlo por uno menos peligroso. Ejemplo: cambiar el uso de productos químicos tóxicos por otros menos tóxicos.",
+        "Controles de ingeniería: se implementan medidas técnicas para aislar a los operarios del peligro. Ejemplos: instalar barreras físicas (salvaguardas en máquinas con peligro de corte); instalar sistemas de ventilación (también medida colectiva, para dispersar/absorber humos, gases, partículas en exceso); instalar suelos antideslizantes.",
+        "Controles administrativos: se establecen procedimientos, políticas y capacitación para reducir la exposición al peligro. Ejemplos: limitar el tiempo de exposición al peligro; establecer protocolos de seguridad efectivos. Como vemos, también resultan en medidas colectivas.",
+        "Uso de Equipos de Protección Personal (EPPs): se proporciona al operario EPPs como guantes, lentes, botas, respiradores, orejeras, entre otros, según los riesgos a los que está expuesto CADA operario. Como su nombre también lo indica, estas son medidas personales y justamente por eso, a diferencia de las anteriores, su correcta utilización depende básicamente de cada operario por lo que suele requerir de supervisión constante y capacitación en su uso correcto."
+      ]
+    },
+    {
+      "item": "Como ejemplo: En un entorno de ruido excesivo, la Jerarquía de Controles se podría aplicar:",
+      "subitems": [
+        "Eliminación: instalación de máquinas más silenciosas para la misma función.",
+        "Sustitución: si no se puede eliminar el ruido, se podría buscar máquinas menos ruidosas.",
+        "Controles de ingeniería: se podría instalar aislamiento acústico en el ambiente de trabajo o utilizar barreras para evitar la propagación del ruido.",
+        "Controles administrativos: se podrían establecer turnos rotativos relativamente cortos para cada operario, para reducir su exposición; o establecer pausas en la jornada en zonas con menos contaminación acústica.",
+        "Uso de EPPs: se entregarían protectores auditivos (orejeras y/o tapones) a los trabajadores, capacitándolos en su uso adecuado; pero siempre después de haber considerado las medidas anteriores."
+      ]
+    },
+    {
+      "item": "Esta metodología es muy útil e intuitiva para ser aplicada en las empresas. Si bien prioriza la eliminación y así sucesivamente hacia abajo, también reconoce que esto no siempre se puede hacer de forma práctica o económicamente viable, por lo que generalmente resulta necesario ir hasta el último paso que la utilización de los EPPs."
+    }
+  ],
+  "imagenes": [
+    "orejeras.png",
+    "caidas.png",
+    "botas.png",
+    "bloqueo.png"
+  ]
+}

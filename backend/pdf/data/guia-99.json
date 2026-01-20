@@ -1,0 +1,52 @@
+{
+  "titulo": "Prevención de deficiencias en instalaciones eléctricas:",
+  "contenido": [
+    {
+      "item": "Muchos incendios se producen por deficiencias en las instalaciones eléctricas. Un cable instalado de forma deficiente puede generar incrementos significativos de temperatura tal que provoquen la combustión, independientemente de la calidad del material del cableado utilizado."
+    },
+    {
+      "item": "Según el Organismo Supervisor de la Inversión en Energía y Minería (OSINERGMIN) un porcentaje relativamente significativo de los cables eléctricos comercializados en nuestro país no cumplen con las normas técnicas. Además, ciertos especialistas advierten que incluso los productos certificados pueden fallar por consecuencia de instalaciones deficientes."
+    },
+    {
+      "item": "De acuerdo a datos de la prestigiosa asociación norteamericana, National Fire Protection Association (NFPA), las fallas eléctricas originan más del 10% de los incendios estructurales en edificaciones de comercio e industria en América Latina. Dicha asociación atribuye la mayoría de estos siniestros a fallos en la instalación o mantenimiento inadecuado, no siempre ligado a materiales de baja calidad."
+    },
+    {
+      "item": "Entonces, los principales errores técnicos que se comenten en las instalaciones de obras pequeñas y medianas (pero también aplicable para obras de gran envergadura) son:",
+      "subitems": [
+        "Sub dimensionamiento de cables, lo que genera sobrecalentamiento.",
+        "Utilización de materiales no certificados y sin la adecuada trazabilidad.",
+        "Empalmes realizados con cinta aislante en lugar de conectores apropiados.",
+        "Exposición prolongada a radiación solar sin la adecuada protección Ultra Violeta (UV).",
+        "Canalizaciones inadecuadas o curvas excesivamente cerradas que pudieran dañar los conductores internos.",
+        "Exceso de cables en ductos que hacen que se eleve la temperatura y se deteriore el aislamiento."
+      ]
+    },
+    {
+      "item": "¿Cómo prevenir la ocurrencia de estas fallas?:",
+      "subitems": [
+        "Contar con asesoría especializada en estos temas.",
+        "Utilizar cables certificados bajo normas internacionales como IEC 60228 o NTP-IEC 60502-1.",
+        "Respetar las condiciones específicas de cada instalación.",
+        "Supervisar el montaje antes de energizar los circuitos.",
+        "Mantener actualización constante de los procedimientos del trabajo con electricidad.",
+        "Utilizar conductores con aislamiento resistente.",
+        "Usar cables de cobre que garanticen conductividad, seguridad y durabilidad."
+      ]
+    },
+    {
+      "item": "Las consecuencias de no trabajar de esta forma pueden implicar:",
+      "subitems": [
+        "Pérdidas económicas en daños a instalaciones, materiales productivos y/o personales.",
+        "Caídas de tensión.",
+        "Incendios.",
+        "E incluso, responsabilidad penal."
+      ]
+    }
+  ],
+  "imagenes": [
+    "respiradores.png",
+    "orejeras.png",
+    "cascos.png",
+    "botas.png"
+  ]
+}
