@@ -14,9 +14,9 @@ const description =
   "Conoce a DIAJO SAC, expertos en soluciones de seguridad y protección industrial para empresas. Ofrecemos productos y servicios de calidad que garantizan un entorno seguro, eficiente y el cumplimiento de los estándares industriales.";
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} hasHero={true} darkHero={false}>
   <main class="main">
-    <HeroSection backgroundUrl="/images/Nosotros.webp">
+    <HeroSection backgroundUrl="/images/Nosotros.webp" darkHero={false}>
       <Fragment slot="title">
         Protegemos lo que más importa:<span>Tu equipo de colaboradores</span>
       </Fragment>
@@ -25,6 +25,16 @@ const description =
         vida de los trabajadores. Con más de <span>16 años</span> de experiencia,
         nos hemos ganado la confianza de nuestros clientes y logrado construir una
         sólida reputación en el sector de la seguridad industrial en Perú.
+      </Fragment>
+      <Fragment slot="stats">
+        <div class="statItem">
+          <span class="statNumber">17+</span>
+          <span class="statLabel">AÑOS PROTEGIENDO</span>
+        </div>
+        <div class="statItem">
+          <span class="statNumber">100%</span>
+          <span class="statLabel">COMPROMISO</span>
+        </div>
       </Fragment>
     </HeroSection>
 

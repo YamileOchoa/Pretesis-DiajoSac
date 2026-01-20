@@ -3,6 +3,13 @@ import Button from "../buttons/button.astro";
 import styles from "./navbar.module.css";
 import { Icon } from "astro-icon/components";
 
+interface Props {
+  hasHero?: boolean;
+  darkHero?: boolean;
+}
+
+const { hasHero = true, darkHero = true } = Astro.props;
+
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
@@ -12,51 +19,69 @@ const navLinks = [
   { text: "Blog de Seguridad", href: "/guias", iconArrow: true },
   { text: "Ubícanos", href: "/contacto#mapa", icon: "location" },
 ];
+
+const navbarClasses = [
+  styles.navbar,
+  hasHero
+    ? darkHero
+      ? styles.navbarDark
+      : styles.navbarLight
+    : styles.navbarNoHero,
+]
+  .filter(Boolean)
+  .join(" ");
 ---
 
-<nav class={styles.navbar} id="mainNavbar">
-  <a href="/" class={styles.logoContainer} aria-label="Ir a Inicio">
-    <Icon name="logo-diajo" />
-  </a>
+<nav
+  id="mainNavbar"
+  class={navbarClasses}
+  data-has-hero={hasHero}
+  data-dark-hero={darkHero}
+>
+  <div class={styles.navbarInner}>
+    <a href="/" class={styles.logoContainer} aria-label="Ir a Inicio">
+      <Icon name="logo-diajo" />
+    </a>
 
-  <button
-    id="menuToggle"
-    class={styles.menuToggle}
-    aria-expanded="false"
-    aria-controls="mainMenu"
-    aria-label="Abrir menú"
-  >
-    <span class={styles.menuIcon}>
-      <span class={styles.bar}></span>
-      <span class={styles.bar}></span>
-      <span class={styles.bar}></span>
-    </span>
-  </button>
+    <button
+      id="menuToggle"
+      class={styles.menuToggle}
+      aria-expanded="false"
+      aria-controls="mainMenu"
+      aria-label="Abrir menú"
+    >
+      <span class={styles.menuIcon}>
+        <span class={styles.bar}></span>
+        <span class={styles.bar}></span>
+        <span class={styles.bar}></span>
+      </span>
+    </button>
 
-  <div id="mainMenu" class={styles.menuContainer}>
-    <ul class={styles.navList}>
-      {
-        navLinks.map((link) => (
-          <li class={styles.navItem}>
-            <a
-              class={`${styles.navLink} ${currentPath === link.href ? styles.active : ""}`}
-              href={link.href}
-            >
-              {link.icon && <Icon name={link.icon} />}
-              {link.text}
-              {link.iconArrow && (
-                <Icon name="arrow-bottom" class={`${styles.arrowIcon}`} />
-              )}
-            </a>
-          </li>
-        ))
-      }
-      <li class={styles.navItem}>
-        <Button tag="a" variant="normal" color="primary" href="/contacto">
-          Contáctanos
-        </Button>
-      </li>
-    </ul>
+    <div id="mainMenu" class={styles.menuContainer}>
+      <ul class={styles.navList}>
+        {
+          navLinks.map((link) => (
+            <li class={styles.navItem}>
+              <a
+                class={`${styles.navLink} ${currentPath === link.href ? styles.active : ""}`}
+                href={link.href}
+              >
+                {link.icon && <Icon name={link.icon} />}
+                {link.text}
+                {link.iconArrow && (
+                  <Icon name="arrow-bottom" class={styles.arrowIcon} />
+                )}
+              </a>
+            </li>
+          ))
+        }
+        <li class={styles.navItem}>
+          <Button tag="a" variant="normal" color="primary" href="/contacto">
+            Contáctanos
+          </Button>
+        </li>
+      </ul>
+    </div>
   </div>
 </nav>
 
@@ -69,11 +94,17 @@ const navLinks = [
 
     if (!menuToggle || !mainMenu || !navbar) return;
 
+    const hasHero = navbar.getAttribute("data-has-hero") === "true";
+
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        navbar.classList.add("navbar-scrolled");
+      if (hasHero) {
+        if (window.scrollY > 50) {
+          navbar.classList.add("navbar-scrolled");
+        } else {
+          navbar.classList.remove("navbar-scrolled");
+        }
       } else {
-        navbar.classList.remove("navbar-scrolled");
+        navbar.classList.add("navbar-scrolled");
       }
     };
 
@@ -106,6 +137,8 @@ const navLinks = [
       }
     };
 
+    handleScroll();
+
     window.addEventListener("scroll", handleScroll);
     menuToggle.addEventListener("click", handleMenuToggle);
     document.addEventListener("keydown", handleKeyDown);
@@ -120,4 +153,8 @@ const navLinks = [
   });
 </script>
 
-<style></style>
+<style is:global>
+  body.no-scroll {
+    overflow: hidden;
+  }
+</style>

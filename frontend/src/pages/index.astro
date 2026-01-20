@@ -5,7 +5,7 @@ import Image from "astro/components/Image.astro";
 import Button from "../components/buttons/button.astro";
 import HeroSection from "../components/hero-section/hero-section.astro";
 import SectionContainer from "../components/section-container/section-container.astro";
-import FeatureCard from "../components/cards/feature-card/feature-card.astro";
+import ServicesSection from "../components/services-section/services-section.astro";
 import CategoriesGrid from "../components/categories-grid/categories-grid.astro";
 import BrandsCarousel from "../components/brands-carousel/brands-carousel.astro";
 import ContactList from "../components/contact-list/contact-list.astro";
@@ -28,16 +28,18 @@ const brands = (await getBrands("server")).filter(
 
 <Layout title={pageTitle} description={pageDescription}>
   <main class="main">
-    <HeroSection>
+    <HeroSection backgroundUrl="/images/portada-inicio.webp">
       <Fragment slot="title">
-        Protege a tu equipo de colaboradores con EPPs de calidad
+        Protege a tu equipo de colaboradores con <span>EPPs</span> de calidad
       </Fragment>
+
       <Fragment slot="paragraph">
         Con más de <span>16 años</span> de experiencia, ofrecemos una amplia gama
-        de productos para la seguridad de tus operarios, desde equipos de protección
-        personal hasta herramientas de primeros auxilios y limpieza industrial.
+        de productos para la seguridad de tus operarios.
       </Fragment>
-      <Fragment slot="slogan">¡Trabajemos más seguros!</Fragment>
+
+      <Fragment slot="slogan"> ¡Trabajemos más seguros! </Fragment>
+
       <Button
         slot="button"
         tag="a"
@@ -47,18 +49,6 @@ const brands = (await getBrands("server")).filter(
       >
         Ver Productos
       </Button>
-      <Fragment slot="image">
-        <Image
-          src="https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto,w_800/v1741146568/assets/aaza7qcov5t2besjshxd.webp"
-          alt="Trabajadores usando EPPs de seguridad industrial"
-          width={511}
-          height={383}
-          sizes="(max-width: 768px) 100vw, 511px"
-          loading="eager"
-          format="webp"
-          srcset="https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto,w_400/v1741146568/assets/aaza7qcov5t2besjshxd.webp 400w, https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto,w_800/v1741146568/assets/aaza7qcov5t2besjshxd.webp 800w, https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto,w_1200/v1741146568/assets/aaza7qcov5t2besjshxd.webp 1200w"
-        />
-      </Fragment>
     </HeroSection>
 
     <SectionContainer
@@ -68,23 +58,7 @@ const brands = (await getBrands("server")).filter(
       description="Todo lo que tu equipo necesita en seguridad industrial, desde EPPs hasta productos de limpieza y primeros auxilios."
       align="left"
     >
-      <div class="servicesGrid">
-        <FeatureCard
-          icon="truck"
-          title="Despacho de Productos"
-          description="Entregamos tus equipos de manera rápida y segura, garantizando su llegada en perfectas condiciones y listos para usar."
-        />
-        <FeatureCard
-          icon="service"
-          title="Servicios Postventas"
-          description="Ofrecemos capacitaciones y mapeos de riesgo para que tu equipo de colaboradores pueda dominar el uso de nuestros equipos y mejorar su desempeño."
-        />
-        <FeatureCard
-          icon="shield"
-          title="Consejos de seguridad"
-          description="Haz click y encontrarás consejos de seguridad para mejorar las prácticas de seguridad en tu empresa. Desde cómo fomentar la cultura de seguridad, los diversos riesgos en la empresa, el uso correcto de las EPPs y otros temas relevantes."
-        />
-      </div>
+      <ServicesSection />
     </SectionContainer>
 
     <SectionContainer

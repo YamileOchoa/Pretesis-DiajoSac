@@ -1,6 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import { Icon } from "astro-icon/components";
 import type { Brand } from "../../types/Brand";
 
 interface Props {
@@ -11,134 +10,189 @@ const { brands } = Astro.props;
 ---
 
 <div class="container">
-  <div class="carouselContainer">
-    <button
-      id="scroll-left"
-      class="scrollButton scrollButtonLeft"
-      aria-label="Scroll left"
-    >
-      <Icon name="chevron-left" class="scrollIcon" />
-    </button>
+  <div class="carouselWrapper">
+    <button class="arrow arrowLeft" aria-label="Anterior">‹</button>
+    <button class="arrow arrowRight" aria-label="Siguiente">›</button>
 
-    <div id="carousel" class="carousel">
-      {
-        brands.length > 0 &&
-          brands?.map((brand) => (
-            <a class="brandCard" href={`productos?brand=${brand.id}`}>
+    <div class="carouselContainer">
+      <div id="carousel" class="carousel">
+        {
+          brands.map((brand) => (
+            <a
+              class="brandCard"
+              href={`/productos?brand=${brand.id}`}
+              aria-label={brand.name}
+            >
               <Image
                 src={brand.image_url}
                 alt={brand.name}
-                width="100"
-                height="100"
+                width={100}
+                height={100}
                 class="brandLogo"
               />
             </a>
           ))
-      }
-    </div>
+        }
 
-    <button
-      id="scroll-right"
-      class="scrollButton scrollButtonRight"
-      aria-label="Scroll right"
-    >
-      <Icon name="chevron-right" class="scrollIcon" />
-    </button>
+        {
+          brands.map((brand) => (
+            <a
+              class="brandCard"
+              href={`/productos?brand=${brand.id}`}
+              aria-label={brand.name}
+            >
+              <Image
+                src={brand.image_url}
+                alt={brand.name}
+                width={100}
+                height={100}
+                class="brandLogo"
+              />
+            </a>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-  const carousel = document.getElementById("carousel") as HTMLElement;
-  const scrollLeftBtn = document.getElementById(
-    "scroll-left"
-  ) as HTMLButtonElement;
-  const scrollRightBtn = document.getElementById(
-    "scroll-right"
-  ) as HTMLButtonElement;
+  const carousel = document.getElementById("carousel") as HTMLElement | null;
+  const leftArrow = document.querySelector(".arrowLeft") as HTMLElement | null;
+  const rightArrow = document.querySelector(
+    ".arrowRight",
+  ) as HTMLElement | null;
 
-  let autoScrollIntervalId: number | null = null;
-  const scrollAmount = 300;
-  const autoScrollInterval = 5000;
+  if (!carousel) {
+    console.error("Carousel element not found");
+  } else {
+    let autoScrollIntervalId: number | null = null;
+    const scrollSpeed = 1;
+    const autoScrollDelay = 30;
 
-  const updateScrollButtons = () => {
-    if (!carousel || !scrollLeftBtn || !scrollRightBtn) return;
+    function smoothAutoScroll() {
+      if (!carousel) return;
 
-    const { scrollLeft, scrollWidth, clientWidth } = carousel;
-    scrollLeftBtn.disabled = scrollLeft <= 0;
-    scrollRightBtn.disabled = scrollLeft >= scrollWidth - clientWidth - 10;
-  };
-
-  const scrollLeft = () => {
-    if (carousel)
-      carousel.scrollBy({ left: -scrollAmount, behavior: "smooth" });
-  };
-
-  const scrollRight = () => {
-    if (carousel) carousel.scrollBy({ left: scrollAmount, behavior: "smooth" });
-  };
-
-  const startAutoScroll = () => {
-    if (!carousel || autoScrollIntervalId) return;
-
-    autoScrollIntervalId = window.setInterval(() => {
-      const { scrollLeft, scrollWidth, clientWidth } = carousel;
-
-      if (scrollLeft >= scrollWidth - clientWidth - 10) {
-        carousel.scrollTo({ left: 0, behavior: "smooth" });
+      if (carousel.scrollLeft >= carousel.scrollWidth / 2) {
+        carousel.scrollLeft = 0;
       } else {
-        scrollRight();
+        carousel.scrollLeft += scrollSpeed;
       }
-    }, autoScrollInterval);
-  };
+    }
 
-  const stopAutoScroll = () => {
-    if (autoScrollIntervalId !== null) {
+    function startAutoScroll() {
+      if (autoScrollIntervalId !== null) return;
+      autoScrollIntervalId = window.setInterval(
+        smoothAutoScroll,
+        autoScrollDelay,
+      );
+    }
+
+    function stopAutoScroll() {
+      if (autoScrollIntervalId === null) return;
       clearInterval(autoScrollIntervalId);
       autoScrollIntervalId = null;
     }
-  };
 
-  scrollLeftBtn?.addEventListener("click", scrollLeft);
-  scrollRightBtn?.addEventListener("click", scrollRight);
+    leftArrow?.addEventListener("click", () => {
+      if (carousel) {
+        carousel.scrollLeft -= 200;
+      }
+    });
 
-  carousel?.addEventListener("scroll", updateScrollButtons);
+    rightArrow?.addEventListener("click", () => {
+      if (carousel) {
+        carousel.scrollLeft += 200;
+      }
+    });
 
-  startAutoScroll();
+    carousel.addEventListener("mouseenter", stopAutoScroll);
+    carousel.addEventListener("mouseleave", startAutoScroll);
 
-  carousel?.addEventListener("mouseenter", stopAutoScroll);
-  carousel?.addEventListener("mouseleave", startAutoScroll);
-
-  updateScrollButtons();
+    startAutoScroll();
+  }
 </script>
 
 <style>
-  .carouselContainer {
+  .container {
+    width: 100%;
+    padding: 2rem 0;
+  }
+
+  .carouselWrapper {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #545454;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
     display: flex;
     align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .arrowLeft {
+    left: 10px;
+  }
+
+  .arrowRight {
+    right: 10px;
+  }
+
+  .carouselWrapper:hover .arrow {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .arrow:hover {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .carouselContainer {
+    overflow: hidden;
     position: relative;
-    overflow-x: hidden;
   }
 
   .carousel {
     display: flex;
-    overflow-x: auto;
-    gap: 2rem;
-    padding: 1rem 3rem;
+    gap: 3rem;
+    padding: 2rem 0;
+    overflow-x: hidden;
     scrollbar-width: none;
-    -ms-overflow-style: none;
-    transition: transform 0.3s ease-in-out;
+  }
+
+  .carousel::-webkit-scrollbar {
+    display: none;
   }
 
   .brandCard {
     flex: 0 0 100px;
+    height: 100px;
+    background: white;
     border-radius: 0.5rem;
-    box-shadow: 0 0px 3px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
     transition: transform 0.3s ease;
-    will-change: transform;
   }
 
   .brandCard:hover {
@@ -148,50 +202,16 @@ const { brands } = Astro.props;
   .brandLogo {
     width: 100%;
     height: auto;
-    image-rendering: crisp-edges;
+    object-fit: contain;
   }
 
-  .carousel::-webkit-scrollbar {
-    display: none;
-  }
+  @media (max-width: 768px) {
+    .arrow {
+      display: none;
+    }
 
-  .scrollButton {
-    position: absolute;
-    z-index: 10;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 9999px;
-    background-color: white;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .scrollButton:hover:not(:disabled) {
-    background-color: #f9fafb;
-    border-color: #d1d5db;
-  }
-
-  .scrollButtonLeft {
-    left: 0;
-  }
-
-  .scrollButtonRight {
-    right: 0;
-  }
-
-  .scrollIcon {
-    width: 1.5rem;
-    height: 1.5rem;
-    color: #2563eb;
-  }
-
-  .scrollButtonDisabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+    .carousel {
+      gap: 2rem;
+    }
   }
 </style>

@@ -71,7 +71,7 @@ const activeFilters = [
 ].filter((filter) => filter !== null);
 ---
 
-<Layout title={pageTitle} description={pageDescription}>
+<Layout title={pageTitle} description={pageDescription} darkHero={false}>
   <section class="breadcrumb-section" aria-label="Breadcrumb navigation">
     <Breadcrumb items={breadcrumbItems} />
   </section>
@@ -169,6 +169,11 @@ const activeFilters = [
 </Layout>
 
 <style>
+  .breadcrumb-section {
+    margin-bottom: 0.5rem;
+    padding-top: calc(var(--navbar-height, 4.5rem) + 1rem);
+  }
+
   .products-layout {
     margin: 1.5rem 0 3rem;
   }
@@ -185,10 +190,6 @@ const activeFilters = [
     color: var(--heading-color, #404742);
     margin: 0;
     line-height: 1.2;
-  }
-
-  .breadcrumb-section {
-    margin-bottom: 0.5rem;
   }
 
   .filter-section-mobile {
@@ -213,7 +214,6 @@ const activeFilters = [
     border-radius: 16px;
     flex: 1;
     min-width: 0;
-
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
   }
 

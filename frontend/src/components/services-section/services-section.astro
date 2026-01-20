@@ -1,0 +1,141 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Service {
+    icon: string;
+    title: string;
+    description: string;
+}
+
+const services: Service[] = [
+    {
+        icon: "truck",
+        title: "Despacho de Productos",
+        description:
+            "Entregamos tus equipos de manera rápida y segura, garantizando su llegada en perfectas condiciones y listos para usar.",
+    },
+    {
+        icon: "security",
+        title: "Blog de seguridad",
+        description:
+            "Haz click y encontrarás consejos de seguridad para mejorar las prácticas de seguridad en tu empresa. Desde cómo fomentar la cultura de seguridad, los diversos riesgos en la empresa, el uso correcto de las EPPs y otros temas relevantes.",
+    },
+    {
+        icon: "service",
+        title: "Servicios Postventas",
+        description:
+            "Ofrecemos capacitaciones y mapeos de riesgo para que tu equipo de colaboradores pueda dominar el uso de nuestros equipos y mejorar su desempeño.",
+    },
+];
+---
+
+<div class="servicesWrapper">
+    <div class="servicesGrid">
+        {
+            services.map((service, index) => (
+                <article
+                    class={`serviceCard ${index === 1 ? "featured" : "side"}`}
+                >
+                    <div class="iconWrapper">
+                        <Icon name={service.icon} class="icon" />
+                    </div>
+                    <h3 class="serviceTitle">{service.title}</h3>
+                    <p class="serviceDescription">{service.description}</p>
+                </article>
+            ))
+        }
+    </div>
+</div>
+
+<style>
+    .servicesWrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 3rem;
+    }
+
+    .servicesGrid {
+        display: grid;
+        grid-template-columns: 1fr 1.18fr 1fr;
+        max-width: 900px;
+        gap: 0;
+        align-items: start;
+    }
+
+    .serviceCard {
+        background: white;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 12px;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .serviceCard.side {
+        padding: 3rem 2rem 3rem;
+        margin-top: 22px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        z-index: 1;
+    }
+
+    .serviceCard.side:first-child {
+        margin-right: -22px;
+    }
+
+    .serviceCard.side:last-child {
+        margin-left: -22px;
+    }
+
+    .serviceCard.featured {
+        padding: 2.8rem 2.2rem 2.8rem;
+        margin-top: 0;
+        z-index: 3;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    .iconWrapper {
+        width: 64px;
+        height: 64px;
+        background: #01b051;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .icon {
+        width: 32px;
+        height: 32px;
+        color: white;
+    }
+
+    .serviceTitle {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #1a1a1a;
+    }
+
+    .serviceDescription {
+        font-size: 0.95rem;
+        color: #4a5568;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+        .servicesGrid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .serviceCard,
+        .serviceCard.side,
+        .serviceCard.featured {
+            margin: 0;
+            padding: 2rem;
+        }
+    }
+</style>

@@ -1,352 +1,409 @@
 ---
-const { backgroundUrl } = Astro.props;
+interface Props {
+  backgroundUrl: string;
+  darkHero?: boolean;
+}
+const { backgroundUrl, darkHero = true } = Astro.props;
 ---
 
 <section
-  class="heroSection"
-  style={`background-image: url('${backgroundUrl}');`}
+  class={`heroSection ${darkHero ? "heroDark" : "heroLight"}`}
+  style={`--hero-bg: url('${backgroundUrl}')`}
 >
   <div class="container">
     <div class="content">
       <h1 class="title">
         <slot name="title" />
       </h1>
-
       <p class="paragraph">
         <slot name="paragraph" />
       </p>
-
       <strong class="slogan">
         <slot name="slogan" />
       </strong>
-
+      <div class="statsContainer" id="statsContainer">
+        <slot name="stats" />
+      </div>
       <div class="ctaWrapper">
         <slot name="button" />
         <div class="ctaDecoration"></div>
       </div>
     </div>
-
-    <div class="imageWrapper">
-      <div class="imageContainer">
-        <div class="imageBg"></div>
-        <div class="imageContent">
-          <slot name="image" />
-        </div>
-        <div class="imageDecoration"></div>
-      </div>
-    </div>
   </div>
-</section>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const heroSection = document.querySelector(".heroSection");
+      if (heroSection) {
+        heroSection.classList.add("loaded");
+      }
 
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const heroSection = document.querySelector(".heroSection");
-    if (heroSection) {
-      heroSection.classList.add("loaded");
-    }
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 },
-  );
-
-  document
-    .querySelectorAll(".heroSection *")
-    .forEach((el) => observer.observe(el));
-</script>
-
-<style>
-  .heroSection {
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 0;
-    position: relative;
-    color: #ffffff;
-    min-height: var(--hero-height, 550px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-  }
-
-  .heroSection::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    border-radius: 16px;
-  }
-
-  .heroSection > .container {
-    position: relative;
-    z-index: 1;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: var(--hero-padding) var(--safe-area-padding) 2rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: center;
-    contain: content;
-  }
-
-  .content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--content-gap);
-    max-width: 650px;
-    opacity: 0.1;
-    transform: translateY(20px);
-    animation: fadeUp 0.8s ease forwards;
-    animation-delay: 0.2s;
-    will-change: transform, opacity;
-  }
-
-  .title {
-    font-size: 3rem;
-    line-height: 1.1;
-    color: #404742;
-    font-weight: 700;
-    margin: 0;
-    position: relative;
-  }
-
-  .title :global(span) {
-    color: #01b051;
-    position: relative;
-    display: inline-block;
-  }
-
-  .paragraph {
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: #545454;
-    margin: 0;
-  }
-
-  .paragraph :global(span) {
-    font-size: 1.25rem;
-    color: #01b051;
-    font-weight: 700;
-    position: relative;
-    display: inline-block;
-  }
-
-  .slogan {
-    display: block;
-    font-size: 2rem;
-    line-height: 1.2;
-    font-weight: 600;
-    color: #404742;
-    margin: 0;
-    position: relative;
-  }
-
-  .slogan::before {
-    content: "";
-    position: absolute;
-    width: 3rem;
-    height: 3px;
-    background-color: #01b051;
-    top: -0.75rem;
-    left: 0;
-    border-radius: 2px;
-  }
-
-  .ctaWrapper {
-    margin-top: 0.5rem;
-    position: relative;
-    display: inline-block;
-    width: fit-content;
-  }
-
-  .ctaDecoration {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0.5rem;
-    left: 0.5rem;
-    background-image: repeating-linear-gradient(
-      -45deg,
-      #01b051,
-      #01b051 5px,
-      transparent 5px,
-      transparent 10px
+      const statsContainer = document.getElementById("statsContainer");
+      if (statsContainer && statsContainer.children.length === 0) {
+        statsContainer.style.display = "none";
+      }
+    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 },
     );
-    opacity: 0.15;
-    border-radius: 0.5rem;
-    z-index: -1;
-    transition: transform 0.3s ease;
-  }
-
-  .ctaWrapper:hover .ctaDecoration {
-    transform: translate(2px, 2px);
-  }
-
-  .imageWrapper {
-    position: relative;
-    opacity: 0.1;
-    transform: translateX(20px);
-    animation: fadeIn 1s ease forwards;
-    animation-delay: 0.5s;
-    will-change: transform, opacity;
-  }
-
-  .imageContainer {
-    position: relative;
-    border-radius: 3rem;
-    overflow: hidden;
-    box-shadow: 0 15px 20px rgba(0, 0, 0, 0.1);
-    transform: perspective(1000px) rotateY(-5deg) rotateX(3deg);
-    transition: transform 0.5s ease;
-  }
-
-  .imageContainer:hover {
-    transform: perspective(1000px) rotateY(0) rotateX(0);
-  }
-
-  .imageBg {
-    position: absolute;
-    inset: 0;
-    background-color: #e6f7ee;
-    z-index: 0;
-  }
-
-  .imageContent {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .imageContent :global(img) {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.5s ease;
-  }
-
-  .imageContainer:hover .imageContent :global(img) {
-    transform: scale(1.03);
-  }
-
-  .imageDecoration {
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background-color: #01b051;
-    opacity: 0.1;
-    bottom: -50px;
-    right: -50px;
-    z-index: 0;
-  }
-
-  .imageDecoration::before {
-    content: "";
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    border: 3px dashed #01b051;
-    opacity: 0.3;
-    top: -30px;
-    left: -60px;
-  }
-
-  @keyframes fadeUp {
-    from {
+    document
+      .querySelectorAll(".heroSection *")
+      .forEach((el) => observer.observe(el));
+  </script>
+  <style>
+    .heroSection {
+      position: relative;
+      min-height: 80vh;
+      padding-top: var(--navbar-height);
+      background-image: var(--hero-bg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      overflow: hidden;
+    }
+    .heroSection::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      border-radius: 16px;
+    }
+    .heroSection > .container {
+      position: relative;
+      z-index: 1;
+    }
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem max(1.5rem, 5vw);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      contain: content;
+    }
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      max-width: 650px;
       opacity: 0.1;
       transform: translateY(20px);
+      animation: fadeUp 0.8s ease forwards;
+      animation-delay: 0.2s;
+      will-change: transform, opacity;
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+    .statsContainer {
+      display: flex;
+      gap: 4rem;
+      margin: 1rem 0;
+      padding: 1.5rem 0;
     }
-  }
+    .statsContainer :global(.statItem) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .statsContainer :global(.statNumber) {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--primary-color-500);
+    }
+    .statsContainer :global(.statLabel) {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b7280;
+    }
+    .heroDark .statsContainer :global(.statLabel) {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .heroLight .statsContainer :global(.statLabel) {
+      color: #6b7280;
+    }
+    .heroDark .title {
+      color: #ffffff;
+    }
+    .heroDark .paragraph {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .heroDark .slogan {
+      color: #ffffff;
+    }
+    .heroLight .title {
+      color: var(--black-color, #1a1a1a);
+    }
+    .heroLight .paragraph {
+      color: rgba(0, 0, 0, 0.8);
+    }
+    .heroLight .slogan {
+      color: var(--black-color, #1a1a1a);
+    }
 
-  @keyframes fadeIn {
-    from {
+    @media (min-width: 1025px) {
+      .heroLight {
+        align-items: center;
+      }
+
+      .heroLight > .container {
+        padding-top: 2rem;
+      }
+    }
+
+    .title {
+      font-size: 3rem;
+      line-height: 1.1;
+      font-weight: 700;
+      margin: 0;
+      position: relative;
+    }
+    .title :global(span) {
+      color: #01b051;
+      position: relative;
+      display: inline-block;
+    }
+    .paragraph {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .paragraph :global(span) {
+      font-size: 1.25rem;
+      color: #01b051;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+    }
+    .slogan {
+      display: block;
+      font-size: 2rem;
+      line-height: 1.2;
+      font-weight: 600;
+      margin: 0;
+      position: relative;
+    }
+    .slogan::before {
+      content: "";
+      position: absolute;
+      width: 3rem;
+      height: 3px;
+      background-color: #01b051;
+      top: -0.75rem;
+      left: 0;
+      border-radius: 2px;
+    }
+    .ctaWrapper {
+      margin-top: 0.5rem;
+      position: relative;
+      display: inline-block;
+      width: fit-content;
+    }
+    .ctaDecoration {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0.5rem;
+      left: 0.5rem;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #01b051,
+        #01b051 5px,
+        transparent 5px,
+        transparent 10px
+      );
+      opacity: 0.15;
+      border-radius: 0.5rem;
+      z-index: -1;
+      transition: transform 0.3s ease;
+    }
+    .ctaWrapper:hover .ctaDecoration {
+      transform: translate(2px, 2px);
+    }
+    .imageWrapper {
+      position: relative;
       opacity: 0.1;
       transform: translateX(20px);
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 0.5s;
+      will-change: transform, opacity;
     }
-    to {
-      opacity: 1;
-      transform: translateX(0);
+    .imageContainer {
+      position: relative;
+      border-radius: 3rem;
+      overflow: hidden;
+      box-shadow: 0 15px 20px rgba(0, 0, 0, 0.1);
+      transform: perspective(1000px) rotateY(-5deg) rotateX(3deg);
+      transition: transform 0.5s ease;
     }
-  }
-
-  @media (max-width: 1024px) {
-    .title {
-      font-size: 2.5rem;
+    .imageContainer:hover {
+      transform: perspective(1000px) rotateY(0) rotateX(0);
     }
-
-    .slogan {
-      font-size: 1.75rem;
+    .imageBg {
+      position: absolute;
+      inset: 0;
+      background-color: #e6f7ee;
+      z-index: 0;
     }
-  }
-
-  @media (max-width: 768px) {
-    .container {
-      grid-template-columns: 1fr;
-      gap: 3rem;
+    .imageContent {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
-
-    .content {
-      order: 2;
-      text-align: center;
-      max-width: 100%;
+    .imageContent :global(img) {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
     }
-
-    .imageWrapper {
-      order: 1;
-      max-width: 550px;
-      margin: 0 auto;
+    .imageContainer:hover .imageContent :global(img) {
+      transform: scale(1.03);
     }
-
-    .slogan::before {
-      left: 50%;
-      transform: translateX(-50%);
+    .imageDecoration {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background-color: #01b051;
+      opacity: 0.1;
+      bottom: -50px;
+      right: -50px;
+      z-index: 0;
     }
-
-    .ctaWrapper {
-      margin: 0 auto;
+    .imageDecoration::before {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px dashed #01b051;
+      opacity: 0.3;
+      top: -30px;
+      left: -60px;
     }
-  }
-
-  @media (max-width: 480px) {
-    .title {
-      font-size: 2rem;
+    @keyframes fadeUp {
+      from {
+        opacity: 0.1;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-
-    .paragraph {
-      font-size: 1rem;
+    @keyframes fadeIn {
+      from {
+        opacity: 0.1;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
     }
-
-    .paragraph :global(span) {
-      font-size: 1.125rem;
+    @media (max-width: 1024px) {
+      .heroSection {
+        min-height: 60vh;
+      }
+      .title {
+        font-size: 2.5rem;
+      }
+      .slogan {
+        font-size: 1.75rem;
+      }
+      .statNumber {
+        font-size: 2.5rem;
+      }
+      .statsContainer {
+        gap: 2rem;
+      }
     }
-
-    .slogan {
-      font-size: 1.25rem;
+    @media (max-width: 768px) {
+      .heroSection {
+        min-height: 55vh;
+      }
+      .container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 1.5rem max(1.5rem, 5vw);
+      }
+      .content {
+        order: 2;
+        text-align: center;
+        max-width: 100%;
+        gap: 1.25rem;
+      }
+      .imageWrapper {
+        order: 1;
+        max-width: 550px;
+        margin: 0 auto;
+      }
+      .slogan::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .ctaWrapper {
+        margin: 0 auto;
+      }
+      .statsContainer {
+        justify-content: center;
+        gap: 3rem;
+      }
+      .statsContainer :global(.statNumber) {
+        font-size: 2.25rem;
+      }
+      .statsContainer :global(.statLabel) {
+        font-size: 0.7rem;
+      }
     }
-  }
-</style>
+    @media (max-width: 480px) {
+      .heroSection {
+        min-height: 50vh;
+      }
+      .container {
+        padding: 1.25rem max(1.25rem, 5vw);
+        gap: 1.5rem;
+      }
+      .content {
+        gap: 1rem;
+      }
+      .title {
+        font-size: 2rem;
+      }
+      .paragraph {
+        font-size: 1rem;
+      }
+      .paragraph :global(span) {
+        font-size: 1.125rem;
+      }
+      .slogan {
+        font-size: 1.25rem;
+      }
+      .statsContainer {
+        gap: 2.5rem;
+      }
+      .statsContainer :global(.statNumber) {
+        font-size: 2rem;
+      }
+      .statsContainer :global(.statLabel) {
+        font-size: 0.65rem;
+      }
+    }
+  </style>
+</section>
