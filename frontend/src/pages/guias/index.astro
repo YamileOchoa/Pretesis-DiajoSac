@@ -24,30 +24,34 @@ const { items: guides, pages: totalPages } = await getGuides(
   "server",
   currentPage,
   pageSize,
-  search
+  search,
 );
 
 const params = new URLSearchParams(searchParams);
 params.delete("page");
 
 const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
-
 ---
 
-<Layout title={pageTitle} description={pageDescription} hasHero={true} darkHero={false}>
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  hasHero={true}
+  darkHero={false}
+>
   <main>
     <HeroSection backgroundUrl="/images/Nosotros.webp" darkHero={false}>
       <Fragment slot="title">
-        CONOZCA NUESTRO <span>BLOG DE SEGURIDAD</span> EN EL TRABAJO
+        Conozca nuestro <span>blog de seguridad</span> en el trabajo
       </Fragment>
       <Fragment slot="paragraph">
         En esta sección, encontrarás recursos clave con recomendaciones
-        prácticas para mantener un <span>entorno laboral seguro.</span> Nuestros blogs están diseñados para
-        están diseñadas para ayudar a empresas y trabajadores a cumplir con las mejores
-        prácticas en seguridad industrial.
+        prácticas para mantener un <span>entorno laboral seguro.</span> Nuestros blogs
+        están diseñados para están diseñadas para ayudar a empresas y trabajadores
+        a cumplir con las mejores prácticas en seguridad industrial.
       </Fragment>
 
-        <!-- STATS -->
+      <!-- STATS -->
       <Fragment slot="stats">
         <div class="statItem">
           <span class="statNumber">100+</span>
@@ -61,14 +65,13 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
       </Fragment>
     </HeroSection>
 
-      <!-- Guides Section -->
-      <SectionContainer
-        title="RECURSOS DE SEGURIDAD"
-        subtitle="Nuestro Blog de Seguridad"
-        description="Explora nuestra colección de blog especializadas diseñadas para ayudarte a implementar las mejores prácticas de seguridad en tu entorno laboral."
-        align="center"
-      >
-      
+    <!-- Guides Section -->
+    <SectionContainer
+      title="RECURSOS DE SEGURIDAD"
+      subtitle="Nuestro Blog de Seguridad"
+      description="Explora nuestra colección de blog especializadas diseñadas para ayudarte a implementar las mejores prácticas de seguridad en tu entorno laboral."
+      align="center"
+    >
       <!-- =========================
       BUSCADOR (ESTÁTICO)
       ========================= -->
@@ -85,39 +88,40 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
       LISTADO NORMAL (ESTÁTICO)
       ========================= -->
       <div id="guides-container">
-        {guides.length === 0 ? (
-          <div class="no-results">
-            <img
-              src="/images/no-results.png"
-              alt="No se encontraron resultados"
-            />
-            <p>No se encontraron resultados para tu búsqueda</p>
-          </div>
-        ) : (
-          <div class="guide-list">
-            {guides.map((guide) => (
-              <GuideCard guide={guide} />
-            ))}
-          </div>
-        )}
+        {
+          guides.length === 0 ? (
+            <div class="no-results">
+              <img
+                src="/images/no-results.png"
+                alt="No se encontraron resultados"
+              />
+              <p>No se encontraron resultados para tu búsqueda</p>
+            </div>
+          ) : (
+            <div class="guide-list">
+              {guides.map((guide) => (
+                <GuideCard guide={guide} />
+              ))}
+            </div>
+          )
+        }
       </div>
 
-      
       <!-- =========================
       PAGINACIÓN (ESTÁTICA)
       ========================= -->
       <nav class="pagination-nav" aria-label="Pagination">
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        baseUrl={baseUrl}
-      />
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          baseUrl={baseUrl}
+        />
       </nav>
     </SectionContainer>
   </main>
-<script is:inline>
-  const form = document.getElementById("search-form");
-  const container = document.getElementById("guides-container");
+  <script is:inline>
+    const form = document.getElementById("search-form");
+    const container = document.getElementById("guides-container");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -144,9 +148,8 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
 
       // Actualizar URL sin recargar
       window.history.pushState({}, "", url);
-  });
-</script>
-
+    });
+  </script>
 </Layout>
 
 <style>
@@ -154,10 +157,10 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
   }
 
   .no-results {
-  text-align: center;
-  margin: 4rem auto;
-  max-width: 420px;
-  opacity: 0.9;
+    text-align: center;
+    margin: 4rem auto;
+    max-width: 420px;
+    opacity: 0.9;
   }
 
   .no-results img {
@@ -172,13 +175,12 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
     color: #6b7280;
   }
 
-
   :global(.searchWrapper) {
     display: flex;
     gap: 1rem;
-    margin: 2rem auto;  
-    max-width: 620px;     
-    width: 100%;          
+    margin: 2rem auto;
+    max-width: 620px;
+    width: 100%;
   }
 
   :global(.searchWrapper input) {
