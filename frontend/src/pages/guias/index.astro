@@ -17,7 +17,7 @@ const currentPage = parseInt(searchParams.get("page") || "1");
 
 const search = searchParams.get("search") || "";
 
-const pageSize = 6; //Paginacion - Paginas
+const pageSize = 8; //Paginacion - Paginas
 
 /* LISTADO NORMAL (siempre) */
 const { items: guides, pages: totalPages } = await getGuides(
@@ -72,7 +72,7 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
       <!-- =========================
       BUSCADOR (ESTÁTICO)
       ========================= -->
-      <form method="get" class="searchWrapper">
+      <form method="get" class="searchWrapper" id="search-form">
         <input
           type="text"
           name="search"
@@ -84,21 +84,23 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
       <!-- =========================
       LISTADO NORMAL (ESTÁTICO)
       ========================= -->
-      {guides.length === 0 ? (
-        <div class="no-results">
-          <img
-            src="/images/no-results.png"
-            alt="No se encontraron resultados"
-          />
-          <p>No se encontraron resultados para tu búsqueda</p>
-        </div>
-      ) : (
-        <div class="guide-list">
-          {guides.map((guide) => (
-            <GuideCard guide={guide} />
-          ))}
-        </div>
-      )}
+      <div id="guides-container">
+        {guides.length === 0 ? (
+          <div class="no-results">
+            <img
+              src="/images/no-results.png"
+              alt="No se encontraron resultados"
+            />
+            <p>No se encontraron resultados para tu búsqueda</p>
+          </div>
+        ) : (
+          <div class="guide-list">
+            {guides.map((guide) => (
+              <GuideCard guide={guide} />
+            ))}
+          </div>
+        )}
+      </div>
 
       
       <!-- =========================
@@ -113,6 +115,38 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
       </nav>
     </SectionContainer>
   </main>
+<script is:inline>
+  const form = document.getElementById("search-form");
+  const container = document.getElementById("guides-container");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const search = formData.get("search") || "";
+
+      const url = `/guias?search=${encodeURIComponent(search)}`;
+
+      // Trae el HTML completo
+      const res = await fetch(url);
+      const html = await res.text();
+
+      // Parsear HTML
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, "text/html");
+
+      // Extraer SOLO la parte de guías
+      const newContainer = doc.querySelector("#guides-container");
+
+      if (newContainer) {
+        container.innerHTML = newContainer.innerHTML;
+      }
+
+      // Actualizar URL sin recargar
+      window.history.pushState({}, "", url);
+  });
+</script>
+
 </Layout>
 
 <style>
