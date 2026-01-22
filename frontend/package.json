@@ -16,6 +16,7 @@
     "pdfjs-dist": "^4.10.38"
   },
   "devDependencies": {
+    "@astrojs/vercel": "^9.0.4",
     "astro-icon": "^1.1.5",
     "typescript": "^5.8.2"
   }
