@@ -104,7 +104,7 @@ const title = `${name} | ${brand.name}`;
           {
             product.technical_sheet_name != "NA" && (
               <a
-                href={`/fichas_tecnicas/${technical_sheet_name}`}
+                href={`${import.meta.env.VITE_API_URL}/products/${id}/technical-sheet`}
                 class="technical-button"
                 target="_blank"
               >

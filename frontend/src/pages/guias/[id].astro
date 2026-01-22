@@ -19,8 +19,7 @@ if (!idIsValid) {
 const randomNumber = Math.floor(Math.random() * 3) + 1;
 const guide = await getGuideById("server", parseInt(id));
 const { items: guides } = await getGuides("server", randomNumber, 8);
-const pdfUrl = `${import.meta.env.PUBLIC_API_URL}/api/guides/${guide.id}/pdf`;
-
+const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
 ---
 
 <Layout title={`${guide.title} | DIAJO SAC`}>
@@ -63,27 +62,25 @@ const pdfUrl = `${import.meta.env.PUBLIC_API_URL}/api/guides/${guide.id}/pdf`;
 
           <div class="extra-controls">
             <Button
-  tag="a"
-  href={`${import.meta.env.PUBLIC_API_URL}/api/guides/${id}/pdf`}
-  target="_blank"
-  variant="ghost"
-  color="primary"
-  size="sm"
-  icon="download"
->
-  Descargar
-</Button>
-
-
+              tag="a"
+              href={`${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`}
+              target="_blank"
+              variant="ghost"
+              color="primary"
+              size="sm"
+              icon="download"
+            >
+              Descargar
+            </Button>
           </div>
         </div>
 
         <div class="pdf-wrapper">
-<div
-  id="pdf-container"
-  class="pdf"
-  data-file-name={`${import.meta.env.PUBLIC_API_URL}/api/guides/${id}/pdf`}
->
+          <div
+            id="pdf-container"
+            class="pdf"
+            data-file-name={`${import.meta.env.PUBLIC_API_URL}/api/guides/${id}/pdf`}
+          >
             <div class="pdf-loader">
               <div class="loader-spinner"></div>
               <p>Cargando documento...</p>
@@ -112,7 +109,7 @@ const pdfUrl = `${import.meta.env.PUBLIC_API_URL}/api/guides/${guide.id}/pdf`;
   let pageRenderingQueue: number | null = null;
 
   const pageNumberElement = document.getElementById(
-    "page-number"
+    "page-number",
   ) as HTMLElement;
   const nextButton = document.getElementById("next-page") as HTMLButtonElement;
   const prevButton = document.getElementById("prev-page") as HTMLButtonElement;
@@ -131,14 +128,12 @@ const pdfUrl = `${import.meta.env.PUBLIC_API_URL}/api/guides/${guide.id}/pdf`;
   if (pdfUrl) {
     pdfContainer.classList.add("loading");
 
-getDocument({
-  url: pdfUrl,
-  withCredentials: false,
-  disableStream: true,
-  disableAutoFetch: true,
-})
-
-
+    getDocument({
+      url: pdfUrl,
+      withCredentials: false,
+      disableStream: true,
+      disableAutoFetch: true,
+    })
       .promise.then((pdf: PDFDocumentProxy) => {
         pdfDoc = pdf;
         totalPages = pdf.numPages;
