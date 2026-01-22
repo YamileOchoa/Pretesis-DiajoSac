@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axiosClientInstance = axios.create({
-  baseURL: "https://diajosac.com/api",
+  baseURL: import.meta.env.VITE_API_URL,
   headers: {
     "Content-Type": "application/json",
   },
