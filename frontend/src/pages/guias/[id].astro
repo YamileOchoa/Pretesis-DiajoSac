@@ -22,7 +22,7 @@ const { items: guides } = await getGuides("server", randomNumber, 8);
 const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
 ---
 
-<Layout title={`${guide.title} | DIAJO SAC`}>
+<Layout title={`${guide.title} | DIAJO SAC`} darkHero={false}>
   <main class="guide-viewer">
     <div class="container">
       <div class="guide-header">
@@ -63,7 +63,7 @@ const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
           <div class="extra-controls">
             <Button
               tag="a"
-              href={`${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`}
+              href={pdfUrl}
               target="_blank"
               variant="ghost"
               color="primary"
@@ -79,7 +79,7 @@ const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
           <div
             id="pdf-container"
             class="pdf"
-            data-file-name={`${import.meta.env.PUBLIC_API_URL}/api/guides/${id}/pdf`}
+            data-file-name={pdfUrl}
           >
             <div class="pdf-loader">
               <div class="loader-spinner"></div>
@@ -239,6 +239,7 @@ const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
 <style>
   .guide-viewer {
     padding: 2rem 0;
+    padding-top: calc(var(--navbar-height, 4.5rem) + 2rem); /
     background-color: var(--background-color);
     min-height: calc(100vh - var(--navbar-height));
   }

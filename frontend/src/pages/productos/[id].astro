@@ -85,8 +85,10 @@ const title = `${name} | ${brand.name}`;
         </div>
       </div>
       <div class="info-section">
+        <div class="brand-badge">
+          Marca: {brand.name}
+        </div>
         <h1 class="product-title">{name}</h1>
-        <p class="product-brand">Marca: <span>{brand.name}</span></p>
         <div class="product-description">
           <p>{description}</p>
         </div>
@@ -95,7 +97,24 @@ const title = `${name} | ${brand.name}`;
           <ul class="features-list">
             {
               characteristics.map((feature) => (
-                <li class="feature-item">{feature}</li>
+                <li class="feature-item">
+                  <svg
+                    class="check-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  {feature}
+                </li>
               ))
             }
           </ul>
@@ -104,9 +123,10 @@ const title = `${name} | ${brand.name}`;
           {
             product.technical_sheet_name != "NA" && (
               <a
-                href={`${import.meta.env.VITE_API_URL}/products/${id}/technical-sheet`}
+                href={`https://diajosac.com/fichas_tecnicas/${technical_sheet_name}`}
                 class="technical-button"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -128,8 +148,22 @@ const title = `${name} | ${brand.name}`;
             )
           }
           <a href="/contacto" class="contact-button" id="contactButton">
-            <Icon name="phone" style="font-size:1.5rem" />
-            HACER UNA CONSULTA
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              ></path>
+            </svg>
+            HACER CONSULTA
           </a>
         </div>
       </div>
@@ -284,27 +318,31 @@ const title = `${name} | ${brand.name}`;
   .product-layout {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.5rem;
     margin: 2rem 0 4rem;
   }
+
   .image-section {
     position: relative;
   }
+
   .image-container {
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
-    background-color: white;
-    border-radius: 8px;
+    background-color: #f5f5f5;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   }
+
   .product-image {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 1rem;
+    padding: 2rem;
   }
+
   .zoom-button {
     position: absolute;
     bottom: 1rem;
@@ -321,104 +359,122 @@ const title = `${name} | ${brand.name}`;
     cursor: pointer;
     transition: all var(--transition-fast);
   }
+
   .zoom-button:hover {
     background-color: var(--primary-color-500);
     border-color: var(--primary-color-500);
     color: white;
   }
+
   .info-section {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
+
+  .brand-badge {
+    display: inline-block;
+    width: fit-content;
+    background-color: rgba(1, 176, 81, 0.17);
+    color: #039e4a;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
   .product-title {
-    font-size: var(--font-size-2xl);
-    font-weight: var(--font-weight-semibold);
-    color: var(--heading-color);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1a1a1a;
     margin: 0;
+    line-height: 1.3;
   }
-  .product-brand {
-    font-size: var(--font-size-base);
-    color: var(--gray-color);
-  }
-  .product-brand span {
-    font-weight: var(--font-weight-medium);
-    color: var(--heading-color);
-  }
+
   .product-description {
-    font-size: var(--font-size-base);
-    line-height: 1.6;
-    color: var(--text-color);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: #4a5568;
   }
+
   .features-section {
-    margin-top: 1rem;
+    margin-top: 0.5rem;
   }
+
   .section-title {
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-medium);
-    color: var(--heading-color);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1a1a1a;
     margin: 0 0 1rem 0;
   }
+
   .features-list {
     list-style: none;
     padding: 0;
     display: grid;
     gap: 0.75rem;
   }
+
   .feature-item {
-    position: relative;
-    padding-left: 1.5rem;
-    font-size: var(--font-size-base);
-    color: var(--text-color);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    color: #2d3748;
+    line-height: 1.6;
   }
-  .feature-item::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.5rem;
-    width: 0.5rem;
-    height: 0.5rem;
-    background-color: var(--primary-color-500);
-    border-radius: 50%;
+
+  .check-icon {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+    color: #10b981;
   }
+
   .actions-section {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.75rem;
     margin-top: 1.5rem;
   }
+
   .technical-button,
   .contact-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
+    gap: 0.625rem;
     padding: 0.875rem 1.5rem;
-    border-radius: 6px;
-    font-weight: var(--font-weight-medium);
-    font-size: var(--font-size-base);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: all 0.2s ease;
     text-decoration: none;
+    border: none;
   }
+
   .technical-button {
-    background-color: white;
-    color: var(--primary-color-500);
-    border: 1px solid var(--primary-color-500);
-  }
-  .technical-button:hover {
-    background-color: var(--primary-color-100);
-  }
-  .contact-button {
-    background-color: var(--primary-color-500);
+    background-color: #01b051;
     color: white;
-    border: 1px solid var(--primary-color-500);
   }
+
+  .technical-button:hover {
+    background-color: #059669;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  }
+
+  .contact-button {
+    background-color: white;
+    color: #01b051;
+    border: 2px solid #01b051;
+  }
+
   .contact-button:hover {
-    background-color: var(--primary-color-600);
+    background-color: #f0fdf4;
   }
-  .zoom-modal,
-  .contact-modal {
+
+  .zoom-modal {
     position: fixed;
     top: 0;
     left: 0;
@@ -436,16 +492,17 @@ const title = `${name} | ${brand.name}`;
       opacity var(--transition-normal),
       visibility var(--transition-normal);
   }
-  .zoom-modal.active,
-  .contact-modal.active {
+
+  .zoom-modal.active {
     opacity: 1;
     visibility: visible;
   }
+
   .modal-content {
     background-color: white;
-    border-radius: 8px;
+    border-radius: 12px;
     width: 100%;
-    max-width: 800px;
+    max-width: 900px;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
@@ -453,107 +510,133 @@ const title = `${name} | ${brand.name}`;
     transform: translateY(20px);
     transition: transform var(--transition-normal);
   }
-  .zoom-modal.active .modal-content,
-  .contact-modal.active .modal-content {
+
+  .zoom-modal.active .modal-content {
     transform: translateY(0);
   }
+
   .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
   }
+
   .modal-title {
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-medium);
-    color: var(--heading-color);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1a1a1a;
     margin: 0;
   }
+
   .close-button {
     background: none;
     border: none;
     padding: 0.5rem;
     cursor: pointer;
-    color: var(--gray-color);
+    color: #6b7280;
     transition: color var(--transition-fast);
+    border-radius: 6px;
   }
+
   .close-button:hover {
-    color: var(--heading-color);
+    color: #1a1a1a;
+    background-color: #f3f4f6;
   }
+
   .modal-body {
     flex: 1;
     overflow-y: auto;
   }
+
   .zoomed-image-container {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 60vh;
-    background-color: #f8f8f8;
+    min-height: 60vh;
+    background-color: #fafafa;
     overflow: hidden;
+    position: relative;
   }
+
   .zoomed-image {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    transition: transform var(--transition-fast);
+    transition: transform 0.3s ease;
+    cursor: grab;
   }
+
+  .zoomed-image:active {
+    cursor: grabbing;
+  }
+
   .zoom-controls {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 1.5rem;
-    padding: 1rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.25rem;
+    border-top: 1px solid #e5e7eb;
+    background-color: white;
   }
+
   .zoom-control-button {
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: 50%;
+    border-radius: 8px;
     background-color: white;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: all 0.2s ease;
   }
+
   .zoom-control-button:hover:not(:disabled) {
-    background-color: var(--primary-color-500);
-    border-color: var(--primary-color-500);
+    background-color: #10b981;
+    border-color: #10b981;
     color: white;
   }
+
   .zoom-control-button:disabled {
-    opacity: 0.5;
+    opacity: 0.4;
     cursor: not-allowed;
   }
+
   .zoom-level {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-medium);
-    color: var(--heading-color);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #1a1a1a;
     min-width: 4rem;
     text-align: center;
   }
+
   @media (min-width: 768px) {
     .product-layout {
       grid-template-columns: 1fr 1fr;
       gap: 3rem;
     }
+
     .product-title {
-      font-size: var(--font-size-3xl);
+      font-size: 2rem;
     }
+
     .actions-section {
       flex-direction: row;
     }
+
     .technical-button,
     .contact-button {
       flex: 1;
     }
   }
+
   @media (min-width: 1024px) {
-    .contact-modal .modal-content {
-      max-width: 500px;
+    .product-layout {
+      gap: 4rem;
     }
   }
 </style>
