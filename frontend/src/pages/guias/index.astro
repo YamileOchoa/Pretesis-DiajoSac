@@ -69,12 +69,9 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
     <SectionContainer
       title="RECURSOS DE SEGURIDAD"
       subtitle="Nuestro Blog de Seguridad"
-      description="Explora nuestra colección de blog especializadas diseñadas para ayudarte a implementar las mejores prácticas de seguridad en tu entorno laboral."
+      description="Explora más de 100 blogs especializados diseñados para ayudarte a implementar las mejores prácticas de seguridad en tu entorno laboral."
       align="center"
     >
-      <!-- =========================
-      BUSCADOR (ESTÁTICO)
-      ========================= -->
       <form method="get" class="searchWrapper" id="search-form">
         <input
           type="text"
@@ -84,9 +81,6 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
         <button type="submit">Buscar</button>
       </form>
 
-      <!-- =========================
-      LISTADO NORMAL (ESTÁTICO)
-      ========================= -->
       <div id="guides-container">
         {
           guides.length === 0 ? (
@@ -107,9 +101,6 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
         }
       </div>
 
-      <!-- =========================
-      PAGINACIÓN (ESTÁTICA)
-      ========================= -->
       <nav class="pagination-nav" aria-label="Pagination">
         <Pagination
           currentPage={currentPage}
