@@ -9,13 +9,15 @@ from config.db import get_session
 from config.filter import analyze_text
 import requests
 from datetime import datetime
-import locale
 
-# Intentamos poner la localización en español para los meses
-try:
-    locale.setlocale(locale.LC_TIME, "es_PE.UTF-8")  # Linux / macOS
-except:
-    locale.setlocale(locale.LC_TIME, "Spanish_Peru.1252")  # Windows
+# ✅ Función para formatear fechas en español sin locale
+def format_spanish_date(date_obj):
+    """Formatea fecha en español sin depender de locale del sistema"""
+    meses = [
+        "enero", "febrero", "marzo", "abril", "mayo", "junio",
+        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ]
+    return f"{date_obj.day} de {meses[date_obj.month - 1]} de {date_obj.year}"
 
 webinar_registrations = APIRouter(
     prefix="/webinar-registrations",
@@ -105,8 +107,8 @@ async def register_to_webinar(
     session.commit()
     session.refresh(new_registration)
 
-    # 5️⃣ Formatear fecha y hora para el email
-    event_date_formatted = webinar.event_date.strftime("%d de %B de %Y")
+    # 5️⃣ Formatear fecha y hora para el email (✅ SIN LOCALE)
+    event_date_formatted = format_spanish_date(webinar.event_date)
     start_end_time_formatted = f"{webinar.start_time} – {webinar.end_time} (hora Perú)"
 
     # Agregamos atributos temporales para usar en el template
