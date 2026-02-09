@@ -1,0 +1,66 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/buttons/button.astro";
+import HeroSection from "../components/hero-section/hero-section.astro";
+import SectionContainer from "../components/section-container/section-container.astro";
+import FeaturedVideo from "../components/featured-video/featured-video.astro";
+
+import { getTrainingVideosApi } from "../libs/api/trainingVideoApi";
+import type { TrainingVideo } from "../types/TrainingVideo";
+
+const title = "Capacitación | DIAJO SAC";
+const description =
+    "Aprende Seguridad Industrial con expertos. Accede a videos educativos, webinars y recursos especializados para mejorar la seguridad en tu empresa.";
+
+// ✅ Descomentamos y obtenemos los videos
+const videos: TrainingVideo[] = await getTrainingVideosApi("server");
+
+// ✅ Filtramos el video destacado
+const featuredVideo = videos.find(
+    (video) => video.is_featured === 1 && video.is_active === 1,
+);
+
+// ✅ Filtramos los videos regulares (NO destacados)
+const regularVideos = videos.filter(
+    (video) => video.is_featured === 0 && video.is_active === 1,
+);
+---
+
+<Layout title={title} description={description} hasHero={true} darkHero={true}>
+    <main class="main">
+        <HeroSection backgroundUrl="/images/capacitacion.webp">
+            <Fragment slot="title">
+                Aprende <span>Seguridad Industrial</span> con Expertos
+            </Fragment>
+            <Fragment slot="paragraph">
+                Accede a videos educativos, webinars en vivo y recursos
+                especializados diseñados para mejorar la seguridad en tu
+                empresa. Capacitación profesional para equipos de trabajo más
+                seguros.
+            </Fragment>
+            <Button
+                slot="button"
+                tag="a"
+                variant="normal"
+                color="primary"
+                href="#videos"
+            >
+                Ver Videos
+            </Button>
+        </HeroSection>
+
+        <!-- ✅ Solo mostramos si existe el video destacado -->
+        {
+            featuredVideo && (
+                <SectionContainer
+                    id="video-destacado"
+                    title="CAPACITACIONES"
+                    subtitle="Video destacado"
+                    align="left"
+                >
+                    <FeaturedVideo video={featuredVideo} />
+                </SectionContainer>
+            )
+        }
+    </main>
+</Layout>

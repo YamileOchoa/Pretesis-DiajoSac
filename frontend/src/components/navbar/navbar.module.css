@@ -332,3 +332,106 @@
     width: 100%;
   }
 }
+
+/* ===== SUBMENU STYLES (DESKTOP) ===== */
+.hasSubmenu {
+  position: relative;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background-color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  z-index: 30;
+  list-style: none;
+  margin-top: 0.25rem;
+}
+
+/* Puente invisible para mantener el hover */
+.hasSubmenu::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 0.25rem;
+  background: transparent;
+}
+
+.hasSubmenu:hover .submenu {
+  display: block;
+}
+
+.submenu li {
+  list-style: none;
+  margin: 0;
+}
+
+.submenu a {
+  display: block;
+  padding: 14px 20px;
+  color: #1f2937;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.submenu li:last-child a {
+  border-bottom: none;
+}
+
+.submenu a:hover {
+  background-color: #01B051;
+  color: white;
+}
+
+.navbar:has(.hasSubmenu:hover) {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.navbar:has(.hasSubmenu:hover) .navLink {
+  color: var(--black-color) !important;
+}
+
+.navbar:has(.hasSubmenu:hover) .bar {
+  background-color: var(--black-color) !important;
+}
+
+.navbar:has(.hasSubmenu:hover) .navLink:hover {
+  color: #01B051 !important;
+}
+
+@media (max-width: 1023px) {
+  .hasSubmenu .submenu {
+    position: static;
+    box-shadow: none;
+    background-color: rgba(1, 176, 81, 0.05);
+    margin-top: 0.5rem;
+    border-radius: 6px;
+  }
+
+  .hasSubmenu::after {
+    display: none;
+  }
+
+  .submenu a {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .submenu a:hover {
+    background-color: #01B051;
+    color: white;
+    padding-left: 2rem;
+  }
+}

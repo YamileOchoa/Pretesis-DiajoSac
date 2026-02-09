@@ -1,0 +1,110 @@
+---
+import type { TrainingVideo } from "../../../types/TrainingVideo";
+
+const { video } = Astro.props as { video: TrainingVideo };
+---
+
+<a
+    href={video.youtube_url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="training-video-card"
+>
+    <div class="thumbnail">
+        {video.is_new === 1 && <span class="badge-new">Nuevo</span>}
+
+        <span class="play-button"> ▶ </span>
+
+        <img src={video.thumbnail_url} alt={video.title} loading="lazy" />
+
+        <span class="duration">
+            {video.duration_minutes} min
+        </span>
+    </div>
+
+    <div class="content">
+        <h4>{video.title}</h4>
+
+        {video.description && <p>{video.description}</p>}
+
+        <div class="meta">
+            <span class="time">
+                {video.duration_minutes} min de lectura
+            </span>
+        </div>
+    </div>
+</a>
+
+<style>
+    .training-video-card {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease;
+    }
+
+    .training-video-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .thumbnail {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #dff5ea;
+    }
+
+    .thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .play-button {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 3rem;
+        color: white;
+    }
+
+    .badge-new {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #16a34a;
+        color: white;
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        border-radius: 999px;
+    }
+
+    .duration {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        background: #000;
+        color: #fff;
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+
+    .content {
+        padding: 1rem;
+    }
+
+    .content h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .content p {
+        font-size: 0.875rem;
+        color: #555;
+    }
+</style>

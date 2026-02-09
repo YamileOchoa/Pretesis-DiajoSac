@@ -1,0 +1,140 @@
+---
+import type { TrainingVideo } from "../../types/TrainingVideo";
+
+const { video } = Astro.props as { video: TrainingVideo };
+---
+
+<div class="featured-video">
+    <div class="featured-video__info">
+        <span class="featured-video__label">VIDEO DESTACADO</span>
+        <h3>{video.title}</h3>
+        {video.description && <p>{video.description}</p>}
+    </div>
+
+    <a
+        href={video.youtube_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="featured-video__thumbnail"
+    >
+        <img src={video.thumbnail_url} alt={video.title} loading="lazy" />
+        <div class="featured-video__play-button">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="40" fill="rgba(1, 176, 81, 0.9)"
+                ></circle>
+                <path d="M32 25L55 40L32 55V25Z" fill="white"></path>
+            </svg>
+        </div>
+        {
+            video.duration_minutes && (
+                <span class="featured-video__duration">
+                    {video.duration_minutes} min
+                </span>
+            )
+        }
+    </a>
+</div>
+
+<style>
+    .featured-video {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+    }
+
+    .featured-video__info {
+        text-align: center;
+    }
+
+    .featured-video__label {
+        display: inline-block;
+        background: #01b051;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        letter-spacing: 0.5px;
+    }
+
+    .featured-video__info h3 {
+        font-size: 2.5rem;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+
+    .featured-video__info p {
+        font-size: 1.125rem;
+        color: #6b7280;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .featured-video__thumbnail {
+        display: block;
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+
+    .featured-video__thumbnail:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+    }
+
+    .featured-video__thumbnail img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .featured-video__play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: transform 0.3s ease;
+    }
+
+    .featured-video__thumbnail:hover .featured-video__play-button {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .featured-video__duration {
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+        .featured-video__info h3 {
+            font-size: 1.875rem;
+        }
+
+        .featured-video__info p {
+            font-size: 1rem;
+        }
+
+        .featured-video__play-button svg {
+            width: 60px;
+            height: 60px;
+        }
+    }
+</style>
