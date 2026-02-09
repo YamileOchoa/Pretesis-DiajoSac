@@ -2,6 +2,15 @@
 import type { TrainingVideo } from "../../types/TrainingVideo";
 
 const { video } = Astro.props as { video: TrainingVideo };
+
+function extractVideoId(url: string): string {
+    const match = url.match(
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/,
+    );
+    return match ? match[1] : "";
+}
+
+const videoId = extractVideoId(video.youtube_url);
 ---
 
 <div class="featured-video">
@@ -11,28 +20,19 @@ const { video } = Astro.props as { video: TrainingVideo };
         {video.description && <p>{video.description}</p>}
     </div>
 
-    <a
-        href={video.youtube_url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="featured-video__thumbnail"
-    >
-        <img src={video.thumbnail_url} alt={video.title} loading="lazy" />
-        <div class="featured-video__play-button">
-            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-                <circle cx="40" cy="40" r="40" fill="rgba(1, 176, 81, 0.9)"
-                ></circle>
-                <path d="M32 25L55 40L32 55V25Z" fill="white"></path>
-            </svg>
-        </div>
+    <div class="featured-video__player">
+        <iframe
+            src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`}
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+
         {
-            video.duration_minutes && (
-                <span class="featured-video__duration">
-                    {video.duration_minutes} min
-                </span>
+            video.duration && (
+                <span class="featured-video__duration">{video.duration}</span>
             )
         }
-    </a>
+    </div>
 </div>
 
 <style>
@@ -74,41 +74,25 @@ const { video } = Astro.props as { video: TrainingVideo };
         max-width: 800px;
         margin: 0 auto;
         line-height: 1.6;
+        white-space: pre-line;
     }
 
-    .featured-video__thumbnail {
-        display: block;
+    .featured-video__player {
         position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        height: 0;
         border-radius: 16px;
         overflow: hidden;
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-        transition:
-            transform 0.3s ease,
-            box-shadow 0.3s ease;
-        cursor: pointer;
     }
 
-    .featured-video__thumbnail:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
-    }
-
-    .featured-video__thumbnail img {
-        width: 100%;
-        height: auto;
-        display: block;
-    }
-
-    .featured-video__play-button {
+    .featured-video__player iframe {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        transition: transform 0.3s ease;
-    }
-
-    .featured-video__thumbnail:hover .featured-video__play-button {
-        transform: translate(-50%, -50%) scale(1.1);
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
     }
 
     .featured-video__duration {
@@ -121,6 +105,7 @@ const { video } = Astro.props as { video: TrainingVideo };
         border-radius: 6px;
         font-size: 0.875rem;
         font-weight: 600;
+        z-index: 10;
     }
 
     @media (max-width: 768px) {
@@ -130,11 +115,6 @@ const { video } = Astro.props as { video: TrainingVideo };
 
         .featured-video__info p {
             font-size: 1rem;
-        }
-
-        .featured-video__play-button svg {
-            width: 60px;
-            height: 60px;
         }
     }
 </style>

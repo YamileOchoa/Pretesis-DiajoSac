@@ -84,28 +84,23 @@ class VideoCategory(Base):
     )
 
 
+# models/models.py
+
 class TrainingVideo(Base):
     __tablename__ = 'training_videos'
-
     id = Column(Integer, primary_key=True, index=True)
-
     title = Column(String(255), nullable=False)
     description = Column(Text, nullable=True)
-
     youtube_url = Column(String(255), nullable=False)
     youtube_id = Column(String(50), nullable=False)
     thumbnail_url = Column(String(255), nullable=False)
-
-    duration_minutes = Column(Integer, nullable=False)
-
+    duration = Column(String(20), nullable=False)  
     is_featured = Column(Integer, default=0)
     is_new = Column(Integer, default=1)
     is_active = Column(Integer, default=1)
-
     category_id = Column(Integer, ForeignKey('video_categories.id'), nullable=False)
-
     created_at = Column(DateTime, default=func.now(), nullable=False)
-
+    
     category = relationship("VideoCategory", back_populates="videos")
 
 

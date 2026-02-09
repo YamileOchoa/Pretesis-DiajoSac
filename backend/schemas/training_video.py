@@ -3,20 +3,20 @@ from datetime import datetime
 from typing import Optional
 
 
+class TrainingVideoCreate(BaseModel):
+    youtube_url: str
+    category_id: int
+    is_featured: bool = False
+
+
 class TrainingVideoBase(BaseModel):
     title: str
     description: Optional[str]
-
     youtube_url: str
     youtube_id: str
     thumbnail_url: str
-
-    duration_minutes: int
+    duration: str  
     category_id: int
-
-
-class TrainingVideoCreate(TrainingVideoBase):
-    pass
 
 
 class TrainingVideoResponse(TrainingVideoBase):
@@ -28,3 +28,10 @@ class TrainingVideoResponse(TrainingVideoBase):
 
     class Config:
         from_attributes = True
+
+
+class TrainingVideoUpdate(BaseModel):
+    is_featured: Optional[bool] = None
+    is_new: Optional[bool] = None
+    is_active: Optional[bool] = None
+    category_id: Optional[int] = None
