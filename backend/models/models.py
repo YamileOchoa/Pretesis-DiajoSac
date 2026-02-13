@@ -84,8 +84,6 @@ class VideoCategory(Base):
     )
 
 
-# models/models.py
-
 class TrainingVideo(Base):
     __tablename__ = 'training_videos'
     id = Column(Integer, primary_key=True, index=True)

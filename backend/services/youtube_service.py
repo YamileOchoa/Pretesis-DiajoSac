@@ -47,9 +47,38 @@ class YouTubeService:
         else:
             return f"{minutes}:{seconds:02d}"
     
+    def _clean_description(self, description: str) -> str:
+        """
+        Limpia la descripción y la corta en el primer punto.
+        Esto se usa para videos destacados que necesitan más contexto.
+        
+        Args:
+            description: Texto completo de la descripción de YouTube
+            
+        Returns:
+            Descripción hasta el primer punto (primera oración completa)
+        """
+        if not description:
+            return ""
+        
+        match = re.search(r'^(.*?\.)(?:\s|\n|$)', description, re.DOTALL)
+        
+        if match:
+            return match.group(1).strip()
+        
+        return description[:300].strip()
+    
     def get_video_metadata(self, youtube_url: str) -> Optional[Dict]:
         """
         Obtiene metadata del video desde YouTube API
+        
+        Returns:
+            Dict con:
+            - video_id: ID del video
+            - title: Título completo
+            - description: Descripción limpia (hasta el primer punto)
+            - thumbnail_url: URL de thumbnail en mejor calidad
+            - duration: Duración formateada (MM:SS o HH:MM:SS)
         """
         try:
             video_id = self.extract_video_id(youtube_url)
@@ -67,10 +96,8 @@ class YouTubeService:
             snippet = video['snippet']
             content = video['contentDetails']
             
-            # ✅ Duración en formato MM:SS o HH:MM:SS
             duration_formatted = self._format_duration(content['duration'])
             
-            # Thumbnail en mejor calidad
             thumbnails = snippet['thumbnails']
             thumbnail_url = (
                 thumbnails.get('maxres', {}).get('url') or
@@ -79,14 +106,13 @@ class YouTubeService:
                 thumbnails.get('default', {}).get('url')
             )
             
-            # Descripción (puede ser vacía)
-            description = snippet.get('description', '') or ''
-            description = description[:500] if description else ''
+            raw_description = snippet.get('description', '') or ''
+            description = self._clean_description(raw_description)
             
             return {
                 'video_id': video_id,
                 'title': snippet['title'],
-                'description': description,
+                'description': description,  
                 'thumbnail_url': thumbnail_url,
                 'duration': duration_formatted,  
             }

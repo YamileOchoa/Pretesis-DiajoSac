@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axiosServerInstance = axios.create({
-  baseURL: import.meta.env.PUBLIC_API_URL,
+  baseURL: import.meta.env.API_URL,
   headers: {
     "Content-Type": "application/json",
   },

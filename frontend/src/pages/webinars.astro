@@ -1,0 +1,66 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeroSection from "../components/hero-section/hero-section.astro";
+import SectionContainer from "../components/section-container/section-container.astro";
+import WebinarCalendar from "../components/webinar/webinar-calendar.astro";
+import ContactWebinar from "../components/contact-form/contact-webinar.astro";
+import { getWebinarsApi } from "../libs/api/webinarApi";
+import type { Webinar } from "../types/Webinar";
+
+const title = "Webinars | DIAJO SAC";
+const description =
+    "Únete a nuestras sesiones en vivo con expertos. Interactúa, pregunta y aprende en tiempo real.";
+
+const webinars: Webinar[] = await getWebinarsApi("server");
+---
+
+<Layout title={title} description={description} hasHero={true} darkHero={true}>
+    <main class="main">
+        <HeroSection backgroundUrl="/images/webinars.webp">
+            <Fragment slot="title">
+                <span>Sesiones en Vivo</span> con Expertos
+            </Fragment>
+            <Fragment slot="paragraph">
+                Únete a nuestras sesiones en vivo con expertos. Interactúa,
+                pregunta y aprende en tiempo real.
+            </Fragment>
+        </HeroSection>
+
+        <SectionContainer
+            id="webinars"
+            title="SESIONES EN VIVO"
+            subtitle="Próximos Webinars"
+            description="Únete a nuestras sesiones en vivo con expertos. Interactúa, pregunta y aprende en tiempo real."
+            align="left"
+        >
+            <div class="webinars-container">
+                <!-- Lado izquierdo: Calendario -->
+                <div class="webinars-list">
+                    <WebinarCalendar webinars={webinars} />
+                </div>
+
+                <!-- Lado derecho: Formulario -->
+                <div class="webinars-form">
+                    <ContactWebinar webinars={webinars} />
+                    <!-- ← CAMBIO AQUÍ -->
+                </div>
+            </div>
+        </SectionContainer>
+    </main>
+</Layout>
+
+<style>
+    .webinars-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+
+    @media (max-width: 968px) {
+        .webinars-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+</style>

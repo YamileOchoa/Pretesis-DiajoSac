@@ -1,0 +1,604 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "../buttons/button.astro";
+import type { Webinar } from "../../types/Webinar";
+
+interface Props {
+    webinars: Webinar[];
+}
+
+const { webinars } = Astro.props;
+const id = "contact-webinar";
+---
+
+<div class="registration-container">
+    <div class="registration-header">
+        <h3>Inscríbete Ahora</h3>
+        <p>
+            Completa el formulario para reservar tu lugar en nuestros próximos
+            webinars. Recibirás un correo de confirmación con el enlace de
+            acceso.
+        </p>
+    </div>
+
+    <form id={id} class="registration-form" novalidate>
+        <!-- Nombres y Apellidos -->
+        <div class="form-row">
+            <div class="formGroup">
+                <label for={`${id}-first-name`} class="label">
+                    Nombres <span class="required">*</span>
+                </label>
+                <div class="inputWrapper">
+                    <input
+                        class="input"
+                        type="text"
+                        id={`${id}-first-name`}
+                        name="first_name"
+                        placeholder="Juan"
+                        required
+                    />
+                    <div class="inputIcon">
+                        <Icon name="user" />
+                    </div>
+                    <div class="errorMessage" data-error="first_name"></div>
+                </div>
+            </div>
+
+            <div class="formGroup">
+                <label for={`${id}-last-name`} class="label">
+                    Apellidos <span class="required">*</span>
+                </label>
+                <div class="inputWrapper">
+                    <input
+                        class="input"
+                        type="text"
+                        id={`${id}-last-name`}
+                        name="last_name"
+                        placeholder="Pérez García"
+                        required
+                    />
+                    <div class="inputIcon">
+                        <Icon name="user" />
+                    </div>
+                    <div class="errorMessage" data-error="last_name"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="formGroup">
+            <label for={`${id}-email`} class="label">
+                Correo Electrónico <span class="required">*</span>
+            </label>
+            <div class="inputWrapper">
+                <input
+                    class="input"
+                    type="email"
+                    id={`${id}-email`}
+                    name="email"
+                    placeholder="juan@gmail.com"
+                    required
+                />
+                <div class="inputIcon">
+                    <Icon name="email" />
+                </div>
+                <div class="errorMessage" data-error="email"></div>
+            </div>
+        </div>
+
+        <!-- Teléfono y Empresa -->
+        <div class="form-row">
+            <div class="formGroup">
+                <label for={`${id}-phone`} class="label">
+                    Teléfono <span class="required">*</span>
+                </label>
+                <div class="inputWrapper">
+                    <input
+                        class="input"
+                        type="tel"
+                        id={`${id}-phone`}
+                        name="phone"
+                        placeholder="999 999 999"
+                        maxlength="9"
+                        pattern="^(9\d{8})|(^\d{1,2}\d{6,7})$"
+                        required
+                    />
+                    <div class="inputIcon">
+                        <Icon name="phone" />
+                    </div>
+                    <div class="errorMessage" data-error="phone"></div>
+                </div>
+            </div>
+
+            <div class="formGroup">
+                <label for={`${id}-company`} class="label">
+                    Empresa <span class="required">*</span>
+                </label>
+                <div class="inputWrapper">
+                    <input
+                        class="input"
+                        type="text"
+                        id={`${id}-company`}
+                        name="company"
+                        placeholder="Nombre de tu empresa"
+                        required
+                    />
+                    <div class="inputIcon">
+                        <Icon name="building" />
+                    </div>
+                    <div class="errorMessage" data-error="company"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selector de Webinar -->
+        <div class="formGroup">
+            <label for={`${id}-webinar`} class="label">
+                Webinar de Interés <span class="required">*</span>
+            </label>
+            <div class="inputWrapper">
+                <select
+                    id={`${id}-webinar`}
+                    name="webinar_id"
+                    class="input select"
+                    required
+                >
+                    <option value="">Seleccionar un webinar</option>
+                    {
+                        webinars.map((webinar) => (
+                            <option value={webinar.id}>
+                                {webinar.title} -{" "}
+                                {new Date(
+                                    webinar.event_date,
+                                ).toLocaleDateString("es-PE", {
+                                    day: "numeric",
+                                    month: "long",
+                                    year: "numeric",
+                                })}
+                            </option>
+                        ))
+                    }
+                </select>
+                <div class="inputIcon">
+                    <Icon name="calendar" />
+                </div>
+                <div class="errorMessage" data-error="webinar_id"></div>
+            </div>
+        </div>
+
+        <!-- Mensaje Opcional -->
+        <div class="formGroup">
+            <label for={`${id}-message`} class="label">
+                Mensaje (Opcional)
+            </label>
+            <div class="inputWrapper">
+                <textarea
+                    id={`${id}-message`}
+                    name="message"
+                    class="textarea"
+                    rows="4"
+                    placeholder="Cuéntanos sobre tus necesidades de capacitación"
+                ></textarea>
+                <div class="inputIcon">
+                    <Icon name="message-square" />
+                </div>
+                <div class="errorMessage" data-error="message"></div>
+            </div>
+        </div>
+
+        <!-- Estado del formulario -->
+        <div class="formStatus">
+            <div class="successMessage" id={`${id}-success`}>
+                <Icon name="check-circle" />
+                <span
+                    >¡Inscripción exitosa! Revisa tu correo para más detalles.</span
+                >
+            </div>
+            <div class="errorSummary" id={`${id}-error`}>
+                <Icon name="alert-circle" />
+                <span
+                    >Hubo un error al enviar el formulario. Por favor, inténtelo
+                    de nuevo.</span
+                >
+            </div>
+        </div>
+
+        <!-- Botón de envío -->
+        <Button
+            tag="button"
+            variant="normal"
+            color="primary"
+            type="submit"
+            size="md"
+            icon="send"
+            iconPosition="left"
+        >
+            Confirmar Inscripción
+        </Button>
+    </form>
+</div>
+
+<script>
+    import { submitWebinarFormApi } from "../../libs/api/webinarFormApi";
+    import type { WebinarRegistrationCreate } from "../../types/WebinarRegistration";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById(
+            "contact-webinar",
+        ) as HTMLFormElement;
+        if (!form) return;
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        const successMessage = document.getElementById(
+            "contact-webinar-success",
+        );
+        const errorSummary = document.getElementById("contact-webinar-error");
+
+        const inputs = form.querySelectorAll(
+            "input, textarea, select",
+        ) as NodeListOf<
+            HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+        >;
+
+        const patterns = {
+            email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+            phone: /^(9\d{8})|(^\d{1,2}\d{6,7})$/,
+        };
+
+        const errorMessages = {
+            required: "Este campo es obligatorio",
+            email: "Por favor, ingrese un correo electrónico válido",
+            phone: "Por favor, ingrese un número de teléfono válido (7-9 dígitos)",
+            select: "Por favor, seleccione una opción",
+        };
+
+        inputs.forEach((input) => {
+            input.addEventListener("input", () => {
+                validateInput(input);
+                if (errorSummary) errorSummary.classList.remove("visible");
+            });
+
+            input.addEventListener("blur", () => {
+                validateInput(input);
+            });
+        });
+
+        function validateInput(
+            input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement,
+        ) {
+            const errorElement = form?.querySelector(
+                `[data-error="${input.name}"]`,
+            ) as HTMLElement;
+
+            if (!errorElement) return true;
+
+            input.classList.remove("invalid");
+            errorElement.textContent = "";
+
+            if (input.hasAttribute("required") && !input.value.trim()) {
+                showError(input, errorElement, errorMessages.required);
+                return false;
+            }
+
+            if (
+                input.type === "email" &&
+                input.value.trim() &&
+                !patterns.email.test(input.value)
+            ) {
+                showError(input, errorElement, errorMessages.email);
+                return false;
+            }
+
+            if (
+                input.name === "phone" &&
+                input.value.trim() &&
+                !patterns.phone.test(input.value)
+            ) {
+                showError(input, errorElement, errorMessages.phone);
+                return false;
+            }
+
+            if (
+                input instanceof HTMLSelectElement &&
+                input.hasAttribute("required") &&
+                !input.value
+            ) {
+                showError(input, errorElement, errorMessages.select);
+                return false;
+            }
+
+            return true;
+        }
+
+        function showError(
+            input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement,
+            errorElement: HTMLElement,
+            message: string,
+        ) {
+            input.classList.add("invalid");
+            errorElement.textContent = message;
+        }
+
+        function validateForm() {
+            let isValid = true;
+            inputs.forEach((input) => {
+                if (!validateInput(input)) {
+                    isValid = false;
+                }
+            });
+            return isValid;
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (successMessage) successMessage.classList.remove("visible");
+            if (errorSummary) errorSummary.classList.remove("visible");
+
+            if (!validateForm()) {
+                return;
+            }
+
+            if (submitButton) {
+                submitButton.setAttribute("disabled", "true");
+                submitButton.classList.add("loading");
+            }
+
+            const formData = new FormData(form);
+            const formValues = Object.fromEntries(formData.entries());
+
+            const webinarData: WebinarRegistrationCreate = {
+                webinar_id: parseInt(formValues["webinar_id"] as string),
+                first_name: formValues["first_name"] as string,
+                last_name: formValues["last_name"] as string,
+                email: formValues["email"] as string,
+                phone: formValues["phone"] as string,
+                company: formValues["company"] as string,
+                message: (formValues["message"] as string) || undefined,
+            };
+
+            try {
+                await submitWebinarFormApi(webinarData, "client");
+                if (successMessage) successMessage.classList.add("visible");
+                form.reset();
+            } catch (error) {
+                console.error("Error submitting form:", error);
+                if (errorSummary) {
+                    const errorMessage =
+                        error instanceof Error
+                            ? error.message
+                            : "Hubo un error al enviar el formulario. Por favor, inténtelo de nuevo.";
+
+                    const errorSpan = errorSummary.querySelector("span");
+                    if (errorSpan) {
+                        errorSpan.textContent = errorMessage;
+                    }
+                    errorSummary.classList.add("visible");
+                }
+            } finally {
+                if (submitButton) {
+                    submitButton.removeAttribute("disabled");
+                    submitButton.classList.remove("loading");
+                }
+            }
+        });
+    });
+</script>
+
+<style>
+    .registration-container {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .registration-header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .registration-header h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin: 0 0 0.5rem 0;
+    }
+
+    .registration-header p {
+        font-size: 0.9375rem;
+        color: #6b7280;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .registration-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .formGroup {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .label {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: #374151;
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin: 0;
+    }
+
+    .required {
+        color: #ef4444;
+        font-weight: 700;
+    }
+
+    .inputWrapper {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .input,
+    .textarea,
+    .select {
+        width: 100%;
+        background-color: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        padding: 0.875rem 1rem 0.875rem 3rem;
+        font-size: 0.9375rem;
+        color: #1f2937;
+        transition: all 0.2s ease;
+        font-family: inherit;
+    }
+
+    .select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        padding-right: 3rem;
+    }
+
+    .textarea {
+        min-height: 120px;
+        resize: vertical;
+        padding-top: 0.875rem;
+        line-height: 1.6;
+    }
+
+    .input::placeholder,
+    .textarea::placeholder {
+        color: #9ca3af;
+    }
+
+    .inputIcon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1.25rem;
+        height: 1.25rem;
+        color: #9ca3af;
+        pointer-events: none;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .inputIcon svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .textarea + .inputIcon {
+        top: 1.125rem;
+        transform: none;
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+        outline: none;
+        background-color: white;
+        border: 1px solid #01b051;
+        box-shadow: 0 0 0 3px rgba(1, 176, 81, 0.1);
+    }
+
+    .input:focus + .inputIcon,
+    .textarea:focus + .inputIcon,
+    .select:focus + .inputIcon {
+        color: #01b051;
+    }
+
+    .input.invalid,
+    .textarea.invalid,
+    .select.invalid {
+        border-color: #ef4444;
+        background-color: #fef2f2;
+    }
+
+    .input.invalid + .inputIcon,
+    .textarea.invalid + .inputIcon,
+    .select.invalid + .inputIcon {
+        color: #ef4444;
+    }
+
+    .errorMessage {
+        font-size: 0.75rem;
+        color: #ef4444;
+        margin-top: 0.25rem;
+        min-height: 0;
+        font-weight: 500;
+        width: 100%;
+        text-align: left;
+    }
+
+    .formStatus {
+        width: 100%;
+    }
+
+    .successMessage,
+    .errorSummary {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.9375rem;
+        margin-bottom: 0.75rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .successMessage {
+        background-color: #d1fae5;
+        color: #065f46;
+        border: 1px solid #6ee7b7;
+    }
+
+    .errorSummary {
+        background-color: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fca5a5;
+    }
+
+    .successMessage [astro-icon],
+    .errorSummary [astro-icon] {
+        width: 1.25rem;
+        height: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    .successMessage.visible,
+    .errorSummary.visible {
+        display: flex;
+        max-height: 100px;
+    }
+
+    @media (max-width: 640px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

@@ -11,29 +11,58 @@ function extractVideoId(url: string): string {
 }
 
 const videoId = extractVideoId(video.youtube_url);
+const playerId = `player-${videoId}`;
 ---
 
 <div class="featured-video">
-    <div class="featured-video__info">
-        <span class="featured-video__label">VIDEO DESTACADO</span>
-        <h3>{video.title}</h3>
-        {video.description && <p>{video.description}</p>}
-    </div>
-
-    <div class="featured-video__player">
+    <div class="featured-video__player" id={playerId}>
         <iframe
-            src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`}
+            id={`iframe-${videoId}`}
+            src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&enablejsapi=1`}
             frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
 
         {
             video.duration && (
-                <span class="featured-video__duration">{video.duration}</span>
+                <span
+                    class="featured-video__duration"
+                    id={`duration-${videoId}`}
+                >
+                    {video.duration}
+                </span>
             )
         }
     </div>
 </div>
+
+<script define:vars={{ videoId, playerId }}>
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    const firstScriptTag = document.getElementsByTagName("script")[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    let player;
+    window.onYouTubeIframeAPIReady = function () {
+        player = new YT.Player(`iframe-${videoId}`, {
+            events: {
+                onStateChange: onPlayerStateChange,
+            },
+        });
+    };
+
+    function onPlayerStateChange(event) {
+        const durationBadge = document.getElementById(`duration-${videoId}`);
+
+        if (event.data === 1) {
+            durationBadge.style.opacity = "0";
+            durationBadge.style.visibility = "hidden";
+        } else {
+            durationBadge.style.opacity = "1";
+            durationBadge.style.visibility = "visible";
+        }
+    }
+</script>
 
 <style>
     .featured-video {
@@ -106,6 +135,9 @@ const videoId = extractVideoId(video.youtube_url);
         font-size: 0.875rem;
         font-weight: 600;
         z-index: 10;
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
     }
 
     @media (max-width: 768px) {

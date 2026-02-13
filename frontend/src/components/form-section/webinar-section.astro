@@ -1,0 +1,229 @@
+---
+import { Icon } from "astro-icon/components";
+import ContactWebinar from "../contact-form/contact-webinar.astro";
+import type { Webinar } from "../../types/Webinar";
+
+interface Props {
+    webinars: Webinar[];
+    className?: string;
+}
+
+const { webinars, className = "" } = Astro.props;
+---
+
+<section class={`section ${className}`}>
+    <div class="container">
+        <!-- Información de contacto -->
+        <div class="infoWrapper">
+            <div class="infoCard">
+                <h3 class="infoTitle">Información de Contacto</h3>
+
+                <div class="infoList">
+                    <div class="infoItem">
+                        <div class="infoIcon">
+                            <Icon name="location" />
+                        </div>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Av. El Sauce 567, Surquillo, Lima</p>
+                        </div>
+                    </div>
+
+                    <div class="infoItem">
+                        <div class="infoIcon">
+                            <Icon name="phone" />
+                        </div>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p><a href="tel:+51987246440">987-246-440</a></p>
+                        </div>
+                    </div>
+
+                    <div class="infoItem">
+                        <div class="infoIcon">
+                            <Icon name="email" />
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>
+                                <a href="mailto:jmercado@diajosac.com"
+                                    >jmercado@diajosac.com</a
+                                >
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="formWrapper">
+            <ContactWebinar webinars={webinars} />
+        </div>
+    </div>
+</section>
+
+<style>
+    .section {
+        --section-padding: 4rem 1.5rem;
+        --section-bg: var(--background-color, #fafafa);
+
+        width: 100%;
+        padding: var(--section-padding);
+        background-color: var(--section-bg);
+        position: relative;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 3rem;
+        align-items: start;
+    }
+
+    .infoWrapper {
+        position: sticky;
+        top: 2rem;
+    }
+
+    .infoCard {
+        padding: 2rem;
+        background-color: white;
+        border-radius: 1rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e5e7eb;
+    }
+
+    .infoTitle {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0 0 1.5rem 0;
+        color: #1f2937;
+        position: relative;
+        padding-bottom: 0.75rem;
+    }
+
+    .infoTitle::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 3rem;
+        height: 3px;
+        background-color: var(--primary-color-500, #01b051);
+        border-radius: 2px;
+    }
+
+    .infoList {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .infoItem {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .infoIcon {
+        width: 2.5rem;
+        height: 2.5rem;
+        background-color: var(--primary-color-500, #01b051);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .infoIcon svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        color: white;
+    }
+
+    .infoItem h4 {
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin: 0 0 0.25rem 0;
+        color: #1f2937;
+    }
+
+    .infoItem p {
+        font-size: 0.875rem;
+        margin: 0;
+        line-height: 1.5;
+        color: #6b7280;
+    }
+
+    .infoItem a {
+        color: var(--primary-color-500, #01b051);
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 500;
+    }
+
+    .infoItem a:hover,
+    .infoItem a:focus-visible {
+        color: var(--primary-color-600, #019642);
+        text-decoration: underline;
+    }
+
+    .formWrapper {
+        width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+        .container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .infoWrapper {
+            position: static;
+            order: 2;
+        }
+
+        .formWrapper {
+            order: 1;
+        }
+
+        .infoCard {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .section {
+            --section-padding: 3rem 1rem;
+        }
+
+        .infoCard {
+            padding: 1.5rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .section {
+            --section-padding: 2rem 1rem;
+        }
+
+        .infoCard {
+            padding: 1.25rem;
+        }
+
+        .infoIcon {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .infoIcon svg {
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+</style>

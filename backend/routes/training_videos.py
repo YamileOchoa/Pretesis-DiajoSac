@@ -19,7 +19,6 @@ training_videos = APIRouter(
 )
 
 
-# ✅ NUEVO: Crear video con metadata automática de YouTube
 @training_videos.post("/", response_model=TrainingVideoResponse)
 async def create_training_video(
     video_data: TrainingVideoCreate,
@@ -163,15 +162,17 @@ async def get_training_videos(
     session: Session = Depends(get_session)
 ):
     """Obtiene lista de videos activos"""
+    from datetime import datetime, timedelta
+    
     query = session.query(TrainingVideoModel).filter(
         TrainingVideoModel.is_active == 1
     )
-
+    
     if category_id:
         query = query.filter(
             TrainingVideoModel.category_id == category_id
         )
-
+    
     videos = (
         query
         .order_by(
@@ -181,13 +182,21 @@ async def get_training_videos(
         )
         .all()
     )
-
+    
     if not videos:
         raise HTTPException(
             status_code=404,
             detail="No training videos found"
         )
-
+    
+    fecha_limite = datetime.now() - timedelta(days=3)
+    
+    for video in videos:
+        if video.is_new == 1 and video.created_at < fecha_limite:
+            video.is_new = 0
+    
+    session.commit()
+    
     return videos
 
 
