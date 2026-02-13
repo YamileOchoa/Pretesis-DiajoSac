@@ -1,0 +1,152 @@
+---
+import type { TrainingVideo } from "../../types/TrainingVideo";
+
+const { video } = Astro.props as { video: TrainingVideo };
+
+function extractVideoId(url: string): string {
+    const match = url.match(
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/,
+    );
+    return match ? match[1] : "";
+}
+
+const videoId = extractVideoId(video.youtube_url);
+const playerId = `player-${videoId}`;
+---
+
+<div class="featured-video">
+    <div class="featured-video__player" id={playerId}>
+        <iframe
+            id={`iframe-${videoId}`}
+            src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&enablejsapi=1`}
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+
+        {
+            video.duration && (
+                <span
+                    class="featured-video__duration"
+                    id={`duration-${videoId}`}
+                >
+                    {video.duration}
+                </span>
+            )
+        }
+    </div>
+</div>
+
+<script define:vars={{ videoId, playerId }}>
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    const firstScriptTag = document.getElementsByTagName("script")[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    let player;
+    window.onYouTubeIframeAPIReady = function () {
+        player = new YT.Player(`iframe-${videoId}`, {
+            events: {
+                onStateChange: onPlayerStateChange,
+            },
+        });
+    };
+
+    function onPlayerStateChange(event) {
+        const durationBadge = document.getElementById(`duration-${videoId}`);
+
+        if (event.data === 1) {
+            durationBadge.style.opacity = "0";
+            durationBadge.style.visibility = "hidden";
+        } else {
+            durationBadge.style.opacity = "1";
+            durationBadge.style.visibility = "visible";
+        }
+    }
+</script>
+
+<style>
+    .featured-video {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+    }
+
+    .featured-video__info {
+        text-align: center;
+    }
+
+    .featured-video__label {
+        display: inline-block;
+        background: #01b051;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        letter-spacing: 0.5px;
+    }
+
+    .featured-video__info h3 {
+        font-size: 2.5rem;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+
+    .featured-video__info p {
+        font-size: 1.125rem;
+        color: #6b7280;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.6;
+        white-space: pre-line;
+    }
+
+    .featured-video__player {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        height: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .featured-video__player iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .featured-video__duration {
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        z-index: 10;
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+        .featured-video__info h3 {
+            font-size: 1.875rem;
+        }
+
+        .featured-video__info p {
+            font-size: 1rem;
+        }
+    }
+</style>

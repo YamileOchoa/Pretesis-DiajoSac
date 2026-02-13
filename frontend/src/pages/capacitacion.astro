@@ -1,0 +1,172 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/buttons/button.astro";
+import HeroSection from "../components/hero-section/hero-section.astro";
+import SectionContainer from "../components/section-container/section-container.astro";
+import FeaturedVideo from "../components/featured-video/featured-video.astro";
+import VideoCard from "../components/cards/video-card/video-card.astro";
+import WebinarCalendar from "../components/webinar/webinar-calendar.astro";
+import ContactWebinar from "../components/contact-form/contact-webinar.astro";
+import { getTrainingVideosApi } from "../libs/api/trainingVideoApi";
+import { getWebinarsApi } from "../libs/api/webinarApi";
+import type { TrainingVideo } from "../types/TrainingVideo";
+import type { Webinar } from "../types/Webinar";
+
+const title = "Capacitación | DIAJO SAC";
+const description =
+    "Aprende Seguridad Industrial con expertos. Accede a videos educativos, webinars y recursos especializados para mejorar la seguridad en tu empresa.";
+
+const videos: TrainingVideo[] = await getTrainingVideosApi("server");
+
+let webinars: Webinar[] = [];
+try {
+    webinars = await getWebinarsApi("server");
+} catch (error) {
+    console.error("Error al cargar webinars:", error);
+    webinars = [];
+}
+
+const featuredVideo = videos.find(
+    (video) => video.is_featured === 1 && video.is_active === 1,
+);
+const regularVideos = videos.filter(
+    (video) => video.is_featured === 0 && video.is_active === 1,
+);
+---
+
+<Layout title={title} description={description} hasHero={true} darkHero={true}>
+    <main class="main">
+        <HeroSection backgroundUrl="/images/capacitacion.webp">
+            <Fragment slot="title">
+                Aprende <span>Seguridad Industrial</span> con Expertos
+            </Fragment>
+            <Fragment slot="paragraph">
+                Accede a videos educativos y recursos especializados en
+                seguridad industrial. Capacita a tu equipo en el uso correcto de
+                EPP y la prevención de riesgos laborales. Contenido práctico
+                diseñado para fortalecer la cultura preventiva en tu empresa.
+                Próximamente incorporaremos webinars y sesiones en vivo con
+                expertos.
+            </Fragment>
+
+            <Button
+                slot="button"
+                tag="a"
+                variant="normal"
+                color="primary"
+                href="#videos"
+            >
+                Ver Videos
+            </Button>
+        </HeroSection>
+
+        {
+            featuredVideo && (
+                <SectionContainer
+                    id="video-destacado"
+                    title="VIDEO DESTACADO"
+                    subtitle={featuredVideo.title}
+                    description={featuredVideo.description}
+                    align="center"
+                >
+                    <FeaturedVideo video={featuredVideo} />
+                </SectionContainer>
+            )
+        }
+
+        {
+            regularVideos.length > 0 && (
+                <SectionContainer
+                    id="videos"
+                    title="APRENDE A TU RITMO"
+                    subtitle="Videos de Capacitación"
+                    description="Explora nuestra biblioteca de videos educativos sobre seguridad industrial, EPPs y mejores prácticas laborales."
+                    align="center"
+                >
+                    <div class="video-grid">
+                        {regularVideos.map((video) => (
+                            <VideoCard video={video} />
+                        ))}
+                    </div>
+                </SectionContainer>
+            )
+        }
+
+        {
+            webinars.length > 0 && (
+                <SectionContainer
+                    id="webinars"
+                    title="SESIONES EN VIVO"
+                    subtitle="Próximos Webinars"
+                    description="Únete a nuestras sesiones en vivo con expertos. Interactúa, pregunta y aprende en tiempo real."
+                    align="center"
+                >
+                    <div class="webinars-container">
+                        <div class="webinars-list">
+                            <WebinarCalendar webinars={webinars} />
+                        </div>
+                        <div class="webinars-form">
+                            <ContactWebinar webinars={webinars} />
+                        </div>
+                    </div>
+                </SectionContainer>
+            )
+        }
+    </main>
+</Layout>
+
+<style>
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .webinars-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-top: 3rem;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 2rem;
+    }
+
+    @media (max-width: 1280px) {
+        .video-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 1200px) {
+        .webinars-container {
+            padding: 0 1rem;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .video-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 968px) {
+        .webinars-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 0;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .video-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+    }
+</style>

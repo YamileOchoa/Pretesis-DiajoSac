@@ -5,6 +5,10 @@ from routes.products import product
 from routes.brands import brand
 from routes.guides import guide
 from routes.contact_messages import contact_form_router
+from routes.video_categories import video_categories
+from routes.training_videos import training_videos
+from routes.webinars import webinars
+from routes.webinar_registrations import webinar_registrations
 from fastapi.middleware.cors import CORSMiddleware
 
 # Use venv: python -m venv venv
@@ -46,3 +50,8 @@ app.include_router(product, prefix="/api")
 app.include_router(brand, prefix="/api")
 app.include_router(contact_form_router, prefix="/api")
 app.include_router(guide, prefix="/api")
+
+app.include_router(video_categories, prefix="/api")
+app.include_router(training_videos, prefix="/api")
+app.include_router(webinars, prefix="/api")
+app.include_router(webinar_registrations, prefix="/api")

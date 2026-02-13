@@ -41,6 +41,12 @@ def get_session():
         yield session  # Devuelve la sesión para su uso
     except Exception as e:
         session.rollback()  # En caso de error, asegurarse de hacer rollback
+        # SOLUCIÓN: Re-lanzar HTTPException tal cual, sin modificar el mensaje
+        # Si ya es una HTTPException,
+        # la re-lanzamos sin cambios
+        if isinstance(e, HTTPException):
+            raise e
+        # Solo para errores de base de datos reales (no HTTPException), agregar contexto
         raise HTTPException(status_code=500, detail=f"Error de base de datos: {str(e)}")
     finally:
         session.close()  # Asegura que la sesión sea cerrada después de su uso

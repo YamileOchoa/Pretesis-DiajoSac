@@ -23,7 +23,6 @@ const showEllipsis = totalPages > 4;
     <nav class={`pagination ${className}`} aria-label="Navegación de páginas">
       <ul class="pagination-list">
 
-        <!-- Anterior -->
         <li class="pagination-item">
           <a
             href={page > 1 ? getPageUrl(page - 1) : undefined}
@@ -47,14 +46,12 @@ const showEllipsis = totalPages > 4;
           </li>
         ))}
 
-        <!-- ... -->
         {showEllipsis && (
           <li class="pagination-item pagination-ellipsis">
             <span aria-hidden="true">…</span>
           </li>
         )}
 
-        <!-- última -->
         {totalPages > 3 && (
           <li class="pagination-item">
             <a

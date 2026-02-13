@@ -1,0 +1,32 @@
+---
+import VideoCard from "../cards/video-card/video-card.astro";
+import type { TrainingVideo } from "../../types/TrainingVideo";
+
+const { videos } = Astro.props as { videos: TrainingVideo[] };
+---
+
+<div class="training-video-grid">
+    {videos.map((video) => <VideoCard video={video} />)}
+</div>
+
+<style>
+    .training-video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+        width: 100%;
+    }
+
+    @media (max-width: 768px) {
+        .training-video-grid {
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+    }
+
+    @media (min-width: 1280px) {
+        .training-video-grid {
+            gap: 2rem;
+        }
+    }
+</style>

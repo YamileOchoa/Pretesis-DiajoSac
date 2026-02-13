@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import HeroSection from "../../components/hero-section/hero-section.astro";
 import SectionContainer from "../../components/section-container/section-container.astro";
@@ -17,9 +16,8 @@ const currentPage = parseInt(searchParams.get("page") || "1");
 
 const search = searchParams.get("search") || "";
 
-const pageSize = 8; //Paginacion - Paginas
+const pageSize = 8;
 
-/* LISTADO NORMAL (siempre) */
 const { items: guides, pages: totalPages } = await getGuides(
   "server",
   currentPage,
@@ -51,7 +49,6 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
         a cumplir con las mejores prácticas en seguridad industrial.
       </Fragment>
 
-      <!-- STATS -->
       <Fragment slot="stats">
         <div class="statItem">
           <span class="statNumber">100+</span>
@@ -65,7 +62,6 @@ const baseUrl = `/guias${params.toString() ? `?${params.toString()}` : ""}`;
       </Fragment>
     </HeroSection>
 
-    <!-- Guides Section -->
     <SectionContainer
       title="RECURSOS DE SEGURIDAD"
       subtitle="Nuestro Blog de Seguridad"

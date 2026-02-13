@@ -63,3 +63,88 @@ class Guide(Base):
     image_url = Column(String(255), nullable=False)
     file_name = Column(String(255), nullable=False)
     created_at = Column(DateTime, default=func.now(), nullable=False)
+
+# =====================
+# CAPACITACIONES / VIDEOS
+# =====================
+
+class VideoCategory(Base):
+    __tablename__ = 'video_categories'
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(255), nullable=False, index=True)
+
+    is_active = Column(Integer, default=1)
+    created_at = Column(DateTime, default=func.now(), nullable=False)
+
+    videos = relationship(
+        "TrainingVideo",
+        back_populates="category",
+        cascade="all, delete-orphan"
+    )
+
+
+class TrainingVideo(Base):
+    __tablename__ = 'training_videos'
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String(255), nullable=False)
+    description = Column(Text, nullable=True)
+    youtube_url = Column(String(255), nullable=False)
+    youtube_id = Column(String(50), nullable=False)
+    thumbnail_url = Column(String(255), nullable=False)
+    duration = Column(String(20), nullable=False)  
+    is_featured = Column(Integer, default=0)
+    is_new = Column(Integer, default=1)
+    is_active = Column(Integer, default=1)
+    category_id = Column(Integer, ForeignKey('video_categories.id'), nullable=False)
+    created_at = Column(DateTime, default=func.now(), nullable=False)
+    
+    category = relationship("VideoCategory", back_populates="videos")
+
+
+# =====================
+# WEBINARS
+# =====================
+
+class Webinar(Base):
+    __tablename__ = 'webinars'
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    title = Column(String(255), nullable=False)
+    description = Column(Text, nullable=True)
+
+    event_date = Column(DateTime, nullable=False)
+    start_time = Column(String(10), nullable=False)
+    end_time = Column(String(10), nullable=False)
+
+    is_active = Column(Integer, default=1)
+    created_at = Column(DateTime, default=func.now(), nullable=False)
+
+    registrations = relationship(
+        "WebinarRegistration",
+        back_populates="webinar",
+        cascade="all, delete-orphan"
+    )
+
+
+class WebinarRegistration(Base):
+    __tablename__ = 'webinar_registrations'
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    webinar_id = Column(Integer, ForeignKey('webinars.id'), nullable=False)
+
+    first_name = Column(String(255), nullable=False)
+    last_name = Column(String(255), nullable=False)
+
+    email = Column(String(255), nullable=False)
+    phone = Column(String(20), nullable=False)
+    company = Column(String(255), nullable=False)
+
+    message = Column(Text, nullable=True)
+
+    created_at = Column(DateTime, default=func.now(), nullable=False)
+
+    webinar = relationship("Webinar", back_populates="registrations")
+
