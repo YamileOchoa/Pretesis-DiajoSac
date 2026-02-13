@@ -16,10 +16,19 @@ const idIsValid = /^\d+$/.test(id);
 if (!idIsValid) {
   return Astro.redirect("/404");
 }
+const currentId = parseInt(id); 
 const randomNumber = Math.floor(Math.random() * 3) + 1;
 const guide = await getGuideById("server", parseInt(id));
 const { items: guides } = await getGuides("server", randomNumber, 8);
 const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
+
+
+const { items: allGuides } = await getGuides("server", 1, 100);
+const index = allGuides.findIndex(g => g.id === currentId);
+
+const prevGuide = allGuides[index - 1];
+const nextGuide = allGuides[index + 1];
+
 ---
 
 <Layout title={`${guide.title} | DIAJO SAC`} darkHero={false}>
@@ -35,30 +44,35 @@ const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
 
       <section class="pdf-section">
         <div class="options">
-          <div class="navigation-controls">
-            <Button
-              tag="button"
-              variant="outline"
-              color="primary"
-              size="sm"
-              id="prev-page"
-              icon="arrow-left"
-            >
-              Atrás
-            </Button>
-            <p class="page-number" id="page-number">Página 1 de 1</p>
-            <Button
-              tag="button"
-              variant="outline"
-              color="primary"
-              size="sm"
-              id="next-page"
-              icon="arrow-right"
-              iconPosition="right"
-            >
-              Siguiente
-            </Button>
-          </div>
+<div class="navigation-controls">
+  {prevGuide && (
+    <Button
+      tag="a"
+      href={`/guias/${prevGuide.id}`}
+      variant="outline"
+      color="primary"
+      size="sm"
+      icon="arrow-left"
+    >
+      Atrás
+    </Button>
+  )}
+
+  {nextGuide && (
+    <Button
+      tag="a"
+      href={`/guias/${nextGuide.id}`}
+      variant="outline"
+      color="primary"
+      size="sm"
+      icon="arrow-right"
+      iconPosition="right"
+    >
+      Siguiente
+    </Button>
+  )}
+</div>
+
 
           <div class="extra-controls">
             <Button
@@ -108,9 +122,8 @@ const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
   let currentPageRendering: boolean = false;
   let pageRenderingQueue: number | null = null;
 
-  const pageNumberElement = document.getElementById(
-    "page-number",
-  ) as HTMLElement;
+  const pageNumberElement = document.getElementById("page-number");
+
   const nextButton = document.getElementById("next-page") as HTMLButtonElement;
   const prevButton = document.getElementById("prev-page") as HTMLButtonElement;
 
@@ -137,7 +150,9 @@ const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
       .promise.then((pdf: PDFDocumentProxy) => {
         pdfDoc = pdf;
         totalPages = pdf.numPages;
-        pageNumberElement.textContent = `Página ${currentPage} de ${totalPages}`;
+if (pageNumberElement) {
+  pageNumberElement.textContent = `Página ${currentPage} de ${totalPages}`;
+}
         updateButtonStates();
         renderPage(currentPage);
         pdfContainer.classList.remove("loading");
@@ -217,20 +232,25 @@ const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
     }
   }
 
-  nextButton?.addEventListener("click", () => {
-    if (currentPage < totalPages) {
-      currentPage++;
-      renderPage(currentPage);
+nextButton?.addEventListener("click", () => {
+  if (currentPage < totalPages) {
+    currentPage++;
+    renderPage(currentPage);
+    if (pageNumberElement) {
       pageNumberElement.textContent = `Página ${currentPage} de ${totalPages}`;
-      updateButtonStates();
     }
-  });
+    updateButtonStates();
+  }
+});
+
 
   prevButton?.addEventListener("click", () => {
     if (currentPage > 1) {
       currentPage--;
       renderPage(currentPage);
+    if (pageNumberElement) {
       pageNumberElement.textContent = `Página ${currentPage} de ${totalPages}`;
+    }
       updateButtonStates();
     }
   });

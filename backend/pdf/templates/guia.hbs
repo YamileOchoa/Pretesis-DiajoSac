@@ -51,7 +51,7 @@
       display: flex;
       align-items: center;
 
-      padding-left: 40px;
+      padding: 0 30px 0 40px; /* padding derecho agregado */
 
       /* curva */
       border-top-left-radius: 50px;
@@ -59,7 +59,7 @@
 
       /* ocupar todo */
       width: 100%;
-      justify-self: stretch;
+  max-width: calc(100% - 40px); /* ← evita tocar el borde */
 
       font-size: 24px;
       font-weight: bold;

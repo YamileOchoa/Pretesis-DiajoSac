@@ -4,15 +4,12 @@
     {
       "item": "¿Qué es un espacio confinado?: Es un espacio relativamente pequeño que NO fue diseñado para la ocupación humana durante una jornada laboral, por ejemplo de 8 horas continuas. Ejemplos de espacios confinados son:",
       "subitems": [
-        "Tanques",
-        "Cisternas y pozos",
+        "Tanques - Cisternas - pozos",
         "Excavaciones profundas",
         "Alcantarillas",
-        "Reactores químicos",
-        "Túneles",
+        "Reactores químicos - Túneles",
         "Conductos de aire acondicionado",
-        "Fosos",
-        "Silos",
+        "Fosos - Silos",
         "Sótanos y desvanes",
         "Cubas y depósitos, entre otros"
       ]

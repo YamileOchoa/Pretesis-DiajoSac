@@ -10,16 +10,11 @@
     {
       "item": "¿Qué se encontró en este estudio?: Se midió la importancia y el grado de satisfacción con cinco dimensiones laborales, en una escala del 1 a 10 donde 10 indica la máxima importancia y máxima satisfacción:",
       "subitems": [
-        {
-          "item": "Importancia:",
-          "subitems": [
-            "Bienestar mental y emocional (8.71): salud mental, manejo del estrés, equilibrio emocional y seguridad psicológica.",
-            "Bienestar financiero (8.46): seguridad económica, planificación financiera, apoyo en situaciones de crisis.",
-            "Bienestar profesional y de carrera (8.32): crecimiento personal y profesional, oportunidades de desarrollo.",
-            "Bienestar físico (8.05): salud física, actividad física, nutrición.",
-            "Bienestar social (7.62): relaciones interpersonales, diversidad, inclusión y sentido de pertenencia."
-          ]
-        }
+        "Bienestar mental y emocional (8.71): salud mental, manejo del estrés, equilibrio emocional y seguridad psicológica.",
+        "Bienestar financiero (8.46): seguridad económica, planificación financiera, apoyo en situaciones de crisis.",
+        "Bienestar profesional y de carrera (8.32): crecimiento personal y profesional, oportunidades de desarrollo.",
+        "Bienestar físico (8.05): salud física, actividad física, nutrición.",
+        "Bienestar social (7.62): relaciones interpersonales, diversidad, inclusión y sentido de pertenencia."
       ],
       "imagen": "guia109.png"
     },
@@ -33,7 +28,7 @@
       "item": "¿Si hicieran la encuesta en tu empresa, obtendrían resultados similares?, ¿Cómo crees que se podrían cerrar las brechas entre la importancia de cada dimensión y el grado de satisfacción que los colaboradores obtienen?"
     }
   ],
-"imagenes": [
+  "imagenes": [
     "guantes.png",
     "lentes.png",
     "orejeras.png",

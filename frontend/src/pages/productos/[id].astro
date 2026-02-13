@@ -33,8 +33,8 @@ const {
 } = product;
 const breadcrumbItems = [
   { label: "Productos", href: "/productos" },
-  { label: category.name, href: `/productos/categoria/${category.id}` },
-  { label: name, href: `/producto/${id}`, current: true },
+  { label: category.name, href: `/productos?category=${category.id}` },
+  { label: name, href: `/productos/${id}`, current: true },
 ];
 const title = `${name} | ${brand.name}`;
 ---
