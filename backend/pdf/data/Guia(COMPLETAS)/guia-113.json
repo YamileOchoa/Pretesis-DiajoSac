@@ -37,10 +37,11 @@
       "item": "Finalmente, considerar que los andamios deben, muchas veces, constituir puntos de anclaje para los Equipos de Protección Personal para el trabajo en altura, como por ejemplo, las líneas de vida, los bloques retractiles, entre otros, para lo cual también debe de preverse la resistencia y conectividad adecuadas."
     }
   ],
+
   "imagenes": [
-    "orejeras.png",
-    "caidas.png",
     "botas.png",
-    "bloqueo.png"
+    "traje.png",
+    "lentes.png",
+    "orejeras.png"    
   ]
 }

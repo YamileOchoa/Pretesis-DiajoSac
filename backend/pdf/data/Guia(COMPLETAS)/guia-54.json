@@ -18,11 +18,9 @@
       "subitems": [
         "Para evitar accidentes.",
         "Así se pueden detectar patrones de comportamiento inseguro, es decir, repeticiones constantes de ciertos comportamientos.",
-        "Se fortalece la cultura preventiva en la empresa.",
-        "Nos alineamos con la norma ISO 45001.",
+        "Se fortalece la cultura preventiva en la empresa y nos alineamos con la norma ISO 45001.",
         "Para evitar respuestas precipitadas ante alguna situación.",
-        "Se apoya al sistema de mejora continua.",
-        "Se protegen los activos de la empresa."
+        "Se apoya al sistema de mejora continua y se protegen los activos de la empresa."
       ]
     },
     {
@@ -46,9 +44,9 @@
     }
   ],
   "imagenes": [
-    "orejeras.png",
-    "caidas.png",
-    "botas.png",
+    "guantes.png",
+    "cascos.png",
+    "lentes.png",
     "bloqueo.png"
   ]
 }

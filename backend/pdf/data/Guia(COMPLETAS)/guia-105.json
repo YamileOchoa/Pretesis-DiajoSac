@@ -49,9 +49,9 @@
     }
   ],
   "imagenes": [
-    "orejeras.png",
-    "caidas.png",
+    "lentes.png",
     "botas.png",
-    "bloqueo.png"
+    "orejeras.png",
+    "vial.png"
   ]
 }

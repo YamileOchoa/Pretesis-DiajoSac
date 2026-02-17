@@ -21,10 +21,10 @@
       "item": "🔒 La seguridad no es opcional: es parte de la operación. Revise sus áreas, señalice correctamente y fortalezca la seguridad en su empresa."
     }
   ],
-  "imagenes": [
-    "orejeras.png",
-    "caidas.png",
-    "botas.png",
-    "bloqueo.png"
+   "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "limpieza.png",
+    "botas.png"
   ]
 }

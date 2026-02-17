@@ -41,10 +41,10 @@
       "item": "Entonces, ¿te animarías a ser Supervisor de SST?"
     }
   ],
-  "imagenes": [
+"imagenes": [
+    "guantes.png",
+    "lentes.png",
     "orejeras.png",
-    "caidas.png",
-    "botas.png",
-    "bloqueo.png"
+    "respiradores.png"
   ]
 }

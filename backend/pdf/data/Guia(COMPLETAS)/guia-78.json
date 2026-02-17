@@ -48,10 +48,10 @@
       ]
     }
   ],
-  "imagenes": [
-    "orejeras.png",
-    "caidas.png",
-    "botas.png",
+ "imagenes": [
+    "guantes.png",
+    "cascos.png",
+    "lentes.png",
     "bloqueo.png"
   ]
 }

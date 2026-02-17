@@ -45,10 +45,8 @@
     {
       "item": "Algunas medidas básicas de protección son:",
       "subitems": [
-        "Usar siempre los EPPs asignados.",
-        "No manipular basura sin guantes ni romper las bolsas.",
-        "Laver las manos y desinfectar las herramientas.",
-        "Evitar comer o beber en el área de trabajo.",
+        "Usar siempre los EPPs asignados. No manipular basura sin guantes ni romper las bolsas.",
+        "Laver las manos y desinfectar las herramientas. Evitar comer o beber en el área de trabajo.",
         "Mantener los espacios de trabajo limpios y ventilados.",
         "Vacunarse y reportar cualquier situación de riesgo."
       ]
@@ -56,16 +54,14 @@
     {
       "item": "Si te llegaras a exponer, entonces:",
       "subitems": [
-        "Lávate inmediatamente con agua y jabón.",
-        "Reporta el incidente de inmediato.",
-        "Acude al servicio médico para evaluación y seguimiento."
+        "Lávate inmediatamente con agua y jabón. Reporta el incidente de inmediato y acude al servicio médico para evaluación y seguimiento."
       ]
     }
   ],
   "imagenes": [
-    "orejeras.png",
-    "caidas.png",
+    "respiradores.png",
     "botas.png",
-    "bloqueo.png"
+    "orejeras.png",
+    "primerosauxilios.png"
   ]
 }

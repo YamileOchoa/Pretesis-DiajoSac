@@ -41,9 +41,9 @@
     }
   ],
   "imagenes": [
-    "orejeras.png",
-    "caidas.png",
-    "botas.png",
-    "bloqueo.png"
+    "cascos.png",
+    "guantes.png",
+    "respiradores.png",
+    "soldadura.png"
   ]
 }

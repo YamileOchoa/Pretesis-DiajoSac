@@ -19,7 +19,7 @@ add_pagination(product)
 async def get_products(
     brand: Optional[List[int]] = Query(None, alias="brand_id"),
     category: Optional[List[int]] = Query(None, alias="category_id"),
-    name: Optional[str] = Query(None, min_length=3),
+    name: Optional[str] = Query(None), 
     params: Params = Depends(),
     session: Session = Depends(get_session),
 ):
@@ -41,7 +41,10 @@ async def get_products(
         query = query.where(Product.category_id.in_(category))
 
     if name:
-        query = query.where(Product.name.ilike(f"%{name}%"))
+        # ✅ strip() elimina espacios al inicio/final antes de buscar
+        cleaned_name = name.strip()
+        if cleaned_name:  # ✅ Solo filtra si queda algo después del strip
+            query = query.where(Product.name.ilike(f"%{cleaned_name}%"))
 
     return paginate(session, query, params)  # Paginación con el helper de fastapi_pagination
 @product.get("/{id}", response_model=ProductDetail)

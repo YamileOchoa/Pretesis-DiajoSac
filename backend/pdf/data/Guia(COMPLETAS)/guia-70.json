@@ -50,9 +50,9 @@
     }
   ],
   "imagenes": [
-    "orejeras.png",
-    "caidas.png",
-    "botas.png",
-    "bloqueo.png"
+    "guantes.png",
+    "respiradores.png",
+    "limpieza.png",
+    "botas.png"
   ]
 }

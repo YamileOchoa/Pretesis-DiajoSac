@@ -18,24 +18,35 @@ export const getProducts = async (
     pages: number;
   }> => {
   const axiosInstance = getAxiosInstance(env);
-  try {
+  const cleanedSearch = search.trim();
+
+try {
     const response = await axiosInstance.get("/products/", {
       params: {
         page,
         size,
-        brand_id: brands,
-        category_id: categories,
-        ...(search ? { name: search } : {}),
+        ...(brands.length > 0 ? { brand_id: brands } : {}),        // ✅ solo si hay valores
+        ...(categories.length > 0 ? { category_id: categories } : {}), // ✅ solo si hay valores
+        ...(cleanedSearch ? { name: cleanedSearch } : {}),          // ✅ usa el valor limpio
+      },
+      paramsSerializer: (params) => {
+        const searchParams = new URLSearchParams();
+        for (const [key, value] of Object.entries(params)) {
+          if (Array.isArray(value)) {
+            value.forEach((v) => searchParams.append(key, String(v)));
+          } else {
+            searchParams.append(key, String(value));
+          }
+        }
+        return searchParams.toString();
       },
     });
-
 
     return response.data;
   } catch (error) {
     throw errorHandler(error);
   }
 };
-
 export const getProductById = async (
   env: "server" | "client",
   id: number

@@ -23,11 +23,8 @@
           "item": "Equipo básico:",
           "subitems": [
             "Casco de seguridad apropiado",
-            "Guantes",
-            "Botas dieléctricas",
-            "Extintores",
-            "Manguera",
-            "Radio"
+            "Guantes - Botas dieléctricas",
+            "Extintores - Manguera - Radio"
           ]
         }
       ]
@@ -51,8 +48,7 @@
           "item": "Equipo básico:",
           "subitems": [
             "Insignia de evacuación",
-            "Megáfonos",
-            "Linterna",
+            "Megáfonos y Linterna",
             "Chaleco distintivo reflectante"
           ]
         }
@@ -77,18 +73,17 @@
           "item": "Equipo básico:",
           "subitems": [
             "Distintivo de cruz sanitaria",
-            "Guantes",
-            "Botiquín debidamente implementado",
-            "Radio"
+            "Guantes y Radio",
+            "Botiquín debidamente implementado"
           ]
         }
       ]
     }
   ],
   "imagenes": [
-    "orejeras.png",
-    "caidas.png",
-    "botas.png",
-    "bloqueo.png"
+    "guantes.png",
+    "respiradores.png",
+    "limpieza.png",
+    "botas.png"
   ]
 }

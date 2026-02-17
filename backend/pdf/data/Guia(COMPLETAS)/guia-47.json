@@ -20,16 +20,14 @@
         "Símbolos: un escudo con un matraz y un tubo de ensayo indica protección química. Un escudo con una bacteria indica protección contra microorganismos.",
         "Letras (Tipo A,B,C) que indica el número de químicos probados, donde como se mencionó hay tres niveles: A: 6 o más químicos, B: 3 o más químicos, C: 1 químico.",
         "Números (niveles de permeación: del 1 al 6 (donde 6 es el mayor resistencia) para cada químico listado (por ejemplo: metanol, acetona, ácido sulfúrico)."
-      ]
-    },
-    {
-      "imagen": "guia47.png"
+      ],
+      "imagen": "guia47.png" 
     }
   ],
   "imagenes": [
+    "cascos.png",
     "orejeras.png",
-    "caidas.png",
-    "botas.png",
-    "bloqueo.png"
+    "lentes.png",
+    "caidas.png"
   ]
 }

@@ -32,10 +32,10 @@
       ]
     }
   ],
-  "imagenes": [
-    "orejeras.png",
-    "caidas.png",
-    "botas.png",
-    "bloqueo.png"
+ "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
   ]
 }

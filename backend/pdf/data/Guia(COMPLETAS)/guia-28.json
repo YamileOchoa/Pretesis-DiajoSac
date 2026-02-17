@@ -26,10 +26,10 @@
       "item": "A medida que se le vaya asignando más recursos a esta institución, seguro que las inspecciones laborales serán más frecuentes."
     }
   ],
-  "imagenes": [
-    "orejeras.png",
-    "caidas.png",
-    "botas.png",
-    "bloqueo.png"
+ "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
   ]
 }

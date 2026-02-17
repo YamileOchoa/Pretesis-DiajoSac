@@ -35,10 +35,10 @@
       "item": "Es imperativo que los trabajadores que tengan que realizar trabajos de altura estén debidamente capacitados, tanto para realizar la tarea encomendada como el uso de los EPPs asignados."
     }
   ],
-  "imagenes": [
-    "orejeras.png",
-    "caidas.png",
-    "botas.png",
-    "bloqueo.png"
+ "imagenes": [
+    "guantes.png",
+    "respiradores.png",
+    "cascos.png",
+    "caidas.png"
   ]
 }

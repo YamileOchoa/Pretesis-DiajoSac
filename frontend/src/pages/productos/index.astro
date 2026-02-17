@@ -33,7 +33,7 @@ const allBrands = await getBrands("server");
 const categoryParam = searchParams.get("category");
 const brandParam = searchParams.get("brand");
 
-const searchParam = searchParams.get("search") || "";
+const searchParam = searchParams.get("name") || "";
 
 const selectedCategories = categoryParam
   ? categoryParam.split(",").map((id) => parseInt(id))
@@ -88,7 +88,7 @@ const activeFilters = [
           <Icon name="search" class="product-search-icon" />
           <input
             type="text"
-            name="search"
+            name="name"
             value={searchParam}
             placeholder="Buscar productos..."
             class="product-search-input"

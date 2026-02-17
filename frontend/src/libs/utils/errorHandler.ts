@@ -13,7 +13,10 @@ export const errorHandler = (error: any): Error => {
     return err;
   }
 
-  const err = new Error("Unknown error occurred") as any;
+  const err = new Error(
+    error instanceof Error ? error.message : String(error)
+  ) as any;
   err.status = 500;
+  err.original = error;
   return err;
 };

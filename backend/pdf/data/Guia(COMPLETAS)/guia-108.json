@@ -32,18 +32,13 @@
     {
       "item": "¿Qué beneficios se esperan lograr de la Cultura Empresarial Saludable 5Z?:",
       "subitems": [
-        "Mejora la salud y el bienestar de los empleados",
-        "Aumenta la productividad y la eficiencia en el lugar de trabajo",
-        "Reduce los costos asociados con la enfermedad y la discapacidad",
-        "Mejora la imagen y la reputación de la empresa",
-        "Fomenta una cultura de responsabilidad y compromiso con la salud y la seguridad en el lugar de trabajo."
+        "Mejora la salud y el bienestar de los empleados, Aumenta la productividad y la eficiencia en el lugar de trabajo, Reduce los costos asociados con la enfermedad y la discapacidad, Mejora la imagen y la reputación de la empresa, Fomenta una cultura de responsabilidad y compromiso con la salud y la seguridad en el lugar de trabajo."
       ]
     },
     {
       "item": "Cada una de las cinco dimensiones se evalúan considerando dos dimensiones:",
       "subitems": [
-        "La dimensión de liderazgo, que hace referencia al compromiso, impulso y coherencia en la toma de decisiones desde los niveles directivos.",
-        "La dimensión de procesos, que se vincula con procedimientos, actividades técnicas y operativas desplegadas en la organización."
+        "La dimensión de liderazgo, que hace referencia al compromiso, impulso y coherencia en la toma de decisiones desde los niveles directivos, La dimensión de procesos, que se vincula con procedimientos, actividades técnicas y operativas desplegadas en la organización."
       ]
     },
     {
@@ -54,10 +49,11 @@
       ]
     }
   ],
+ 
   "imagenes": [
-    "orejeras.png",
-    "caidas.png",
-    "botas.png",
-    "bloqueo.png"
+    "respiradores.png",
+    "traje.png",
+    "cascos.png",
+    "guantes.png"
   ]
 }

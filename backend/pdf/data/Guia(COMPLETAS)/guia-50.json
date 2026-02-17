@@ -1,5 +1,5 @@
 {
-  "titulo": "Prevención de la violencia en el lugar de trabajo:",
+  "titulo": "Gestión y prevención de la violencia en el lugar de trabajo:",
   "contenido": [
     {
       "item": "La violencia en el lugar de trabajo es cualquier incidente en donde algún trabajador es objeto de abuso ya sea físico o verbal por parte de otro trabajador, el jefe o un tercero relacionado (como un cliente, por ejemplo)."
@@ -32,9 +32,9 @@
     }
   ],
   "imagenes": [
-    "orejeras.png",
-    "caidas.png",
     "botas.png",
-    "bloqueo.png"
+    "cascos.png",    
+    "lentes.png",
+    "guantes.png"
   ]
 }
