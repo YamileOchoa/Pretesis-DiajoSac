@@ -81,19 +81,15 @@ const activeFilters = [
       <h1 class="page-title">Productos</h1>
     </div>
 
-    <!-- Search bar arriba del layout -->
     <div class="product-search-container">
-      <form class="product-search-form" action="/productos" method="get">
-        <div class="product-search-input-wrapper">
-          <Icon name="search" class="product-search-icon" />
-          <input
-            type="text"
-            name="name"
-            value={searchParam}
-            placeholder="Buscar productos..."
-            class="product-search-input"
-          />
-        </div>
+      <form class="searchWrapper" action="/productos" method="get">
+        <input
+          type="text"
+          name="name"
+          value={searchParam}
+          placeholder="Buscar productos..."
+        />
+        <button type="submit">Buscar</button>
       </form>
     </div>
 
@@ -418,47 +414,48 @@ const activeFilters = [
     }
   }
 
-  .product-search-container {
-    margin-top: 1rem;
-    margin-bottom: 1.5rem;
-  }
+.product-search-container {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
 
-  .product-search-form {
-    width: 100%;
-  }
+.searchWrapper {
+  display: flex;
+  gap: 1rem;
+  max-width: 100%;  /* 👈 cambia esto */
+  width: 100%;
+}
 
-  .product-search-input-wrapper {
-    position: relative;
-    background-color: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
-    overflow: hidden;
-  }
+.searchWrapper input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #d0e6da;
+  font-size: 0.95rem;
+  outline: none;
+}
 
-  .product-search-input {
-    width: 100%;
-    padding: 0.75rem 1rem 0.75rem 3rem;
-    border: none;
-    border-radius: 16px;
-    font-size: 1rem;
-    outline: none;
-  }
+.searchWrapper input:focus {
+  border-color: #01b051;
+  box-shadow: 0 0 0 2px rgba(1, 176, 81, 0.15);
+}
 
-  .product-search-input::placeholder {
-    color: #a0a0a0;
-  }
+.searchWrapper button {
+  background: #01b051;
+  color: white;
+  border: none;
+  padding: 0 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
 
-  .product-search-icon {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 1.2rem;
-    height: 1.2rem;
-    pointer-events: none;
-  }
+.searchWrapper button:hover {
+  background: #019645;
+}
 
-  .product-search-input:focus {
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-  }
+
 </style>

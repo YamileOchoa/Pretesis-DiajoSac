@@ -1,7 +1,11 @@
 # routes/training_videos.py
 from fastapi import APIRouter, Depends, Query, HTTPException
+from fastapi_pagination import Page, Params, add_pagination
+from fastapi_pagination.ext.sqlalchemy import paginate
 from sqlalchemy.orm import Session
+from sqlalchemy.future import select
 from typing import List, Optional
+from datetime import datetime, timedelta
 
 from config.db import get_session
 from models.models import TrainingVideo as TrainingVideoModel
@@ -18,22 +22,15 @@ training_videos = APIRouter(
     tags=["Training Videos"]
 )
 
+add_pagination(training_videos)
+
 
 @training_videos.post("/", response_model=TrainingVideoResponse)
 async def create_training_video(
     video_data: TrainingVideoCreate,
     session: Session = Depends(get_session)
 ):
-    """
-    Crea un video de capacitación obteniendo metadata automáticamente de YouTube.
-    
-    Solo necesitas enviar:
-    - youtube_url: URL del video de YouTube
-    - category_id: ID de la categoría
-    - is_featured: Si es video destacado (opcional)
-    """
-    
-    # 1. Obtener metadata de YouTube
+    """Crea un video de capacitación obteniendo metadata automáticamente de YouTube."""
     youtube_data = youtube_service.get_video_metadata(video_data.youtube_url)
     
     if not youtube_data:
@@ -66,15 +63,61 @@ async def create_training_video(
     return new_video
 
 
+@training_videos.get("/", response_model=Page[TrainingVideoResponse])
+async def get_training_videos(
+    category_id: Optional[int] = Query(default=None),
+    include_featured: bool = Query(default=True),  
+    params: Params = Depends(),
+    session: Session = Depends(get_session)
+):
+    query = (
+        select(TrainingVideoModel)
+        .where(TrainingVideoModel.is_active == 1)
+        .order_by(
+            TrainingVideoModel.is_new.desc(),
+            TrainingVideoModel.created_at.desc()
+        )
+    )
+    ...
+    
+    if category_id:
+        query = query.where(TrainingVideoModel.category_id == category_id)
+
+    # Actualizar is_new antes de paginar
+    fecha_limite = datetime.now() - timedelta(days=3)
+    all_videos = session.execute(query).scalars().all()
+    
+    for video in all_videos:
+        if video.is_new == 1 and video.created_at < fecha_limite:
+            video.is_new = 0
+    
+    session.commit()
+
+    return paginate(session, query, params)
+
+
+@training_videos.get("/{video_id}", response_model=TrainingVideoResponse)
+async def get_training_video(
+    video_id: int,
+    session: Session = Depends(get_session)
+):
+    """Obtiene un video específico por ID"""
+    video = session.query(TrainingVideoModel).filter(
+        TrainingVideoModel.id == video_id
+    ).first()
+    
+    if not video:
+        raise HTTPException(status_code=404, detail="Video no encontrado")
+    
+    return video
+
+
 @training_videos.patch("/{video_id}/refresh-metadata")
 async def refresh_video_metadata(
     video_id: int,
     session: Session = Depends(get_session)
 ):
-    """
-    Actualiza la metadata de un video existente desde YouTube.
-    Útil si cambiaron el título, thumbnail o duración en YouTube.
-    """
+    """Actualiza la metadata de un video existente desde YouTube."""
     video = session.query(TrainingVideoModel).filter(
         TrainingVideoModel.id == video_id
     ).first()
@@ -109,9 +152,7 @@ async def update_training_video(
     video_data: TrainingVideoUpdate,
     session: Session = Depends(get_session)
 ):
-    """
-    Actualiza propiedades del video (destacado, nuevo, activo, categoría)
-    """
+    """Actualiza propiedades del video (destacado, nuevo, activo, categoría)"""
     video = session.query(TrainingVideoModel).filter(
         TrainingVideoModel.id == video_id
     ).first()
