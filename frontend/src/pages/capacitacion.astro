@@ -12,13 +12,11 @@ import { getTrainingVideosApi } from "../libs/api/trainingVideoApi";
 import { getWebinarsApi } from "../libs/api/webinarApi";
 import type { Webinar } from "../types/Webinar";
 
-// ✅ SIN prerender = false — la página es estática, la paginación es client-side
 
 const title = "Capacitación | DIAJO SAC";
 const description =
     "Aprende Seguridad Industrial con expertos. Accede a videos educativos, webinars y recursos especializados para mejorar la seguridad en tu empresa.";
 
-// Siempre carga página 1 en el servidor
 
 let webinars: Webinar[] = [];
 try {
@@ -30,7 +28,7 @@ try {
 const { items: allForFeatured } = await getTrainingVideosApi("server", undefined, 1, 100);
 const featuredVideo = allForFeatured.find((v) => v.is_featured === 1 && v.is_active === 1);
 
-const { items: regularVideos, pages: totalPages } = await getTrainingVideosApi("server", undefined, 1, 4);
+const { items: regularVideos, pages: totalPages } = await getTrainingVideosApi("server", undefined, 1, 8);
 
 ---
 
@@ -113,7 +111,7 @@ const { items: regularVideos, pages: totalPages } = await getTrainingVideosApi("
 
 <script>
     const API_BASE = import.meta.env.PUBLIC_API_URL;
-    const PAGE_SIZE = 4;
+    const PAGE_SIZE = 8;
 
     // Interceptar clicks en paginación — sin recargar la página
     document.addEventListener("click", async (e) => {

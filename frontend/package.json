@@ -9,7 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/node": "^9.1.1",
+    "@astrojs/node": "^9.5.4",
     "astro": "^5.4.0",
     "astro-sitemap": "^1.0.0",
     "axios": "^1.7.9",

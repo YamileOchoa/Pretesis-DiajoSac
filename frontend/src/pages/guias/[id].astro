@@ -20,7 +20,7 @@ const currentId = parseInt(id);
 const randomNumber = Math.floor(Math.random() * 3) + 1;
 const guide = await getGuideById("server", parseInt(id));
 const { items: guides } = await getGuides("server", randomNumber, 8);
-const pdfUrl = `${import.meta.env.VITE_API_URL}/guides/${guide.id}/pdf`;
+const pdfUrl = `${import.meta.env.PUBLIC_API_URL}/guides/${guide.id}/pdf`;
 
 
 const { items: allGuides } = await getGuides("server", 1, 100);
