@@ -28,8 +28,12 @@ try {
 const { items: allForFeatured } = await getTrainingVideosApi("server", undefined, 1, 100);
 const featuredVideo = allForFeatured.find((v) => v.is_featured === 1 && v.is_active === 1);
 
-const { items: regularVideos, pages: totalPages } = await getTrainingVideosApi("server", undefined, 1, 8);
+const PAGE_SIZE = 8;
 
+const currentPage = Number(Astro.url.searchParams.get("page")) || 1;
+
+const { items: regularVideos, pages: totalPages } =
+  await getTrainingVideosApi("server", undefined, currentPage, PAGE_SIZE, true);
 ---
 
 <Layout title={title} description={description} hasHero={true} darkHero={true}>
@@ -83,8 +87,7 @@ const { items: regularVideos, pages: totalPages } = await getTrainingVideosApi("
 
                 <!-- Paginación: se regenera por JS -->
                 <div id="pagination-container">
-                    <Pagination currentPage={1} totalPages={totalPages} baseUrl="/capacitacion" />
-                </div>
+<Pagination currentPage={currentPage} totalPages={totalPages} baseUrl="/capacitacion" />                </div>
             </SectionContainer>
         )}
 
@@ -112,7 +115,12 @@ const { items: regularVideos, pages: totalPages } = await getTrainingVideosApi("
 <script>
     const API_BASE = import.meta.env.PUBLIC_API_URL;
     const PAGE_SIZE = 8;
+const initialPage =
+  new URLSearchParams(window.location.search).get("page");
 
+if (initialPage && Number(initialPage) > 1) {
+  loadPage(Number(initialPage));
+}
     // Interceptar clicks en paginación — sin recargar la página
     document.addEventListener("click", async (e) => {
         const link = (e.target as HTMLElement).closest(".pagination-link");
@@ -139,11 +147,11 @@ const { items: regularVideos, pages: totalPages } = await getTrainingVideosApi("
         skeleton.style.display = "grid";
 
         try {
-            const res = await fetch(`${API_BASE}/training-videos/?page=${page}&size=${PAGE_SIZE}`);
-            const data = await res.json();
+const res = await fetch(
+  `${API_BASE}/training-videos/?page=${page}&size=${PAGE_SIZE}&is_featured=0&is_active=1`
+);            const data = await res.json();
 
-            const videos = data.items.filter((v: any) => v.is_featured === 0 && v.is_active === 1);
-
+const videos = data.items;
             grid.innerHTML = videos.map(buildCard).join("");
             updatePagination(page, data.pages);
 
