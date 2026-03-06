@@ -1,6 +1,9 @@
 from fastapi import FastAPI,Depends
 from fastapi.middleware.cors import CORSMiddleware
-
+from config.db import engine
+from models.models import Base
+# crear tablas automáticamente
+Base.metadata.create_all(bind=engine)
 # Rutas públicas
 from routes.categories import category
 from routes.products import product
