@@ -1,3 +1,7 @@
+---
+
+---
+
 <div class="card">
     <div class="card-header">
         <div>
@@ -6,49 +10,108 @@
         </div>
         <a href="/admin/productos" class="ver-todos">Ver todos</a>
     </div>
-
     <table class="data-table">
         <thead>
             <tr>
                 <th>PRODUCTO</th>
                 <th>CATEGORÍA</th>
                 <th>MARCA</th>
+                <th>FICHA TÉCNICA</th>
             </tr>
         </thead>
         <tbody id="recentProductsBody">
-            <tr><td colspan="3" class="loading-cell">Cargando...</td></tr>
+            <tr><td colspan="4" class="loading-cell">Cargando...</td></tr>
         </tbody>
     </table>
+    <div class="table-footer">
+        <span id="tableInfo">Mostrando -- productos</span>
+        <div class="pagination">
+            <button id="prevBtn" class="page-btn" disabled>‹</button>
+            <span id="pageNumbers" class="page-numbers"></span>
+            <button id="nextBtn" class="page-btn">›</button>
+        </div>
+    </div>
 </div>
 
 <script>
-    import { getDashboard } from "../../../libs/api/admin/adminDashboardApi";
+    import { getAdminProducts } from "../../../libs/api/admin/adminProductApi";
 
-    async function loadRecentProducts() {
+    let allProducts: any[] = [];
+    let currentPage = 1;
+    const perPage = 6;
+
+    async function loadProducts() {
         try {
-            const data = await getDashboard();
-
-            const tbody = document.getElementById("recentProductsBody")!;
-            tbody.innerHTML = data.recent_products
-                .map(
-                    (p: any) => `
-        <tr>
-          <td class="product-name">${p.name}</td>
-          <td><span class="badge">${p.category?.name || "--"}</span></td>
-          <td>${p.brand?.name || "--"}</td>
-        </tr>
-      `,
-                )
-                .join("");
+            allProducts = await getAdminProducts();
+            renderPage(1);
         } catch (e) {
-            console.error("Error cargando productos recientes:", e);
+            console.error("Error cargando productos:", e);
         }
     }
 
-    loadRecentProducts();
+    function renderPage(page: number) {
+        currentPage = page;
+        const total = allProducts.length;
+        const totalPages = Math.ceil(total / perPage);
+        const start = (page - 1) * perPage;
+        const end = start + perPage;
+        const pageProducts = allProducts.slice(start, end);
+
+        const tbody = document.getElementById("recentProductsBody")!;
+        tbody.innerHTML = pageProducts
+            .map(
+                (p: any) => `
+      <tr>
+        <td class="product-name">${p.name}</td>
+        <td>${p.category?.name || "--"}</td>
+        <td>${p.brand?.name || "--"}</td>
+        <td class="ficha">${p.technical_sheet_name || "--"}</td>
+      </tr>
+    `,
+            )
+            .join("");
+
+        // Footer info
+        document.getElementById("tableInfo")!.textContent =
+            `Mostrando ${Math.min(perPage, total - start)} de ${total} productos`;
+
+        // Paginación
+        const pageNumbers = document.getElementById("pageNumbers")!;
+        const pages = [];
+        if (currentPage > 1) pages.push(currentPage - 1);
+        pages.push(currentPage);
+        if (currentPage < totalPages) pages.push(currentPage + 1);
+
+        pageNumbers.innerHTML = pages
+            .map(
+                (p) =>
+                    `<button class="page-num ${p === currentPage ? "active" : ""}" data-page="${p}">${p}</button>`,
+            )
+            .join("");
+
+        // Botones prev/next
+        (document.getElementById("prevBtn") as HTMLButtonElement).disabled =
+            page === 1;
+        (document.getElementById("nextBtn") as HTMLButtonElement).disabled =
+            page === totalPages;
+
+        // Events
+        document.querySelectorAll(".page-num").forEach((btn) => {
+            btn.addEventListener("click", () =>
+                renderPage(Number(btn.getAttribute("data-page"))),
+            );
+        });
+
+        document.getElementById("prevBtn")!.onclick = () =>
+            renderPage(currentPage - 1);
+        document.getElementById("nextBtn")!.onclick = () =>
+            renderPage(currentPage + 1);
+    }
+
+    loadProducts();
 </script>
 
-<style>
+<style is:global>
     .card {
         background: #fff;
         border-radius: 1rem;
@@ -87,40 +150,41 @@
         border-collapse: collapse;
     }
 
+    .data-table thead {
+        border-bottom: 2px solid #eeeeee;
+    }
+
     .data-table th {
         text-align: left;
         font-size: 0.75rem;
         color: #aaa;
         font-weight: 600;
-        padding: 0.5rem 0.75rem;
-        border-bottom: 1px solid #f0f0f0;
+        padding: 0.75rem 1rem;
+    }
+
+    .data-table tbody tr {
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .data-table tbody tr:last-child {
+        border-bottom: none;
+    }
+    .data-table tbody tr:hover {
+        background-color: #fafafa;
     }
 
     .data-table td {
-        padding: 0.85rem 0.75rem;
+        padding: 0.9rem 1rem;
         font-size: 0.875rem;
         color: #1a1a1a;
-        border-bottom: 1px solid #f9f9f9;
-    }
-
-    .data-table tr:last-child td {
-        border-bottom: none;
-    }
-    .data-table tr:hover td {
-        background-color: #fafafa;
+        vertical-align: middle;
     }
 
     .product-name {
         font-weight: 600;
     }
-
-    .badge {
-        padding: 0.25rem 0.75rem;
-        border-radius: 999px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        background: #e8f5ee;
-        color: #01b051;
+    .ficha {
+        color: #888;
     }
 
     .loading-cell {
@@ -128,5 +192,62 @@
         color: #aaa;
         font-size: 0.85rem;
         padding: 1.5rem;
+    }
+
+    .table-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #eeeeee;
+    }
+
+    #tableInfo {
+        font-size: 0.8rem;
+        color: #888;
+    }
+
+    .pagination {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .page-btn,
+    .page-num {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #e0e0e0;
+        border-radius: 0.4rem;
+        background: #fff;
+        cursor: pointer;
+        font-size: 0.85rem;
+        color: #666;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+    }
+
+    .page-numbers {
+        display: flex;
+        gap: 0.25rem;
+    }
+
+    .page-btn:hover:not(:disabled),
+    .page-num:hover {
+        border-color: #01b051;
+        color: #01b051;
+    }
+    .page-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+    .page-num.active {
+        background: #01b051;
+        color: #fff;
+        border-color: #01b051;
+        font-weight: 600;
     }
 </style>
