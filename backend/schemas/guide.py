@@ -18,3 +18,12 @@ class Guide(GuideBase):
     class Config:
         from_attributes = True
 
+class GuideCreate(BaseModel):
+    title: str
+    description: str
+    image_url: str
+    file_name: str
+
+    class Config:
+        from_attributes = True
+

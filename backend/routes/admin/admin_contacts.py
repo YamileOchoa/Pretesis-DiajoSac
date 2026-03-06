@@ -1,0 +1,48 @@
+from fastapi import APIRouter, HTTPException, Depends
+from sqlalchemy.orm import Session
+from config.db import get_session
+from models.models import ContactMessage as ContactMessageModel
+from schemas.contact_message import ContactMessage as ContactMessageSchema
+
+admin_contacts = APIRouter(
+    prefix="/contacts",
+    tags=["Admin - Contacts"]
+)
+
+# Listar todos los mensajes de contacto
+@admin_contacts.get("/", response_model=list[ContactMessageSchema])
+async def get_contacts(session: Session = Depends(get_session)):
+    contacts = (
+        session.query(ContactMessageModel)
+        .order_by(ContactMessageModel.created_at.desc())
+        .all()
+    )
+    if not contacts:
+        raise HTTPException(status_code=404, detail="No se encontraron mensajes de contacto")
+    return contacts
+
+# Obtener mensaje por ID
+@admin_contacts.get("/{id}", response_model=ContactMessageSchema)
+async def get_contact(id: int, session: Session = Depends(get_session)):
+    contact = session.query(ContactMessageModel).filter(
+        ContactMessageModel.id == id
+    ).first()
+    if not contact:
+        raise HTTPException(status_code=404, detail="Mensaje no encontrado")
+    return contact
+
+# Eliminar mensaje
+@admin_contacts.delete("/{id}")
+async def delete_contact(
+    id: int,
+    session: Session = Depends(get_session)
+):
+    contact = session.query(ContactMessageModel).filter(
+        ContactMessageModel.id == id
+    ).first()
+    if not contact:
+        raise HTTPException(status_code=404, detail="Mensaje no encontrado")
+
+    session.delete(contact)
+    session.commit()
+    return {"message": "Mensaje eliminado exitosamente"}

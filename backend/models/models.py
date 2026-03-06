@@ -148,3 +148,14 @@ class WebinarRegistration(Base):
 
     webinar = relationship("Webinar", back_populates="registrations")
 
+# =====================
+# ADMIN
+# =====================
+class AdminUser(Base):
+    __tablename__ = 'admin_users'
+    id              = Column(Integer, primary_key=True, index=True)
+    username        = Column(String(100), unique=True, nullable=False)
+    email           = Column(String(255), unique=True, nullable=False)
+    hashed_password = Column(String(255), nullable=False)
+    is_active       = Column(Integer, default=1)
+    created_at      = Column(DateTime, default=func.now(), nullable=False)

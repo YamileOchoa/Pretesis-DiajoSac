@@ -1,0 +1,275 @@
+---
+export interface Props {
+    title?: string;
+    currentPage?: string;
+}
+
+const { title = "Panel Admin | DIAJO SAC", currentPage = "dashboard" } =
+    Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+        <title>{title}</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <div class="admin-wrapper">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-logo">
+                    <img src="/assets/logo.svg" alt="Diajo SAC" />
+                    <span>ADMINISTRADOR</span>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <p class="nav-label">GENERAL</p>
+                    <a
+                        href="/admin"
+                        class={`nav-item ${currentPage === "dashboard" ? "active" : ""}`}
+                    >
+                        <span class="icon">⊞</span> Dashboard
+                    </a>
+
+                    <p class="nav-label">PRODUCTOS</p>
+                    <a
+                        href="/admin/productos"
+                        class={`nav-item ${currentPage === "productos" ? "active" : ""}`}
+                    >
+                        <span class="icon">📦</span> Productos
+                    </a>
+                    <a
+                        href="/admin/marcas"
+                        class={`nav-item ${currentPage === "marcas" ? "active" : ""}`}
+                    >
+                        <span class="icon">🏷️</span> Marcas
+                    </a>
+                    <a
+                        href="/admin/categorias"
+                        class={`nav-item ${currentPage === "categorias" ? "active" : ""}`}
+                    >
+                        <span class="icon">📁</span> Categorías
+                    </a>
+
+                    <p class="nav-label">CONTENIDO</p>
+                    <a
+                        href="/admin/guias"
+                        class={`nav-item ${currentPage === "guias" ? "active" : ""}`}
+                    >
+                        <span class="icon">📄</span> Guías
+                    </a>
+                    <a
+                        href="/admin/videos"
+                        class={`nav-item ${currentPage === "videos" ? "active" : ""}`}
+                    >
+                        <span class="icon">📹</span> Videos
+                    </a>
+                    <a
+                        href="/admin/webinars"
+                        class={`nav-item ${currentPage === "webinars" ? "active" : ""}`}
+                    >
+                        <span class="icon">📅</span> Webinars
+                    </a>
+
+                    <p class="nav-label">COMUNICACIÓN</p>
+                    <a
+                        href="/admin/mensajes"
+                        class={`nav-item ${currentPage === "mensajes" ? "active" : ""}`}
+                    >
+                        <span class="icon">✉️</span> Mensajes
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="admin-info">
+                        <div class="admin-avatar">AD</div>
+                        <div>
+                            <p class="admin-name">Admin</p>
+                            <p class="admin-role">Administrador</p>
+                        </div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">⏻</button>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <main class="admin-main">
+                <slot />
+            </main>
+        </div>
+
+        <script>
+            import {
+                logoutAdmin,
+                isAuthenticated,
+            } from "../libs/api/admin/adminAuthApi";
+
+            // Proteger todas las páginas admin
+            if (!isAuthenticated()) {
+                window.location.href = "/admin/login";
+            }
+
+            // Logout
+            document
+                .getElementById("logoutBtn")
+                ?.addEventListener("click", () => {
+                    logoutAdmin();
+                });
+        </script>
+    </body>
+</html>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Outfit", sans-serif;
+        background-color: #f5f5f5;
+    }
+
+    .admin-wrapper {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+        width: 220px;
+        min-height: 100vh;
+        background-color: #0d1f15;
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem 1rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+    }
+
+    .sidebar-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-logo img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .sidebar-logo span {
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        flex: 1;
+    }
+
+    .nav-label {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        margin: 1rem 0 0.25rem 0.5rem;
+    }
+
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.6rem 0.75rem;
+        border-radius: 0.5rem;
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        color: #fff;
+    }
+
+    .nav-item.active {
+        background-color: #01b051;
+        color: #fff;
+    }
+
+    /* ── SIDEBAR FOOTER ── */
+    .sidebar-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .admin-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .admin-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background-color: #01b051;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .admin-name {
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    .admin-role {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.7rem;
+    }
+
+    .logout-btn {
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .logout-btn:hover {
+        color: #ff4444;
+    }
+
+    .admin-main {
+        margin-left: 220px;
+        flex: 1;
+        padding: 2rem;
+        min-height: 100vh;
+    }
+</style>

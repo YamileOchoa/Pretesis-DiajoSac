@@ -1,0 +1,168 @@
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2>Próximos webinars</h2>
+            <p>Eventos programados</p>
+        </div>
+        <a href="/admin/webinars" class="ver-todos">Gestionar</a>
+    </div>
+    <div id="upcomingWebinarsList">
+        <p class="loading-cell">Cargando...</p>
+    </div>
+</div>
+
+<script>
+    import { getDashboard } from "../../../libs/api/admin/adminDashboardApi";
+
+    const meses = [
+        "ENE",
+        "FEB",
+        "MAR",
+        "ABR",
+        "MAY",
+        "JUN",
+        "JUL",
+        "AGO",
+        "SEP",
+        "OCT",
+        "NOV",
+        "DIC",
+    ];
+
+    async function loadUpcomingWebinars() {
+        try {
+            const data = await getDashboard();
+            const list = document.getElementById("upcomingWebinarsList")!;
+
+            if (data.upcoming_webinars.length === 0) {
+                list.innerHTML = `<p class="loading-cell">No hay webinars próximos</p>`;
+                return;
+            }
+
+            list.innerHTML = data.upcoming_webinars
+                .map((w: any) => {
+                    const date = new Date(w.event_date);
+                    return `
+          <div class="webinar-item">
+            <div class="webinar-date">
+              <span class="webinar-day">${date.getDate()}</span>
+              <span class="webinar-month">${meses[date.getMonth()]}</span>
+            </div>
+            <div class="webinar-info">
+              <p class="webinar-title">${w.title}</p>
+              <span class="webinar-time">${w.start_time} – ${w.end_time} · Online</span>
+            </div>
+            <span class="webinar-regs">${w.registrations?.length || 0} regs.</span>
+          </div>
+        `;
+                })
+                .join("");
+        } catch (e) {
+            console.error("Error cargando webinars:", e);
+        }
+    }
+
+    loadUpcomingWebinars();
+</script>
+
+<style>
+    .card {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 1.25rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .card-header h2 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0;
+    }
+    .card-header p {
+        font-size: 0.8rem;
+        color: #888;
+        margin: 0.2rem 0 0 0;
+    }
+
+    .ver-todos {
+        font-size: 0.8rem;
+        color: #01b051;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .webinar-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .webinar-item:last-child {
+        border-bottom: none;
+    }
+
+    .webinar-date {
+        width: 44px;
+        height: 44px;
+        background: #e8f5ee;
+        border-radius: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .webinar-day {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #01b051;
+        line-height: 1;
+    }
+    .webinar-month {
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: #01b051;
+    }
+
+    .webinar-info {
+        flex: 1;
+    }
+    .webinar-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin: 0;
+    }
+    .webinar-time {
+        font-size: 0.75rem;
+        color: #888;
+    }
+
+    .webinar-regs {
+        font-size: 0.75rem;
+        background: #e8f5ee;
+        color: #01b051;
+        padding: 0.25rem 0.5rem;
+        border-radius: 999px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .loading-cell {
+        text-align: center;
+        color: #aaa;
+        font-size: 0.85rem;
+        padding: 1.5rem;
+    }
+</style>
