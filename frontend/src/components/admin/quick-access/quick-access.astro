@@ -1,8 +1,10 @@
 ---
+import { Icon } from "astro-icon/components";
+
 const items = [
     {
         href: "/admin/productos",
-        icon: "➕",
+        icon: "package",
         label: "Nuevo producto",
         id: "quickProducts",
         bgColor: "#e8f5ee",
@@ -10,7 +12,7 @@ const items = [
     },
     {
         href: "/admin/videos",
-        icon: "📹",
+        icon: "square-play",
         label: "Nuevo video",
         id: "quickVideos",
         bgColor: "#e8f0ff",
@@ -18,7 +20,7 @@ const items = [
     },
     {
         href: "/admin/webinars",
-        icon: "📅",
+        icon: "calendar-heart",
         label: "Nuevo webinar",
         id: "quickWebinars",
         bgColor: "#fff5e8",
@@ -26,7 +28,7 @@ const items = [
     },
     {
         href: "/admin/guias",
-        icon: "📄",
+        icon: "book-text",
         label: "Nueva guía",
         id: "quickGuides",
         bgColor: "#f0e8ff",
@@ -34,7 +36,7 @@ const items = [
     },
     {
         href: "/admin/marcas",
-        icon: "🏷️",
+        icon: "layers",
         label: "Nueva marca",
         id: "quickBrands",
         bgColor: "#ffe8e8",
@@ -42,7 +44,7 @@ const items = [
     },
     {
         href: "/admin/categorias",
-        icon: "📁",
+        icon: "tag",
         label: "Nueva categoría",
         id: "quickCategories",
         bgColor: "#e8f0ff",
@@ -58,14 +60,17 @@ const items = [
     <div class="quick-grid">
         {
             items.map((item) => (
-                <a
-                    href={item.href}
-                    class="quick-item"
-                    style={`background:${item.bgColor}`}
-                >
-                    <span class="quick-icon" style={`color:${item.iconColor}`}>
-                        {item.icon}
-                    </span>
+                <a href={item.href} class="quick-item">
+                    <div
+                        class="quick-icon-wrapper"
+                        style={`background:${item.bgColor}`}
+                    >
+                        <Icon
+                            name={item.icon}
+                            class="quick-icon"
+                            style={`color:${item.iconColor}`}
+                        />
+                    </div>
                     <p>{item.label}</p>
                     <span class="quick-sub" id={item.id}>
                         --
@@ -83,7 +88,6 @@ const items = [
         try {
             const data = await getDashboard();
             const s = data.stats;
-
             document.getElementById("quickProducts")!.textContent =
                 `${s.total_products} productos`;
             document.getElementById("quickVideos")!.textContent =
@@ -115,7 +119,6 @@ const items = [
     .card-header {
         margin-bottom: 1rem;
     }
-
     .card-header h2 {
         font-size: 1rem;
         font-weight: 700;
@@ -134,17 +137,30 @@ const items = [
         padding: 1rem;
         display: flex;
         flex-direction: column;
-        gap: 0.25rem;
+        gap: 0.4rem;
         text-decoration: none;
         transition: opacity 0.2s;
+        border: 1px solid #f0f0f0;
+        background: #fff;
     }
 
     .quick-item:hover {
         opacity: 0.85;
     }
 
+    .quick-icon-wrapper {
+        width: 40px;
+        height: 40px;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.25rem;
+    }
+
     .quick-icon {
-        font-size: 1.3rem;
+        width: 20px;
+        height: 20px;
     }
 
     .quick-item p {

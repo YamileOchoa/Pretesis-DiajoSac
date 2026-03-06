@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.future import select as sa_select
 from config.db import get_session
+from datetime import datetime
 from models.models import (
     Product as ProductModel,
     Brand as BrandModel,
@@ -30,13 +32,17 @@ async def get_dashboard(session: Session = Depends(get_session)):
     total_guides        = session.query(GuideModel).count()
     total_webinars      = session.query(WebinarModel).filter(WebinarModel.is_active == 1).count()
 
-    # ── Productos recientes ──
-    recent_products = (
-        session.query(ProductModel)
+    # ── Productos recientes (con relaciones) ──
+    recent_products_query = (
+        sa_select(ProductModel)
+        .options(
+            selectinload(ProductModel.category),
+            selectinload(ProductModel.brand)
+        )
         .order_by(ProductModel.id.desc())
         .limit(4)
-        .all()
     )
+    recent_products = session.execute(recent_products_query).scalars().all()
 
     # ── Videos recientes ──
     recent_videos = (
@@ -48,7 +54,6 @@ async def get_dashboard(session: Session = Depends(get_session)):
     )
 
     # ── Próximos webinars ──
-    from datetime import datetime
     upcoming_webinars = (
         session.query(WebinarModel)
         .filter(
