@@ -1,5 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,Depends
 from fastapi.middleware.cors import CORSMiddleware
+
+# Rutas públicas
 from routes.categories import category
 from routes.products import product
 from routes.brands import brand
@@ -9,7 +11,22 @@ from routes.video_categories import video_categories
 from routes.training_videos import training_videos
 from routes.webinars import webinars
 from routes.webinar_registrations import webinar_registrations
-from fastapi.middleware.cors import CORSMiddleware
+
+# Auth
+from routes.auth import auth
+
+# Rutas admin
+from routes.admin.admin_brands import admin_brands
+from routes.admin.admin_categories import admin_categories
+from routes.admin.admin_products import admin_products
+from routes.admin.admin_guides import admin_guides
+from routes.admin.admin_webinars import admin_webinars
+from routes.admin.admin_videos import admin_videos
+from routes.admin.admin_contacts import admin_contacts
+from routes.admin.admin_dashboard import admin_dashboard
+
+# Guard
+from config.admin_guard import get_current_admin
 
 # Use venv: python -m venv venv
 # Activate venv: .\venv\Scripts\activate
@@ -40,18 +57,30 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # Permitir todas las origines
     allow_credentials=True,
-    allow_methods=["GET","POST"],  # Permitir todos los métodos, pero puedes restringirlo si es necesario
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], # Permitir todos los métodos, pero puedes restringirlo si es necesario
     allow_headers=["*"],  # Permitir todos los headers
 )
 
-# Prefijo "/api" para todas las rutas
-app.include_router(category, prefix="/api")
-app.include_router(product, prefix="/api")
-app.include_router(brand, prefix="/api")
-app.include_router(contact_form_router, prefix="/api")
-app.include_router(guide, prefix="/api")
-
-app.include_router(video_categories, prefix="/api")
-app.include_router(training_videos, prefix="/api")
-app.include_router(webinars, prefix="/api")
+# ── Rutas públicas ──────────────────────────────
+app.include_router(category,              prefix="/api")
+app.include_router(product,               prefix="/api")
+app.include_router(brand,                 prefix="/api")
+app.include_router(contact_form_router,   prefix="/api")
+app.include_router(guide,                 prefix="/api")
+app.include_router(video_categories,      prefix="/api")
+app.include_router(training_videos,       prefix="/api")
+app.include_router(webinars,              prefix="/api")
 app.include_router(webinar_registrations, prefix="/api")
+
+# ── Auth ────────────────────────────────────────
+app.include_router(auth, prefix="/api")
+
+# ── Rutas admin (todas protegidas de una vez) ───
+app.include_router(admin_dashboard,   prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+app.include_router(admin_brands,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+app.include_router(admin_categories,  prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+app.include_router(admin_products,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+app.include_router(admin_guides,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+app.include_router(admin_webinars,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+app.include_router(admin_videos,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+app.include_router(admin_contacts,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])

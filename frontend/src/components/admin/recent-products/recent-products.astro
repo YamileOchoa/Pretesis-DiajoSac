@@ -1,0 +1,132 @@
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2>Productos recientes</h2>
+            <p>Últimos productos registrados</p>
+        </div>
+        <a href="/admin/productos" class="ver-todos">Ver todos</a>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>PRODUCTO</th>
+                <th>CATEGORÍA</th>
+                <th>MARCA</th>
+            </tr>
+        </thead>
+        <tbody id="recentProductsBody">
+            <tr><td colspan="3" class="loading-cell">Cargando...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    import { getDashboard } from "../../../libs/api/admin/adminDashboardApi";
+
+    async function loadRecentProducts() {
+        try {
+            const data = await getDashboard();
+
+            const tbody = document.getElementById("recentProductsBody")!;
+            tbody.innerHTML = data.recent_products
+                .map(
+                    (p: any) => `
+        <tr>
+          <td class="product-name">${p.name}</td>
+          <td><span class="badge">${p.category?.name || "--"}</span></td>
+          <td>${p.brand?.name || "--"}</td>
+        </tr>
+      `,
+                )
+                .join("");
+        } catch (e) {
+            console.error("Error cargando productos recientes:", e);
+        }
+    }
+
+    loadRecentProducts();
+</script>
+
+<style>
+    .card {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 1.25rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .card-header h2 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0;
+    }
+    .card-header p {
+        font-size: 0.8rem;
+        color: #888;
+        margin: 0.2rem 0 0 0;
+    }
+
+    .ver-todos {
+        font-size: 0.8rem;
+        color: #01b051;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .data-table th {
+        text-align: left;
+        font-size: 0.75rem;
+        color: #aaa;
+        font-weight: 600;
+        padding: 0.5rem 0.75rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .data-table td {
+        padding: 0.85rem 0.75rem;
+        font-size: 0.875rem;
+        color: #1a1a1a;
+        border-bottom: 1px solid #f9f9f9;
+    }
+
+    .data-table tr:last-child td {
+        border-bottom: none;
+    }
+    .data-table tr:hover td {
+        background-color: #fafafa;
+    }
+
+    .product-name {
+        font-weight: 600;
+    }
+
+    .badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: #e8f5ee;
+        color: #01b051;
+    }
+
+    .loading-cell {
+        text-align: center;
+        color: #aaa;
+        font-size: 0.85rem;
+        padding: 1.5rem;
+    }
+</style>

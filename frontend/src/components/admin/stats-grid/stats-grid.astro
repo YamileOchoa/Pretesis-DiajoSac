@@ -1,0 +1,99 @@
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#e8f5ee; color:#01b051">
+            📦
+        </div>
+        <div class="stat-number" id="statProducts">--</div>
+        <div class="stat-label">Productos activos</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#e8f0ff; color:#6c63ff">
+            📹
+        </div>
+        <div class="stat-number" id="statVideos">--</div>
+        <div class="stat-label">Videos de capacitación</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#fff5e8; color:#f59e0b">
+            📅
+        </div>
+        <div class="stat-number" id="statRegistrations">--</div>
+        <div class="stat-label">Registros en webinars</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#f0e8ff; color:#a855f7">
+            ✉️
+        </div>
+        <div class="stat-number" id="statMessages">--</div>
+        <div class="stat-label">Mensajes pendientes</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#ffe8e8; color:#ef4444">
+            🏷️
+        </div>
+        <div class="stat-number" id="statBrands">--</div>
+        <div class="stat-label">Marcas disponibles</div>
+    </div>
+</div>
+
+<script>
+    import { getDashboard } from "../../../libs/api/admin/adminDashboardApi";
+
+    async function loadStats() {
+        try {
+            const data = await getDashboard();
+            const s = data.stats;
+            document.getElementById("statProducts")!.textContent =
+                s.total_products;
+            document.getElementById("statVideos")!.textContent = s.total_videos;
+            document.getElementById("statRegistrations")!.textContent =
+                s.total_registrations;
+            document.getElementById("statMessages")!.textContent =
+                s.total_messages;
+            document.getElementById("statBrands")!.textContent = s.total_brands;
+        } catch (e) {
+            console.error("Error cargando stats:", e);
+        }
+    }
+
+    loadStats();
+</script>
+
+<style>
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1rem;
+    }
+
+    .stat-card {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    .stat-number {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: #888;
+    }
+</style>

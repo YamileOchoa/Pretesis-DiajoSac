@@ -1,0 +1,161 @@
+---
+const items = [
+    {
+        href: "/admin/productos",
+        icon: "➕",
+        label: "Nuevo producto",
+        id: "quickProducts",
+        bgColor: "#e8f5ee",
+        iconColor: "#01b051",
+    },
+    {
+        href: "/admin/videos",
+        icon: "📹",
+        label: "Nuevo video",
+        id: "quickVideos",
+        bgColor: "#e8f0ff",
+        iconColor: "#6c63ff",
+    },
+    {
+        href: "/admin/webinars",
+        icon: "📅",
+        label: "Nuevo webinar",
+        id: "quickWebinars",
+        bgColor: "#fff5e8",
+        iconColor: "#f59e0b",
+    },
+    {
+        href: "/admin/guias",
+        icon: "📄",
+        label: "Nueva guía",
+        id: "quickGuides",
+        bgColor: "#f0e8ff",
+        iconColor: "#a855f7",
+    },
+    {
+        href: "/admin/marcas",
+        icon: "🏷️",
+        label: "Nueva marca",
+        id: "quickBrands",
+        bgColor: "#ffe8e8",
+        iconColor: "#ef4444",
+    },
+    {
+        href: "/admin/categorias",
+        icon: "📁",
+        label: "Nueva categoría",
+        id: "quickCategories",
+        bgColor: "#e8f0ff",
+        iconColor: "#3b82f6",
+    },
+];
+---
+
+<div class="card">
+    <div class="card-header">
+        <h2>Acceso rápido</h2>
+    </div>
+    <div class="quick-grid">
+        {
+            items.map((item) => (
+                <a
+                    href={item.href}
+                    class="quick-item"
+                    style={`background:${item.bgColor}`}
+                >
+                    <span class="quick-icon" style={`color:${item.iconColor}`}>
+                        {item.icon}
+                    </span>
+                    <p>{item.label}</p>
+                    <span class="quick-sub" id={item.id}>
+                        --
+                    </span>
+                </a>
+            ))
+        }
+    </div>
+</div>
+
+<script>
+    import { getDashboard } from "../../../libs/api/admin/adminDashboardApi";
+
+    async function loadQuickAccess() {
+        try {
+            const data = await getDashboard();
+            const s = data.stats;
+
+            document.getElementById("quickProducts")!.textContent =
+                `${s.total_products} productos`;
+            document.getElementById("quickVideos")!.textContent =
+                `${s.total_videos} videos`;
+            document.getElementById("quickWebinars")!.textContent =
+                `${s.total_webinars} webinars`;
+            document.getElementById("quickGuides")!.textContent =
+                `${s.total_guides} guías`;
+            document.getElementById("quickBrands")!.textContent =
+                `${s.total_brands} marcas`;
+            document.getElementById("quickCategories")!.textContent =
+                `${s.total_categories} categorías`;
+        } catch (e) {
+            console.error("Error cargando acceso rápido:", e);
+        }
+    }
+
+    loadQuickAccess();
+</script>
+
+<style>
+    .card {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 1.25rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-header {
+        margin-bottom: 1rem;
+    }
+
+    .card-header h2 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0;
+    }
+
+    .quick-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .quick-item {
+        border-radius: 0.75rem;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        text-decoration: none;
+        transition: opacity 0.2s;
+    }
+
+    .quick-item:hover {
+        opacity: 0.85;
+    }
+
+    .quick-icon {
+        font-size: 1.3rem;
+    }
+
+    .quick-item p {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin: 0;
+    }
+
+    .quick-sub {
+        font-size: 0.75rem;
+        color: #888;
+    }
+</style>

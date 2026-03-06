@@ -1,0 +1,64 @@
+---
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import StatsGrid from "../../components/admin/stats-grid/stats-grid.astro";
+import RecentProducts from "../../components/admin/recent-products/recent-products.astro";
+import QuickAccess from "../../components/admin/quick-access/quick-access.astro";
+import RecentVideos from "../../components/admin/recent-videos/recent-videos.astro";
+import UpcomingWebinars from "../../components/admin/upcoming-webinars/upcoming-webinars.astro";
+
+export const prerender = false;
+---
+
+<AdminLayout title="Dashboard | DIAJO SAC" currentPage="dashboard">
+    <div class="dashboard">
+        <div class="page-header">
+            <h1>Dashboard</h1>
+            <p>Bienvenido de vuelta, Admin</p>
+        </div>
+
+        <StatsGrid />
+
+        <div class="mid-grid">
+            <RecentProducts />
+            <QuickAccess />
+        </div>
+
+        <div class="bottom-grid">
+            <RecentVideos />
+            <UpcomingWebinars />
+        </div>
+    </div>
+</AdminLayout>
+
+<style>
+    .dashboard {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0;
+    }
+
+    .page-header p {
+        color: #888;
+        font-size: 0.9rem;
+        margin: 0.25rem 0 0 0;
+    }
+
+    .mid-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 1rem;
+    }
+
+    .bottom-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 1rem;
+    }
+</style>

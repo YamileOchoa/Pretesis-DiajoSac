@@ -1,0 +1,77 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from config.db import get_session
+from models.models import (
+    Product as ProductModel,
+    Brand as BrandModel,
+    Category as CategoryModel,
+    TrainingVideo as TrainingVideoModel,
+    Webinar as WebinarModel,
+    WebinarRegistration as WebinarRegistrationModel,
+    ContactMessage as ContactMessageModel,
+    Guide as GuideModel
+)
+
+admin_dashboard = APIRouter(
+    prefix="/dashboard",
+    tags=["Admin - Dashboard"]
+)
+
+@admin_dashboard.get("/")
+async def get_dashboard(session: Session = Depends(get_session)):
+
+    # ── Estadísticas generales ──
+    total_products      = session.query(ProductModel).count()
+    total_videos        = session.query(TrainingVideoModel).filter(TrainingVideoModel.is_active == 1).count()
+    total_registrations = session.query(WebinarRegistrationModel).count()
+    total_messages      = session.query(ContactMessageModel).count()
+    total_brands        = session.query(BrandModel).count()
+    total_categories    = session.query(CategoryModel).count()
+    total_guides        = session.query(GuideModel).count()
+    total_webinars      = session.query(WebinarModel).filter(WebinarModel.is_active == 1).count()
+
+    # ── Productos recientes ──
+    recent_products = (
+        session.query(ProductModel)
+        .order_by(ProductModel.id.desc())
+        .limit(4)
+        .all()
+    )
+
+    # ── Videos recientes ──
+    recent_videos = (
+        session.query(TrainingVideoModel)
+        .filter(TrainingVideoModel.is_active == 1)
+        .order_by(TrainingVideoModel.created_at.desc())
+        .limit(6)
+        .all()
+    )
+
+    # ── Próximos webinars ──
+    from datetime import datetime
+    upcoming_webinars = (
+        session.query(WebinarModel)
+        .filter(
+            WebinarModel.is_active == 1,
+            WebinarModel.event_date >= datetime.now()
+        )
+        .order_by(WebinarModel.event_date.asc())
+        .limit(3)
+        .all()
+    )
+
+    return {
+        "stats": {
+            "total_products":      total_products,
+            "total_videos":        total_videos,
+            "total_registrations": total_registrations,
+            "total_messages":      total_messages,
+            "total_brands":        total_brands,
+            "total_categories":    total_categories,
+            "total_guides":        total_guides,
+            "total_webinars":      total_webinars,
+        },
+        "recent_products":  recent_products,
+        "recent_videos":    recent_videos,
+        "upcoming_webinars": upcoming_webinars
+    }
