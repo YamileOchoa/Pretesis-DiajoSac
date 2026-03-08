@@ -26,11 +26,7 @@ const { title = "Panel Admin | DIAJO SAC", currentPage = "dashboard" } =
         <div class="admin-wrapper">
             <!-- SIDEBAR -->
             <aside class="sidebar">
-                <div class="sidebar-logo">
-                    <img src="/assets/logo.svg" alt="Diajo SAC" />
-                    <span>ADMINISTRADOR</span>
-                </div>
-
+                    <img src="/assets/logoadmin.png" alt="Diajo SAC" />
                 <nav class="sidebar-nav">
                     <p class="nav-label">GENERAL</p>
                     <a
@@ -65,7 +61,7 @@ const { title = "Panel Admin | DIAJO SAC", currentPage = "dashboard" } =
                         href="/admin/guias"
                         class={`nav-item ${currentPage === "guias" ? "active" : ""}`}
                     >
-                        <Icon name="book-text" /> Guías
+                        <Icon name="book-text" /> Blog de Seguridad
                     </a>
                     <a
                         href="/admin/videos"
@@ -271,7 +267,7 @@ const { title = "Panel Admin | DIAJO SAC", currentPage = "dashboard" } =
     .admin-main {
         margin-left: 220px;
         flex: 1;
-        padding: 0;
+    padding: 2rem 2.5rem;  /* ← agrega esto */
         min-height: 100vh;
         max-width: calc(100vw - 220px);
         overflow-x: hidden;

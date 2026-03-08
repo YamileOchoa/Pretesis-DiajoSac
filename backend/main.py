@@ -27,6 +27,7 @@ from routes.admin.admin_webinars import admin_webinars
 from routes.admin.admin_videos import admin_videos
 from routes.admin.admin_contacts import admin_contacts
 from routes.admin.admin_dashboard import admin_dashboard
+from routes.admin.admin_guides_upload import admin_guides_upload
 
 # Guard
 from config.admin_guard import get_current_admin
@@ -87,3 +88,4 @@ app.include_router(admin_guides,      prefix="/api/admin", dependencies=[Depends
 app.include_router(admin_webinars,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_videos,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_contacts,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+app.include_router(admin_guides_upload, prefix="/admin")
