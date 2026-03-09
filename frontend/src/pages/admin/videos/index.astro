@@ -1,0 +1,865 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+---
+<AdminLayout title="Videos" currentPage="videos">
+
+  <!-- ══════════════════════════════════════════
+       MODAL NUEVO VIDEO
+  ══════════════════════════════════════════ -->
+  <div id="modal-new" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <span class="modal-dot"></span>
+          <h3>NUEVO VIDEO</h3>
+        </div>
+        <button class="modal-close" data-close="modal-new">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-form">
+
+          <div class="form-group">
+            <label>URL de YouTube <span class="req">*</span></label>
+            <input id="new-url" type="text" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+
+          <div class="form-group">
+            <label>Categoría <span class="req">*</span></label>
+            <div class="category-row">
+              <select id="new-category">
+                <option value="">Seleccionar categoría...</option>
+              </select>
+              <button id="btn-add-cat" class="btn-add-cat" title="Nueva categoría">+</button>
+            </div>
+          </div>
+
+          <!-- Inline nueva categoría -->
+          <div id="new-cat-form" class="new-cat-form" style="display:none">
+            <input id="new-cat-name" type="text" placeholder="Nombre de la categoría" />
+            <button id="btn-cat-save" class="btn-cat-save">Agregar</button>
+            <button id="btn-cat-cancel" class="btn-cat-cancel">✕</button>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input id="new-featured" type="checkbox" />
+              <span>Marcar como destacado</span>
+            </label>
+          </div>
+
+          <div id="new-error" class="modal-error" style="display:none"></div>
+          <button id="new-save" class="btn-save">Guardar</button>
+        </div>
+
+        <!-- Preview -->
+        <div class="modal-preview">
+          <div id="new-preview-card" class="video-card-preview empty-state">
+            <div class="empty-placeholder">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><polygon points="10 8 16 11 10 14 10 8" fill="#ccc" stroke="none"/></svg>
+              <span>La vista previa aparecerá al guardar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MODAL EDITAR VIDEO
+  ══════════════════════════════════════════ -->
+  <div id="modal-edit" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <span class="modal-dot" style="background:#f59e0b"></span>
+          <h3>EDITAR VIDEO</h3>
+        </div>
+        <button class="modal-close" data-close="modal-edit">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-form">
+
+          <div class="form-group">
+            <label>Categoría</label>
+            <select id="edit-category"></select>
+          </div>
+
+          <div class="form-group toggles-group">
+            <label class="toggle-item">
+              <span>Destacado</span>
+              <label class="switch">
+                <input id="edit-featured" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </label>
+            <label class="toggle-item">
+              <span>Nuevo</span>
+              <label class="switch">
+                <input id="edit-new" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </label>
+            <label class="toggle-item">
+              <span>Activo (visible en el sitio)</span>
+              <label class="switch">
+                <input id="edit-active" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </label>
+          </div>
+
+          <div id="edit-error" class="modal-error" style="display:none"></div>
+          <button id="edit-save" class="btn-save btn-amber">Guardar cambios</button>
+        </div>
+
+        <!-- Preview -->
+        <div class="modal-preview">
+          <div id="edit-preview-card" class="video-card-preview empty-state">
+            <div class="empty-placeholder"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MODAL VER VIDEO
+  ══════════════════════════════════════════ -->
+  <div id="modal-view" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <span class="modal-dot" style="background:#3b82f6"></span>
+          <h3>VER VIDEO</h3>
+        </div>
+        <button class="modal-close" data-close="modal-view">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-form">
+          <div class="form-group">
+            <label>Título:</label>
+            <input id="view-title" type="text" readonly class="readonly-field" />
+          </div>
+          <div class="form-group">
+            <label>Descripción:</label>
+            <textarea id="view-desc" rows="4" readonly class="readonly-field" style="resize:none"></textarea>
+          </div>
+          <div class="form-group">
+            <label>URL de YouTube:</label>
+            <input id="view-url" type="text" readonly class="readonly-field" style="font-size:.8rem" />
+          </div>
+          <div class="form-group">
+            <label>Duración:</label>
+            <input id="view-duration" type="text" readonly class="readonly-field" />
+          </div>
+          <div class="form-group">
+            <label>Fecha de creación:</label>
+            <input id="view-date" type="text" readonly class="readonly-field" />
+          </div>
+          <a id="view-yt-link" href="" target="_blank" class="btn-view-yt">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.04 0 12 0 12s0 3.96.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.96 24 12 24 12s0-3.96-.5-5.81zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+            Ver en YouTube
+          </a>
+        </div>
+
+        <!-- Card preview -->
+        <div class="modal-preview">
+          <div id="view-preview-card" class="video-card-preview"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MODAL ELIMINAR
+  ══════════════════════════════════════════ -->
+  <div id="modal-delete" class="modal-overlay" style="display:none">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <span class="modal-dot" style="background:#ef4444"></span>
+          <h3>ELIMINAR VIDEO</h3>
+        </div>
+        <button class="modal-close" data-close="modal-delete">✕</button>
+      </div>
+      <div class="delete-body">
+        <div class="delete-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </div>
+        <p class="delete-question">¿Estás seguro de eliminar este video?</p>
+        <p id="delete-name" class="delete-name"></p>
+        <p class="delete-warning">Esta acción no se puede deshacer.</p>
+        <div class="delete-actions">
+          <button class="btn-cancel-del" data-close="modal-delete">Cancelar</button>
+          <button id="delete-confirm" class="btn-delete-confirm">Sí, eliminar</button>
+        </div>
+        <div id="delete-error" class="modal-error" style="display:none;margin-top:.75rem;width:100%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PÁGINA ── -->
+  <div class="page-header">
+    <div>
+      <h2>Videos</h2>
+      <p>Bienvenido de vuelta, Admin</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrapper">
+      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input id="search" type="text" placeholder="Buscar video..." />
+    </div>
+    <button id="btn-new">+ Nuevo Video</button>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <colgroup><col /><col /><col /><col /><col /><col /><col /></colgroup>
+      <thead>
+        <tr>
+          <th>TÍTULO DEL VIDEO</th>
+          <th>DESCRIPCIÓN</th>
+          <th>PORTADA</th>
+          <th>VIDEO URL</th>
+          <th>VISIBILIDAD</th>
+          <th>CREADO</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <tr><td colspan="7" class="loading">Cargando...</td></tr>
+      </tbody>
+    </table>
+    <div class="table-footer">
+      <span id="count-label"></span>
+      <div id="pagination"></div>
+    </div>
+  </div>
+
+</AdminLayout>
+
+<style>
+  .req { color:#ef4444; }
+
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.45);
+    z-index:1000; display:flex; align-items:center; justify-content:center; padding:1rem;
+  }
+  .modal {
+    background:white; border-radius:1rem; width:100%; max-width:1000px;
+    max-height:90vh; overflow-y:auto; overflow-x:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.2); animation:modalIn .2s ease;
+  }
+  .modal-sm { max-width:440px; }
+  @keyframes modalIn {
+    from { opacity:0; transform:scale(.96) translateY(10px); }
+    to   { opacity:1; transform:scale(1)   translateY(0); }
+  }
+
+  .modal-header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.25rem 1.5rem; border-bottom:1px solid #f0f0f0;
+  }
+  .modal-title-row { display:flex; align-items:center; gap:.6rem; }
+  .modal-dot { width:10px; height:10px; background:#01b051; border-radius:50%; flex-shrink:0; }
+  .modal-header h3 { font-size:.85rem; font-weight:700; color:#1a1a1a; margin:0; letter-spacing:.05em; }
+  .modal-close {
+    background:none; border:none; font-size:1.1rem; color:#aaa;
+    cursor:pointer; padding:4px 8px; border-radius:.4rem; transition:color .15s,background .15s;
+  }
+  .modal-close:hover { color:#555; background:#f5f5f5; }
+
+  .modal-body { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; padding:1.5rem; }
+  .modal-form { display:flex; flex-direction:column; gap:1rem; }
+  .form-group { display:flex; flex-direction:column; gap:5px; }
+  .form-group label { font-size:.82rem; font-weight:600; color:#374151; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding:9px 12px; border:1px solid #e0e0e0; border-radius:.5rem;
+    font-size:.875rem; font-family:inherit; color:#1a1a1a; outline:none;
+    transition:border .2s; background:white;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color:#01b051; box-shadow:0 0 0 3px rgba(1,176,81,.08); }
+  .readonly-field { background:#f9fafb !important; color:#6b7280 !important; cursor:default !important; }
+
+  .checkbox-label {
+    display:flex; align-items:center; gap:8px; font-size:.875rem;
+    font-weight:500; color:#374151; cursor:pointer;
+  }
+  .checkbox-label input[type="checkbox"] {
+    width:16px; height:16px; accent-color:#01b051; cursor:pointer; padding:0; border:none;
+  }
+
+  .category-row { display:flex; gap:8px; }
+  .category-row select { flex:1; }
+  .btn-add-cat {
+    width:38px; height:38px; border:1px solid #01b051; border-radius:.5rem;
+    background:#01b051; font-size:1.3rem; cursor:pointer; color:#ffffff; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; transition:all .2s;
+  }
+  .btn-add-cat:hover { background:#077327; border-color:#077327; }
+
+  .new-cat-form {
+    display:flex; gap:6px; align-items:center;
+    background:#f0fdf4; border:1px solid #bbf7d0; border-radius:.5rem; padding:8px;
+  }
+  .new-cat-form input {
+    flex:1; padding:7px 10px; border:1px solid #e0e0e0; border-radius:.4rem;
+    font-size:.85rem; font-family:inherit; outline:none;
+  }
+  .new-cat-form input:focus { border-color:#01b051; }
+  .btn-cat-save {
+    padding:7px 14px; background:#01b051; color:white; border:none; border-radius:.4rem;
+    font-size:.82rem; font-weight:600; cursor:pointer; font-family:inherit; white-space:nowrap;
+  }
+  .btn-cat-save:hover { background:#019444; }
+  .btn-cat-cancel {
+    padding:7px 10px; background:none; border:1px solid #e0e0e0; border-radius:.4rem;
+    font-size:.82rem; cursor:pointer; color:#aaa; font-family:inherit;
+  }
+  .btn-cat-cancel:hover { background:#f9fafb; }
+
+  /* toggles */
+  .toggles-group { gap:8px; }
+  .toggle-item {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:9px 12px; border:1px solid #f0f0f0; border-radius:.5rem; cursor:pointer;
+    font-size:.875rem; font-weight:500; color:#374151; transition:background .15s;
+  }
+  .toggle-item:hover { background:#fafafa; }
+  .switch { position:relative; width:40px; height:22px; display:inline-block; flex-shrink:0; }
+  .switch input { opacity:0; width:0; height:0; }
+  .slider {
+    position:absolute; cursor:pointer; inset:0;
+    background:#e5e7eb; border-radius:22px; transition:.3s;
+  }
+  .slider::before {
+    content:""; position:absolute; width:16px; height:16px; left:3px; bottom:3px;
+    background:white; border-radius:50%; transition:.3s;
+  }
+  .switch input:checked + .slider { background:#01b051; }
+  .switch input:checked + .slider::before { transform:translateX(18px); }
+
+  .modal-error {
+    background:#fef2f2; border:1px solid #fecaca;
+    color:#dc2626; border-radius:.5rem; padding:8px 12px; font-size:.82rem;
+  }
+  .btn-save {
+    background:#01b051; color:white; border:none; border-radius:.5rem;
+    padding:11px; font-weight:700; font-size:.9rem; cursor:pointer;
+    font-family:inherit; width:100%; margin-top:.5rem; transition:filter .2s;
+  }
+  .btn-save:hover    { filter:brightness(.92); }
+  .btn-save:disabled { opacity:.6; cursor:not-allowed; }
+  .btn-amber { background:#f59e0b; }
+
+  .btn-view-yt {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 16px; background:#fef2f2; border:1px solid #fecaca;
+    border-radius:.5rem; color:#ef4444; font-size:.875rem; font-weight:600;
+    text-decoration:none; transition:background .2s; width:fit-content; margin-top:.25rem;
+  }
+  .btn-view-yt:hover { background:#fee2e2; }
+
+  /* ── video card preview ── */
+  .modal-preview { display:flex; flex-direction:column; justify-content:center; }
+.video-card-preview {
+  background:white; border-radius:.75rem;
+  max-width:400px; margin:0 auto; width:100%;
+}
+:global(.video-card-preview.empty-state) {
+  min-height:200px !important;
+  background:#f3f4f6 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-direction:column !important;
+}
+
+:global(.empty-placeholder) {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:.5rem !important;
+  color:#bbb !important;
+  font-size:.8rem !important;
+  text-align:center !important;
+}:global(.vcp-thumb) { 
+  position:relative; 
+  width:100%; 
+  height:240px !important;
+  background:#111; 
+  overflow:hidden; 
+}
+:global(.vcp-thumb img) { 
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; 
+}
+  .vcp-duration {
+    position:absolute; bottom:8px; right:8px;
+    background:rgba(0,0,0,.8); color:white; font-size:.72rem; font-weight:600;
+    padding:2px 6px; border-radius:4px;
+  }
+  .vcp-body { padding:1rem; display:flex; flex-direction:column; gap:.4rem; }
+  .vcp-title { font-size:.95rem; font-weight:700; color:#111; margin:0; line-height:1.3; }
+  .vcp-desc {
+    font-size:.82rem; color:#555; margin:0; line-height:1.4;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+
+  /* ── delete ── */
+  .delete-body {
+    padding:2rem 1.5rem; display:flex; flex-direction:column;
+    align-items:center; text-align:center; gap:.5rem;
+  }
+  .delete-icon {
+    background:#fef2f2; border-radius:50%; width:64px; height:64px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:.5rem;
+  }
+  .delete-question { font-size:1rem; font-weight:600; color:#111; margin:0; }
+  .delete-name {
+    font-size:.95rem; color:#ef4444; font-weight:700; margin:0;
+    padding:6px 16px; background:#fef2f2; border-radius:.5rem;
+    max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .delete-warning { font-size:.8rem; color:#9ca3af; margin:0; }
+  .delete-actions { display:flex; gap:.75rem; margin-top:1rem; width:100%; }
+  .btn-cancel-del {
+    flex:1; padding:10px; border:1px solid #e5e7eb; border-radius:.5rem;
+    background:white; color:#374151; font-size:.9rem; cursor:pointer; font-family:inherit;
+  }
+  .btn-cancel-del:hover { background:#f9fafb; }
+  .btn-delete-confirm {
+    flex:1; padding:10px; border:none; border-radius:.5rem;
+    background:#ef4444; color:white; font-size:.9rem; font-weight:700;
+    cursor:pointer; font-family:inherit;
+  }
+  .btn-delete-confirm:hover    { background:#dc2626; }
+  .btn-delete-confirm:disabled { opacity:.6; cursor:not-allowed; }
+
+  /* ── página ── */
+  .page-header { margin-bottom:1.5rem; }
+  .page-header h2 { font-size:1.4rem; font-weight:700; margin:0; color:#1a1a1a; }
+  .page-header p  { color:#888; margin:.2rem 0 0; font-size:.8rem; }
+  .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; gap:1rem; }
+  .search-wrapper { position:relative; flex:1; }
+  .search-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#aaa; pointer-events:none; }
+  #search {
+    width:100%; padding:11px 16px 11px 42px; border:1px solid #e0e0e0;
+    border-radius:.5rem; font-size:.875rem; outline:none; box-sizing:border-box;
+    color:#1a1a1a; background:white; font-family:inherit; transition:border .2s;
+  }
+  #search:focus { border-color:#01b051; box-shadow:0 0 0 3px rgba(1,176,81,.08); }
+  #btn-new {
+    background:#01b051; color:white; border:none; border-radius:.5rem;
+    padding:11px 24px; font-weight:600; cursor:pointer; font-size:.875rem;
+    white-space:nowrap; font-family:inherit; transition:background .2s;
+  }
+  #btn-new:hover { background:#019444; }
+
+  .table-card {
+    background:#fff; border-radius:1rem; padding:0 1.25rem 1rem;
+    box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #eee;
+  }
+  table { width:100%; border-collapse:separate; border-spacing:0; }
+  thead th {
+    text-align:left; font-size:.72rem; color:#aaa; font-weight:600;
+    padding:1rem .75rem; letter-spacing:.05em; white-space:nowrap;
+    border-bottom:1px solid #eee;
+  }
+  :global(tbody td) { padding:.85rem .75rem; font-size:.875rem; color:#1a1a1a; vertical-align:middle; border-bottom:1px solid #f0f0f0; }
+  :global(tbody tr:last-child td) { border-bottom:none; }
+  :global(tbody tr:hover td) { background:#fafafa; }
+  :global(.thumb-wrap img) { width:88px; height:50px; object-fit:cover; border-radius:.4rem; display:block; background:#eee; }
+  :global(.badge) { display:inline-flex; align-items:center; padding:4px 12px; border-radius:20px; font-size:.75rem; font-weight:600; }
+  :global(.badge-active)   { background:#f0fdf4; color:#16a34a; }
+  :global(.badge-inactive) { background:#fef2f2; color:#dc2626; }
+  :global(.btn-page) {
+    min-width:35px; height:35px; padding:0 6px; display:flex; align-items:center;
+    justify-content:center; border:1px solid #e0e0e0; border-radius:.6rem;
+    background:white; cursor:pointer; font-size:.85rem; color:#555; font-family:inherit; transition:all .15s;
+  }
+  :global(.btn-page:hover:not(:disabled)) { border-color:#01b051; color:#01b051; background:#f0fdf4; }
+  :global(.btn-page.active) { background:#01b051; color:white; border-color:#01b051; font-weight:700; }
+  :global(.btn-page:disabled) { opacity:.35; cursor:not-allowed; }
+  :global(.btn-dots) { font-size:.85rem; color:#bbb; padding:0 2px; user-select:none; }
+  :global(.actions) { display:flex; gap:8px; align-items:center; }
+  :global(.btn-action) {
+    width:36px; height:36px; display:flex; align-items:center; justify-content:center;
+    background:none; border:1px solid #e0e0e0; cursor:pointer; border-radius:.5rem;
+    color:#aaa; transition:color .15s,border-color .15s,background .15s;
+  }
+  :global(.btn-action:hover)        { color:#555; border-color:#d0d0d0; background:#f9f9f9; }
+  :global(.btn-action.edit:hover)   { color:#f59e0b; border-color:#fde68a; background:#fffbeb; }
+  :global(.btn-action.view:hover)   { color:#3b82f6; border-color:#bfdbfe; background:#eff6ff; }
+  :global(.btn-action.delete:hover) { color:#ef4444; border-color:#fecaca; background:#fff1f1; }
+
+  .td-title { font-weight:600; color:#111; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .td-desc  { color:#555; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .td-url   { max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .td-date  { color:#888; white-space:nowrap; font-size:.85rem; }
+  .table-footer { display:flex; justify-content:space-between; align-items:center; margin-top:1rem; padding-top:.75rem; border-top:1px solid #eee; }
+  #count-label { font-size:.8rem; color:#888; }
+  #pagination  { display:flex; align-items:center; gap:4px; }
+  .loading, .empty { text-align:center; color:#aaa; font-size:.875rem; padding:2rem; }
+</style>
+
+<script>
+  import {
+    getAdminVideos,
+    createVideo,
+    updateVideo,
+    deleteVideo,
+    getAdminVideoCategories,
+    createVideoCategory,
+    type VideoData,
+    type VideoUpdateData,
+  } from "../../../libs/api/admin/adminVideoApi";
+
+  interface VideoResponse {
+    id: number;
+    title: string;
+    description: string;
+    youtube_url: string;
+    youtube_id: string;
+    thumbnail_url: string;
+    duration: string;
+    category_id: number;
+    is_featured: number;
+    is_new: number;
+    is_active: number;
+    created_at: string;
+  }
+  interface CategoryResponse { id: number; name: string; is_active: number; }
+
+  function openOverlay(id: string) {
+    (document.getElementById(id) as HTMLElement).style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+  function closeOverlay(id: string) {
+    (document.getElementById(id) as HTMLElement).style.display = "none";
+    document.body.style.overflow = "";
+  }
+  function showErr(el: HTMLElement, msg: string) { el.textContent = msg; el.style.display = "block"; }
+
+  document.querySelectorAll<HTMLElement>(".modal-close, .btn-cancel-del").forEach(btn => {
+    btn.addEventListener("click", () => closeOverlay(btn.dataset.close!));
+  });
+  ["modal-new","modal-edit","modal-view","modal-delete"].forEach(id => {
+    document.getElementById(id)!.addEventListener("click", e => {
+      if (e.target === e.currentTarget) closeOverlay(id);
+    });
+  });
+
+  function buildCard(v: VideoResponse): string {
+    return `
+      <div class="vcp-thumb">
+        <img src="${v.thumbnail_url}" alt="${v.title}" />
+      </div>
+      `;
+  }
+
+  // ── categorías ─────────────────────────────────
+  let categories: CategoryResponse[] = [];
+
+  async function loadCategories() {
+    try { categories = await getAdminVideoCategories(); }
+    catch { categories = []; }
+    fillCategorySelects();
+  }
+
+  function fillCategorySelects() {
+    const opts = categories.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+    (document.getElementById("new-category") as HTMLSelectElement).innerHTML =
+      `<option value="">Seleccionar categoría...</option>` + opts;
+    (document.getElementById("edit-category") as HTMLSelectElement).innerHTML = opts;
+  }
+
+  const btnAddCat    = document.getElementById("btn-add-cat")!;
+  const newCatForm   = document.getElementById("new-cat-form")!;
+  const newCatName   = document.getElementById("new-cat-name") as HTMLInputElement;
+  const btnCatSave   = document.getElementById("btn-cat-save")!;
+  const btnCatCancel = document.getElementById("btn-cat-cancel")!;
+
+  btnAddCat.addEventListener("click", () => { newCatForm.style.display = "flex"; newCatName.focus(); });
+  btnCatCancel.addEventListener("click", () => { newCatForm.style.display = "none"; newCatName.value = ""; });
+  btnCatSave.addEventListener("click", async () => {
+    const name = newCatName.value.trim(); if (!name) return;
+    try {
+      await createVideoCategory({ name });
+      newCatName.value = ""; newCatForm.style.display = "none";
+      await loadCategories();
+      const last = categories[categories.length - 1];
+      if (last) (document.getElementById("new-category") as HTMLSelectElement).value = String(last.id);
+    } catch { alert("Error al crear la categoría"); }
+  });
+
+  // ══ MODAL NUEVO ══════════════════════════════
+  const newUrl      = document.getElementById("new-url")      as HTMLInputElement;
+  const newCatSel   = document.getElementById("new-category") as HTMLSelectElement;
+  const newFeatured = document.getElementById("new-featured") as HTMLInputElement;
+  const newError    = document.getElementById("new-error")!;
+  const newSave     = document.getElementById("new-save")     as HTMLButtonElement;
+
+  function extractYouTubeId(url: string): string | null {
+    const patterns = [
+      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+      /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+    ];
+    for (const p of patterns) {
+      const m = url.match(p);
+      if (m) return m[1];
+    }
+    return null;
+  }
+
+  const newPreviewCard = document.getElementById("new-preview-card")!;
+
+  newUrl.addEventListener("input", () => {
+    const ytId = extractYouTubeId(newUrl.value.trim());
+    if (ytId) {
+      const thumb = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+      newPreviewCard.className = "video-card-preview";
+      newPreviewCard.innerHTML = `
+        <div class="vcp-thumb">
+          <img src="${thumb}" alt="Preview" />
+          <div class="vcp-play">
+            <svg width="52" height="52" viewBox="0 0 52 52">
+              <circle cx="26" cy="26" r="26" fill="rgba(0,0,0,.55)"/>
+              <polygon points="21,16 39,26 21,36" fill="white"/>
+            </svg>
+          </div>
+        </div>
+        <div class="vcp-body">
+        </div>`;
+    } else {
+      newPreviewCard.className = "video-card-preview empty-state";
+      newPreviewCard.innerHTML = `<div class="empty-placeholder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><polygon points="10 8 16 11 10 14 10 8" fill="#ccc" stroke="none"/></svg>
+        <span>La vista previa aparecerá al pegar la URL</span>
+      </div>`;
+    }
+  });
+
+  document.getElementById("btn-new")!.addEventListener("click", () => {
+    newUrl.value = ""; newCatSel.value = ""; newFeatured.checked = false;
+    newCatForm.style.display = "none"; newCatName.value = "";
+    newError.style.display = "none";
+    newSave.disabled = false; newSave.textContent = "Guardar";
+    newPreviewCard.className = "video-card-preview empty-state";
+    newPreviewCard.innerHTML = `<div class="empty-placeholder">
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><polygon points="10 8 16 11 10 14 10 8" fill="#ccc" stroke="none"/></svg>
+      <span>La vista previa aparecerá al pegar la URL</span>
+    </div>`;
+    openOverlay("modal-new");
+  });
+
+  newSave.addEventListener("click", async () => {
+    newError.style.display = "none";
+    const url = newUrl.value.trim(), catId = Number(newCatSel.value);
+    if (!url)   return showErr(newError, "La URL de YouTube es requerida");
+    if (!catId) return showErr(newError, "La categoría es requerida");
+    newSave.disabled = true; newSave.textContent = "Guardando…";
+    try {
+      await createVideo({ youtube_url: url, category_id: catId, is_featured: newFeatured.checked } as VideoData);
+      closeOverlay("modal-new"); loadVideos();
+    } catch (e: any) {
+      showErr(newError, e.message ?? "Error al guardar");
+      newSave.disabled = false; newSave.textContent = "Guardar";
+    }
+  });
+
+  // ══ MODAL EDITAR ═════════════════════════════
+  let editingId = 0;
+  const editCatSel   = document.getElementById("edit-category") as HTMLSelectElement;
+  const editFeatured = document.getElementById("edit-featured") as HTMLInputElement;
+  const editIsNew    = document.getElementById("edit-new")      as HTMLInputElement;
+  const editActive   = document.getElementById("edit-active")   as HTMLInputElement;
+  const editError    = document.getElementById("edit-error")!;
+  const editSave     = document.getElementById("edit-save")     as HTMLButtonElement;
+  const editPreview  = document.getElementById("edit-preview-card")!;
+
+  function openEdit(v: VideoResponse) {
+    editingId = v.id;
+    editCatSel.value     = String(v.category_id);
+    editFeatured.checked = v.is_featured === 1;
+    editIsNew.checked    = v.is_new === 1;
+    editActive.checked   = v.is_active === 1;
+    editError.style.display = "none";
+    editSave.disabled = false; editSave.textContent = "Guardar cambios";
+    editPreview.className = "video-card-preview";
+    editPreview.innerHTML = buildCard(v);
+    openOverlay("modal-edit");
+  }
+
+  editSave.addEventListener("click", async () => {
+    editError.style.display = "none";
+    editSave.disabled = true; editSave.textContent = "Guardando…";
+    try {
+      await updateVideo(editingId, {
+        category_id: Number(editCatSel.value) || undefined,
+        is_featured:  editFeatured.checked,
+        is_new:       editIsNew.checked,
+        is_active:    editActive.checked,
+      } as VideoUpdateData);
+      closeOverlay("modal-edit"); loadVideos();
+    } catch (e: any) {
+      showErr(editError, e.message ?? "Error al guardar");
+      editSave.disabled = false; editSave.textContent = "Guardar cambios";
+    }
+  });
+
+  // ══ MODAL VER ════════════════════════════════
+  const viewPreview = document.getElementById("view-preview-card")!;
+
+  function openView(v: VideoResponse) {
+    (document.getElementById("view-title")    as HTMLInputElement).value    = v.title;
+    (document.getElementById("view-desc")     as HTMLTextAreaElement).value = v.description ?? "";
+    (document.getElementById("view-url")      as HTMLInputElement).value    = v.youtube_url;
+    (document.getElementById("view-duration") as HTMLInputElement).value    = v.duration ?? "";
+    (document.getElementById("view-date")     as HTMLInputElement).value    =
+      new Date(v.created_at).toLocaleDateString("es-PE", { day:"numeric", month:"long", year:"numeric" });
+    (document.getElementById("view-yt-link")  as HTMLAnchorElement).href    = v.youtube_url;
+    viewPreview.className = "video-card-preview";
+    viewPreview.innerHTML = buildCard(v);
+    openOverlay("modal-view");
+  }
+
+  // ══ MODAL ELIMINAR ═══════════════════════════
+  let deletingId = 0;
+  const deleteConfirm = document.getElementById("delete-confirm") as HTMLButtonElement;
+  const deleteError   = document.getElementById("delete-error")!;
+
+  function openDelete(id: number, name: string) {
+    deletingId = id;
+    document.getElementById("delete-name")!.textContent = name;
+    deleteError.style.display = "none";
+    deleteConfirm.disabled = false; deleteConfirm.textContent = "Sí, eliminar";
+    openOverlay("modal-delete");
+  }
+
+  deleteConfirm.addEventListener("click", async () => {
+    deleteConfirm.disabled = true; deleteConfirm.textContent = "Eliminando…";
+    try {
+      await deleteVideo(deletingId); closeOverlay("modal-delete"); loadVideos();
+    } catch (e: any) {
+      showErr(deleteError, e.message ?? "Error al eliminar");
+      deleteConfirm.disabled = false; deleteConfirm.textContent = "Sí, eliminar";
+    }
+  });
+
+  // ── Tabla ──────────────────────────────────────
+  let currentPage = 1, totalPages = 1, searchQuery = "";
+  let allVideos: VideoResponse[] = [];
+  const videoCache = new Map<number, VideoResponse>();
+  let searchTimer: ReturnType<typeof setTimeout>;
+
+  const tbody      = document.getElementById("table-body")!;
+  const countLabel = document.getElementById("count-label")!;
+  const pagination = document.getElementById("pagination")!;
+  const searchInput= document.getElementById("search") as HTMLInputElement;
+
+  async function loadVideos() {
+    tbody.innerHTML = `<tr><td colspan="7" class="loading">Cargando...</td></tr>`;
+    try {
+      allVideos = await getAdminVideos();
+      allVideos.forEach(v => videoCache.set(v.id, v));
+      filterAndRender();
+    } catch {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty">Error al cargar los videos</td></tr>`;
+    }
+  }
+
+  function filterAndRender() {
+    const q = searchQuery.toLowerCase();
+    const filtered = q
+      ? allVideos.filter(v => v.title?.toLowerCase().includes(q) || v.description?.toLowerCase().includes(q))
+      : allVideos;
+    const PAGE = 10;
+    totalPages = Math.max(1, Math.ceil(filtered.length / PAGE));
+    currentPage = Math.min(currentPage, totalPages);
+    const slice = filtered.slice((currentPage - 1) * PAGE, currentPage * PAGE);
+    countLabel.textContent = `Mostrando ${slice.length} de ${filtered.length} videos`;
+    renderRows(slice);
+    renderPagination(totalPages);
+  }
+
+  function formatDate(d: string) {
+    return new Date(d).toLocaleDateString("es-PE", { day:"numeric", month:"short", year:"numeric" });
+  }
+  function trunc(s: string, n = 30) { return s?.length > n ? s.substring(0, n) + "…" : s ?? "—"; }
+
+  function renderRows(videos: VideoResponse[]) {
+    if (!videos.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty">No se encontraron videos</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = videos.map(v => `
+      <tr>
+        <td class="td-title">${trunc(v.title, 28)}</td>
+        <td class="td-desc">${trunc(v.description, 38)}</td>
+        <td class="thumb-wrap"><img src="${v.thumbnail_url}" alt="${v.title}" /></td>
+        <td class="td-url">
+          <a href="${v.youtube_url}" target="_blank" style="color:#3b82f6;text-decoration:none;font-size:.8rem">
+            ${trunc(v.youtube_url, 24)}
+          </a>
+        </td>
+        <td>
+          ${v.is_active === 1
+            ? `<span class="badge badge-active">Activo</span>`
+            : `<span class="badge badge-inactive">Inactivo</span>`}
+        </td>
+        <td class="td-date">${formatDate(v.created_at)}</td>
+        <td>
+          <div class="actions">
+            <button class="btn-action edit"   title="Editar"   onclick="handleEdit(${v.id})">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="btn-action view"   title="Ver"      onclick="handleView(${v.id})">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <button class="btn-action delete" title="Eliminar" onclick="handleDelete(${v.id},'${(v.title ?? "").replace(/'/g,"\\'")}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+          </div>
+        </td>
+      </tr>`).join("");
+  }
+
+  function renderPagination(pages: number) {
+    if (pages <= 1) { pagination.innerHTML = ""; return; }
+    const delta = 1, range: number[] = [];
+    for (let i = 1; i <= pages; i++) {
+      if (i===1||i===pages||(i>=currentPage-delta&&i<=currentPage+delta)) range.push(i);
+    }
+    let html = `<button class="btn-page" onclick="goPage(${currentPage-1})" ${currentPage===1?"disabled":""}>‹</button>`;
+    let prev = 0;
+    for (const i of range) {
+      if (prev && i-prev>1) html += `<span class="btn-dots">···</span>`;
+      html += `<button class="btn-page ${i===currentPage?"active":""}" onclick="goPage(${i})">${i}</button>`;
+      prev = i;
+    }
+    html += `<button class="btn-page" onclick="goPage(${currentPage+1})" ${currentPage===pages?"disabled":""}>›</button>`;
+    pagination.innerHTML = html;
+  }
+
+  searchInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { searchQuery = searchInput.value.trim(); currentPage = 1; filterAndRender(); }, 350);
+  });
+
+  (window as any).goPage       = (p: number) => { if (p<1||p>totalPages) return; currentPage=p; filterAndRender(); };
+  (window as any).handleEdit   = (id: number) => { const v = videoCache.get(id); if (v) openEdit(v); };
+  (window as any).handleView   = (id: number) => { const v = videoCache.get(id); if (v) openView(v); };
+  (window as any).handleDelete = (id: number, name: string) => openDelete(id, name);
+
+  loadCategories();
+  loadVideos();
+</script>
