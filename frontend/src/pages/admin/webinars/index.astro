@@ -1,0 +1,815 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+---
+<AdminLayout title="Webinars" currentPage="webinars">
+
+  <!-- ══════════════════════════════════════════
+       MODAL NUEVO WEBINAR
+  ══════════════════════════════════════════ -->
+  <div id="modal-new" class="modal-overlay" style="display:none">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <span class="modal-dot"></span>
+          <h3>NUEVO WEBINAR</h3>
+        </div>
+        <button class="modal-close" data-close="modal-new">✕</button>
+      </div>
+      <div class="modal-body-single">
+        <div class="form-group">
+          <label>Título <span class="req">*</span></label>
+          <input id="new-title" type="text" placeholder="Protección Respiratoria en Entornos Industriales" />
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="new-desc" rows="3" placeholder="Descripción del webinar..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Hora de Inicio <span class="req">*</span></label>
+            <select id="new-start">
+              <option value="">Seleccionar...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Hora de Término <span class="req">*</span></label>
+            <select id="new-end">
+              <option value="">Seleccionar...</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Fecha del evento <span class="req">*</span></label>
+          <input id="new-date" type="date" />
+        </div>
+        <div id="new-error" class="modal-error" style="display:none"></div>
+        <div class="modal-actions">
+          <button class="btn-cancel-action" data-close="modal-new">Cancelar</button>
+          <button id="new-save" class="btn-save">Crear webinar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MODAL EDITAR WEBINAR
+  ══════════════════════════════════════════ -->
+  <div id="modal-edit" class="modal-overlay" style="display:none">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <span class="modal-dot" style="background:#f59e0b"></span>
+          <h3>EDITAR WEBINAR</h3>
+        </div>
+        <button class="modal-close" data-close="modal-edit">✕</button>
+      </div>
+      <div class="modal-body-single">
+        <div class="form-group">
+          <label>Título <span class="req">*</span></label>
+          <input id="edit-title" type="text" />
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="edit-desc" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Hora de Inicio <span class="req">*</span></label>
+            <select id="edit-start">
+              <option value="">Seleccionar...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Hora de Término <span class="req">*</span></label>
+            <select id="edit-end">
+              <option value="">Seleccionar...</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Fecha del evento <span class="req">*</span></label>
+          <input id="edit-date" type="date" />
+        </div>
+        <div id="edit-error" class="modal-error" style="display:none"></div>
+        <div class="modal-actions">
+          <button class="btn-cancel-action" data-close="modal-edit">Cancelar</button>
+          <button id="edit-save" class="btn-save btn-amber">Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MODAL VER WEBINAR
+  ══════════════════════════════════════════ -->
+  <div id="modal-view" class="modal-overlay" style="display:none">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <span class="modal-dot" style="background:#3b82f6"></span>
+          <h3>VER WEBINAR</h3>
+        </div>
+        <button class="modal-close" data-close="modal-view">✕</button>
+      </div>
+      <div class="modal-body-single">
+        <div class="form-group">
+          <label>Título:</label>
+          <input id="view-title" type="text" readonly class="readonly-field" />
+        </div>
+        <div class="form-group">
+          <label>Descripción:</label>
+          <textarea id="view-desc" rows="3" readonly class="readonly-field" style="resize:none"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Hora de Inicio:</label>
+            <input id="view-start" type="text" readonly class="readonly-field" />
+          </div>
+          <div class="form-group">
+            <label>Hora de Término:</label>
+            <input id="view-end" type="text" readonly class="readonly-field" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha del evento:</label>
+            <input id="view-date" type="text" readonly class="readonly-field" />
+          </div>
+          <div class="form-group">
+            <label>Estado:</label>
+            <input id="view-status" type="text" readonly class="readonly-field" />
+          </div>
+        </div>
+
+        <!-- Inscripciones -->
+        <div class="registrations-section">
+          <div class="reg-header">
+            <span class="reg-title">Inscripciones</span>
+            <span id="reg-count" class="reg-badge">0</span>
+          </div>
+          <div id="reg-table-wrap" class="reg-table-wrap">
+            <table class="reg-table">
+              <thead>
+                <tr><th>NOMBRE</th><th>EMAIL</th><th>TELÉFONO</th><th>EMPRESA</th><th>FECHA</th></tr>
+              </thead>
+              <tbody id="reg-tbody">
+                <tr><td colspan="5" class="reg-empty">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal-actions" style="margin-top:1.5rem">
+          <button class="btn-cancel-action" data-close="modal-view">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MODAL ELIMINAR
+  ══════════════════════════════════════════ -->
+  <div id="modal-delete" class="modal-overlay" style="display:none">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <span class="modal-dot" style="background:#ef4444"></span>
+          <h3>ELIMINAR WEBINAR</h3>
+        </div>
+        <button class="modal-close" data-close="modal-delete">✕</button>
+      </div>
+      <div class="delete-body">
+        <div class="delete-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </div>
+        <p class="delete-question">¿Estás seguro de eliminar este webinar?</p>
+        <p id="delete-name" class="delete-name"></p>
+        <p class="delete-warning">Esta acción no se puede deshacer.</p>
+        <div class="delete-actions">
+          <button class="btn-cancel-del" data-close="modal-delete">Cancelar</button>
+          <button id="delete-confirm" class="btn-delete-confirm">Sí, eliminar</button>
+        </div>
+        <div id="delete-error" class="modal-error" style="display:none;margin-top:.75rem;width:100%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PÁGINA ── -->
+  <div class="page-header">
+    <div>
+      <h2>Webinars</h2>
+      <p>Bienvenido de vuelta, Admin</p>
+    </div>
+  </div>
+
+  <!-- Stats cards -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon icon-total">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">Total de webinars</span>
+        <span id="stat-total" class="stat-value">—</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon icon-pending">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">Pendientes</span>
+        <span id="stat-pending" class="stat-value">—</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon icon-done">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">Realizados</span>
+        <span id="stat-done" class="stat-value">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrapper">
+      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input id="search" type="text" placeholder="Buscar webinar..." />
+    </div>
+    <button id="btn-new">+ Agregar webinar</button>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <colgroup><col /><col /><col /><col /><col /><col /></colgroup>
+      <thead>
+        <tr>
+          <th>TÍTULO DEL WEBINAR</th>
+          <th>DESCRIPCIÓN</th>
+          <th>HORA INICIO</th>
+          <th>HORA TÉRMINO</th>
+          <th>FECHA</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <tr><td colspan="6" class="loading">Cargando...</td></tr>
+      </tbody>
+    </table>
+    <div class="table-footer">
+      <span id="count-label"></span>
+      <div id="pagination"></div>
+    </div>
+  </div>
+
+</AdminLayout>
+
+<style>
+  .req { color:#ef4444; }
+
+  /* ── OVERLAYS ── */
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.45);
+    z-index:1000; display:flex; align-items:center; justify-content:center; padding:1rem;
+  }
+  .modal {
+    background:white; border-radius:1rem; width:100%;
+    max-height:90vh; overflow-y:auto; overflow-x:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.2); animation:modalIn .2s ease;
+  }
+  .modal-sm { max-width:440px; }
+  .modal-md { max-width:580px; }
+  @keyframes modalIn {
+    from { opacity:0; transform:scale(.96) translateY(10px); }
+    to   { opacity:1; transform:scale(1)   translateY(0); }
+  }
+
+  /* ── HEADER ── */
+  .modal-header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.25rem 1.5rem; border-bottom:1px solid #f0f0f0;
+  }
+  .modal-title-row { display:flex; align-items:center; gap:.6rem; }
+  .modal-dot { width:10px; height:10px; background:#01b051; border-radius:50%; flex-shrink:0; }
+  .modal-header h3 { font-size:.85rem; font-weight:700; color:#1a1a1a; margin:0; letter-spacing:.05em; }
+  .modal-close {
+    background:none; border:none; font-size:1.1rem; color:#aaa;
+    cursor:pointer; padding:4px 8px; border-radius:.4rem; transition:color .15s,background .15s;
+  }
+  .modal-close:hover { color:#555; background:#f5f5f5; }
+
+  /* ── BODY SINGLE COLUMN ── */
+  .modal-body-single { padding:1.5rem; display:flex; flex-direction:column; gap:1rem; }
+  .form-group { display:flex; flex-direction:column; gap:5px; }
+  .form-group label { font-size:.82rem; font-weight:600; color:#374151; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding:9px 12px; border:1px solid #e0e0e0; border-radius:.5rem;
+    font-size:.875rem; font-family:inherit; color:#1a1a1a; outline:none;
+    transition:border .2s; background:white;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color:#01b051; box-shadow:0 0 0 3px rgba(1,176,81,.08); }
+  .readonly-field { background:#f9fafb !important; color:#6b7280 !important; cursor:default !important; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+  .modal-error {
+    background:#fef2f2; border:1px solid #fecaca;
+    color:#dc2626; border-radius:.5rem; padding:8px 12px; font-size:.82rem;
+  }
+
+  /* modal actions */
+  .modal-actions { display:flex; gap:.75rem; margin-top:.5rem; }
+  .btn-cancel-action {
+    flex:1; padding:10px; border:1px solid #e5e7eb; border-radius:.5rem;
+    background:white; color:#374151; font-size:.9rem; cursor:pointer; font-family:inherit; transition:background .2s;
+  }
+  .btn-cancel-action:hover { background:#f9fafb; }
+  .btn-save {
+    flex:2; background:#01b051; color:white; border:none; border-radius:.5rem;
+    padding:11px; font-weight:700; font-size:.9rem; cursor:pointer;
+    font-family:inherit; transition:filter .2s;
+  }
+  .btn-save:hover    { filter:brightness(.92); }
+  .btn-save:disabled { opacity:.6; cursor:not-allowed; }
+  .btn-amber { background:#f59e0b; }
+
+  /* ── REGISTRATIONS ── */
+  .registrations-section { border:1px solid #f0f0f0; border-radius:.75rem; overflow:hidden; margin-top:.5rem; }
+  .reg-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:.75rem 1rem; background:#f9fafb; border-bottom:1px solid #f0f0f0;
+  }
+  .reg-title { font-size:.82rem; font-weight:700; color:#374151; }
+  .reg-badge {
+    background:#01b051; color:white; border-radius:20px;
+    font-size:.72rem; font-weight:700; padding:2px 10px;
+  }
+  .reg-table-wrap { max-height:240px; overflow-y:auto; }
+  .reg-table { width:100%; border-collapse:collapse; }
+  .reg-table thead th {
+    text-align:left; font-size:.7rem; color:#aaa; font-weight:600;
+    padding:.6rem .75rem; letter-spacing:.05em; white-space:nowrap;
+    background:#f9fafb; position:sticky; top:0;
+  }
+  .reg-table tbody td { padding:.6rem .75rem; font-size:.82rem; color:#374151; border-top:1px solid #f5f5f5; }
+  .reg-empty { text-align:center; color:#aaa; font-size:.82rem; padding:1.5rem; }
+
+  /* ── DELETE ── */
+  .delete-body {
+    padding:2rem 1.5rem; display:flex; flex-direction:column;
+    align-items:center; text-align:center; gap:.5rem;
+  }
+  .delete-icon {
+    background:#fef2f2; border-radius:50%; width:64px; height:64px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:.5rem;
+  }
+  .delete-question { font-size:1rem; font-weight:600; color:#111; margin:0; }
+  .delete-name {
+    font-size:.95rem; color:#ef4444; font-weight:700; margin:0;
+    padding:6px 16px; background:#fef2f2; border-radius:.5rem;
+    max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .delete-warning { font-size:.8rem; color:#9ca3af; margin:0; }
+  .delete-actions { display:flex; gap:.75rem; margin-top:1rem; width:100%; }
+  .btn-cancel-del {
+    flex:1; padding:10px; border:1px solid #e5e7eb; border-radius:.5rem;
+    background:white; color:#374151; font-size:.9rem; cursor:pointer; font-family:inherit;
+  }
+  .btn-cancel-del:hover { background:#f9fafb; }
+  .btn-delete-confirm {
+    flex:1; padding:10px; border:none; border-radius:.5rem;
+    background:#ef4444; color:white; font-size:.9rem; font-weight:700;
+    cursor:pointer; font-family:inherit;
+  }
+  .btn-delete-confirm:hover    { background:#dc2626; }
+  .btn-delete-confirm:disabled { opacity:.6; cursor:not-allowed; }
+
+  /* ── STATS ── */
+  .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+  .stat-card {
+    background:white; border-radius:1rem; padding:1.25rem 1.5rem;
+    border:1px solid #eee; box-shadow:0 1px 4px rgba(0,0,0,.05);
+    display:flex; align-items:center; gap:1rem;
+  }
+  .stat-icon {
+    width:48px; height:48px; border-radius:.75rem; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .icon-total   { background:#f0fdf4; color:#01b051; }
+  .icon-pending { background:#eff6ff; color:#3b82f6; }
+  .icon-done    { background:#fffbeb; color:#f59e0b; }
+  .stat-info { display:flex; flex-direction:column; gap:.2rem; }
+  .stat-label { font-size:.78rem; color:#888; }
+  .stat-value { font-size:1.6rem; font-weight:700; color:#1a1a1a; line-height:1; }
+
+  /* ── PÁGINA ── */
+  .page-header { margin-bottom:1.5rem; }
+  .page-header h2 { font-size:1.4rem; font-weight:700; margin:0; color:#1a1a1a; }
+  .page-header p  { color:#888; margin:.2rem 0 0; font-size:.8rem; }
+
+  .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; gap:1rem; }
+  .search-wrapper { position:relative; flex:1; }
+  .search-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#aaa; pointer-events:none; }
+  #search {
+    width:100%; padding:11px 16px 11px 42px; border:1px solid #e0e0e0;
+    border-radius:.5rem; font-size:.875rem; outline:none; box-sizing:border-box;
+    color:#1a1a1a; background:white; font-family:inherit; transition:border .2s;
+  }
+  #search:focus { border-color:#01b051; box-shadow:0 0 0 3px rgba(1,176,81,.08); }
+  #btn-new {
+    background:#01b051; color:white; border:none; border-radius:.5rem;
+    padding:11px 24px; font-weight:600; cursor:pointer; font-size:.875rem;
+    white-space:nowrap; font-family:inherit; transition:background .2s;
+  }
+  #btn-new:hover { background:#019444; }
+
+  .table-card {
+    background:#fff; border-radius:1rem; padding:0 1.25rem 1rem;
+    box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #eee;
+  }
+  table { width:100%; border-collapse:separate; border-spacing:0; }
+  thead th {
+    text-align:left; font-size:.72rem; color:#aaa; font-weight:600;
+    padding:1rem .75rem; letter-spacing:.05em; white-space:nowrap;
+    border-bottom:1px solid #eee;
+  }
+  :global(tbody td) { padding:.85rem .75rem; font-size:.875rem; color:#1a1a1a; vertical-align:middle; border-bottom:1px solid #f0f0f0; }
+  :global(tbody tr:last-child td) { border-bottom:none; }
+  :global(tbody tr:hover td) { background:#fafafa; }
+
+  :global(.btn-page) {
+    min-width:35px; height:35px; padding:0 6px; display:flex; align-items:center;
+    justify-content:center; border:1px solid #e0e0e0; border-radius:.6rem;
+    background:white; cursor:pointer; font-size:.85rem; color:#555; font-family:inherit; transition:all .15s;
+  }
+  :global(.btn-page:hover:not(:disabled)) { border-color:#01b051; color:#01b051; background:#f0fdf4; }
+  :global(.btn-page.active) { background:#01b051; color:white; border-color:#01b051; font-weight:700; }
+  :global(.btn-page:disabled) { opacity:.35; cursor:not-allowed; }
+  :global(.btn-dots) { font-size:.85rem; color:#bbb; padding:0 2px; user-select:none; }
+  :global(.actions) { display:flex; gap:8px; align-items:center; }
+  :global(.btn-action) {
+    width:36px; height:36px; display:flex; align-items:center; justify-content:center;
+    background:none; border:1px solid #e0e0e0; cursor:pointer; border-radius:.5rem;
+    color:#aaa; transition:color .15s,border-color .15s,background .15s;
+  }
+  :global(.btn-action:hover)        { color:#555; border-color:#d0d0d0; background:#f9f9f9; }
+  :global(.btn-action.edit:hover)   { color:#f59e0b; border-color:#fde68a; background:#fffbeb; }
+  :global(.btn-action.view:hover)   { color:#3b82f6; border-color:#bfdbfe; background:#eff6ff; }
+  :global(.btn-action.delete:hover) { color:#ef4444; border-color:#fecaca; background:#fff1f1; }
+  :global(.badge) { display:inline-flex; align-items:center; padding:4px 12px; border-radius:20px; font-size:.75rem; font-weight:600; }
+  :global(.badge-pending)  { background:#eff6ff; color:#3b82f6; }
+  :global(.badge-done)     { background:#f0fdf4; color:#16a34a; }
+  :global(.badge-inactive) { background:#f3f4f6; color:#9ca3af; }
+
+  .td-title { font-weight:600; color:#111; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .td-desc  { color:#555; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .td-time  { color:#374151; font-weight:500; white-space:nowrap; }
+  .td-date  { color:#888; white-space:nowrap; font-size:.85rem; }
+  .table-footer { display:flex; justify-content:space-between; align-items:center; margin-top:1rem; padding-top:.75rem; border-top:1px solid #eee; }
+  #count-label { font-size:.8rem; color:#888; }
+  #pagination  { display:flex; align-items:center; gap:4px; }
+  .loading, .empty { text-align:center; color:#aaa; font-size:.875rem; padding:2rem; }
+</style>
+
+<script>
+  import {
+    getAdminWebinars,
+    getAdminWebinarById,
+    createWebinar,
+    updateWebinar,
+    deleteWebinar,
+    getWebinarRegistrations,
+    type WebinarData,
+  } from "../../../libs/api/admin/adminWebinarApi";
+
+  interface WebinarResponse {
+    id: number;
+    title: string;
+    description?: string;
+    event_date: string;
+    start_time: string;
+    end_time: string;
+    is_active: number;
+  }
+interface RegistrationResponse {
+    id: number;
+    first_name?: string;
+    last_name?: string;
+    full_name?: string;
+    name?: string;
+    email: string;
+    phone?: string;
+    company?: string;
+    created_at: string;
+}
+  // ── Helpers ────────────────────────────────────
+  function openOverlay(id: string) {
+    (document.getElementById(id) as HTMLElement).style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+  function closeOverlay(id: string) {
+    (document.getElementById(id) as HTMLElement).style.display = "none";
+    document.body.style.overflow = "";
+  }
+  function showErr(el: HTMLElement, msg: string) { el.textContent = msg; el.style.display = "block"; }
+
+  document.querySelectorAll<HTMLElement>(".modal-close, .btn-cancel-del, .btn-cancel-action").forEach(btn => {
+    btn.addEventListener("click", () => closeOverlay(btn.dataset.close!));
+  });
+  ["modal-new","modal-edit","modal-view","modal-delete"].forEach(id => {
+    document.getElementById(id)!.addEventListener("click", e => {
+      if (e.target === e.currentTarget) closeOverlay(id);
+    });
+  });
+
+  // ── Horas ──────────────────────────────────────
+  function buildTimeOptions(): string {
+    let opts = "";
+    for (let h = 0; h < 24; h++) {
+      for (const m of [0, 30]) {
+        const hh = String(h).padStart(2,"0");
+        const mm = String(m).padStart(2,"0");
+        opts += `<option value="${hh}:${mm}">${hh}:${mm}</option>`;
+      }
+    }
+    return opts;
+  }
+  const timeOpts = buildTimeOptions();
+  document.querySelectorAll<HTMLSelectElement>("#new-start,#new-end,#edit-start,#edit-end").forEach(sel => {
+    sel.innerHTML = `<option value="">Seleccionar...</option>` + timeOpts;
+  });
+
+  // ══ MODAL NUEVO ══════════════════════════════
+  const newTitle = document.getElementById("new-title") as HTMLInputElement;
+  const newDesc  = document.getElementById("new-desc")  as HTMLTextAreaElement;
+  const newStart = document.getElementById("new-start") as HTMLSelectElement;
+  const newEnd   = document.getElementById("new-end")   as HTMLSelectElement;
+  const newDate  = document.getElementById("new-date")  as HTMLInputElement;
+  const newError = document.getElementById("new-error")!;
+  const newSave  = document.getElementById("new-save")  as HTMLButtonElement;
+
+  document.getElementById("btn-new")!.addEventListener("click", () => {
+    newTitle.value = newDesc.value = "";
+    newStart.value = newEnd.value = newDate.value = "";
+    newError.style.display = "none";
+    newSave.disabled = false; newSave.textContent = "Crear webinar";
+    openOverlay("modal-new");
+  });
+
+  newSave.addEventListener("click", async () => {
+    newError.style.display = "none";
+    if (!newTitle.value.trim()) return showErr(newError, "El título es requerido");
+    if (!newStart.value)        return showErr(newError, "La hora de inicio es requerida");
+    if (!newEnd.value)          return showErr(newError, "La hora de término es requerida");
+    if (!newDate.value)         return showErr(newError, "La fecha es requerida");
+    newSave.disabled = true; newSave.textContent = "Guardando…";
+    try {
+      await createWebinar({
+        title:       newTitle.value.trim(),
+        description: newDesc.value.trim() || undefined,
+        event_date:  newDate.value,
+        start_time:  newStart.value,
+        end_time:    newEnd.value,
+      } as WebinarData);
+      closeOverlay("modal-new"); loadWebinars();
+    } catch (e: any) {
+      showErr(newError, e.message ?? "Error al crear");
+      newSave.disabled = false; newSave.textContent = "Crear webinar";
+    }
+  });
+
+  // ══ MODAL EDITAR ═════════════════════════════
+  let editingId = 0;
+  const editTitle = document.getElementById("edit-title") as HTMLInputElement;
+  const editDesc  = document.getElementById("edit-desc")  as HTMLTextAreaElement;
+  const editStart = document.getElementById("edit-start") as HTMLSelectElement;
+  const editEnd   = document.getElementById("edit-end")   as HTMLSelectElement;
+  const editDate  = document.getElementById("edit-date")  as HTMLInputElement;
+  const editError = document.getElementById("edit-error")!;
+  const editSave  = document.getElementById("edit-save")  as HTMLButtonElement;
+
+  async function openEdit(id: number) {
+    editingId = id;
+    editError.style.display = "none";
+    editSave.disabled = false; editSave.textContent = "Guardar cambios";
+    try {
+      const w = await getAdminWebinarById(id);
+      editTitle.value = w.title;
+      editDesc.value  = w.description ?? "";
+      editStart.value = w.start_time?.slice(0,5) ?? "";
+      editEnd.value   = w.end_time?.slice(0,5) ?? "";
+      editDate.value  = w.event_date?.slice(0,10) ?? "";
+      openOverlay("modal-edit");
+    } catch { alert("Error al cargar el webinar"); }
+  }
+
+  editSave.addEventListener("click", async () => {
+    editError.style.display = "none";
+    if (!editTitle.value.trim()) return showErr(editError, "El título es requerido");
+    if (!editStart.value)        return showErr(editError, "La hora de inicio es requerida");
+    if (!editEnd.value)          return showErr(editError, "La hora de término es requerida");
+    if (!editDate.value)         return showErr(editError, "La fecha es requerida");
+    editSave.disabled = true; editSave.textContent = "Guardando…";
+    try {
+      await updateWebinar(editingId, {
+        title:       editTitle.value.trim(),
+        description: editDesc.value.trim() || undefined,
+        event_date:  editDate.value,
+        start_time:  editStart.value,
+        end_time:    editEnd.value,
+      } as WebinarData);
+      closeOverlay("modal-edit"); loadWebinars();
+    } catch (e: any) {
+      showErr(editError, e.message ?? "Error al guardar");
+      editSave.disabled = false; editSave.textContent = "Guardar cambios";
+    }
+  });
+
+  // ══ MODAL VER ════════════════════════════════
+  async function openView(id: number) {
+    try {
+      const w = await getAdminWebinarById(id);
+      (document.getElementById("view-title")  as HTMLInputElement).value = w.title;
+      (document.getElementById("view-desc")   as HTMLTextAreaElement).value = w.description ?? "";
+      (document.getElementById("view-start")  as HTMLInputElement).value = w.start_time?.slice(0,5) ?? "";
+      (document.getElementById("view-end")    as HTMLInputElement).value = w.end_time?.slice(0,5) ?? "";
+      (document.getElementById("view-date")   as HTMLInputElement).value =
+        new Date(w.event_date).toLocaleDateString("es-PE", { day:"numeric", month:"long", year:"numeric" });
+      const isPast = new Date(w.event_date) < new Date();
+      (document.getElementById("view-status") as HTMLInputElement).value =
+        w.is_active === 0 ? "Inactivo" : isPast ? "Realizado" : "Pendiente";
+      openOverlay("modal-view");
+      loadRegistrations(id);
+    } catch { alert("Error al cargar el webinar"); }
+  }
+
+  async function loadRegistrations(webinarId: number) {
+    const tbody = document.getElementById("reg-tbody")!;
+    const badge = document.getElementById("reg-count")!;
+    tbody.innerHTML = `<tr><td colspan="5" class="reg-empty">Cargando...</td></tr>`;
+    try {
+      const regs: RegistrationResponse[] = await getWebinarRegistrations(webinarId);
+      badge.textContent = String(regs.length);
+      if (!regs.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="reg-empty">Sin inscripciones aún</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = regs.map(r => `
+        <tr>
+          <td>${[r.first_name, r.last_name].filter(Boolean).join(" ") || "—"}</td>
+          <td>${r.email}</td>
+          <td>${r.phone ?? "—"}</td>
+          <td>${r.company ?? "—"}</td>
+          <td>${new Date(r.created_at).toLocaleDateString("es-PE")}</td>
+        </tr>`).join("");
+    } catch {
+      badge.textContent = "0";
+      tbody.innerHTML = `<tr><td colspan="5" class="reg-empty">Sin inscripciones aún</td></tr>`;
+    }
+  }
+
+  // ══ MODAL ELIMINAR ═══════════════════════════
+  let deletingId = 0;
+  const deleteConfirm = document.getElementById("delete-confirm") as HTMLButtonElement;
+  const deleteError   = document.getElementById("delete-error")!;
+
+  function openDelete(id: number, name: string) {
+    deletingId = id;
+    document.getElementById("delete-name")!.textContent = name;
+    deleteError.style.display = "none";
+    deleteConfirm.disabled = false; deleteConfirm.textContent = "Sí, eliminar";
+    openOverlay("modal-delete");
+  }
+
+  deleteConfirm.addEventListener("click", async () => {
+    deleteConfirm.disabled = true; deleteConfirm.textContent = "Eliminando…";
+    try {
+      await deleteWebinar(deletingId); closeOverlay("modal-delete"); loadWebinars();
+    } catch (e: any) {
+      showErr(deleteError, e.message ?? "Error al eliminar");
+      deleteConfirm.disabled = false; deleteConfirm.textContent = "Sí, eliminar";
+    }
+  });
+
+  // ── Tabla ──────────────────────────────────────
+  let currentPage = 1, totalPages = 1, searchQuery = "";
+  let allWebinars: WebinarResponse[] = [];
+  let searchTimer: ReturnType<typeof setTimeout>;
+
+  const tbody      = document.getElementById("table-body")!;
+  const countLabel = document.getElementById("count-label")!;
+  const pagination = document.getElementById("pagination")!;
+  const searchInput= document.getElementById("search") as HTMLInputElement;
+
+  async function loadWebinars() {
+    tbody.innerHTML = `<tr><td colspan="6" class="loading">Cargando...</td></tr>`;
+    try {
+      allWebinars = await getAdminWebinars();
+      updateStats();
+      filterAndRender();
+    } catch {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty">Error al cargar los webinars</td></tr>`;
+    }
+  }
+
+  function updateStats() {
+    const now = new Date();
+    const total   = allWebinars.length;
+    const pending = allWebinars.filter(w => new Date(w.event_date) >= now && w.is_active !== 0).length;
+    const done    = allWebinars.filter(w => new Date(w.event_date) < now).length;
+    document.getElementById("stat-total")!.textContent   = String(total);
+    document.getElementById("stat-pending")!.textContent = String(pending);
+    document.getElementById("stat-done")!.textContent    = String(done);
+  }
+
+  function filterAndRender() {
+    const q = searchQuery.toLowerCase();
+    const filtered = q
+      ? allWebinars.filter(w => w.title?.toLowerCase().includes(q) || w.description?.toLowerCase().includes(q))
+      : allWebinars;
+    const PAGE = 6;
+    totalPages = Math.max(1, Math.ceil(filtered.length / PAGE));
+    currentPage = Math.min(currentPage, totalPages);
+    const slice = filtered.slice((currentPage - 1) * PAGE, currentPage * PAGE);
+    countLabel.textContent = `Mostrando ${slice.length} de ${filtered.length} webinars`;
+    renderRows(slice);
+    renderPagination(totalPages);
+  }
+
+  function formatDate(d: string) {
+    return new Date(d).toLocaleDateString("es-PE", { day:"numeric", month:"short", year:"numeric" });
+  }
+  function trunc(s: string, n = 30) { return s?.length > n ? s.substring(0, n) + "…" : s ?? "—"; }
+
+  function statusBadge(w: WebinarResponse): string {
+    if (w.is_active === 0) return `<span class="badge badge-inactive">Inactivo</span>`;
+    const isPast = new Date(w.event_date) < new Date();
+    return isPast
+      ? `<span class="badge badge-done">Realizado</span>`
+      : `<span class="badge badge-pending">Pendiente</span>`;
+  }
+
+  function renderRows(webinars: WebinarResponse[]) {
+    if (!webinars.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty">No se encontraron webinars</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = webinars.map(w => `
+      <tr>
+        <td class="td-title">${trunc(w.title, 32)}</td>
+        <td class="td-desc">${trunc(w.description ?? "", 38)}</td>
+        <td class="td-time">${w.start_time?.slice(0,5) ?? "—"}</td>
+        <td class="td-time">${w.end_time?.slice(0,5) ?? "—"}</td>
+        <td class="td-date">${formatDate(w.event_date)}</td>
+        <td>
+          <div class="actions">
+            <button class="btn-action edit"   title="Editar"   onclick="handleEdit(${w.id})">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="btn-action view"   title="Ver"      onclick="handleView(${w.id})">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <button class="btn-action delete" title="Eliminar" onclick="handleDelete(${w.id},'${(w.title ?? "").replace(/'/g,"\\'")}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+          </div>
+        </td>
+      </tr>`).join("");
+  }
+
+  function renderPagination(pages: number) {
+    if (pages <= 1) { pagination.innerHTML = ""; return; }
+    const delta = 1, range: number[] = [];
+    for (let i = 1; i <= pages; i++) {
+      if (i===1||i===pages||(i>=currentPage-delta&&i<=currentPage+delta)) range.push(i);
+    }
+    let html = `<button class="btn-page" onclick="goPage(${currentPage-1})" ${currentPage===1?"disabled":""}>‹</button>`;
+    let prev = 0;
+    for (const i of range) {
+      if (prev && i-prev>1) html += `<span class="btn-dots">···</span>`;
+      html += `<button class="btn-page ${i===currentPage?"active":""}" onclick="goPage(${i})">${i}</button>`;
+      prev = i;
+    }
+    html += `<button class="btn-page" onclick="goPage(${currentPage+1})" ${currentPage===pages?"disabled":""}>›</button>`;
+    pagination.innerHTML = html;
+  }
+
+  searchInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { searchQuery = searchInput.value.trim(); currentPage = 1; filterAndRender(); }, 350);
+  });
+
+  (window as any).goPage       = (p: number) => { if (p<1||p>totalPages) return; currentPage=p; filterAndRender(); };
+  (window as any).handleEdit   = (id: number) => openEdit(id);
+  (window as any).handleView   = (id: number) => openView(id);
+  (window as any).handleDelete = (id: number, name: string) => openDelete(id, name);
+
+  loadWebinars();
+</script>

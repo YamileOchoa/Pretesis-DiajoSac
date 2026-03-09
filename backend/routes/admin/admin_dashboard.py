@@ -3,6 +3,8 @@ from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.future import select as sa_select
 from config.db import get_session
 from datetime import datetime
+from sqlalchemy import func
+
 from models.models import (
     Product as ProductModel,
     Brand as BrandModel,
@@ -53,18 +55,27 @@ async def get_dashboard(session: Session = Depends(get_session)):
         .all()
     )
 
-    # ── Próximos webinars ──
-    upcoming_webinars = (
-        session.query(WebinarModel)
+# ── Próximos webinars ──
+    upcoming_webinars_query = (
+        session.query(
+            WebinarModel,
+            func.count(WebinarRegistrationModel.id).label("registration_count")
+        )
+        .outerjoin(WebinarRegistrationModel, WebinarRegistrationModel.webinar_id == WebinarModel.id)
         .filter(
             WebinarModel.is_active == 1,
             WebinarModel.event_date >= datetime.now()
         )
+        .group_by(WebinarModel.id)
         .order_by(WebinarModel.event_date.asc())
         .limit(3)
         .all()
     )
 
+    upcoming_webinars = [
+        {**{c.name: getattr(w, c.name) for c in w.__table__.columns}, "registration_count": count}
+        for w, count in upcoming_webinars_query
+    ]
     return {
         "stats": {
             "total_products":      total_products,
