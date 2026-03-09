@@ -37,27 +37,38 @@ export const prerender = false;
                             type="text"
                             id="username"
                             placeholder="Ingrese su usuario"
-                            autocomplete="username"
-                        />
+                            autocomplete="off"
+                            autocorrect="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                        />                    
                     </div>
 
                     <div class="form-group">
                         <label for="password">Contraseña :</label>
                         <div class="password-wrapper">
-                            <input
-                                type="password"
-                                id="password"
-                                placeholder="••••••••••••••••••••••"
-                                autocomplete="current-password"
-                            />
-                            <button
-                                type="button"
-                                id="togglePassword"
-                                class="toggle-pass"
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="••••••••••••••••"
+                            autocomplete="new-password"
+                        />
+                        <button type="button" id="togglePassword" class="toggle-pass">
+                            <svg
+                                id="eyeIcon"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
                             >
-                                👁
-                            </button>
-                        </div>
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>                        
+                    </div>
                     </div>
 
                     <button class="login-btn" id="loginBtn">
@@ -91,14 +102,15 @@ export const prerender = false;
             }
 
             // Toggle password
-            document
-                .getElementById("togglePassword")
-                ?.addEventListener("click", () => {
-                    const input = document.getElementById(
-                        "password",
-                    ) as HTMLInputElement;
-                    input.type =
-                        input.type === "password" ? "text" : "password";
+            const toggleBtn = document.getElementById("togglePassword");
+            const passwordInput = document.getElementById("password") as HTMLInputElement;
+            toggleBtn?.addEventListener("click", () => {
+                const type =
+                    passwordInput.getAttribute("type") === "password"
+                        ? "text"
+                        : "password";
+
+                    passwordInput.setAttribute("type", type);
                 });
 
             // Login
@@ -337,5 +349,13 @@ export const prerender = false;
         .login-left {
             padding: 2rem 1.5rem;
         }
+    }
+    input::-ms-reveal,
+    input::-ms-clear {
+        display: none;
+    }
+    input[type="password"]::-webkit-credentials-auto-fill-button,
+    input[type="password"]::-webkit-textfield-decoration-container {
+        display: none !important;
     }
 </style>

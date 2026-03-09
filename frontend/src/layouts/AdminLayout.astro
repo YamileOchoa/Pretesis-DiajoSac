@@ -251,19 +251,29 @@ const { title = "Panel Admin | DIAJO SAC", currentPage = "dashboard" } =
         font-size: 0.7rem;
     }
 
-    .logout-btn {
-        background: none;
-        border: none;
-        color: rgba(255, 255, 255, 0.4);
-        font-size: 1.1rem;
-        cursor: pointer;
-        transition: color 0.2s;
-    }
+.logout-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s ease;
+}
 
-    .logout-btn:hover {
-        color: #ff4444;
-    }
+.logout-btn:hover {
+    color: #ff4d4d;
+    background: rgba(255, 77, 77, 0.08);
+    transform: translateY(-1px);
+}
 
+.logout-btn:active {
+    transform: scale(0.95);
+}
     .admin-main {
         margin-left: 220px;
         flex: 1;
