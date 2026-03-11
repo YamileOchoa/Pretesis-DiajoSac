@@ -1,0 +1,166 @@
+---
+---
+
+<div class="modal-overlay" id="viewModalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Pre - Visualización del Producto</h2>
+      <button class="btn-close" id="viewCloseBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="field-row">
+          <div class="field">
+            <label>Marca:</label>
+            <div class="field-value" id="viewBrand"></div>
+          </div>
+          <div class="field">
+            <label>Categoría:</label>
+            <div class="field-value" id="viewCategory"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Características</label>
+          <div class="field-value" id="viewName"></div>
+        </div>
+        <div class="field">
+          <label>Descripción:</label>
+          <div class="field-value field-textarea" id="viewDescription"></div>
+        </div>
+        <div class="field">
+          <label>Características</label>
+          <div id="viewCharacteristics"></div>
+        </div>
+        <div class="field">
+          <label>Ficha Técnica:</label>
+          <div class="field-value" id="viewTechnicalSheet"></div>
+        </div>
+      </div>
+      <div class="modal-right">
+        <img id="viewImage" src="" alt="Imagen del producto" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const overlay = document.getElementById("viewModalOverlay")!;
+  const closeBtn = document.getElementById("viewCloseBtn")!;
+
+  window.addEventListener("openViewModal", (e: any) => {
+    const p = e.detail;
+
+    document.getElementById("viewBrand")!.textContent = p.brand?.name || "--";
+    document.getElementById("viewCategory")!.textContent = p.category?.name || "--";
+    document.getElementById("viewName")!.textContent = p.name;
+    document.getElementById("viewDescription")!.textContent = p.description;
+    document.getElementById("viewTechnicalSheet")!.textContent = p.technical_sheet_name || "Sin PDF";
+
+    const chars = document.getElementById("viewCharacteristics")!;
+    if (Array.isArray(p.characteristics) && p.characteristics.length > 0) {
+      chars.innerHTML = p.characteristics.map((c: string) =>
+        `<div class="field-value char-item">${c}</div>`
+      ).join("");
+    } else {
+      chars.innerHTML = `<div class="field-value">Sin características</div>`;
+    }
+
+    const img = document.getElementById("viewImage") as HTMLImageElement;
+    img.src = p.image_url || "/images/placeholder.png";
+
+    overlay.classList.add("active");
+  });
+
+  function closeModal() { overlay.classList.remove("active"); }
+  closeBtn.addEventListener("click", closeModal);
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+</script>
+
+<style>
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .modal-header h2 { font-size: 1rem; font-weight: 700; color: #1a1a1a; margin: 0; }
+
+  .btn-close {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s;
+  }
+
+  .btn-close:hover { color: #1a1a1a; }
+
+  .modal-body {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 1.5rem;
+  }
+
+  .modal-left { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 0.3rem; }
+  .field label { font-size: 0.8rem; font-weight: 600; color: #888; }
+
+  .field-value {
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    color: #1a1a1a;
+    background: #fafafa;
+  }
+
+  .field-textarea { min-height: 80px; line-height: 1.5; }
+
+  .char-item { margin-bottom: 0.4rem; }
+
+  .modal-right {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .modal-right img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 0.75rem;
+    background: #fafafa;
+  }
+</style>

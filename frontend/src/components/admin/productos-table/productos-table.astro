@@ -1,0 +1,368 @@
+---
+---
+
+<div class="toolbar">
+  <div class="search-wrapper">
+    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Buscar producto..." class="search-input" />
+  </div>
+  <select id="categoryFilter" class="filter-select">
+    <option value="">Todas las categorías</option>
+  </select>
+  <select id="brandFilter" class="filter-select">
+    <option value="">Todas las marcas</option>
+  </select>
+  <button class="btn-nuevo" id="btnNuevo">+ Nuevo producto</button>
+</div>
+
+<div class="table-wrapper">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>PRODUCTO</th>
+        <th>CATEGORÍA</th>
+        <th>MARCA</th>
+        <th>FICHA TÉCNICA</th>
+        <th>IMAGEN</th>
+        <th>ACCIONES</th>
+      </tr>
+    </thead>
+    <tbody id="productosTableBody">
+      <tr><td colspan="6" class="loading-cell">Cargando...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="table-footer">
+  <span id="tableInfo">Mostrando -- productos</span>
+  <div class="pagination">
+    <button id="prevBtn" class="page-btn" disabled>‹</button>
+    <span id="pageNumbers" class="page-numbers"></span>
+    <button id="nextBtn" class="page-btn">›</button>
+  </div>
+</div>
+
+<script>
+  import { getAdminProducts } from "../../../libs/api/admin/adminProductApi";
+  import { getAdminCategories } from "../../../libs/api/admin/adminCategoryApi";
+  import { getAdminBrands } from "../../../libs/api/admin/adminBrandApi";
+
+  let allProducts: any[] = [];
+  let filtered: any[] = [];
+  let currentPage = 1;
+  const perPage = 6;
+
+  async function init() {
+    try {
+      const [products, categories, brands] = await Promise.all([
+        getAdminProducts(),
+        getAdminCategories(),
+        getAdminBrands(),
+      ]);
+
+      allProducts = products;
+      filtered = products;
+
+      const categoryFilter = document.getElementById("categoryFilter")!;
+      categories.forEach((c: any) => {
+        categoryFilter.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+      });
+
+      const brandFilter = document.getElementById("brandFilter")!;
+      brands.forEach((b: any) => {
+        brandFilter.innerHTML += `<option value="${b.id}">${b.name}</option>`;
+      });
+
+      renderPage(1);
+    } catch (e) {
+      console.error("Error cargando productos:", e);
+    }
+  }
+
+  function applyFilters() {
+    const search = (document.getElementById("searchInput") as HTMLInputElement).value.toLowerCase();
+    const categoryId = (document.getElementById("categoryFilter") as HTMLSelectElement).value;
+    const brandId = (document.getElementById("brandFilter") as HTMLSelectElement).value;
+
+    filtered = allProducts.filter((p: any) => {
+      const matchSearch = p.name.toLowerCase().includes(search);
+      const matchCategory = categoryId ? p.category?.id == categoryId : true;
+      const matchBrand = brandId ? p.brand?.id == brandId : true;
+      return matchSearch && matchCategory && matchBrand;
+    });
+
+    renderPage(1);
+  }
+
+  function renderPage(page: number) {
+    currentPage = page;
+    const total = filtered.length;
+    const totalPages = Math.ceil(total / perPage);
+    const start = (page - 1) * perPage;
+    const pageProducts = filtered.slice(start, start + perPage);
+
+    const tbody = document.getElementById("productosTableBody")!;
+    tbody.innerHTML = pageProducts.map((p: any) => {
+      const hasPDF = p.technical_sheet_name && p.technical_sheet_name !== "";
+      const hasImage = p.image_url && p.image_url !== "";
+      return `
+        <tr>
+          <td class="product-name">${p.name}</td>
+          <td><span class="badge-category">${p.category?.name || "--"}</span></td>
+          <td>${p.brand?.name || "--"}</td>
+          <td><span class="badge-pdf ${hasPDF ? "pdf-ok" : "pdf-no"}">${hasPDF ? "PDF Disponible" : "Sin PDF"}</span></td>
+          <td>
+            ${hasImage
+              ? `<img src="${p.image_url}" alt="${p.name}" class="product-thumb" />`
+              : `<span class="no-image">Sin imagen</span>`
+            }
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-action edit" title="Editar" data-id="${p.id}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </button>
+              <button class="btn-action view" title="Ver" data-id="${p.id}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button class="btn-action delete" title="Eliminar" data-id="${p.id}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("tableInfo")!.textContent = `Mostrando ${pageProducts.length} de ${total} productos`;
+
+    const pageNumbers = document.getElementById("pageNumbers")!;
+    const pages = [];
+    if (currentPage > 1) pages.push(currentPage - 1);
+    pages.push(currentPage);
+    if (currentPage < totalPages) pages.push(currentPage + 1);
+    pageNumbers.innerHTML = pages.map(p =>
+      `<button class="page-num ${p === currentPage ? "active" : ""}" data-page="${p}">${p}</button>`
+    ).join("");
+
+    (document.getElementById("prevBtn") as HTMLButtonElement).disabled = page === 1;
+    (document.getElementById("nextBtn") as HTMLButtonElement).disabled = page === totalPages;
+
+    document.querySelectorAll(".page-num").forEach(btn =>
+      btn.addEventListener("click", () => renderPage(Number(btn.getAttribute("data-page"))))
+    );
+    document.getElementById("prevBtn")!.onclick = () => renderPage(currentPage - 1);
+    document.getElementById("nextBtn")!.onclick = () => renderPage(currentPage + 1);
+
+    // Delegación de eventos
+    tbody.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest(".btn-action");
+      if (!btn) return;
+      const id = btn.getAttribute("data-id");
+      const product = allProducts.find(p => p.id == id);
+      if (!product) return;
+      if (btn.classList.contains("edit")) {
+        window.dispatchEvent(new CustomEvent("openEditModal", { detail: product }));
+      } else if (btn.classList.contains("view")) {
+        window.dispatchEvent(new CustomEvent("openViewModal", { detail: product }));
+      } else if (btn.classList.contains("delete")) {
+        window.dispatchEvent(new CustomEvent("openDeleteModal", { detail: product }));
+      }
+    });
+  }
+
+  document.getElementById("searchInput")!.addEventListener("input", applyFilters);
+  document.getElementById("categoryFilter")!.addEventListener("change", applyFilters);
+  document.getElementById("brandFilter")!.addEventListener("change", applyFilters);
+
+  document.getElementById("btnNuevo")!.addEventListener("click", () => {
+    window.dispatchEvent(new CustomEvent("openNewModal"));
+  });
+
+  window.addEventListener("refreshProducts", () => {
+    allProducts = [];
+    filtered = [];
+    init();
+  });
+
+  init();
+</script>
+
+<style is:global>
+  .toolbar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+  .search-wrapper {
+  position: relative;
+  width: 500px;
+  flex-shrink: 0;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    pointer-events: none;
+  }
+
+  .search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 1rem 0.6rem 2.25rem;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-family: "Outfit", sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+  .search-input:focus { border-color: #01b051; }
+
+  .filter-select {
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-family: "Outfit", sans-serif;
+  outline: none;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.2s;
+  flex-shrink: 0;
+  max-width: 160px;
+  }
+
+  .filter-select:focus { border-color: #01b051; }
+
+  .btn-nuevo {
+    padding: 0.6rem 1.25rem;
+    background: #01b051;
+    color: #fff;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+    font-family: "Outfit", sans-serif;
+    margin-left: auto;
+  }
+
+  .btn-nuevo:hover { background: #019444; }
+
+  .table-wrapper { width: 100%; overflow-x: auto; }
+  .data-table { width: 100%; border-collapse: collapse; }
+
+  .data-table th {
+    text-align: left;
+    font-size: 0.75rem;
+    color: #aaa;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid #f0f0f0;
+  }
+
+  .data-table tbody tr { border-bottom: 1px solid #f0f0f0; }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background-color: #fafafa; }
+
+  .data-table td {
+    padding: 0.85rem 1rem;
+    font-size: 0.875rem;
+    color: #1a1a1a;
+    vertical-align: middle;
+  }
+
+  .product-name { font-weight: 600; }
+
+  .badge-category {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #e8f5ee;
+    color: #01b051;
+  }
+
+  .badge-pdf {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .pdf-ok { background: #e8f0ff; color: #6c63ff; }
+  .pdf-no { background: #f0f0f0; color: #888; }
+
+  .product-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 0.4rem;
+    border: 1px solid #f0f0f0;
+  }
+
+  .no-image {
+    font-size: 0.75rem;
+    color: #aaa;
+  }
+
+  .actions { display: flex; gap: 8px; align-items: center; }
+
+  .btn-action {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    background: none; border: 1px solid #e0e0e0;
+    cursor: pointer; border-radius: 0.5rem;
+    color: #aaa; transition: color .15s, border-color .15s, background .15s;
+  }
+
+  .btn-action:hover        { color: #555; border-color: #d0d0d0; background: #f9f9f9; }
+  .btn-action.edit:hover   { color: #f59e0b; border-color: #fde68a; background: #fffbeb; }
+  .btn-action.view:hover   { color: #3b82f6; border-color: #bfdbfe; background: #eff6ff; }
+  .btn-action.delete:hover { color: #ef4444; border-color: #fecaca; background: #fff1f1; }
+
+  .loading-cell { text-align: center; color: #aaa; font-size: 0.85rem; padding: 2rem; }
+
+  .table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  #tableInfo { font-size: 0.8rem; color: #888; }
+  .pagination { display: flex; align-items: center; gap: 0.25rem; }
+
+  .page-btn, .page-num {
+    width: 32px; height: 32px;
+    border: 1px solid #e0e0e0;
+    border-radius: 0.4rem;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .page-numbers { display: flex; gap: 0.25rem; }
+  .page-btn:hover:not(:disabled), .page-num:hover { border-color: #01b051; color: #01b051; }
+  .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .page-num.active { background: #01b051; color: #fff; border-color: #01b051; font-weight: 600; }
+</style>

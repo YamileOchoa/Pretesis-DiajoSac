@@ -1,0 +1,43 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import ProductosTable from "../../../components/admin/productos-table/productos-table.astro";
+import ProductoModalNuevo from "../../../components/admin/products-modals/modal-nuevo.astro";
+import ProductoModalVer from "../../../components/admin/products-modals/modal-ver.astro";
+import ProductoModalEliminar from "../../../components/admin/products-modals/modal-eliminar.astro";
+
+export const prerender = false;
+---
+
+<AdminLayout title="Productos | DIAJO SAC" currentPage="productos">
+  <div class="page">
+    <div class="page-header">
+      <h1>Productos</h1>
+      <p>Bienvenido de vuelta, Admin</p>
+    </div>
+    <div class="card">
+      <ProductosTable />
+    </div>
+  </div>
+
+  <ProductoModalNuevo />
+  <ProductoModalVer />
+  <ProductoModalEliminar />
+</AdminLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .page-header h1 { font-size: 1.5rem; font-weight: 700; color: #1a1a1a; margin: 0; }
+  .page-header p { color: #888; font-size: 0.9rem; margin: 0.25rem 0 0 0; }
+
+  .card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+</style>
