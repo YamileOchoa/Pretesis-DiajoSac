@@ -1,72 +1,89 @@
 ---
+
 ---
 
-<div class="modal-overlay" id="newModalOverlay">
+<div id="modal-new" class="modal-overlay" style="display:none">
   <div class="modal">
     <div class="modal-header">
-      <div class="header-left">
-        <button class="btn-back" id="modalBackBtn">←</button>
-        <h2 id="modalTitle">NUEVO PRODUCTO</h2>
+      <div class="modal-title-row">
+        <span class="modal-dot"></span>
+        <h3 id="modalTitle">NUEVO PRODUCTO</h3>
       </div>
+      <button class="modal-close" id="modalCloseBtn">✕</button>
     </div>
-
     <div class="modal-body">
-      <!-- FORMULARIO -->
       <div class="modal-form">
         <div class="field-row">
-          <div class="field">
-            <label>Marca:</label>
+          <div class="form-group">
+            <label>Marca <span class="req">*</span></label>
             <select id="formBrand" class="form-select">
               <option value="">Seleccionar</option>
             </select>
           </div>
-          <div class="field">
-            <label>Categoría:</label>
+          <div class="form-group">
+            <label>Categoría <span class="req">*</span></label>
             <select id="formCategory" class="form-select">
               <option value="">Seleccionar</option>
             </select>
           </div>
         </div>
 
-        <div class="field">
-          <label>Nombre:</label>
-          <input type="text" id="formName" class="form-input" placeholder="GUANTE ANTI CORTE MALLA METÁLICA" />
+        <div class="form-group">
+          <label>Nombre <span class="req">*</span></label>
+          <input
+            type="text"
+            id="formName"
+            placeholder="GUANTE ANTI CORTE MALLA METÁLICA"
+          />
         </div>
 
-        <div class="field">
-          <label>Descripción:</label>
-          <textarea id="formDescription" class="form-textarea" placeholder="Guante de malla en acero inoxidable..."></textarea>
+        <div class="form-group">
+          <label>Descripción <span class="req">*</span></label>
+          <textarea
+            id="formDescription"
+            rows="3"
+            placeholder="Guante de malla en acero inoxidable..."></textarea>
         </div>
 
-        <div class="field">
-          <label>Características:</label>
+        <div class="form-group">
+          <label>Características</label>
           <div id="characteristicsList">
             <div class="char-row">
-              <input type="text" class="form-input char-input" placeholder="Material en acero inoxidable" />
+              <input
+                type="text"
+                class="char-input"
+                placeholder="Material en acero inoxidable"
+              />
               <button class="btn-remove-char">✕</button>
             </div>
           </div>
-          <button class="btn-add-char" id="addCharBtn">+ Agregar característica</button>
+          <button class="btn-add-char" id="addCharBtn"
+            >+ Agregar característica</button
+          >
         </div>
 
-        <div class="field">
-          <label>Ficha Técnica:</label>
-          <input type="text" id="formTechnicalSheet" class="form-input" placeholder="nombre-ficha.pdf" />
+        <div class="form-group">
+          <label>Ficha Técnica</label>
+          <input
+            type="text"
+            id="formTechnicalSheet"
+            placeholder="nombre-ficha.pdf"
+          />
         </div>
 
-        <div class="field">
-          <label>Imagen (URL):</label>
-          <input type="text" id="formImageUrl" class="form-input" placeholder="https://..." />
+        <div class="form-group">
+          <label>Imagen (URL)</label>
+          <input type="text" id="formImageUrl" placeholder="https://..." />
         </div>
 
-        <div id="formError" class="form-error" style="display:none"></div>
-
-        <button class="btn-guardar" id="formSaveBtn">Guardar</button>
+        <div id="formError" class="modal-error" style="display:none"></div>
+        <button class="btn-save" id="formSaveBtn">Guardar</button>
       </div>
 
-      <!-- IMAGEN DECORATIVA -->
       <div class="modal-preview">
-        <img src="/images/admin-login.png" alt="Preview" />
+        <div class="preview-box">
+          <img src="/assets/nuevoproduct.png" alt="Preview" />
+        </div>
       </div>
     </div>
   </div>
@@ -75,73 +92,59 @@
 <script>
   import { getAdminCategories } from "../../../libs/api/admin/adminCategoryApi";
   import { getAdminBrands } from "../../../libs/api/admin/adminBrandApi";
-  import { createProduct, updateProduct } from "../../../libs/api/admin/adminProductApi";
+  import {
+    createProduct,
+    updateProduct,
+  } from "../../../libs/api/admin/adminProductApi";
 
   let editingId: number | null = null;
 
-  const overlay = document.getElementById("newModalOverlay")!;
-  const title = document.getElementById("modalTitle")!;
-  const saveBtn = document.getElementById("formSaveBtn")!;
+  const overlay = document.getElementById("modal-new")!;
+  const titleEl = document.getElementById("modalTitle")!;
+  const saveBtn = document.getElementById("formSaveBtn") as HTMLButtonElement;
   const errorDiv = document.getElementById("formError")!;
 
-  // Cargar marcas y categorías
+  function openOverlay() {
+    overlay.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+  function closeOverlay() {
+    overlay.style.display = "none";
+    document.body.style.overflow = "";
+    editingId = null;
+  }
+
+  document
+    .getElementById("modalCloseBtn")!
+    .addEventListener("click", closeOverlay);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeOverlay();
+  });
+
+  // Cargar selects
   async function loadSelects() {
     const [categories, brands] = await Promise.all([
       getAdminCategories(),
       getAdminBrands(),
     ]);
-
-    const brandSelect = document.getElementById("formBrand")!;
-    const categorySelect = document.getElementById("formCategory")!;
-
-    brandSelect.innerHTML = `<option value="">Seleccionar</option>` +
-      brands.map((b: any) => `<option value="${b.id}">${b.name}</option>`).join("");
-
-    categorySelect.innerHTML = `<option value="">Seleccionar</option>` +
-      categories.map((c: any) => `<option value="${c.id}">${c.name}</option>`).join("");
+    const brandSelect = document.getElementById(
+      "formBrand",
+    ) as HTMLSelectElement;
+    const categorySelect = document.getElementById(
+      "formCategory",
+    ) as HTMLSelectElement;
+    brandSelect.innerHTML =
+      `<option value="">Seleccionar</option>` +
+      brands
+        .map((b: any) => `<option value="${b.id}">${b.name}</option>`)
+        .join("");
+    categorySelect.innerHTML =
+      `<option value="">Seleccionar</option>` +
+      categories
+        .map((c: any) => `<option value="${c.id}">${c.name}</option>`)
+        .join("");
   }
-
   loadSelects();
-
-  // Abrir modal nuevo
-  window.addEventListener("openNewModal", () => {
-    editingId = null;
-    title.textContent = "NUEVO PRODUCTO";
-    resetForm();
-    overlay.classList.add("active");
-  });
-
-  // Abrir modal editar
-  window.addEventListener("openEditModal", (e: any) => {
-    const p = e.detail;
-    editingId = p.id;
-    title.textContent = "EDITAR PRODUCTO";
-
-    (document.getElementById("formName") as HTMLInputElement).value = p.name;
-    (document.getElementById("formDescription") as HTMLTextAreaElement).value = p.description;
-    (document.getElementById("formTechnicalSheet") as HTMLInputElement).value = p.technical_sheet_name || "";
-    (document.getElementById("formImageUrl") as HTMLInputElement).value = p.image_url || "";
-    (document.getElementById("formBrand") as HTMLSelectElement).value = p.brand_id || "";
-    (document.getElementById("formCategory") as HTMLSelectElement).value = p.category_id || "";
-
-    // Características
-    const list = document.getElementById("characteristicsList")!;
-    list.innerHTML = "";
-    const chars = Array.isArray(p.characteristics) ? p.characteristics : [];
-    if (chars.length === 0) chars.push("");
-    chars.forEach((c: string) => addCharRow(c));
-
-    overlay.classList.add("active");
-  });
-
-  // Cerrar modal
-  function closeModal() {
-    overlay.classList.remove("active");
-    editingId = null;
-  }
-
-  document.getElementById("modalBackBtn")!.addEventListener("click", closeModal);
-  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
 
   // Características
   function addCharRow(value = "") {
@@ -149,168 +152,297 @@
     const row = document.createElement("div");
     row.className = "char-row";
     row.innerHTML = `
-      <input type="text" class="form-input char-input" placeholder="Característica" value="${value}" />
+      <input type="text" class="char-input" placeholder="Característica" value="${value}" />
       <button class="btn-remove-char">✕</button>
     `;
-    row.querySelector(".btn-remove-char")!.addEventListener("click", () => row.remove());
+    row
+      .querySelector(".btn-remove-char")!
+      .addEventListener("click", () => row.remove());
     list.appendChild(row);
   }
 
-  document.getElementById("addCharBtn")!.addEventListener("click", () => addCharRow());
+  document
+    .getElementById("addCharBtn")!
+    .addEventListener("click", () => addCharRow());
 
-  // Inicializar primer remove
   document.querySelector(".btn-remove-char")!.addEventListener("click", (e) => {
     (e.target as HTMLElement).closest(".char-row")?.remove();
   });
 
-  // Reset form
   function resetForm() {
     (document.getElementById("formName") as HTMLInputElement).value = "";
-    (document.getElementById("formDescription") as HTMLTextAreaElement).value = "";
-    (document.getElementById("formTechnicalSheet") as HTMLInputElement).value = "";
+    (document.getElementById("formDescription") as HTMLTextAreaElement).value =
+      "";
+    (document.getElementById("formTechnicalSheet") as HTMLInputElement).value =
+      "";
     (document.getElementById("formImageUrl") as HTMLInputElement).value = "";
     (document.getElementById("formBrand") as HTMLSelectElement).value = "";
     (document.getElementById("formCategory") as HTMLSelectElement).value = "";
     document.getElementById("characteristicsList")!.innerHTML = `
       <div class="char-row">
-        <input type="text" class="form-input char-input" placeholder="Material en acero inoxidable" />
+        <input type="text" class="char-input" placeholder="Material en acero inoxidable" />
         <button class="btn-remove-char">✕</button>
       </div>
     `;
     errorDiv.style.display = "none";
   }
 
+  // Abrir nuevo
+  window.addEventListener("openNewModal", () => {
+    editingId = null;
+    titleEl.textContent = "NUEVO PRODUCTO";
+    resetForm();
+    openOverlay();
+  });
+
+  // Abrir editar
+  window.addEventListener("openEditModal", (e: any) => {
+    const p = e.detail;
+    editingId = p.id;
+    titleEl.textContent = "EDITAR PRODUCTO";
+
+    (document.getElementById("formName") as HTMLInputElement).value = p.name;
+    (document.getElementById("formDescription") as HTMLTextAreaElement).value =
+      p.description;
+    (document.getElementById("formTechnicalSheet") as HTMLInputElement).value =
+      p.technical_sheet_name || "";
+    (document.getElementById("formImageUrl") as HTMLInputElement).value =
+      p.image_url || "";
+    (document.getElementById("formBrand") as HTMLSelectElement).value =
+      p.brand_id || "";
+    (document.getElementById("formCategory") as HTMLSelectElement).value =
+      p.category_id || "";
+
+    const list = document.getElementById("characteristicsList")!;
+    list.innerHTML = "";
+    const chars = Array.isArray(p.characteristics) ? p.characteristics : [];
+    if (chars.length === 0) chars.push("");
+    chars.forEach((c: string) => addCharRow(c));
+
+    errorDiv.style.display = "none";
+    openOverlay();
+  });
+
   // Guardar
   saveBtn.addEventListener("click", async () => {
-    const name = (document.getElementById("formName") as HTMLInputElement).value.trim();
-    const description = (document.getElementById("formDescription") as HTMLTextAreaElement).value.trim();
-    const technical_sheet_name = (document.getElementById("formTechnicalSheet") as HTMLInputElement).value.trim();
-    const image_url = (document.getElementById("formImageUrl") as HTMLInputElement).value.trim();
-    const brand_id = Number((document.getElementById("formBrand") as HTMLSelectElement).value);
-    const category_id = Number((document.getElementById("formCategory") as HTMLSelectElement).value);
+    errorDiv.style.display = "none";
+    const name = (
+      document.getElementById("formName") as HTMLInputElement
+    ).value.trim();
+    const description = (
+      document.getElementById("formDescription") as HTMLTextAreaElement
+    ).value.trim();
+    const technical_sheet_name = (
+      document.getElementById("formTechnicalSheet") as HTMLInputElement
+    ).value.trim();
+    const image_url = (
+      document.getElementById("formImageUrl") as HTMLInputElement
+    ).value.trim();
+    const brand_id = Number(
+      (document.getElementById("formBrand") as HTMLSelectElement).value,
+    );
+    const category_id = Number(
+      (document.getElementById("formCategory") as HTMLSelectElement).value,
+    );
     const characteristics = Array.from(document.querySelectorAll(".char-input"))
       .map((el) => (el as HTMLInputElement).value.trim())
       .filter(Boolean);
 
-    if (!name || !description || !brand_id || !category_id) {
-      errorDiv.textContent = "Por favor completa todos los campos obligatorios.";
-      errorDiv.style.display = "block";
-      return;
-    }
+    if (!name) return showErr("El nombre es requerido");
+    if (!description) return showErr("La descripción es requerida");
+    if (!brand_id) return showErr("La marca es requerida");
+    if (!category_id) return showErr("La categoría es requerida");
 
-    saveBtn.textContent = "Guardando...";
-    saveBtn.setAttribute("disabled", "true");
-    errorDiv.style.display = "none";
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Guardando…";
 
     try {
-      const payload = { name, description, technical_sheet_name, image_url, brand_id, category_id, characteristics };
-
+      const payload = {
+        name,
+        description,
+        technical_sheet_name,
+        image_url,
+        brand_id,
+        category_id,
+        characteristics,
+      };
       if (editingId) {
         await updateProduct(editingId, payload);
       } else {
         await createProduct(payload);
       }
-
-      closeModal();
+      closeOverlay();
       window.dispatchEvent(new CustomEvent("refreshProducts"));
     } catch (e: any) {
       errorDiv.textContent = e.message || "Error al guardar el producto.";
       errorDiv.style.display = "block";
     } finally {
+      saveBtn.disabled = false;
       saveBtn.textContent = "Guardar";
-      saveBtn.removeAttribute("disabled");
     }
   });
+
+  function showErr(msg: string) {
+    errorDiv.textContent = msg;
+    errorDiv.style.display = "block";
+  }
 </script>
 
-<style>
-  .modal-overlay {
+<style is:global>
+  .req {
+    color: #ef4444;
+  }
+
+  #modal-new.modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    display: none;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+    display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    padding: 1rem;
   }
 
-  .modal-overlay.active { display: flex; }
-
-  .modal {
-    background: #fff;
+  #modal-new .modal {
+    background: white;
     border-radius: 1rem;
-    padding: 1.5rem;
-    width: 90%;
-    max-width: 850px;
+    width: 100%;
+    max-width: 900px;
     max-height: 90vh;
     overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalInNew 0.2s ease;
   }
 
-  .modal-header {
+  @keyframes modalInNew {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  #modal-new .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  #modal-new .modal-title-row {
     display: flex;
     align-items: center;
-    margin-bottom: 1.25rem;
+    gap: 0.6rem;
   }
-
-  .header-left { display: flex; align-items: center; gap: 0.75rem; }
-
-  .btn-back {
-    background: #e8f5ee;
-    border: none;
+  #modal-new .modal-dot {
+    width: 10px;
+    height: 10px;
+    background: #01b051;
     border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    cursor: pointer;
-    font-size: 1rem;
-    color: #01b051;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  #modal-new .modal-header h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+    letter-spacing: 0.05em;
   }
 
-  .btn-back:hover { background: #d0ede0; }
+  #modal-new .modal-close {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: #aaa;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 0.4rem;
+    transition:
+      color 0.15s,
+      background 0.15s;
+  }
+  #modal-new .modal-close:hover {
+    color: #555;
+    background: #f5f5f5;
+  }
 
-  .modal-header h2 { font-size: 1rem; font-weight: 700; color: #1a1a1a; margin: 0; }
-
-  .modal-body {
+  #modal-new .modal-body {
     display: grid;
     grid-template-columns: 1fr 280px;
     gap: 1.5rem;
+    padding: 1.5rem;
   }
 
-  .modal-form { display: flex; flex-direction: column; gap: 0.85rem; }
+  #modal-new .modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
 
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  #modal-new .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
 
-  .field { display: flex; flex-direction: column; gap: 0.3rem; }
-  .field label { font-size: 0.85rem; font-weight: 600; color: #1a1a1a; }
+  #modal-new .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  #modal-new .form-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #374151;
+  }
 
-  .form-input, .form-select, .form-textarea {
-    padding: 0.6rem 0.75rem;
-    border: 1.5px solid #e0e0e0;
+  #modal-new .form-group input,
+  #modal-new .form-group textarea,
+  #modal-new .form-group select,
+  #modal-new .char-input {
+    padding: 9px 12px;
+    border: 1px solid #e0e0e0;
     border-radius: 0.5rem;
     font-size: 0.875rem;
-    font-family: "Outfit", sans-serif;
+    font-family: inherit;
+    color: #1a1a1a;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border 0.2s;
     width: 100%;
+    box-sizing: border-box;
+    background: white;
   }
 
-  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: #01b051; }
+  #modal-new .form-group input:focus,
+  #modal-new .form-group textarea:focus,
+  #modal-new .form-group select:focus,
+  #modal-new .char-input:focus {
+    border-color: #01b051;
+    box-shadow: 0 0 0 3px rgba(1, 176, 81, 0.08);
+  }
 
-  .form-textarea { min-height: 90px; resize: vertical; }
+  #modal-new .form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+  }
 
-  .char-row {
+  #modal-new .char-row {
     display: flex;
     gap: 0.5rem;
     align-items: center;
     margin-bottom: 0.4rem;
   }
+  #modal-new .char-row .char-input {
+    flex: 1;
+    width: auto;
+  }
 
-  .char-row .form-input { flex: 1; }
-
-  .btn-remove-char {
+  #modal-new .btn-remove-char {
     background: none;
     border: none;
     cursor: pointer;
@@ -318,11 +450,13 @@
     font-size: 0.85rem;
     padding: 0.25rem;
     transition: color 0.2s;
+    flex-shrink: 0;
+  }
+  #modal-new .btn-remove-char:hover {
+    color: #ef4444;
   }
 
-  .btn-remove-char:hover { color: #ef4444; }
-
-  .btn-add-char {
+  #modal-new .btn-add-char {
     background: none;
     border: none;
     color: #01b051;
@@ -330,47 +464,62 @@
     font-weight: 600;
     cursor: pointer;
     padding: 0;
-    font-family: "Outfit", sans-serif;
+    font-family: inherit;
     margin-top: 0.25rem;
   }
 
-  .form-error {
-    background: #fff0f0;
-    border: 1px solid #ffcccc;
-    color: #cc0000;
-    padding: 0.6rem 0.75rem;
+  #modal-new .modal-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
     border-radius: 0.5rem;
-    font-size: 0.85rem;
+    padding: 8px 12px;
+    font-size: 0.82rem;
   }
 
-  .btn-guardar {
-    width: 100%;
-    padding: 0.75rem;
+  #modal-new .btn-save {
     background: #01b051;
-    color: #fff;
+    color: white;
     border: none;
     border-radius: 0.5rem;
-    font-size: 0.9rem;
+    padding: 11px;
     font-weight: 700;
+    font-size: 0.9rem;
     cursor: pointer;
-    font-family: "Outfit", sans-serif;
-    transition: background 0.2s;
+    font-family: inherit;
+    width: 100%;
     margin-top: 0.25rem;
+    transition: filter 0.2s;
+  }
+  #modal-new .btn-save:hover {
+    filter: brightness(0.92);
+  }
+  #modal-new .btn-save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
-  .btn-guardar:hover { background: #019444; }
-  .btn-guardar:disabled { background: #aaa; cursor: not-allowed; }
-
-  .modal-preview {
+  #modal-new .modal-preview {
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .modal-preview img {
+  #modal-new .preview-box {
+    width: 100%;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1.5px solid #e0e0e0;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+  }
+
+  #modal-new .preview-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 0.75rem;
   }
 </style>

@@ -1,0 +1,281 @@
+---
+
+---
+
+<div id="modal-delete-category" class="modal-overlay" style="display:none">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <div class="modal-title-row">
+                <span class="modal-dot" style="background:#ef4444"></span>
+                <h3>ELIMINAR CATEGORÍA</h3>
+            </div>
+            <button class="modal-close" data-close="modal-delete-category"
+                >✕</button
+            >
+        </div>
+        <div class="delete-body">
+            <div class="delete-icon">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#ef4444"
+                    stroke-width="2"
+                >
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"
+                    ></path>
+                    <path d="M10 11v6M14 11v6"></path>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                </svg>
+            </div>
+            <p class="delete-question">
+                ¿Estás seguro de eliminar esta categoría?
+            </p>
+            <p id="category-delete-name" class="delete-name"></p>
+            <p class="delete-warning">Esta acción no se puede deshacer.</p>
+            <div class="delete-actions">
+                <button
+                    class="btn-cancel-del"
+                    data-close="modal-delete-category">Cancelar</button
+                >
+                <button id="category-delete-confirm" class="btn-delete-confirm"
+                    >Sí, eliminar</button
+                >
+            </div>
+            <div
+                id="category-delete-error"
+                class="modal-error"
+                style="display:none;margin-top:.75rem;width:100%"
+            >
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    import { deleteCategory } from "../../../libs/api/admin/adminCategoryApi";
+
+    let deletingId: number | null = null;
+
+    function openOverlay(id: string) {
+        (document.getElementById(id) as HTMLElement).style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+    function closeOverlay(id: string) {
+        (document.getElementById(id) as HTMLElement).style.display = "none";
+        document.body.style.overflow = "";
+    }
+
+    document
+        .querySelectorAll<HTMLElement>(".modal-close, .btn-cancel-del")
+        .forEach((btn) => {
+            btn.addEventListener("click", () =>
+                closeOverlay(btn.dataset.close!),
+            );
+        });
+
+    document
+        .getElementById("modal-delete-category")!
+        .addEventListener("click", (e) => {
+            if (e.target === e.currentTarget)
+                closeOverlay("modal-delete-category");
+        });
+
+    const confirmBtn = document.getElementById(
+        "category-delete-confirm",
+    ) as HTMLButtonElement;
+    const deleteError = document.getElementById("category-delete-error")!;
+
+    window.addEventListener("openDeleteCategoryModal", (e: any) => {
+        deletingId = e.detail.id;
+        document.getElementById("category-delete-name")!.textContent =
+            e.detail.name;
+        deleteError.style.display = "none";
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = "Sí, eliminar";
+        openOverlay("modal-delete-category");
+    });
+
+    confirmBtn.addEventListener("click", async () => {
+        if (!deletingId) return;
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Eliminando…";
+        try {
+            await deleteCategory(deletingId);
+            closeOverlay("modal-delete-category");
+            window.dispatchEvent(new CustomEvent("refreshCategories"));
+        } catch (e: any) {
+            deleteError.textContent = e.message ?? "Error al eliminar";
+            deleteError.style.display = "block";
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = "Sí, eliminar";
+        }
+    });
+</script>
+
+<style>
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+    .modal-sm {
+        background: white;
+        border-radius: 1rem;
+        width: 100%;
+        max-width: 440px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        animation: modalInDel 0.2s ease;
+    }
+    @keyframes modalInDel {
+        from {
+            opacity: 0;
+            transform: scale(0.96) translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .modal-title-row {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+    .modal-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .modal-header h3 {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0;
+        letter-spacing: 0.05em;
+    }
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.1rem;
+        color: #aaa;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 0.4rem;
+        transition:
+            color 0.15s,
+            background 0.15s;
+        line-height: 1;
+    }
+    .modal-close:hover {
+        color: #555;
+        background: #f5f5f5;
+    }
+    .delete-body {
+        padding: 2rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    .delete-icon {
+        background: #fef2f2;
+        border-radius: 50%;
+        width: 64px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.5rem;
+    }
+    .delete-question {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #111;
+        margin: 0;
+    }
+    .delete-name {
+        font-size: 0.95rem;
+        color: #ef4444;
+        font-weight: 700;
+        margin: 0;
+        padding: 6px 16px;
+        background: #fef2f2;
+        border-radius: 0.5rem;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .delete-warning {
+        font-size: 0.8rem;
+        color: #9ca3af;
+        margin: 0;
+    }
+    .delete-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1rem;
+        width: 100%;
+    }
+    .btn-cancel-del {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        background: white;
+        color: #374151;
+        font-size: 0.9rem;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s;
+    }
+    .btn-cancel-del:hover {
+        background: #f9fafb;
+    }
+    .btn-delete-confirm {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 0.5rem;
+        background: #ef4444;
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s;
+    }
+    .btn-delete-confirm:hover {
+        background: #dc2626;
+    }
+    .btn-delete-confirm:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    .modal-error {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
+        border-radius: 0.5rem;
+        padding: 8px 12px;
+        font-size: 0.82rem;
+    }
+</style>

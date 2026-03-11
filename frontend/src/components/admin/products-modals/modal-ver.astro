@@ -1,166 +1,272 @@
 ---
+
 ---
 
-<div class="modal-overlay" id="viewModalOverlay">
+<div id="modal-view" class="modal-overlay" style="display:none">
   <div class="modal">
     <div class="modal-header">
-      <h2>Pre - Visualización del Producto</h2>
-      <button class="btn-close" id="viewCloseBtn">✕</button>
+      <div class="modal-title-row">
+        <span class="modal-dot" style="background:#3b82f6"></span>
+        <h3>VER PRODUCTO</h3>
+      </div>
+      <button class="modal-close" id="viewCloseBtn">✕</button>
     </div>
     <div class="modal-body">
-      <div class="modal-left">
+      <!-- Columna izquierda -->
+      <div class="modal-form">
         <div class="field-row">
-          <div class="field">
+          <div class="form-group">
             <label>Marca:</label>
-            <div class="field-value" id="viewBrand"></div>
+            <input id="viewBrand" type="text" readonly class="readonly-field" />
           </div>
-          <div class="field">
+          <div class="form-group">
             <label>Categoría:</label>
-            <div class="field-value" id="viewCategory"></div>
+            <input
+              id="viewCategory"
+              type="text"
+              readonly
+              class="readonly-field"
+            />
           </div>
         </div>
-        <div class="field">
-          <label>Características</label>
-          <div class="field-value" id="viewName"></div>
+        <div class="form-group">
+          <label>Nombre:</label>
+          <input id="viewName" type="text" readonly class="readonly-field" />
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>Descripción:</label>
-          <div class="field-value field-textarea" id="viewDescription"></div>
+          <textarea
+            id="viewDescription"
+            rows="3"
+            readonly
+            class="readonly-field"
+            style="resize:none"></textarea>
         </div>
-        <div class="field">
-          <label>Características</label>
+        <div class="form-group">
+          <label>Características:</label>
           <div id="viewCharacteristics"></div>
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>Ficha Técnica:</label>
-          <div class="field-value" id="viewTechnicalSheet"></div>
+          <input
+            id="viewTechnicalSheet"
+            type="text"
+            readonly
+            class="readonly-field"
+          />
         </div>
       </div>
-      <div class="modal-right">
-        <img id="viewImage" src="" alt="Imagen del producto" />
+      <!-- Columna derecha: imagen -->
+      <div class="modal-preview">
+        <div class="preview-img-wrap">
+          <img id="viewImage" src="" alt="Imagen del producto" />
+        </div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-  const overlay = document.getElementById("viewModalOverlay")!;
+  const overlay = document.getElementById("modal-view")!;
   const closeBtn = document.getElementById("viewCloseBtn")!;
+
+  function openModal() {
+    overlay.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal() {
+    overlay.style.display = "none";
+    document.body.style.overflow = "";
+  }
 
   window.addEventListener("openViewModal", (e: any) => {
     const p = e.detail;
-
-    document.getElementById("viewBrand")!.textContent = p.brand?.name || "--";
-    document.getElementById("viewCategory")!.textContent = p.category?.name || "--";
-    document.getElementById("viewName")!.textContent = p.name;
-    document.getElementById("viewDescription")!.textContent = p.description;
-    document.getElementById("viewTechnicalSheet")!.textContent = p.technical_sheet_name || "Sin PDF";
+    (document.getElementById("viewBrand") as HTMLInputElement).value =
+      p.brand?.name || "--";
+    (document.getElementById("viewCategory") as HTMLInputElement).value =
+      p.category?.name || "--";
+    (document.getElementById("viewName") as HTMLInputElement).value = p.name;
+    (document.getElementById("viewDescription") as HTMLTextAreaElement).value =
+      p.description;
+    (document.getElementById("viewTechnicalSheet") as HTMLInputElement).value =
+      p.technical_sheet_name || "Sin PDF";
 
     const chars = document.getElementById("viewCharacteristics")!;
     if (Array.isArray(p.characteristics) && p.characteristics.length > 0) {
-      chars.innerHTML = p.characteristics.map((c: string) =>
-        `<div class="field-value char-item">${c}</div>`
-      ).join("");
+      chars.innerHTML = p.characteristics
+        .map(
+          (c: string) =>
+            `<input type="text" readonly class="readonly-field char-item" value="${c}" />`,
+        )
+        .join("");
     } else {
-      chars.innerHTML = `<div class="field-value">Sin características</div>`;
+      chars.innerHTML = `<input type="text" readonly class="readonly-field" value="Sin características" />`;
     }
 
-    const img = document.getElementById("viewImage") as HTMLImageElement;
-    img.src = p.image_url || "/images/placeholder.png";
-
-    overlay.classList.add("active");
+    (document.getElementById("viewImage") as HTMLImageElement).src =
+      p.image_url || "/images/placeholder.png";
+    openModal();
   });
 
-  function closeModal() { overlay.classList.remove("active"); }
   closeBtn.addEventListener("click", closeModal);
-  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeModal();
+  });
 </script>
 
-<style>
-  .modal-overlay {
+<style is:global>
+  #modal-view.modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    display: none;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+    display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    padding: 1rem;
   }
 
-  .modal-overlay.active { display: flex; }
-
-  .modal {
-    background: #fff;
+  #modal-view .modal {
+    background: white;
     border-radius: 1rem;
-    padding: 1.5rem;
-    width: 90%;
-    max-width: 750px;
+    width: 100%;
+    max-width: 900px;
     max-height: 90vh;
     overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalIn 0.2s ease;
   }
 
-  .modal-header {
+  @keyframes modalIn {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  #modal-view .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
   }
 
-  .modal-header h2 { font-size: 1rem; font-weight: 700; color: #1a1a1a; margin: 0; }
+  #modal-view .modal-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  #modal-view .modal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  #modal-view .modal-header h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+    letter-spacing: 0.05em;
+  }
 
-  .btn-close {
+  #modal-view .modal-close {
     background: none;
     border: none;
     font-size: 1.1rem;
+    color: #aaa;
     cursor: pointer;
-    color: #888;
-    transition: color 0.2s;
+    padding: 4px 8px;
+    border-radius: 0.4rem;
+    transition:
+      color 0.15s,
+      background 0.15s;
+  }
+  #modal-view .modal-close:hover {
+    color: #555;
+    background: #f5f5f5;
   }
 
-  .btn-close:hover { color: #1a1a1a; }
-
-  .modal-body {
+  #modal-view .modal-body {
     display: grid;
-    grid-template-columns: 1fr 220px;
+    grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
+    padding: 1.5rem;
   }
 
-  .modal-left { display: flex; flex-direction: column; gap: 0.75rem; }
+  #modal-view .modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
 
-  .field-row {
+  #modal-view .field-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
   }
 
-  .field { display: flex; flex-direction: column; gap: 0.3rem; }
-  .field label { font-size: 0.8rem; font-weight: 600; color: #888; }
-
-  .field-value {
-    padding: 0.5rem 0.75rem;
-    border: 1.5px solid #e0e0e0;
-    border-radius: 0.5rem;
-    font-size: 0.875rem;
-    color: #1a1a1a;
-    background: #fafafa;
+  #modal-view .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  #modal-view .form-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #374151;
   }
 
-  .field-textarea { min-height: 80px; line-height: 1.5; }
+  #modal-view .readonly-field {
+    padding: 9px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: #6b7280;
+    background: #f9fafb;
+    cursor: default;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
 
-  .char-item { margin-bottom: 0.4rem; }
+  #modal-view textarea.readonly-field {
+    min-height: 80px;
+    resize: none;
+  }
 
-  .modal-right {
+  #modal-view .char-item {
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  #modal-view .modal-preview {
     display: flex;
     align-items: flex-start;
     justify-content: center;
   }
 
-  .modal-right img {
+  #modal-view .preview-img-wrap {
     width: 100%;
-    height: 280px;
-    object-fit: contain;
-    border: 1.5px solid #e0e0e0;
     border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1.5px solid #e0e0e0;
     background: #fafafa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+  }
+
+  #modal-view .preview-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 </style>

@@ -1,0 +1,431 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import CategoryModalNuevoEditar from "../../../components/admin/categories-modals/modal-nuevo.astro";
+import CategoryModalVer from "../../../components/admin/categories-modals/modal-ver.astro";
+import CategoryModalEliminar from "../../../components/admin/categories-modals/modal-eliminar.astro";
+---
+
+<AdminLayout title="Categorías | DIAJO SAC" currentPage="categorias">
+    <CategoryModalNuevoEditar />
+    <CategoryModalVer />
+    <CategoryModalEliminar />
+
+    <div class="page-header">
+        <div>
+            <h2>Categorías</h2>
+            <p>Bienvenido de vuelta, Admin</p>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <div class="search-wrapper">
+            <svg
+                class="search-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+            >
+                <circle cx="11" cy="11" r="8"></circle><path
+                    d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input id="search" type="text" placeholder="Buscar categoría..." />
+        </div>
+        <button id="btn-new">+ Nueva Categoría</button>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>IMAGEN</th>
+                    <th>NOMBRE</th>
+                    <th>URL IMAGEN</th>
+                    <th>ACCIONES</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <tr><td colspan="4" class="loading">Cargando...</td></tr>
+            </tbody>
+        </table>
+        <div class="table-footer">
+            <span id="count-label"></span>
+            <div id="pagination"></div>
+        </div>
+    </div>
+</AdminLayout>
+
+<style>
+    .page-header {
+        margin-bottom: 1.5rem;
+    }
+    .page-header h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin: 0;
+        color: #1a1a1a;
+    }
+    .page-header p {
+        color: #888;
+        margin: 0.2rem 0 0;
+        font-size: 0.8rem;
+    }
+
+    .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.25rem;
+        gap: 1rem;
+    }
+    .search-wrapper {
+        position: relative;
+        width: 280px;
+        flex-shrink: 0;
+    }
+    .search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #aaa;
+        pointer-events: none;
+    }
+    #search {
+        width: 100%;
+        padding: 11px 16px 11px 42px;
+        border: 1px solid #e0e0e0;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        outline: none;
+        box-sizing: border-box;
+        color: #1a1a1a;
+        background: white;
+        font-family: inherit;
+        transition: border 0.2s;
+    }
+    #search:focus {
+        border-color: #01b051;
+        box-shadow: 0 0 0 3px rgba(1, 176, 81, 0.08);
+    }
+    #btn-new {
+        background: #01b051;
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        padding: 11px 24px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.875rem;
+        white-space: nowrap;
+        font-family: inherit;
+        transition: background 0.2s;
+        margin-left: auto;
+    }
+    #btn-new:hover {
+        background: #019444;
+    }
+
+    .table-card {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 0 1.25rem 1rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+        border: 1px solid #eee;
+    }
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+    thead th {
+        text-align: left;
+        font-size: 0.72rem;
+        color: #aaa;
+        font-weight: 600;
+        padding: 1rem 0.75rem;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+        border-bottom: 1px solid #eee;
+    }
+    :global(tbody td) {
+        padding: 0.85rem 0.75rem;
+        font-size: 0.875rem;
+        color: #1a1a1a;
+        vertical-align: middle;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    :global(tbody tr:last-child td) {
+        border-bottom: none;
+    }
+    :global(tbody tr:hover td) {
+        background: #fafafa;
+    }
+
+    :global(.category-thumb) {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        border-radius: 0.5rem;
+        border: 1px solid #f0f0f0;
+        background: #fafafa;
+        display: block;
+    }
+    :global(.category-name) {
+        font-weight: 600;
+        color: #111;
+    }
+    :global(.td-url) {
+        color: #888;
+        font-size: 0.8rem;
+        max-width: 220px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    :global(.actions) {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+    :global(.btn-action) {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: 1px solid #e0e0e0;
+        cursor: pointer;
+        border-radius: 0.5rem;
+        color: #aaa;
+        transition:
+            color 0.15s,
+            border-color 0.15s,
+            background 0.15s;
+    }
+    :global(.btn-action.edit:hover) {
+        color: #f59e0b;
+        border-color: #fde68a;
+        background: #fffbeb;
+    }
+    :global(.btn-action.view:hover) {
+        color: #3b82f6;
+        border-color: #bfdbfe;
+        background: #eff6ff;
+    }
+    :global(.btn-action.delete:hover) {
+        color: #ef4444;
+        border-color: #fecaca;
+        background: #fff1f1;
+    }
+
+    :global(.btn-page) {
+        min-width: 35px;
+        height: 35px;
+        padding: 0 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e0e0e0;
+        border-radius: 0.6rem;
+        background: white;
+        cursor: pointer;
+        font-size: 0.85rem;
+        color: #555;
+        font-family: inherit;
+        transition: all 0.15s;
+    }
+    :global(.btn-page:hover:not(:disabled)) {
+        border-color: #01b051;
+        color: #01b051;
+        background: #f0fdf4;
+    }
+    :global(.btn-page.active) {
+        background: #01b051;
+        color: white;
+        border-color: #01b051;
+        font-weight: 700;
+    }
+    :global(.btn-page:disabled) {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+    :global(.btn-dots) {
+        font-size: 0.85rem;
+        color: #bbb;
+        padding: 0 2px;
+        user-select: none;
+    }
+
+    .table-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #eee;
+    }
+    #count-label {
+        font-size: 0.8rem;
+        color: #888;
+    }
+    #pagination {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .loading,
+    .empty {
+        text-align: center;
+        color: #aaa;
+        font-size: 0.875rem;
+        padding: 2rem;
+    }
+</style>
+
+<script>
+    import { getAdminCategories } from "../../../libs/api/admin/adminCategoryApi";
+
+    let allCategories: any[] = [];
+    let filtered: any[] = [];
+    let currentPage = 1,
+        totalPages = 1;
+    let searchTimer: ReturnType<typeof setTimeout>;
+    const PAGE = 8;
+
+    const tbody = document.getElementById("table-body")!;
+    const countLabel = document.getElementById("count-label")!;
+    const pagination = document.getElementById("pagination")!;
+    const searchInput = document.getElementById("search") as HTMLInputElement;
+
+    document.getElementById("btn-new")!.addEventListener("click", () => {
+        window.dispatchEvent(new CustomEvent("openNewCategoryModal"));
+    });
+
+    async function loadCategories() {
+        tbody.innerHTML = `<tr><td colspan="4" class="loading">Cargando...</td></tr>`;
+        try {
+            allCategories = await getAdminCategories();
+            filterAndRender();
+        } catch {
+            tbody.innerHTML = `<tr><td colspan="4" class="empty">Error al cargar las categorías</td></tr>`;
+        }
+    }
+
+    function filterAndRender() {
+        const q = searchInput.value.toLowerCase();
+        filtered = q
+            ? allCategories.filter((c) => c.name.toLowerCase().includes(q))
+            : allCategories;
+        totalPages = Math.max(1, Math.ceil(filtered.length / PAGE));
+        currentPage = Math.min(currentPage, totalPages);
+        const slice = filtered.slice(
+            (currentPage - 1) * PAGE,
+            currentPage * PAGE,
+        );
+        countLabel.textContent = `Mostrando ${slice.length} de ${filtered.length} categorías`;
+        renderRows(slice);
+        renderPagination(totalPages);
+    }
+
+    function renderRows(categories: any[]) {
+        if (!categories.length) {
+            tbody.innerHTML = `<tr><td colspan="4" class="empty">No se encontraron categorías</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = categories
+            .map(
+                (c) => `
+            <tr>
+                <td><img src="${c.image_url}" alt="${c.name}" class="category-thumb" /></td>
+                <td class="category-name">${c.name}</td>
+                <td class="td-url" title="${c.image_url}">${c.image_url}</td>
+                <td>
+                    <div class="actions">
+                        <button class="btn-action edit" title="Editar" onclick="handleEdit(${c.id})">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        </button>
+                        <button class="btn-action view" title="Ver" onclick="handleView(${c.id})">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                        <button class="btn-action delete" title="Eliminar" onclick="handleDelete(${c.id})">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `,
+            )
+            .join("");
+    }
+
+    function renderPagination(pages: number) {
+        if (pages <= 1) {
+            pagination.innerHTML = "";
+            return;
+        }
+        const delta = 1,
+            range: number[] = [];
+        for (let i = 1; i <= pages; i++) {
+            if (
+                i === 1 ||
+                i === pages ||
+                (i >= currentPage - delta && i <= currentPage + delta)
+            )
+                range.push(i);
+        }
+        let html = `<button class="btn-page" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""}>‹</button>`;
+        let prev = 0;
+        for (const i of range) {
+            if (prev && i - prev > 1)
+                html += `<span class="btn-dots">···</span>`;
+            html += `<button class="btn-page ${i === currentPage ? "active" : ""}" onclick="goPage(${i})">${i}</button>`;
+            prev = i;
+        }
+        html += `<button class="btn-page" onclick="goPage(${currentPage + 1})" ${currentPage === pages ? "disabled" : ""}>›</button>`;
+        pagination.innerHTML = html;
+    }
+
+    searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+            currentPage = 1;
+            filterAndRender();
+        }, 350);
+    });
+
+    window.addEventListener("refreshCategories", () => loadCategories());
+
+    (window as any).goPage = (p: number) => {
+        if (p < 1 || p > totalPages) return;
+        currentPage = p;
+        filterAndRender();
+    };
+    (window as any).handleEdit = (id: number) => {
+        const c = allCategories.find((x) => x.id === id);
+        if (c)
+            window.dispatchEvent(
+                new CustomEvent("openEditCategoryModal", { detail: c }),
+            );
+    };
+    (window as any).handleView = (id: number) => {
+        const c = allCategories.find((x) => x.id === id);
+        if (c)
+            window.dispatchEvent(
+                new CustomEvent("openViewCategoryModal", { detail: c }),
+            );
+    };
+    (window as any).handleDelete = (id: number) => {
+        const c = allCategories.find((x) => x.id === id);
+        if (c)
+            window.dispatchEvent(
+                new CustomEvent("openDeleteCategoryModal", { detail: c }),
+            );
+    };
+
+    loadCategories();
+</script>

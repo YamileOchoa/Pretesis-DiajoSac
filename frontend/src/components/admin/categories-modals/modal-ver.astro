@@ -1,0 +1,293 @@
+---
+
+---
+
+<div id="modal-view-category" class="modal-overlay" style="display:none">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title-row">
+                <span class="modal-dot" style="background:#3b82f6"></span>
+                <h3>VER CATEGORÍA</h3>
+            </div>
+            <button class="modal-close" data-close="modal-view-category"
+                >✕</button
+            >
+        </div>
+        <div class="modal-body">
+            <!-- Columna izquierda -->
+            <div class="modal-form">
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input
+                        id="view-category-name"
+                        type="text"
+                        readonly
+                        class="readonly-field"
+                    />
+                </div>
+                <div class="form-group">
+                    <label>URL de Imagen:</label>
+                    <input
+                        id="view-category-url"
+                        type="text"
+                        readonly
+                        class="readonly-field url-field"
+                    />
+                </div>
+                <a
+                    id="view-category-img-link"
+                    href=""
+                    target="_blank"
+                    class="btn-view-img"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                        ></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    Ver imagen completa
+                </a>
+            </div>
+            <!-- Columna derecha: preview -->
+            <div class="modal-preview">
+                <div class="category-card-preview">
+                    <div class="ccp-image">
+                        <img id="view-category-img" src="" alt="Preview" />
+                    </div>
+                    <div class="ccp-body">
+                        <h4 id="view-category-card-name"></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const overlay = document.getElementById("modal-view-category")!;
+
+    function openOverlay() {
+        overlay.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+    function closeOverlay() {
+        overlay.style.display = "none";
+        document.body.style.overflow = "";
+    }
+
+    document
+        .querySelector<HTMLElement>(`[data-close="modal-view-category"]`)!
+        .addEventListener("click", closeOverlay);
+    overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeOverlay();
+    });
+
+    window.addEventListener("openViewCategoryModal", (e: any) => {
+        const c = e.detail;
+
+        (
+            document.getElementById("view-category-name") as HTMLInputElement
+        ).value = c.name;
+        (
+            document.getElementById("view-category-url") as HTMLInputElement
+        ).value = c.image_url;
+        (
+            document.getElementById(
+                "view-category-img-link",
+            ) as HTMLAnchorElement
+        ).href = c.image_url;
+        (document.getElementById("view-category-img") as HTMLImageElement).src =
+            c.image_url;
+        document.getElementById("view-category-card-name")!.textContent =
+            c.name;
+
+        openOverlay();
+    });
+</script>
+
+<style>
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+    .modal {
+        background: white;
+        border-radius: 1rem;
+        width: 100%;
+        max-width: 900px;
+        max-height: 90vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        animation: modalIn 0.2s ease;
+    }
+    @keyframes modalIn {
+        from {
+            opacity: 0;
+            transform: scale(0.96) translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .modal-title-row {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+    .modal-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .modal-header h3 {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0;
+        letter-spacing: 0.05em;
+    }
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.1rem;
+        color: #aaa;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 0.4rem;
+        transition:
+            color 0.15s,
+            background 0.15s;
+        line-height: 1;
+    }
+    .modal-close:hover {
+        color: #555;
+        background: #f5f5f5;
+    }
+
+    .modal-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .form-group label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .readonly-field {
+        padding: 9px 12px;
+        border: 1px solid #e0e0e0;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        font-family: inherit;
+        color: #6b7280;
+        background: #f9fafb;
+        cursor: default;
+        outline: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .url-field {
+        font-size: 0.78rem;
+    }
+
+    .btn-view-img {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 0.5rem;
+        color: #3b82f6;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s;
+        width: fit-content;
+        margin-top: 0.25rem;
+    }
+    .btn-view-img:hover {
+        background: #dbeafe;
+    }
+
+    .modal-preview {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .category-card-preview {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+    .ccp-image {
+        width: 100%;
+        height: 240px;
+        overflow: hidden;
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .ccp-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+    .ccp-body {
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-top: 1px solid #f0f0f0;
+    }
+    .ccp-body h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #111;
+        margin: 0;
+        text-align: center;
+    }
+</style>
