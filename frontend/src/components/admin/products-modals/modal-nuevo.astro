@@ -46,7 +46,7 @@
         </div>
 
         <div class="form-group">
-          <label>Características</label>
+          <label>Características <span class="req">*</span></label>
           <div id="characteristicsList">
             <div class="char-row">
               <input
@@ -63,28 +63,34 @@
         </div>
 
         <div class="form-group">
-          <label>Ficha Técnica</label>
-          <input
-            type="text"
-            id="formTechnicalSheet"
-            placeholder="nombre-ficha.pdf"
-          />
+          <label>Ficha Técnica (PDF) <span class="req">*</span></label>
+          <label class="upload-field" for="formPdfFile">
+            <span id="pdfLabel">Subir archivo PDF</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </label>
+          <input id="formPdfFile" type="file" accept=".pdf" style="display:none" />
+          <span id="pdfStatus" class="upload-status"></span>
         </div>
 
         <div class="form-group">
-          <label>Imagen (URL)</label>
-          <input type="text" id="formImageUrl" placeholder="https://..." />
+          <label>Imagen del producto <span class="req">*</span></label>
+          <label class="upload-field" for="formImageFile">
+            <span id="imgLabel">Subir imagen</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </label>
+          <input id="formImageFile" type="file" accept="image/*" style="display:none" />
+          <span id="imgStatus" class="upload-status"></span>
         </div>
 
         <div id="formError" class="modal-error" style="display:none"></div>
         <button class="btn-save" id="formSaveBtn">Guardar</button>
       </div>
 
-      <div class="modal-preview">
-        <div class="preview-box">
-          <img src="/assets/nuevoproduct.png" alt="Preview" />
+        <div class="modal-preview">
+          <div class="preview-box">
+            <img id="new-preview-img"  alt="Preview" />
+          </div>
         </div>
-      </div>
     </div>
   </div>
 </div>
@@ -92,61 +98,77 @@
 <script>
   import { getAdminCategories } from "../../../libs/api/admin/adminCategoryApi";
   import { getAdminBrands } from "../../../libs/api/admin/adminBrandApi";
-  import {
-    createProduct,
-    updateProduct,
-  } from "../../../libs/api/admin/adminProductApi";
+  import { createProduct, updateProduct } from "../../../libs/api/admin/adminProductApi";
+  import axiosAdminInstance from "../../../libs/axiosAdminInstance";
 
   let editingId: number | null = null;
+  let currentImageUrl = "";
+  let currentPdfName  = "";
 
-  const overlay = document.getElementById("modal-new")!;
-  const titleEl = document.getElementById("modalTitle")!;
-  const saveBtn = document.getElementById("formSaveBtn") as HTMLButtonElement;
+  const overlay  = document.getElementById("modal-new")!;
+  const titleEl  = document.getElementById("modalTitle")!;
+  const saveBtn  = document.getElementById("formSaveBtn") as HTMLButtonElement;
   const errorDiv = document.getElementById("formError")!;
 
-  function openOverlay() {
-    overlay.style.display = "flex";
-    document.body.style.overflow = "hidden";
-  }
-  function closeOverlay() {
-    overlay.style.display = "none";
-    document.body.style.overflow = "";
-    editingId = null;
-  }
+  const pdfFile   = document.getElementById("formPdfFile")  as HTMLInputElement;
+  const imgFile   = document.getElementById("formImageFile") as HTMLInputElement;
+  const pdfLabel  = document.getElementById("pdfLabel")!;
+  const imgLabel  = document.getElementById("imgLabel")!;
+  const pdfStatus = document.getElementById("pdfStatus")!;
+  const imgStatus = document.getElementById("imgStatus")!;
+  const previewImg = document.querySelector("#modal-new .preview-box img") as HTMLImageElement;
 
-  document
-    .getElementById("modalCloseBtn")!
-    .addEventListener("click", closeOverlay);
-  overlay.addEventListener("click", (e) => {
-    if (e.target === overlay) closeOverlay();
+  // Preview de imagen al seleccionar
+  imgFile.addEventListener("change", () => {
+    const f = imgFile.files?.[0];
+    if (!f) return;
+    imgLabel.textContent = f.name;
   });
 
-  // Cargar selects
+  pdfFile.addEventListener("change", () => {
+    const f = pdfFile.files?.[0];
+    if (f) pdfLabel.textContent = f.name;
+  });
+
+  async function uploadImage(file: File): Promise<string> {
+    const fd = new FormData();
+    fd.append("image", file);
+    imgStatus.textContent = "Subiendo imagen…";
+    const res = await axiosAdminInstance.post("/admin/products/upload-image", fd, {
+      headers: { "Content-Type": "multipart/form-data" }
+    });
+    imgStatus.textContent = "✓ Imagen subida";
+    return res.data.url;
+  }
+
+  async function uploadPdf(file: File): Promise<string> {
+    const fd = new FormData();
+    fd.append("pdf", file);
+    pdfStatus.textContent = "Subiendo PDF…";
+    const res = await axiosAdminInstance.post("/admin/products/upload-pdf", fd, {
+      headers: { "Content-Type": "multipart/form-data" }
+    });
+    pdfStatus.textContent = "✓ PDF guardado";
+    return res.data.file_name;
+  }
+
+  function openOverlay() { overlay.style.display = "flex"; document.body.style.overflow = "hidden"; }
+  function closeOverlay() { overlay.style.display = "none"; document.body.style.overflow = ""; editingId = null; }
+
+  document.getElementById("modalCloseBtn")!.addEventListener("click", closeOverlay);
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeOverlay(); });
+
   async function loadSelects() {
-    const [categories, brands] = await Promise.all([
-      getAdminCategories(),
-      getAdminBrands(),
-    ]);
-    const brandSelect = document.getElementById(
-      "formBrand",
-    ) as HTMLSelectElement;
-    const categorySelect = document.getElementById(
-      "formCategory",
-    ) as HTMLSelectElement;
-    brandSelect.innerHTML =
-      `<option value="">Seleccionar</option>` +
-      brands
-        .map((b: any) => `<option value="${b.id}">${b.name}</option>`)
-        .join("");
-    categorySelect.innerHTML =
-      `<option value="">Seleccionar</option>` +
-      categories
-        .map((c: any) => `<option value="${c.id}">${c.name}</option>`)
-        .join("");
+    const [categories, brands] = await Promise.all([getAdminCategories(), getAdminBrands()]);
+    const brandSel = document.getElementById("formBrand") as HTMLSelectElement;
+    const catSel   = document.getElementById("formCategory") as HTMLSelectElement;
+    brandSel.innerHTML = `<option value="">Seleccionar</option>` +
+      brands.map((b: any) => `<option value="${b.id}">${b.name}</option>`).join("");
+    catSel.innerHTML = `<option value="">Seleccionar</option>` +
+      categories.map((c: any) => `<option value="${c.id}">${c.name}</option>`).join("");
   }
   loadSelects();
 
-  // Características
   function addCharRow(value = "") {
     const list = document.getElementById("characteristicsList")!;
     const row = document.createElement("div");
@@ -155,117 +177,95 @@
       <input type="text" class="char-input" placeholder="Característica" value="${value}" />
       <button class="btn-remove-char">✕</button>
     `;
-    row
-      .querySelector(".btn-remove-char")!
-      .addEventListener("click", () => row.remove());
+    row.querySelector(".btn-remove-char")!.addEventListener("click", () => row.remove());
     list.appendChild(row);
   }
-
-  document
-    .getElementById("addCharBtn")!
-    .addEventListener("click", () => addCharRow());
-
+  document.getElementById("addCharBtn")!.addEventListener("click", () => addCharRow());
   document.querySelector(".btn-remove-char")!.addEventListener("click", (e) => {
     (e.target as HTMLElement).closest(".char-row")?.remove();
   });
 
   function resetForm() {
     (document.getElementById("formName") as HTMLInputElement).value = "";
-    (document.getElementById("formDescription") as HTMLTextAreaElement).value =
-      "";
-    (document.getElementById("formTechnicalSheet") as HTMLInputElement).value =
-      "";
-    (document.getElementById("formImageUrl") as HTMLInputElement).value = "";
+    (document.getElementById("formDescription") as HTMLTextAreaElement).value = "";
     (document.getElementById("formBrand") as HTMLSelectElement).value = "";
     (document.getElementById("formCategory") as HTMLSelectElement).value = "";
     document.getElementById("characteristicsList")!.innerHTML = `
       <div class="char-row">
         <input type="text" class="char-input" placeholder="Material en acero inoxidable" />
         <button class="btn-remove-char">✕</button>
-      </div>
-    `;
+      </div>`;
+    pdfFile.value = imgFile.value = "";
+    pdfLabel.textContent = "Subir archivo PDF";
+    imgLabel.textContent = "Subir imagen";
+    pdfStatus.textContent = imgStatus.textContent = "";
+    previewImg.src = "/assets/nuevoproducto.png";
+    currentImageUrl = currentPdfName = "";
     errorDiv.style.display = "none";
   }
 
-  // Abrir nuevo
-  window.addEventListener("openNewModal", () => {
-    editingId = null;
-    titleEl.textContent = "NUEVO PRODUCTO";
-    resetForm();
-    openOverlay();
-  });
+window.addEventListener("openNewModal", () => {
+  editingId = null;
+  overlay.classList.remove("editing");
+  titleEl.textContent = "NUEVO PRODUCTO";
+  resetForm();
+  openOverlay();
+});
 
-  // Abrir editar
   window.addEventListener("openEditModal", (e: any) => {
     const p = e.detail;
+      overlay.classList.add("editing"); 
     editingId = p.id;
     titleEl.textContent = "EDITAR PRODUCTO";
-
     (document.getElementById("formName") as HTMLInputElement).value = p.name;
-    (document.getElementById("formDescription") as HTMLTextAreaElement).value =
-      p.description;
-    (document.getElementById("formTechnicalSheet") as HTMLInputElement).value =
-      p.technical_sheet_name || "";
-    (document.getElementById("formImageUrl") as HTMLInputElement).value =
-      p.image_url || "";
-    (document.getElementById("formBrand") as HTMLSelectElement).value =
-      p.brand_id || "";
-    (document.getElementById("formCategory") as HTMLSelectElement).value =
-      p.category_id || "";
-
+    (document.getElementById("formDescription") as HTMLTextAreaElement).value = p.description;
+    (document.getElementById("formBrand") as HTMLSelectElement).value = p.brand?.id || p.brand_id || "";
+    (document.getElementById("formCategory") as HTMLSelectElement).value = p.category?.id || p.category_id || "";
+    currentImageUrl = p.image_url || "";
+    currentPdfName  = p.technical_sheet_name || "";
+    pdfLabel.textContent = currentPdfName || "Subir archivo PDF";
+    imgLabel.textContent = "Subir nueva imagen (opcional)";
+    previewImg.src = currentImageUrl  ;
+    pdfStatus.textContent = imgStatus.textContent = "";
     const list = document.getElementById("characteristicsList")!;
     list.innerHTML = "";
     const chars = Array.isArray(p.characteristics) ? p.characteristics : [];
     if (chars.length === 0) chars.push("");
     chars.forEach((c: string) => addCharRow(c));
-
     errorDiv.style.display = "none";
     openOverlay();
   });
 
-  // Guardar
   saveBtn.addEventListener("click", async () => {
     errorDiv.style.display = "none";
-    const name = (
-      document.getElementById("formName") as HTMLInputElement
-    ).value.trim();
-    const description = (
-      document.getElementById("formDescription") as HTMLTextAreaElement
-    ).value.trim();
-    const technical_sheet_name = (
-      document.getElementById("formTechnicalSheet") as HTMLInputElement
-    ).value.trim();
-    const image_url = (
-      document.getElementById("formImageUrl") as HTMLInputElement
-    ).value.trim();
-    const brand_id = Number(
-      (document.getElementById("formBrand") as HTMLSelectElement).value,
-    );
-    const category_id = Number(
-      (document.getElementById("formCategory") as HTMLSelectElement).value,
-    );
+    const name        = (document.getElementById("formName") as HTMLInputElement).value.trim();
+    const description = (document.getElementById("formDescription") as HTMLTextAreaElement).value.trim();
+    const brand_id    = Number((document.getElementById("formBrand") as HTMLSelectElement).value);
+    const category_id = Number((document.getElementById("formCategory") as HTMLSelectElement).value);
     const characteristics = Array.from(document.querySelectorAll(".char-input"))
-      .map((el) => (el as HTMLInputElement).value.trim())
-      .filter(Boolean);
+      .map((el) => (el as HTMLInputElement).value.trim()).filter(Boolean);
 
-    if (!name) return showErr("El nombre es requerido");
+    if (!name)        return showErr("El nombre es requerido");
     if (!description) return showErr("La descripción es requerida");
-    if (!brand_id) return showErr("La marca es requerida");
+    if (!brand_id)    return showErr("La marca es requerida");
     if (!category_id) return showErr("La categoría es requerida");
 
     saveBtn.disabled = true;
     saveBtn.textContent = "Guardando…";
 
     try {
-      const payload = {
-        name,
-        description,
-        technical_sheet_name,
-        image_url,
-        brand_id,
-        category_id,
-        characteristics,
-      };
+      // Subir imagen si hay nueva
+      let image_url = currentImageUrl;
+      const imgF = imgFile.files?.[0];
+      if (imgF) image_url = await uploadImage(imgF);
+
+      // Subir PDF si hay nuevo
+      let technical_sheet_name = currentPdfName;
+      const pdfF = pdfFile.files?.[0];
+      if (pdfF) technical_sheet_name = await uploadPdf(pdfF);
+
+      const payload = { name, description, technical_sheet_name, image_url, brand_id, category_id, characteristics };
+
       if (editingId) {
         await updateProduct(editingId, payload);
       } else {
@@ -274,25 +274,28 @@
       closeOverlay();
       window.dispatchEvent(new CustomEvent("refreshProducts"));
     } catch (e: any) {
-      errorDiv.textContent = e.message || "Error al guardar el producto.";
-      errorDiv.style.display = "block";
+      showErr(e.message || "Error al guardar el producto.");
     } finally {
       saveBtn.disabled = false;
       saveBtn.textContent = "Guardar";
     }
   });
 
-  function showErr(msg: string) {
-    errorDiv.textContent = msg;
-    errorDiv.style.display = "block";
-  }
+  function showErr(msg: string) { errorDiv.textContent = msg; errorDiv.style.display = "block"; }
 </script>
 
 <style is:global>
   .req {
     color: #ef4444;
   }
-
+#modal-new .upload-field {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px; border: 1px solid #e0e0e0; border-radius: .5rem;
+  cursor: pointer; font-size: .875rem; color: #aaa; background: white;
+  transition: border .2s;
+}
+#modal-new .upload-field:hover { border-color: #01b051; }
+#modal-new .upload-status { font-size: .75rem; color: #6b7280; margin-top: 2px; }
   #modal-new.modal-overlay {
     position: fixed;
     inset: 0;
@@ -308,7 +311,7 @@
     background: white;
     border-radius: 1rem;
     width: 100%;
-    max-width: 900px;
+  max-width: 1100px;
     max-height: 90vh;
     overflow-y: auto;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
@@ -370,14 +373,12 @@
     color: #555;
     background: #f5f5f5;
   }
-
-  #modal-new .modal-body {
-    display: grid;
-    grid-template-columns: 1fr 280px;
-    gap: 1.5rem;
-    padding: 1.5rem;
-  }
-
+#modal-new .modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
   #modal-new .modal-form {
     display: flex;
     flex-direction: column;
@@ -499,27 +500,38 @@
     cursor: not-allowed;
   }
 
-  #modal-new .modal-preview {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  /* Preview */
+.modal-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}  
+.preview-box {
+  flex: 1;
+  height: 100%;
+  background: #ffffff;
+  border-radius: .75rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* NUEVO */
+#modal-new .preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-  #modal-new .preview-box {
-    width: 100%;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    border: 1.5px solid #e0e0e0;
-    background: #fafafa;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 300px;
-  }
-
-  #modal-new .preview-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+/* EDITAR */
+#modal-new.editing .preview-box img {
+  max-width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+}
+#modal-new.editing .preview-box {
+  align-items: flex-start;
+  padding-top: 10px;
+}
 </style>

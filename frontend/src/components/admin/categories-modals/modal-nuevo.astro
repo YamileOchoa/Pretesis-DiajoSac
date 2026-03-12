@@ -23,19 +23,15 @@
                         placeholder="Protección auditiva, Calzado..."
                     />
                 </div>
-                <div class="form-group">
-                    <label id="category-img-label-text"
-                        >URL de Imagen <span class="req">*</span></label
-                    >
-                    <input
-                        id="category-image-url"
-                        type="text"
-                        placeholder="https://res.cloudinary.com/..."
-                    />
-                    <span class="hint-text"
-                        >Sube la imagen en Cloudinary y pega la URL aquí</span
-                    >
-                </div>
+                    <div class="form-group">
+                    <label id="category-img-label-text">Imagen <span class="req">*</span></label>
+                    <label class="upload-field" for="category-image-file">
+                        <span id="category-img-filename">Subir imagen de la categoría</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </label>
+                    <input id="category-image-file" type="file" accept="image/*" style="display:none" />
+                    <span id="category-img-status" class="upload-status"></span>
+                    </div>
                 <div
                     id="category-form-error"
                     class="modal-error"
@@ -63,135 +59,134 @@
 </div>
 
 <script>
-    import {
-        createCategory,
-        updateCategory,
-    } from "../../../libs/api/admin/adminCategoryApi";
+  import axiosAdminInstance from "../../../libs/axiosAdminInstance";
+  import { createCategory, updateCategory } from "../../../libs/api/admin/adminCategoryApi";
 
-    let editingId: number | null = null;
+  let editingId: number | null = null;
+  let currentImageUrl = "";
 
-    const overlay = document.getElementById("modal-new-category")!;
-    const modalBox = document.getElementById("category-modal-box")!;
-    const modalTitle = document.getElementById("category-modal-title")!;
-    const modalDot = document.getElementById("category-modal-dot")!;
-    const nameInput = document.getElementById(
-        "category-name",
-    ) as HTMLInputElement;
-    const imageUrlInput = document.getElementById(
-        "category-image-url",
-    ) as HTMLInputElement;
-    const imgLabelText = document.getElementById("category-img-label-text")!;
-    const previewCol = document.getElementById("category-preview-col")!;
-    const previewImg = document.getElementById(
-        "category-preview-img",
-    ) as HTMLImageElement;
-    const errorDiv = document.getElementById("category-form-error")!;
-    const saveBtn = document.getElementById(
-        "category-save-btn",
-    ) as HTMLButtonElement;
+  const overlay      = document.getElementById("modal-new-category")!;
+  const modalBox     = document.getElementById("category-modal-box")!;
+  const modalTitle   = document.getElementById("category-modal-title")!;
+  const modalDot     = document.getElementById("category-modal-dot")!;
+  const nameInput    = document.getElementById("category-name") as HTMLInputElement;
+  const imgFile      = document.getElementById("category-image-file") as HTMLInputElement;
+  const imgFilename  = document.getElementById("category-img-filename")!;
+  const imgStatus    = document.getElementById("category-img-status")!;
+  const imgLabelText = document.getElementById("category-img-label-text")!;
+  const previewCol   = document.getElementById("category-preview-col")!;
+  const previewImg   = document.getElementById("category-preview-img") as HTMLImageElement;
+  const errorDiv     = document.getElementById("category-form-error")!;
+  const saveBtn      = document.getElementById("category-save-btn") as HTMLButtonElement;
 
-    function openOverlay() {
-        overlay.style.display = "flex";
-        document.body.style.overflow = "hidden";
+  imgFile.addEventListener("change", () => {
+    const f = imgFile.files?.[0];
+    if (!f) return;
+    imgFilename.textContent = f.name;
+    const reader = new FileReader();
+    reader.onload = (e) => { previewImg.src = e.target?.result as string; };
+    reader.readAsDataURL(f);
+  });
+
+  previewImg.addEventListener("error", () => { previewImg.src = "/assets/nuevaguia.png"; });
+
+  async function uploadImage(file: File): Promise<string> {
+    imgStatus.textContent = "Subiendo imagen…";
+    const fd = new FormData();
+    fd.append("image", file);
+    const res = await axiosAdminInstance.post("/admin/categories/upload-image", fd, {
+      headers: { "Content-Type": "multipart/form-data" }
+    });
+    imgStatus.textContent = "✓ Imagen subida";
+    return res.data.url;
+  }
+
+  function openOverlay() { overlay.style.display = "flex"; document.body.style.overflow = "hidden"; }
+  function closeOverlay() { overlay.style.display = "none"; document.body.style.overflow = ""; editingId = null; }
+
+  document.querySelector<HTMLElement>(`[data-close="modal-new-category"]`)!.addEventListener("click", closeOverlay);
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeOverlay(); });
+
+  function resetForm() {
+    nameInput.value = "";
+    imgFile.value = "";
+    imgFilename.textContent = "Subir imagen de la categoría";
+    imgStatus.textContent = "";
+    currentImageUrl = "";
+    errorDiv.style.display = "none";
+    saveBtn.disabled = false;
+  }
+
+  function showErr(msg: string) { errorDiv.textContent = msg; errorDiv.style.display = "block"; }
+
+  window.addEventListener("openNewCategoryModal", () => {
+    editingId = null;
+    modalTitle.textContent = "NUEVA CATEGORÍA";
+    modalDot.style.background = "#01b051";
+    modalBox.style.maxWidth = "500px";
+    imgLabelText.innerHTML = `Imagen <span class="req">*</span>`;
+    saveBtn.textContent = "Guardar";
+    previewCol.style.display = "none";
+    previewImg.src = "/assets/nuevaguia.png";
+    resetForm();
+    openOverlay();
+  });
+
+  window.addEventListener("openEditCategoryModal", (e: any) => {
+    const c = e.detail;
+    editingId = c.id;
+    modalTitle.textContent = "EDITAR CATEGORÍA";
+    modalBox.style.maxWidth = "900px";
+    imgLabelText.innerHTML = `Imagen <span class="optional">(opcional — reemplaza la actual)</span>`;
+    saveBtn.textContent = "Guardar cambios";
+    previewCol.style.display = "flex";
+    nameInput.value = c.name;
+    currentImageUrl = c.image_url;
+    imgFilename.textContent = "Subir nueva imagen (opcional)";
+    imgStatus.textContent = "";
+    imgFile.value = "";
+    previewImg.src = c.image_url;
+    errorDiv.style.display = "none";
+    saveBtn.disabled = false;
+    openOverlay();
+  });
+
+  saveBtn.addEventListener("click", async () => {
+    errorDiv.style.display = "none";
+    const name = nameInput.value.trim();
+    if (!name) return showErr("El nombre es requerido");
+    const f = imgFile.files?.[0];
+    if (!editingId && !f) return showErr("La imagen es requerida");
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Guardando…";
+    try {
+      let image_url = currentImageUrl;
+      if (f) image_url = await uploadImage(f);
+      if (editingId) {
+        await updateCategory(editingId, { name, image_url });
+      } else {
+        await createCategory({ name, image_url });
+      }
+      closeOverlay();
+      window.dispatchEvent(new CustomEvent("refreshCategories"));
+    } catch (e: any) {
+      showErr(e.message ?? "Error al guardar");
+      saveBtn.disabled = false;
+      saveBtn.textContent = editingId ? "Guardar cambios" : "Guardar";
     }
-    function closeOverlay() {
-        overlay.style.display = "none";
-        document.body.style.overflow = "";
-        editingId = null;
-    }
-
-    document
-        .querySelector<HTMLElement>(`[data-close="modal-new-category"]`)!
-        .addEventListener("click", closeOverlay);
-    overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) closeOverlay();
-    });
-
-    // Preview en tiempo real al escribir la URL (solo en editar)
-    imageUrlInput.addEventListener("input", () => {
-        if (editingId) {
-            const url = imageUrlInput.value.trim();
-            previewImg.src = url || "/assets/nuevaguia.png";
-        }
-    });
-    previewImg.addEventListener("error", () => {
-        previewImg.src = "/assets/nuevaguia.png";
-    });
-
-    function resetForm() {
-        nameInput.value = "";
-        imageUrlInput.value = "";
-        errorDiv.style.display = "none";
-        saveBtn.disabled = false;
-    }
-
-    function showErr(msg: string) {
-        errorDiv.textContent = msg;
-        errorDiv.style.display = "block";
-    }
-
-    // Abrir nuevo
-    window.addEventListener("openNewCategoryModal", () => {
-        editingId = null;
-        modalTitle.textContent = "NUEVA CATEGORÍA";
-        modalDot.style.background = "#01b051";
-        modalBox.style.maxWidth = "500px";
-        imgLabelText.innerHTML = `URL de Imagen <span class="req">*</span>`;
-        saveBtn.textContent = "Guardar";
-        saveBtn.style.background = "#01b051";
-        previewCol.style.display = "none";
-        resetForm();
-        openOverlay();
-    });
-
-    // Abrir editar
-    window.addEventListener("openEditCategoryModal", (e: any) => {
-        const c = e.detail;
-        editingId = c.id;
-        modalTitle.textContent = "EDITAR CATEGORÍA";
-        modalDot.style.background = "#01b051";
-        modalBox.style.maxWidth = "900px";
-        imgLabelText.innerHTML = `URL de Imagen <span class="optional">(opcional — reemplaza la actual)</span>`;
-        saveBtn.textContent = "Guardar cambios";
-        saveBtn.style.background = "#01b051";
-        previewCol.style.display = "flex";
-
-        nameInput.value = c.name;
-        imageUrlInput.value = c.image_url;
-        previewImg.src = c.image_url;
-        errorDiv.style.display = "none";
-        saveBtn.disabled = false;
-        openOverlay();
-    });
-
-    saveBtn.addEventListener("click", async () => {
-        errorDiv.style.display = "none";
-        const name = nameInput.value.trim();
-        const image_url = imageUrlInput.value.trim();
-
-        if (!name) return showErr("El nombre es requerido");
-        if (!image_url) return showErr("La URL de imagen es requerida");
-
-        saveBtn.disabled = true;
-        saveBtn.textContent = "Guardando…";
-
-        try {
-            if (editingId) {
-                await updateCategory(editingId, { name, image_url });
-            } else {
-                await createCategory({ name, image_url });
-            }
-            closeOverlay();
-            window.dispatchEvent(new CustomEvent("refreshCategories"));
-        } catch (e: any) {
-            showErr(e.message ?? "Error al guardar");
-            saveBtn.disabled = false;
-            saveBtn.textContent = editingId ? "Guardar cambios" : "Guardar";
-        }
-    });
+  });
 </script>
 
 <style>
+.upload-field {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px; border: 1px solid #e0e0e0; border-radius: .5rem;
+  cursor: pointer; font-size: .875rem; color: #aaa; background: white;
+  transition: border .2s;
+}
+.upload-field:hover { border-color: #01b051; }
+.upload-status { font-size: .75rem; color: #6b7280; margin-top: 2px; }
     .req {
         color: #ef4444;
     }

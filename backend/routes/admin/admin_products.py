@@ -1,16 +1,62 @@
-from fastapi import APIRouter, HTTPException, Depends
+import os
+import shutil
+import cloudinary
+import cloudinary.uploader
+from dotenv import load_dotenv
+from fastapi import APIRouter, HTTPException, Depends, UploadFile, File
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.future import select
 from config.db import get_session
 from models.models import Product as ProductModel
 from schemas.product import ProductCreate, ProductDetail
 
+load_dotenv()
+cloudinary.config(
+    cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key    = os.getenv("CLOUDINARY_API_KEY"),
+    api_secret = os.getenv("CLOUDINARY_API_SECRET"),
+)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PDF_DIR  = os.path.join(BASE_DIR, "..", "..", "fichas_tecnicas")
+PDF_DIR  = os.path.normpath(PDF_DIR)
+os.makedirs(PDF_DIR, exist_ok=True)
+
 admin_products = APIRouter(
     prefix="/products",
     tags=["Admin - Products"]
 )
 
-# Listar todos los productos
+# ── UPLOAD IMAGEN → Cloudinary ─────────────────────────────
+@admin_products.post("/upload-image")
+async def upload_product_image(image: UploadFile = File(...)):
+    try:
+        result = cloudinary.uploader.upload(
+            image.file,
+            folder="diajosac/products",
+            resource_type="image",
+        )
+        return {"url": result["secure_url"]}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error al subir imagen: {str(e)}")
+
+# ── UPLOAD PDF → servidor ──────────────────────────────────
+@admin_products.post("/upload-pdf")
+async def upload_product_pdf(pdf: UploadFile = File(...)):
+    if not pdf.filename.endswith(".pdf"):
+        raise HTTPException(status_code=400, detail="Solo se permiten archivos PDF")
+    try:
+        # Sanitizar nombre
+        safe_name = pdf.filename.replace(" ", "-").lower()
+        dest = os.path.join(PDF_DIR, safe_name)
+        with open(dest, "wb") as f:
+            shutil.copyfileobj(pdf.file, f)
+        return {"file_name": safe_name}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error al guardar PDF: {str(e)}")
+
+# ── CRUD (sin cambios) ─────────────────────────────────────
+
 @admin_products.get("/", response_model=list[ProductDetail])
 async def get_products(session: Session = Depends(get_session)):
     query = (
@@ -25,7 +71,6 @@ async def get_products(session: Session = Depends(get_session)):
         raise HTTPException(status_code=404, detail="No se encontraron productos")
     return products
 
-# Obtener producto por ID
 @admin_products.get("/{id}", response_model=ProductDetail)
 async def get_product(id: int, session: Session = Depends(get_session)):
     query = (
@@ -41,7 +86,6 @@ async def get_product(id: int, session: Session = Depends(get_session)):
         raise HTTPException(status_code=404, detail="Producto no encontrado")
     return product
 
-# Crear producto
 @admin_products.post("/", response_model=ProductDetail)
 async def create_product(
     product_data: ProductCreate,
@@ -51,8 +95,6 @@ async def create_product(
     session.add(new_product)
     session.commit()
     session.refresh(new_product)
-
-    # Recargar con relaciones
     query = (
         select(ProductModel)
         .where(ProductModel.id == new_product.id)
@@ -63,7 +105,6 @@ async def create_product(
     )
     return session.execute(query).scalars().first()
 
-# Editar producto
 @admin_products.put("/{id}", response_model=ProductDetail)
 async def update_product(
     id: int,
@@ -73,14 +114,10 @@ async def update_product(
     product = session.query(ProductModel).filter(ProductModel.id == id).first()
     if not product:
         raise HTTPException(status_code=404, detail="Producto no encontrado")
-
     for key, value in product_data.model_dump().items():
         setattr(product, key, value)
-
     session.commit()
     session.refresh(product)
-
-    # Recargar con relaciones
     query = (
         select(ProductModel)
         .where(ProductModel.id == product.id)
@@ -91,7 +128,6 @@ async def update_product(
     )
     return session.execute(query).scalars().first()
 
-# Eliminar producto
 @admin_products.delete("/{id}")
 async def delete_product(
     id: int,
@@ -100,7 +136,6 @@ async def delete_product(
     product = session.query(ProductModel).filter(ProductModel.id == id).first()
     if not product:
         raise HTTPException(status_code=404, detail="Producto no encontrado")
-
     session.delete(product)
     session.commit()
     return {"message": "Producto eliminado exitosamente"}

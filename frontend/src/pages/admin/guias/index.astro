@@ -1,5 +1,6 @@
 ---
 import AdminLayout from "../../../layouts/AdminLayout.astro";
+
 ---
 <AdminLayout title="Guías de Seguridad" currentPage="guias">
 
@@ -436,6 +437,7 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
   .table-card {
     background:#fff; border-radius:1rem; padding:0 1.25rem 1rem;
     box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #eee;
+    overflow-x: auto;
   }
   table { width:100%; border-collapse:separate; border-spacing:0; }
   thead th {
@@ -475,7 +477,6 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
   #pagination  { display:flex; align-items:center; gap:4px; }
   .loading, .empty { text-align:center; color:#aaa; font-size:.875rem; padding:2rem; }
 </style>
-
 <script>
   import {
     getAdminGuides,
@@ -487,28 +488,18 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
     type GuideData,
   } from "../../../libs/api/admin/adminGuideApi";
 
-  const CLOUD_NAME    = "djhc3o50r";
-  const UPLOAD_PRESET = "diajosac";
-
-  async function uploadToCloudinary(file: File, onProgress?: (p: number) => void): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("upload_preset", UPLOAD_PRESET);
-      const resourceType = file.type.startsWith("image/") ? "image" : "raw";
-      const xhr = new XMLHttpRequest();
-      xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${resourceType}/upload`);
-      xhr.upload.addEventListener("progress", (e) => {
-        if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
-      });
-      xhr.onload = () => {
-        if (xhr.status === 200) resolve(JSON.parse(xhr.responseText).secure_url);
-        else reject(new Error(`Cloudinary: ${JSON.parse(xhr.responseText)?.error?.message ?? xhr.status}`));
-      };
-      xhr.onerror = () => reject(new Error("Error de red al subir imagen"));
-      xhr.send(fd);
+import axiosAdminInstance from "../../../libs/axiosAdminInstance";
+  async function uploadImage(file: File, onProgress?: (p: number) => void): Promise<string> {
+    const fd = new FormData();
+    fd.append("image", file);
+    onProgress?.(30);
+    const response = await axiosAdminInstance.post("/admin/guides/upload-image", fd, {
+      headers: { "Content-Type": "multipart/form-data" }
     });
+    onProgress?.(100);
+    return response.data.url;
   }
+
 
   function openOverlay(id: string) {
     (document.getElementById(id) as HTMLElement).style.display = "flex";
@@ -581,7 +572,7 @@ newImgFile.addEventListener("change", () => {
     newSave.disabled = true; newSave.textContent = "Subiendo imagen…";
     newImgWrap.style.display = "block";
     try {
-      const imageUrl = await uploadToCloudinary(imgF, (p) => {
+      const imageUrl = await uploadImage(imgF, (p) => {
         newImgBar.style.width = p + "%";
         newImgStat.textContent = `Subiendo imagen… ${p}%`;
       });
@@ -659,7 +650,7 @@ editImgFile.addEventListener("change", () => {
       if (imgF) {
         editImgWrap.style.display = "block";
         editSave.textContent = "Subiendo imagen…";
-        imageUrl = await uploadToCloudinary(imgF, (p) => {
+        imageUrl = await uploadImage(imgF, (p) => {
           editImgBar.style.width = p + "%";
           editImgStat.textContent = `Subiendo imagen… ${p}%`;
         });

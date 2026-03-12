@@ -9,6 +9,13 @@ import subprocess
 import shutil
 from pathlib import Path
 
+
+import cloudinary
+import cloudinary.uploader
+from dotenv import load_dotenv
+import os
+
+
 admin_guides = APIRouter(
     prefix="/guides",
     tags=["Admin - Guides"]
@@ -31,6 +38,28 @@ def _run_node(script: Path, *args: str):
     if result.returncode != 0:
         raise RuntimeError(result.stderr or result.stdout)
     return result.stdout
+# ------------------------------------------------
+load_dotenv()
+
+cloudinary.config(
+    cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key    = os.getenv("CLOUDINARY_API_KEY"),
+    api_secret = os.getenv("CLOUDINARY_API_SECRET"),
+)
+
+@admin_guides.post("/upload-image")
+async def upload_image(
+    image: UploadFile = File(...),
+    session: Session = Depends(get_session)
+):
+    try:
+        result = cloudinary.uploader.upload(
+            await image.read(),
+            folder="diajosac"
+        )
+        return { "url": result["secure_url"] }
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
 
 # ── UPLOAD (debe ir ANTES de /{id}) ─────────────
 @admin_guides.post("/upload", response_model=GuideSchema)

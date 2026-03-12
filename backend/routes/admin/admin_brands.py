@@ -3,11 +3,34 @@ from sqlalchemy.orm import Session
 from config.db import get_session
 from models.models import Brand as BrandModel
 from schemas.brand import Brand as BrandSchema, BrandCreate
+import os
+import cloudinary
+import cloudinary.uploader
+from dotenv import load_dotenv
+from fastapi import UploadFile, File
 
 admin_brands = APIRouter(
     prefix="/brands",
     tags=["Admin - Brands"]
 )
+load_dotenv()
+cloudinary.config(
+    cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key    = os.getenv("CLOUDINARY_API_KEY"),
+    api_secret = os.getenv("CLOUDINARY_API_SECRET"),
+)
+
+@admin_brands.post("/upload-image")
+async def upload_brand_image(image: UploadFile = File(...)):
+    try:
+        result = cloudinary.uploader.upload(
+            image.file,
+            folder="diajosac/brands",
+            resource_type="image",
+        )
+        return {"url": result["secure_url"]}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error al subir imagen: {str(e)}")
 
 # Listar todas las marcas
 @admin_brands.get("/", response_model=list[BrandSchema])

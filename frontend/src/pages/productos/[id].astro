@@ -5,6 +5,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import RelatedProducts from "../../components/RelatedProducts.astro";
 import { getProductById, getProducts } from "../../libs/api/productApi";
 import { Icon } from "astro-icon/components";
+const STORAGE_URL = import.meta.env.PUBLIC_STORAGE_URL ?? "http://localhost:8000";
 export const prerender = false;
 const { id } = Astro.params;
 if (!id) {
@@ -120,33 +121,29 @@ const title = `${name} | ${brand.name}`;
           </ul>
         </div>
         <div class="actions-section">
-          {
-            product.technical_sheet_name != "NA" && (
-              <a
-                href={`https://diajosac.com/fichas_tecnicas/${technical_sheet_name}`}
-                class="technical-button"
-                target="_blank"
-                rel="noopener noreferrer"
+         {technical_sheet_name && technical_sheet_name !== "NA" && (
+            <a
+              href={`${STORAGE_URL}/fichas_tecnicas/${technical_sheet_name}`}
+              class="technical-button"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                VER FICHA TÉCNICA
-              </a>
-            )
-          }
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              VER FICHA TÉCNICA
+            </a>
+          )}
           <a href="/contacto" class="contact-button" id="contactButton">
             <svg
               xmlns="http://www.w3.org/2000/svg"

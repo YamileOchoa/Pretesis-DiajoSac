@@ -14,7 +14,8 @@ from routes.video_categories import video_categories
 from routes.training_videos import training_videos
 from routes.webinars import webinars
 from routes.webinar_registrations import webinar_registrations
-
+import os
+from fastapi.staticfiles import StaticFiles
 # Auth
 from routes.auth import auth
 
@@ -27,7 +28,6 @@ from routes.admin.admin_webinars import admin_webinars
 from routes.admin.admin_videos import admin_videos
 from routes.admin.admin_contacts import admin_contacts
 from routes.admin.admin_dashboard import admin_dashboard
-from routes.admin.admin_guides_upload import admin_guides_upload
 
 # Guard
 from config.admin_guard import get_current_admin
@@ -88,4 +88,8 @@ app.include_router(admin_guides,      prefix="/api/admin", dependencies=[Depends
 app.include_router(admin_webinars,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_videos,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_contacts,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
-app.include_router(admin_guides_upload, prefix="/admin")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PDF_DIR  = os.path.join(BASE_DIR, "fichas_tecnicas")
+os.makedirs(PDF_DIR, exist_ok=True)
+
+app.mount("/fichas_tecnicas", StaticFiles(directory=PDF_DIR), name="fichas")

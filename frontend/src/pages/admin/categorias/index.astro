@@ -81,11 +81,11 @@ import CategoryModalEliminar from "../../../components/admin/categories-modals/m
         margin-bottom: 1.25rem;
         gap: 1rem;
     }
-    .search-wrapper {
-        position: relative;
-        width: 280px;
-        flex-shrink: 0;
-    }
+.search-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
     .search-icon {
         position: absolute;
         left: 14px;
@@ -295,7 +295,7 @@ import CategoryModalEliminar from "../../../components/admin/categories-modals/m
     let currentPage = 1,
         totalPages = 1;
     let searchTimer: ReturnType<typeof setTimeout>;
-    const PAGE = 8;
+    const PAGE = 6;
 
     const tbody = document.getElementById("table-body")!;
     const countLabel = document.getElementById("count-label")!;
