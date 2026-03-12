@@ -31,6 +31,18 @@ async def get_contact(id: int, session: Session = Depends(get_session)):
         raise HTTPException(status_code=404, detail="Mensaje no encontrado")
     return contact
 
+@admin_contacts.patch("/{id}/respond", response_model=ContactMessageSchema)
+async def toggle_respond_contact(id: int, session: Session = Depends(get_session)):
+    contact = session.query(ContactMessageModel).filter(
+        ContactMessageModel.id == id
+    ).first()
+    if not contact:
+        raise HTTPException(status_code=404, detail="Mensaje no encontrado")
+    contact.is_responded = not contact.is_responded
+    session.commit()
+    session.refresh(contact)
+    return contact
+
 # Eliminar mensaje
 @admin_contacts.delete("/{id}")
 async def delete_contact(

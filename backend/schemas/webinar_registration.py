@@ -23,6 +23,7 @@ class WebinarRegistrationCreate(WebinarRegistrationBase):
 class WebinarRegistrationResponse(WebinarRegistrationBase):
     id: int
     created_at: datetime
+    is_responded: bool = False
 
     class Config:
         from_attributes = True

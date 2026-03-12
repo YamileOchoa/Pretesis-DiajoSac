@@ -26,6 +26,7 @@ class ContactMessageCreate(ContactMessageBase):
 class ContactMessage(ContactMessageBase):
     id: int
     created_at: datetime
+    is_responded: bool = False
 
     class Config:
         from_attributes = True  

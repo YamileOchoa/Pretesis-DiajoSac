@@ -1,0 +1,389 @@
+---
+import "./MensajesModals.css";
+---
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MODAL DETALLE
+════════════════════════════════════════════════════════════════ -->
+<div id="modal-detail" class="modal-overlay" style="display:none">
+  <div class="modal-detail-box">
+
+    <!-- Header verde -->
+    <div class="modal-header-green" id="detail-header">
+      <button class="modal-close-btn" id="detail-close">✕</button>
+      <div class="detail-sender">
+        <div class="detail-avatar" id="detail-avatar"></div>
+        <div>
+          <div class="detail-name-row">
+            <p class="detail-name" id="detail-name"></p>
+            <span class="detail-status-badge" id="detail-status"></span>
+          </div>
+          <p class="detail-email" id="detail-email"></p>
+        </div>
+      </div>
+      <!-- Webinar badge (solo inscripciones) -->
+      <div class="detail-webinar-row" id="detail-webinar-row" style="display:none">
+        <span class="detail-webinar-label">WEBINAR</span>
+        <span class="detail-webinar-sep"></span>
+        <span class="detail-webinar-title" id="detail-webinar-title"></span>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+      <div class="detail-fields-grid">
+        <div class="detail-field">
+          <p class="field-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 5.55 5.55l1.62-1.62a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Teléfono
+          </p>
+          <p class="field-value" id="detail-phone"></p>
+        </div>
+        <div class="detail-field">
+          <p class="field-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+            Empresa
+          </p>
+          <p class="field-value" id="detail-company"></p>
+        </div>
+        <div class="detail-field">
+          <p class="field-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Fecha
+          </p>
+          <p class="field-value" id="detail-date"></p>
+        </div>
+        <div class="detail-field">
+          <p class="field-label">Hora</p>
+          <p class="field-value" id="detail-time"></p>
+        </div>
+      </div>
+
+      <!-- Mensaje -->
+      <div id="detail-message-wrap" style="display:none; margin-bottom:18px">
+        <p class="section-label">Mensaje recibido</p>
+        <div class="detail-message-box" id="detail-message"></div>
+      </div>
+
+      <!-- Bloque respuesta -->
+      <div class="respond-block" id="detail-respond-block">
+        <div>
+          <p class="respond-title" id="respond-title"></p>
+          <p class="respond-subtitle" id="respond-subtitle"></p>
+        </div>
+        <button class="respond-btn" id="detail-respond-btn"></button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button class="btn-delete-modal" id="detail-delete-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        Eliminar
+      </button>
+      <button class="btn-close-modal" id="detail-close-footer">Cerrar</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MODAL CONFIRMAR TOGGLE RESPONDIDO
+════════════════════════════════════════════════════════════════ -->
+<div id="modal-confirm" class="modal-overlay" style="display:none">
+  <div class="modal-confirm-box">
+    <div class="confirm-icon-wrap" id="confirm-icon-wrap">
+      <svg id="confirm-icon-check" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <svg id="confirm-icon-clock" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </div>
+    <h3 class="confirm-title" id="confirm-title"></h3>
+    <p class="confirm-subtitle" id="confirm-subtitle"></p>
+    <div class="confirm-actions">
+      <button class="btn-cancel-confirm" id="confirm-cancel">Cancelar</button>
+      <button class="btn-ok-confirm" id="confirm-ok">Confirmar</button>
+    </div>
+    <div id="confirm-error" class="confirm-error" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MODAL ELIMINAR CONTACTO
+════════════════════════════════════════════════════════════════ -->
+<div id="modal-delete" class="modal-overlay" style="display:none">
+  <div class="modal-confirm-box">
+    <div class="confirm-icon-wrap" style="background:#fef2f2">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+    </div>
+    <h3 class="confirm-title">¿Eliminar mensaje?</h3>
+    <p class="confirm-subtitle">
+      Vas a eliminar el mensaje de <strong id="delete-name"></strong>.<br/>Esta acción no se puede deshacer.
+    </p>
+    <div class="confirm-actions">
+      <button class="btn-cancel-confirm" id="delete-cancel">Cancelar</button>
+      <button class="btn-delete-confirm" id="delete-ok">Sí, eliminar</button>
+    </div>
+    <div id="delete-error" class="confirm-error" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+  // ─── Estado local de los modales ──────────────────────────────────────────
+  let currentItem: any = null;
+  let currentType: "contact" | "registration" = "contact";
+
+  // ─── Helpers ─────────────────────────────────────────────────────────────
+  function formatDate(d: string) {
+    return new Date(d).toLocaleDateString("es-PE", {
+      day: "2-digit", month: "short", year: "numeric",
+    });
+  }
+  function formatTime(d: string) {
+    return new Date(d).toLocaleTimeString("es-PE", {
+      hour: "2-digit", minute: "2-digit",
+    });
+  }
+  function getInitials(first: string, last: string) {
+    return `${first[0]}${last[0]}`.toUpperCase();
+  }
+  function avatarColor(name: string) {
+    const colors = ["#16a34a","#0891b2","#7c3aed","#db2777","#ea580c","#ca8a04","#0d9488"];
+    let h = 0;
+    for (const c of name) h = (h + c.charCodeAt(0)) % colors.length;
+    return colors[h];
+  }
+  function openOverlay(id: string) {
+    (document.getElementById(id) as HTMLElement).style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+  function closeOverlay(id: string) {
+    (document.getElementById(id) as HTMLElement).style.display = "none";
+    document.body.style.overflow = "";
+  }
+
+  // ─── MODAL DETALLE ────────────────────────────────────────────────────────
+  function populateDetailModal(item: any, type: "contact" | "registration") {
+    const isContact = type === "contact";
+    const firstName = isContact ? item.sender_first_name : item.first_name;
+    const lastName  = isContact ? item.sender_last_name  : item.last_name;
+    const email     = isContact ? item.sender_email      : item.email;
+    const phone     = isContact ? item.sender_phone      : item.phone;
+    const company   = isContact ? item.sender_company    : item.company;
+    const bg        = avatarColor(firstName + lastName);
+
+    // Avatar
+    const avatarEl = document.getElementById("detail-avatar")!;
+    avatarEl.textContent = getInitials(firstName, lastName);
+    (avatarEl as HTMLElement).style.background = bg;
+
+    // Nombre / email
+    document.getElementById("detail-name")!.textContent = `${firstName} ${lastName}`;
+    document.getElementById("detail-email")!.textContent = email;
+
+    // Status badge
+    const statusEl = document.getElementById("detail-status")!;
+    if (item.is_responded) {
+      statusEl.textContent = "✓ Respondido";
+      statusEl.className = "detail-status-badge badge-responded";
+    } else {
+      statusEl.textContent = "⏳ Pendiente";
+      statusEl.className = "detail-status-badge badge-pending";
+    }
+
+    // Webinar row
+    const webinarRow = document.getElementById("detail-webinar-row")!;
+    if (!isContact && item.webinar_title) {
+      document.getElementById("detail-webinar-title")!.textContent = item.webinar_title;
+      webinarRow.style.display = "flex";
+    } else {
+      webinarRow.style.display = "none";
+    }
+
+    // Campos
+    document.getElementById("detail-phone")!.textContent   = phone;
+    document.getElementById("detail-company")!.textContent = company;
+    document.getElementById("detail-date")!.textContent    = formatDate(item.created_at);
+    document.getElementById("detail-time")!.textContent    = formatTime(item.created_at);
+
+    // Mensaje
+    const msgWrap = document.getElementById("detail-message-wrap")!;
+    if (item.message) {
+      document.getElementById("detail-message")!.textContent = item.message;
+      msgWrap.style.display = "block";
+    } else {
+      msgWrap.style.display = "none";
+    }
+
+    // Bloque respuesta
+    const respondBlock = document.getElementById("detail-respond-block")!;
+    const respondTitle = document.getElementById("respond-title")!;
+    const respondSubtitle = document.getElementById("respond-subtitle")!;
+    const respondBtn = document.getElementById("detail-respond-btn")!;
+
+    if (item.is_responded) {
+      respondBlock.style.background = "#f0fdf4";
+      respondBlock.style.borderColor = "#86efac";
+      respondTitle.textContent = "✓ Correo de respuesta enviado";
+      respondTitle.style.color = "#15803d";
+      respondSubtitle.textContent = "Ya se registró el envío de respuesta a este contacto.";
+      respondSubtitle.style.color = "#16a34a";
+      respondBtn.textContent = "⏳ Desmarcar";
+      respondBtn.style.background = "#fef08a";
+      respondBtn.style.color = "#854d0e";
+    } else {
+      respondBlock.style.background = "#fffbeb";
+      respondBlock.style.borderColor = "#fcd34d";
+      respondTitle.textContent = "⏳ Pendiente de respuesta";
+      respondTitle.style.color = "#92400e";
+      respondSubtitle.textContent = `Recuerda enviar un correo a ${email} y marcarlo aquí.`;
+      respondSubtitle.style.color = "#b45309";
+      respondBtn.textContent = "✉ Marcar respondido";
+      respondBtn.style.background = "#16a34a";
+      respondBtn.style.color = "#fff";
+    }
+
+    // Mostrar/ocultar botón eliminar (solo contactos)
+    const deleteBtn = document.getElementById("detail-delete-btn")!;
+    deleteBtn.style.display = isContact ? "flex" : "none";
+  }
+
+  window.addEventListener("openDetailModal", (e: any) => {
+    currentItem = e.detail.item;
+    currentType = e.detail.type;
+    populateDetailModal(currentItem, currentType);
+    openOverlay("modal-detail");
+  });
+
+  // Cerrar detail
+  ["detail-close", "detail-close-footer"].forEach(id => {
+    document.getElementById(id)!.addEventListener("click", () => closeOverlay("modal-detail"));
+  });
+  document.getElementById("modal-detail")!.addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) closeOverlay("modal-detail");
+  });
+
+  // Responder desde el modal detail → abre confirm
+  document.getElementById("detail-respond-btn")!.addEventListener("click", () => {
+    if (currentItem) {
+      window.dispatchEvent(new CustomEvent("openConfirmModal", {
+        detail: { item: currentItem, type: currentType },
+      }));
+    }
+  });
+
+  // Eliminar desde el modal detail → abre delete
+  document.getElementById("detail-delete-btn")!.addEventListener("click", () => {
+    if (currentItem) {
+      closeOverlay("modal-detail");
+      window.dispatchEvent(new CustomEvent("openDeleteModal", {
+        detail: { item: currentItem },
+      }));
+    }
+  });
+
+  // ─── MODAL CONFIRM TOGGLE ─────────────────────────────────────────────────
+  let confirmItem: any = null;
+  let confirmType: "contact" | "registration" = "contact";
+
+  window.addEventListener("openConfirmModal", (e: any) => {
+    confirmItem = e.detail.item;
+    confirmType = e.detail.type;
+    const isContact = confirmType === "contact";
+    const email = isContact ? confirmItem.sender_email : confirmItem.email;
+
+    const iconCheck = document.getElementById("confirm-icon-check")!;
+    const iconClock = document.getElementById("confirm-icon-clock")!;
+    const iconWrap  = document.getElementById("confirm-icon-wrap")!;
+    const titleEl   = document.getElementById("confirm-title")!;
+    const subtitleEl= document.getElementById("confirm-subtitle")!;
+    const okBtn     = document.getElementById("confirm-ok") as HTMLButtonElement;
+
+    document.getElementById("confirm-error")!.style.display = "none";
+    okBtn.disabled = false;
+    okBtn.textContent = "Confirmar";
+
+    if (confirmItem.is_responded) {
+      iconWrap.style.background = "#fef9c3";
+      iconCheck.style.display = "none";
+      iconClock.style.display = "block";
+      titleEl.textContent = "¿Deshacer respuesta?";
+      subtitleEl.textContent = "Esto volverá a marcarlo como pendiente de respuesta.";
+      okBtn.style.background = "#fde68a";
+      okBtn.style.color = "#a16207";
+    } else {
+      iconWrap.style.background = "#dcfce7";
+      iconCheck.style.display = "block";
+      iconClock.style.display = "none";
+      titleEl.textContent = "¿Confirmar respuesta enviada?";
+      subtitleEl.innerHTML = `Confirma que ya enviaste un correo a<br/><strong>${email}</strong>`;
+      okBtn.style.background = "#16a34a";
+      okBtn.style.color = "#fff";
+    }
+
+    openOverlay("modal-confirm");
+  });
+
+  document.getElementById("confirm-cancel")!.addEventListener("click", () => closeOverlay("modal-confirm"));
+  document.getElementById("modal-confirm")!.addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) closeOverlay("modal-confirm");
+  });
+
+  document.getElementById("confirm-ok")!.addEventListener("click", async () => {
+    const okBtn = document.getElementById("confirm-ok") as HTMLButtonElement;
+    const errorEl = document.getElementById("confirm-error")!;
+    okBtn.disabled = true;
+    okBtn.textContent = "Guardando...";
+    errorEl.style.display = "none";
+
+    try {
+      closeOverlay("modal-confirm");
+      window.dispatchEvent(new CustomEvent("toggleRespondConfirmed", {
+        detail: { id: confirmItem.id, type: confirmType },
+      }));
+    } catch {
+      errorEl.textContent = "Error al actualizar. Intenta de nuevo.";
+      errorEl.style.display = "block";
+      okBtn.disabled = false;
+      okBtn.textContent = "Confirmar";
+    }
+  });
+
+  // ─── MODAL ELIMINAR ───────────────────────────────────────────────────────
+  let deleteItem: any = null;
+
+  window.addEventListener("openDeleteModal", (e: any) => {
+    deleteItem = e.detail.item;
+    const firstName = deleteItem.sender_first_name;
+    const lastName  = deleteItem.sender_last_name;
+    document.getElementById("delete-name")!.textContent = `${firstName} ${lastName}`;
+    document.getElementById("delete-error")!.style.display = "none";
+    const okBtn = document.getElementById("delete-ok") as HTMLButtonElement;
+    okBtn.disabled = false;
+    okBtn.textContent = "Sí, eliminar";
+    openOverlay("modal-delete");
+  });
+
+  document.getElementById("delete-cancel")!.addEventListener("click", () => closeOverlay("modal-delete"));
+  document.getElementById("modal-delete")!.addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) closeOverlay("modal-delete");
+  });
+
+  document.getElementById("delete-ok")!.addEventListener("click", async () => {
+    const okBtn = document.getElementById("delete-ok") as HTMLButtonElement;
+    const errorEl = document.getElementById("delete-error")!;
+    okBtn.disabled = true;
+    okBtn.textContent = "Eliminando...";
+    errorEl.style.display = "none";
+
+    try {
+      closeOverlay("modal-delete");
+      window.dispatchEvent(new CustomEvent("deleteContactConfirmed", {
+        detail: { id: deleteItem.id },
+      }));
+    } catch {
+      errorEl.textContent = "Error al eliminar. Intenta de nuevo.";
+      errorEl.style.display = "block";
+      okBtn.disabled = false;
+      okBtn.textContent = "Sí, eliminar";
+    }
+  });
+</script>

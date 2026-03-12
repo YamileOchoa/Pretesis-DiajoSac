@@ -83,7 +83,7 @@ import BrandModalEliminar from "../../../components/admin/brands-modals/modal-el
     }
     .search-wrapper {
         position: relative;
-        width: 280px;
+        flex: 1; 
         flex-shrink: 0;
     }
     .search-icon {
@@ -135,6 +135,7 @@ import BrandModalEliminar from "../../../components/admin/brands-modals/modal-el
         padding: 0 1.25rem 1rem;
         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
         border: 1px solid #eee;
+        overflow-x: auto;
     }
     table {
         width: 100%;
@@ -295,7 +296,7 @@ import BrandModalEliminar from "../../../components/admin/brands-modals/modal-el
     let currentPage = 1,
         totalPages = 1;
     let searchTimer: ReturnType<typeof setTimeout>;
-    const PAGE = 8;
+    const PAGE = 6;
 
     const tbody = document.getElementById("table-body")!;
     const countLabel = document.getElementById("count-label")!;
