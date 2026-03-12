@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, ForeignKey, DateTime
+from sqlalchemy import Column, Integer, String, Text, ForeignKey, DateTime, Boolean
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
@@ -52,7 +52,7 @@ class ContactMessage(Base):
     sender_company = Column(String(255), nullable=False)
     message = Column(Text, nullable=False)
     created_at = Column(DateTime, default=func.now(), nullable=False)
-
+    is_responded = Column(Boolean, default=False, nullable=False)
 
 class Guide(Base):
     __tablename__ = 'guides'
@@ -145,6 +145,7 @@ class WebinarRegistration(Base):
     message = Column(Text, nullable=True)
 
     created_at = Column(DateTime, default=func.now(), nullable=False)
+    is_responded = Column(Boolean, default=False, nullable=False)
 
     webinar = relationship("Webinar", back_populates="registrations")
 

@@ -1,0 +1,368 @@
+---
+import "./MensajesTable.css";
+---
+<div class="main-card">
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="contacts">
+        Contactos
+        <span class="tab-count" id="tab-count-contacts">0</span>
+        <span class="tab-pending" id="tab-pending-contacts" style="display:none">0 pend.</span>
+      </button>
+      <button class="tab-btn" data-tab="registrations">
+        Inscripciones
+        <span class="tab-count" id="tab-count-registrations">0</span>
+        <span class="tab-pending" id="tab-pending-registrations" style="display:none">0 pend.</span>
+      </button>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input
+        id="mensajes-search"
+        type="text"
+        class="search-input"
+        placeholder="Buscar por nombre, empresa..."
+      />
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div id="table-loading" class="table-loading">
+    <div class="spinner"></div>
+    <p>Cargando mensajes...</p>
+  </div>
+
+  <!-- Error -->
+  <div id="table-error" class="table-error" style="display:none">
+    <p>Error al cargar los mensajes. <button id="retry-btn" class="retry-btn">Reintentar</button></p>
+  </div>
+
+  <!-- Table -->
+  <div id="table-wrap" style="display:none; overflow-x:auto">
+    <table class="msg-table">
+      <thead id="table-head"><tr></tr></thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div class="table-footer">
+    <p id="table-footer-text" class="footer-text"></p>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<script>
+  import {
+    getAdminContacts,
+    deleteContact,
+    toggleRespondContact,
+  } from "../../../libs/api/admin/adminContactApi";
+  import {
+    getAllRegistrations,
+    toggleRespondRegistration,
+  } from "../../../libs/api/admin/adminWebinarApi";
+
+  // ─── Estado ────────────────────────────────────────────────────────────────
+  let allContacts: any[] = [];
+  let allRegistrations: any[] = [];
+  let currentTab: "contacts" | "registrations" = "contacts";
+  let searchValue = "";
+  let currentPage = 1;
+  const PAGE_SIZE = 10;
+
+  // ─── Helpers ───────────────────────────────────────────────────────────────
+  function formatDate(d: string) {
+    return new Date(d).toLocaleDateString("es-PE", { day: "2-digit", month: "short", year: "numeric" });
+  }
+  function formatTime(d: string) {
+    return new Date(d).toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
+  }
+  function getInitials(first: string, last: string) {
+    return `${first[0]}${last[0]}`.toUpperCase();
+  }
+  function avatarColor(name: string) {
+    const colors = ["#16a34a","#0891b2","#7c3aed","#db2777","#ea580c","#ca8a04","#0d9488"];
+    let h = 0;
+    for (const c of name) h = (h + c.charCodeAt(0)) % colors.length;
+    return colors[h];
+  }
+  function getContactFields(item: any) {
+    return { firstName: item.sender_first_name, lastName: item.sender_last_name, email: item.sender_email, phone: item.sender_phone, company: item.sender_company };
+  }
+  function getRegFields(item: any) {
+    return { firstName: item.first_name, lastName: item.last_name, email: item.email, phone: item.phone, company: item.company };
+  }
+
+  // ─── Render helpers ────────────────────────────────────────────────────────
+  function renderAvatar(firstName: string, lastName: string, isPending: boolean) {
+    const bg = avatarColor(firstName + lastName);
+    return `<div class="avatar" style="background:${bg}">${getInitials(firstName, lastName)}${isPending ? '<span class="avatar-dot"></span>' : ""}</div>`;
+  }
+  function renderStatusBadge(isResponded: boolean) {
+    return isResponded
+      ? `<span class="badge badge-responded"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Respondido</span>`
+      : `<span class="badge badge-pending"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Pendiente</span>`;
+  }
+  function renderActionBtns(item: any, isContact: boolean) {
+    return `
+      <div class="action-btns">
+        <button class="action-btn btn-eye" data-id="${item.id}" data-type="${isContact ? "contact" : "registration"}" title="Ver detalle">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button class="action-btn ${item.is_responded ? "btn-check-done" : "btn-check-pending"}" data-id="${item.id}" data-type="${isContact ? "contact" : "registration"}" title="${item.is_responded ? "Desmarcar" : "Marcar respondido"}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        ${isContact ? `<button class="action-btn btn-trash" data-id="${item.id}" title="Eliminar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>` : ""}
+      </div>`;
+  }
+
+  // ─── Render paginación ─────────────────────────────────────────────────────
+  function renderPagination(totalFiltered: number) {
+    const totalPages = Math.ceil(totalFiltered / PAGE_SIZE);
+    const pag = document.getElementById("pagination")!;
+
+    if (totalPages <= 1) {
+      pag.innerHTML = "";
+      return;
+    }
+
+    let html = `<button class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>`;
+
+    // Mostrar máx 5 páginas centradas en la actual
+    const delta = 1;
+    const start = Math.max(1, currentPage - delta);
+    const end = Math.min(totalPages, currentPage + delta);
+
+    if (start > 1) {
+      html += `<button class="page-btn" data-page="1">1</button>`;
+      if (start > 2) html += `<span class="page-dots">…</span>`;
+    }
+    for (let i = start; i <= end; i++) {
+      html += `<button class="page-btn ${i === currentPage ? "active" : ""}" data-page="${i}">${i}</button>`;
+    }
+    if (end < totalPages) {
+      if (end < totalPages - 1) html += `<span class="page-dots">…</span>`;
+      html += `<button class="page-btn" data-page="${totalPages}">${totalPages}</button>`;
+    }
+
+    html += `<button class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>`;
+
+    pag.innerHTML = html;
+
+    pag.querySelectorAll<HTMLButtonElement>(".page-btn:not([disabled])").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const page = Number(btn.dataset.page);
+        if (page && page !== currentPage) {
+          currentPage = page;
+          renderTable();
+        }
+      });
+    });
+  }
+
+  // ─── Render table ──────────────────────────────────────────────────────────
+  function renderTable() {
+    const isContact = currentTab === "contacts";
+    const data = isContact ? allContacts : allRegistrations;
+
+    const filtered = data.filter((item: any) => {
+      const fields = isContact ? getContactFields(item) : getRegFields(item);
+      const webinarTitle = !isContact ? (item.webinar_title ?? "") : "";
+      const text = `${fields.firstName} ${fields.lastName} ${fields.email} ${fields.company} ${webinarTitle}`.toLowerCase();
+      return text.includes(searchValue.toLowerCase());
+    });
+
+    // Paginar
+    const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+    if (currentPage > totalPages) currentPage = 1;
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const paginated = filtered.slice(start, start + PAGE_SIZE);
+
+    // Head
+    const head = document.getElementById("table-head")!;
+    const headers = isContact
+      ? ["Remitente","Empresa","Contacto","Mensaje","Estado","Fecha",""]
+      : ["Remitente","Webinar","Empresa","Mensaje","Estado","Fecha",""];
+    head.innerHTML = `<tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr>`;
+
+    // Body
+    const body = document.getElementById("table-body")!;
+    if (filtered.length === 0) {
+      body.innerHTML = `<tr><td colspan="7" class="empty-row">No se encontraron resultados</td></tr>`;
+    } else {
+      body.innerHTML = paginated.map((item: any) => {
+        const fields = isContact ? getContactFields(item) : getRegFields(item);
+        const rowBg = !item.is_responded ? "#fffef5" : "#fff";
+        return `
+          <tr class="msg-row" style="background:${rowBg}">
+            <td>
+              <div class="sender-cell">
+                ${renderAvatar(fields.firstName, fields.lastName, !item.is_responded)}
+                <div>
+                  <p class="sender-name">${fields.firstName} ${fields.lastName}</p>
+                  <p class="sender-email">${fields.email}</p>
+                </div>
+              </div>
+            </td>
+            ${!isContact ? `<td><span class="webinar-badge">${item.webinar_title ?? `Webinar #${item.webinar_id}`}</span></td>` : ""}
+            <td><p class="cell-company">${fields.company}</p></td>
+            <td><p class="cell-phone">${fields.phone}</p></td>
+            <td class="cell-message">
+              ${item.message ? `<p class="message-preview">${item.message}</p>` : `<span class="no-message">Sin mensaje</span>`}
+            </td>
+            <td>${renderStatusBadge(item.is_responded)}</td>
+            <td>
+              <p class="cell-date">${formatDate(item.created_at)}</p>
+              <p class="cell-time">${formatTime(item.created_at)}</p>
+            </td>
+            <td>${renderActionBtns(item, isContact)}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    // Footer
+    const pending = data.filter((i: any) => !i.is_responded).length;
+    document.getElementById("table-footer-text")!.innerHTML = `
+      Mostrando <strong>${start + 1}–${Math.min(start + PAGE_SIZE, filtered.length)}</strong> de <strong>${filtered.length}</strong> registros
+      ${pending > 0 ? `· <span class="footer-pending">${pending} pendientes de respuesta</span>` : ""}
+    `;
+
+    renderPagination(filtered.length);
+    attachRowEvents();
+  }
+
+  // ─── Attach events ─────────────────────────────────────────────────────────
+  function attachRowEvents() {
+    document.querySelectorAll<HTMLButtonElement>(".btn-eye").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.id);
+        const type = btn.dataset.type!;
+        const item = type === "contact" ? allContacts.find((c) => c.id === id) : allRegistrations.find((r) => r.id === id);
+        if (item) window.dispatchEvent(new CustomEvent("openDetailModal", { detail: { item, type } }));
+      });
+    });
+    document.querySelectorAll<HTMLButtonElement>(".btn-check-pending, .btn-check-done").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.id);
+        const type = btn.dataset.type!;
+        const item = type === "contact" ? allContacts.find((c) => c.id === id) : allRegistrations.find((r) => r.id === id);
+        if (item) window.dispatchEvent(new CustomEvent("openConfirmModal", { detail: { item, type } }));
+      });
+    });
+    document.querySelectorAll<HTMLButtonElement>(".btn-trash").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.id);
+        const item = allContacts.find((c) => c.id === id);
+        if (item) window.dispatchEvent(new CustomEvent("openDeleteModal", { detail: { item } }));
+      });
+    });
+  }
+
+  // ─── Update tab badges ─────────────────────────────────────────────────────
+  function updateTabBadges() {
+    const contactsPending = allContacts.filter((c) => !c.is_responded).length;
+    const regsPending = allRegistrations.filter((r) => !r.is_responded).length;
+    document.getElementById("tab-count-contacts")!.textContent = String(allContacts.length);
+    document.getElementById("tab-count-registrations")!.textContent = String(allRegistrations.length);
+    const pendingContactsEl = document.getElementById("tab-pending-contacts")!;
+    const pendingRegsEl = document.getElementById("tab-pending-registrations")!;
+    pendingContactsEl.textContent = `${contactsPending} pend.`;
+    pendingContactsEl.style.display = contactsPending > 0 ? "inline-flex" : "none";
+    pendingRegsEl.textContent = `${regsPending} pend.`;
+    pendingRegsEl.style.display = regsPending > 0 ? "inline-flex" : "none";
+    window.dispatchEvent(new CustomEvent("statsUpdated", {
+      detail: { contacts: allContacts.length, registrations: allRegistrations.length },
+    }));
+  }
+
+  // ─── Load data ─────────────────────────────────────────────────────────────
+  async function loadData() {
+    const loading = document.getElementById("table-loading")!;
+    const error = document.getElementById("table-error")!;
+    const tableWrap = document.getElementById("table-wrap")!;
+    loading.style.display = "flex";
+    error.style.display = "none";
+    tableWrap.style.display = "none";
+    try {
+      const [contactsResult, registrationsResult] = await Promise.allSettled([
+        getAdminContacts(),
+        getAllRegistrations(),
+      ]);
+      allContacts = contactsResult.status === "fulfilled" ? (contactsResult.value ?? []) : [];
+      allRegistrations = registrationsResult.status === "fulfilled" ? (registrationsResult.value ?? []) : [];
+      loading.style.display = "none";
+      tableWrap.style.display = "block";
+      updateTabBadges();
+      renderTable();
+    } catch (e) {
+      loading.style.display = "none";
+      error.style.display = "flex";
+    }
+  }
+
+  // ─── Tabs ──────────────────────────────────────────────────────────────────
+  document.querySelectorAll<HTMLButtonElement>(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTab = btn.dataset.tab as "contacts" | "registrations";
+      currentPage = 1;
+      searchValue = "";
+      const searchEl = document.getElementById("mensajes-search") as HTMLInputElement;
+      searchEl.value = "";
+      searchEl.placeholder = currentTab === "contacts" ? "Buscar por nombre, empresa..." : "Buscar por nombre, webinar...";
+      renderTable();
+    });
+  });
+
+  // ─── Search ────────────────────────────────────────────────────────────────
+  document.getElementById("mensajes-search")!.addEventListener("input", (e) => {
+    searchValue = (e.target as HTMLInputElement).value;
+    currentPage = 1; // reset a página 1 al buscar
+    renderTable();
+  });
+
+  // ─── Retry ─────────────────────────────────────────────────────────────────
+  document.getElementById("retry-btn")!.addEventListener("click", loadData);
+
+  // ─── Eventos de modales ────────────────────────────────────────────────────
+  window.addEventListener("toggleRespondConfirmed", async (e: any) => {
+    const { id, type } = e.detail;
+    try {
+      if (type === "contact") {
+        const updated = await toggleRespondContact(id);
+        allContacts = allContacts.map((c) => (c.id === id ? updated : c));
+      } else {
+        const updated = await toggleRespondRegistration(id);
+        allRegistrations = allRegistrations.map((r) => (r.id === id ? updated : r));
+      }
+      updateTabBadges();
+      renderTable();
+    } catch (err) {
+      console.error("Error al actualizar estado", err);
+    }
+  });
+
+  window.addEventListener("deleteContactConfirmed", async (e: any) => {
+    const { id } = e.detail;
+    try {
+      await deleteContact(id);
+      allContacts = allContacts.filter((c) => c.id !== id);
+      updateTabBadges();
+      renderTable();
+    } catch (err) {
+      console.error("Error al eliminar", err);
+    }
+  });
+
+  // ─── Init ──────────────────────────────────────────────────────────────────
+  loadData();
+</script>

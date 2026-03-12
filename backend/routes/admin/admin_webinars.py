@@ -10,6 +10,39 @@ admin_webinars = APIRouter(
     tags=["Admin - Webinars"]
 )
 
+# =====================
+# RUTAS FIJAS (deben ir ANTES de las rutas con {id})
+# =====================
+
+# Listar TODAS las inscripciones
+@admin_webinars.get("/registrations/all", response_model=list[WebinarRegistrationResponse])
+async def get_all_registrations(session: Session = Depends(get_session)):
+    registrations = (
+        session.query(WebinarRegistration)
+        .order_by(WebinarRegistration.created_at.desc())
+        .all()
+    )
+    if not registrations:
+        raise HTTPException(status_code=404, detail="No hay inscripciones")
+    return registrations
+
+# Marcar inscripción como respondida / no respondida
+@admin_webinars.patch("/registrations/{id}/respond", response_model=WebinarRegistrationResponse)
+async def toggle_respond_registration(id: int, session: Session = Depends(get_session)):
+    registration = session.query(WebinarRegistration).filter(
+        WebinarRegistration.id == id
+    ).first()
+    if not registration:
+        raise HTTPException(status_code=404, detail="Inscripción no encontrada")
+    registration.is_responded = not registration.is_responded
+    session.commit()
+    session.refresh(registration)
+    return registration
+
+# =====================
+# RUTAS CON {id} DINÁMICO
+# =====================
+
 # Listar todos los webinars (activos e inactivos)
 @admin_webinars.get("/", response_model=list[WebinarResponse])
 async def get_webinars(session: Session = Depends(get_session)):
@@ -22,14 +55,6 @@ async def get_webinars(session: Session = Depends(get_session)):
         raise HTTPException(status_code=404, detail="No se encontraron webinars")
     return webinars
 
-# Obtener webinar por ID
-@admin_webinars.get("/{id}", response_model=WebinarResponse)
-async def get_webinar(id: int, session: Session = Depends(get_session)):
-    webinar = session.query(WebinarModel).filter(WebinarModel.id == id).first()
-    if not webinar:
-        raise HTTPException(status_code=404, detail="Webinar no encontrado")
-    return webinar
-
 # Crear webinar
 @admin_webinars.post("/", response_model=WebinarResponse)
 async def create_webinar(
@@ -41,6 +66,14 @@ async def create_webinar(
     session.commit()
     session.refresh(new_webinar)
     return new_webinar
+
+# Obtener webinar por ID
+@admin_webinars.get("/{id}", response_model=WebinarResponse)
+async def get_webinar(id: int, session: Session = Depends(get_session)):
+    webinar = session.query(WebinarModel).filter(WebinarModel.id == id).first()
+    if not webinar:
+        raise HTTPException(status_code=404, detail="Webinar no encontrado")
+    return webinar
 
 # Editar webinar
 @admin_webinars.put("/{id}", response_model=WebinarResponse)
@@ -89,7 +122,7 @@ async def delete_webinar(
     session.commit()
     return {"message": "Webinar eliminado exitosamente"}
 
-# Ver inscripciones de un webinar
+# Ver inscripciones de un webinar específico
 @admin_webinars.get("/{id}/registrations", response_model=list[WebinarRegistrationResponse])
 async def get_webinar_registrations(
     id: int,
