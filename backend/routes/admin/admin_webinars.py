@@ -22,10 +22,24 @@ async def get_all_registrations(session: Session = Depends(get_session)):
         .order_by(WebinarRegistration.created_at.desc())
         .all()
     )
-    if not registrations:
-        raise HTTPException(status_code=404, detail="No hay inscripciones")
-    return registrations
-
+    result = []
+    for r in registrations:
+        webinar = session.query(WebinarModel).filter(WebinarModel.id == r.webinar_id).first()
+        item = WebinarRegistrationResponse(
+            id=r.id,
+            webinar_id=r.webinar_id,
+            webinar_title=webinar.title if webinar else f"Webinar #{r.webinar_id}",
+            first_name=r.first_name,
+            last_name=r.last_name,
+            email=r.email,
+            phone=r.phone,
+            company=r.company,
+            message=r.message,
+            created_at=r.created_at,
+            is_responded=r.is_responded,
+        )
+        result.append(item)
+    return result
 # Marcar inscripción como respondida / no respondida
 @admin_webinars.patch("/registrations/{id}/respond", response_model=WebinarRegistrationResponse)
 async def toggle_respond_registration(id: int, session: Session = Depends(get_session)):

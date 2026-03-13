@@ -55,7 +55,7 @@ async def upload_image(
     try:
         result = cloudinary.uploader.upload(
             await image.read(),
-            folder="diajosac"
+            folder="diajosac/guide-image"
         )
         return { "url": result["secure_url"] }
     except Exception as exc:

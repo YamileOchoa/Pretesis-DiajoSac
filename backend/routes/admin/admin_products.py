@@ -33,7 +33,7 @@ async def upload_product_image(image: UploadFile = File(...)):
     try:
         result = cloudinary.uploader.upload(
             image.file,
-            folder="diajosac/products",
+            folder="diajosac/Products",
             resource_type="image",
         )
         return {"url": result["secure_url"]}

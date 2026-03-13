@@ -19,7 +19,15 @@ class WebinarRegistrationBase(BaseModel):
 class WebinarRegistrationCreate(WebinarRegistrationBase):
     pass
 
+class WebinarRegistrationResponse(WebinarRegistrationBase):
+    id: int
+    created_at: datetime
+    is_responded: bool = False
+    webinar_title: Optional[str] = None
 
+    class Config:
+        from_attributes = True
+        
 class WebinarRegistrationResponse(WebinarRegistrationBase):
     id: int
     created_at: datetime

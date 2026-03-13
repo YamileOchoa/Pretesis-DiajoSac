@@ -1,9 +1,9 @@
+import traceback
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session, selectinload
-from sqlalchemy.future import select as sa_select
+from sqlalchemy import select, func
 from config.db import get_session
 from datetime import datetime
-from sqlalchemy import func
 
 from models.models import (
     Product as ProductModel,
@@ -16,78 +16,84 @@ from models.models import (
     Guide as GuideModel
 )
 
-admin_dashboard = APIRouter(
-    prefix="/dashboard",
-    tags=["Admin - Dashboard"]
-)
+admin_dashboard = APIRouter(prefix="/dashboard", tags=["Admin - Dashboard"])
+
+def model_to_dict(obj):
+    return {c.name: getattr(obj, c.name) for c in obj.__table__.columns}
 
 @admin_dashboard.get("/")
 async def get_dashboard(session: Session = Depends(get_session)):
+    try:
+        def count(model, condition=None):
+            q = select(func.count()).select_from(model)
+            if condition is not None:
+                q = q.where(condition)
+            return session.execute(q).scalar()
 
-    # ── Estadísticas generales ──
-    total_products      = session.query(ProductModel).count()
-    total_videos        = session.query(TrainingVideoModel).filter(TrainingVideoModel.is_active == 1).count()
-    total_registrations = session.query(WebinarRegistrationModel).count()
-    total_messages      = session.query(ContactMessageModel).count()
-    total_brands        = session.query(BrandModel).count()
-    total_categories    = session.query(CategoryModel).count()
-    total_guides        = session.query(GuideModel).count()
-    total_webinars      = session.query(WebinarModel).filter(WebinarModel.is_active == 1).count()
+        total_products      = count(ProductModel)
+        total_videos        = count(TrainingVideoModel, TrainingVideoModel.is_active == 1)
+        total_registrations = count(WebinarRegistrationModel)
+        total_messages      = count(ContactMessageModel)
+        total_brands        = count(BrandModel)
+        total_categories    = count(CategoryModel)
+        total_guides        = count(GuideModel)
+        total_webinars      = count(WebinarModel, WebinarModel.is_active == 1)
 
-    # ── Productos recientes (con relaciones) ──
-    recent_products_query = (
-        sa_select(ProductModel)
-        .options(
-            selectinload(ProductModel.category),
-            selectinload(ProductModel.brand)
-        )
-        .order_by(ProductModel.id.desc())
-        .limit(4)
-    )
-    recent_products = session.execute(recent_products_query).scalars().all()
+        recent_products_raw = session.execute(
+            select(ProductModel)
+            .options(selectinload(ProductModel.category), selectinload(ProductModel.brand))
+            .order_by(ProductModel.id.desc())
+            .limit(4)
+        ).scalars().all()
 
-    # ── Videos recientes ──
-    recent_videos = (
-        session.query(TrainingVideoModel)
-        .filter(TrainingVideoModel.is_active == 1)
-        .order_by(TrainingVideoModel.created_at.desc())
-        .limit(6)
-        .all()
-    )
+        recent_products = [
+            {
+                **model_to_dict(p),
+                "category": model_to_dict(p.category) if p.category else None,
+                "brand":    model_to_dict(p.brand)    if p.brand    else None,
+            }
+            for p in recent_products_raw
+        ]
 
-# ── Próximos webinars ──
-    upcoming_webinars_query = (
-        session.query(
-            WebinarModel,
-            func.count(WebinarRegistrationModel.id).label("registration_count")
-        )
-        .outerjoin(WebinarRegistrationModel, WebinarRegistrationModel.webinar_id == WebinarModel.id)
-        .filter(
-            WebinarModel.is_active == 1,
-            WebinarModel.event_date >= datetime.now()
-        )
-        .group_by(WebinarModel.id)
-        .order_by(WebinarModel.event_date.asc())
-        .limit(3)
-        .all()
-    )
+        recent_videos_raw = session.execute(
+            select(TrainingVideoModel)
+            .where(TrainingVideoModel.is_active == 1)
+            .order_by(TrainingVideoModel.created_at.desc())
+            .limit(6)
+        ).scalars().all()
 
-    upcoming_webinars = [
-        {**{c.name: getattr(w, c.name) for c in w.__table__.columns}, "registration_count": count}
-        for w, count in upcoming_webinars_query
-    ]
-    return {
-        "stats": {
-            "total_products":      total_products,
-            "total_videos":        total_videos,
-            "total_registrations": total_registrations,
-            "total_messages":      total_messages,
-            "total_brands":        total_brands,
-            "total_categories":    total_categories,
-            "total_guides":        total_guides,
-            "total_webinars":      total_webinars,
-        },
-        "recent_products":  recent_products,
-        "recent_videos":    recent_videos,
-        "upcoming_webinars": upcoming_webinars
-    }
+        recent_videos = [model_to_dict(v) for v in recent_videos_raw]
+
+        upcoming_webinars_raw = session.execute(
+            select(WebinarModel, func.count(WebinarRegistrationModel.id).label("registration_count"))
+            .outerjoin(WebinarRegistrationModel, WebinarRegistrationModel.webinar_id == WebinarModel.id)
+            .where(WebinarModel.is_active == 1, WebinarModel.event_date >= datetime.now())
+            .group_by(WebinarModel.id)
+            .order_by(WebinarModel.event_date.asc())
+            .limit(3)
+        ).all()
+
+        upcoming_webinars = [
+            {**model_to_dict(w), "registration_count": count}
+            for w, count in upcoming_webinars_raw
+        ]
+
+        return {
+            "stats": {
+                "total_products":      total_products,
+                "total_videos":        total_videos,
+                "total_registrations": total_registrations,
+                "total_messages":      total_messages,
+                "total_brands":        total_brands,
+                "total_categories":    total_categories,
+                "total_guides":        total_guides,
+                "total_webinars":      total_webinars,
+            },
+            "recent_products":   recent_products,
+            "recent_videos":     recent_videos,
+            "upcoming_webinars": upcoming_webinars,
+        }
+
+    except Exception as e:
+        traceback.print_exc()
+        raise
