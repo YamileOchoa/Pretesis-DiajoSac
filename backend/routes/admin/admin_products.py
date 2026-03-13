@@ -17,9 +17,15 @@ cloudinary.config(
     api_key    = os.getenv("CLOUDINARY_API_KEY"),
     api_secret = os.getenv("CLOUDINARY_API_SECRET"),
 )
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-PDF_DIR  = os.path.join(BASE_DIR, "..", "..", "fichas_tecnicas")
-PDF_DIR  = os.path.normpath(PDF_DIR)
+import platform
+if platform.system() == "Windows":
+    # Local (Windows)
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    PDF_DIR  = os.path.normpath(os.path.join(BASE_DIR, "..", "..", "fichas_tecnicas"))
+else:
+    # Producción (GoDaddy Linux)
+    PDF_DIR = "/home/yzp9w5c8thla/public_html/fichas_tecnicas"
+
 os.makedirs(PDF_DIR, exist_ok=True)
 
 admin_products = APIRouter(
