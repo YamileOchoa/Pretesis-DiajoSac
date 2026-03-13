@@ -489,17 +489,19 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
   } from "../../../libs/api/admin/adminGuideApi";
 
 import axiosAdminInstance from "../../../libs/axiosAdminInstance";
-  async function uploadImage(file: File, onProgress?: (p: number) => void): Promise<string> {
-    const fd = new FormData();
-    fd.append("image", file);
-    onProgress?.(30);
-    const response = await axiosAdminInstance.post("/admin/guides/upload-image", fd, {
-      headers: { "Content-Type": "multipart/form-data" }
-    });
-    onProgress?.(100);
-    return response.data.url;
-  }
-
+async function uploadImage(file: File): Promise<string> {
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("upload_preset", "diajosac");
+  fd.append("folder", "diajosac/guides");
+  const res = await fetch(
+    "https://api.cloudinary.com/v1_1/diajosac/image/upload",
+    { method: "POST", body: fd }
+  );
+  const data = await res.json();
+  if (!data.secure_url) throw new Error("Error al subir imagen");
+  return data.secure_url;
+}
 
   function openOverlay(id: string) {
     (document.getElementById(id) as HTMLElement).style.display = "flex";
@@ -572,10 +574,8 @@ newImgFile.addEventListener("change", () => {
     newSave.disabled = true; newSave.textContent = "Subiendo imagen…";
     newImgWrap.style.display = "block";
     try {
-      const imageUrl = await uploadImage(imgF, (p) => {
-        newImgBar.style.width = p + "%";
-        newImgStat.textContent = `Subiendo imagen… ${p}%`;
-      });
+const imageUrl = await uploadImage(imgF);
+newImgStat.textContent = "✓ Imagen subida";
       newImgStat.textContent = "✓ Imagen subida";
       newSave.textContent = "Generando PDF…";
       newFileStat.textContent = "Procesando Word → PDF…";
@@ -650,10 +650,8 @@ editImgFile.addEventListener("change", () => {
       if (imgF) {
         editImgWrap.style.display = "block";
         editSave.textContent = "Subiendo imagen…";
-        imageUrl = await uploadImage(imgF, (p) => {
-          editImgBar.style.width = p + "%";
-          editImgStat.textContent = `Subiendo imagen… ${p}%`;
-        });
+imageUrl = await uploadImage(imgF);
+editImgStat.textContent = "✓ Imagen subida";
         editImgStat.textContent = "✓ Imagen subida";
       }
 

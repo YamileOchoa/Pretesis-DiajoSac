@@ -88,17 +88,19 @@
 
   previewImg.addEventListener("error", () => { previewImg.src = "/assets/nuevaguia.png"; });
 
-  async function uploadImage(file: File): Promise<string> {
-    imgStatus.textContent = "Subiendo imagen…";
-    const fd = new FormData();
-    fd.append("image", file);
-    const res = await axiosAdminInstance.post("/admin/brands/upload-image", fd, {
-      headers: { "Content-Type": "multipart/form-data" }
-    });
-    imgStatus.textContent = "✓ Imagen subida";
-    return res.data.url;
-  }
-
+async function uploadImage(file: File): Promise<string> {
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("upload_preset", "diajosac");
+  fd.append("folder", "diajosac/brands");
+  const res = await fetch(
+    "https://api.cloudinary.com/v1_1/diajosac/image/upload",
+    { method: "POST", body: fd }
+  );
+  const data = await res.json();
+  if (!data.secure_url) throw new Error("Error al subir imagen");
+  return data.secure_url;
+}
   function openOverlay() { overlay.style.display = "flex"; document.body.style.overflow = "hidden"; }
   function closeOverlay() { overlay.style.display = "none"; document.body.style.overflow = ""; editingId = null; }
 
