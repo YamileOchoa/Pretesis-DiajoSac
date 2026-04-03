@@ -1,12 +1,23 @@
 ---
+export const prerender = false;
+
 import AdminLayout from "../../../layouts/AdminLayout.astro";
 const { id } = Astro.params;
 const isNew = id === "nueva";
 ---
+
 <AdminLayout title={isNew ? "Nueva blog" : "Editar Guía"} currentPage="guias">
   <div class="page-header">
     <button class="btn-back" id="btn-back">
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg
+      >
       Volver
     </button>
     <div>
@@ -26,23 +37,55 @@ const isNew = id === "nueva";
         </div>
 
         <div class="form-group full">
-          <label for="description">Descripción <span class="required">*</span></label>
-          <textarea id="description" rows="4" placeholder="Descripción de la guía..."></textarea>
+          <label for="description"
+            >Descripción <span class="required">*</span></label
+          >
+          <textarea
+            id="description"
+            rows="4"
+            placeholder="Descripción de la guía..."></textarea>
         </div>
 
         <div class="form-group">
-          <label for="image_url">URL de Imagen <span class="required">*</span></label>
-          <input id="image_url" type="text" placeholder="https://res.cloudinary.com/..." />
-          <div id="image-preview-wrap" class="preview-wrap" style="display:none">
+          <label for="image_url"
+            >URL de Imagen <span class="required">*</span></label
+          >
+          <input
+            id="image_url"
+            type="text"
+            placeholder="https://res.cloudinary.com/..."
+          />
+          <div
+            id="image-preview-wrap"
+            class="preview-wrap"
+            style="display:none"
+          >
             <img id="image-preview" src="" alt="Preview" />
           </div>
         </div>
 
         <div class="form-group">
-          <label for="file_name">URL del Archivo (PDF) <span class="required">*</span></label>
-          <input id="file_name" type="text" placeholder="https://res.cloudinary.com/..." />
+          <label for="file_name"
+            >URL del Archivo (PDF) <span class="required">*</span></label
+          >
+          <input
+            id="file_name"
+            type="text"
+            placeholder="https://res.cloudinary.com/..."
+          />
           <div id="file-preview-wrap" class="file-preview" style="display:none">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              ><path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              ></path><polyline points="14 2 14 8 20 8"></polyline></svg
+            >
             <a id="file-link" href="" target="_blank">Ver archivo PDF</a>
           </div>
         </div>
@@ -67,8 +110,17 @@ const isNew = id === "nueva";
     gap: 1rem;
     margin-bottom: 1.5rem;
   }
-  .page-header h2 { font-size: 1.5rem; font-weight: 700; margin: 0; color: #111; }
-  .page-header p  { color: #9ca3af; margin: 0.2rem 0 0; font-size: .9rem; }
+  .page-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    color: #111;
+  }
+  .page-header p {
+    color: #9ca3af;
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+  }
 
   .btn-back {
     display: flex;
@@ -80,16 +132,18 @@ const isNew = id === "nueva";
     padding: 8px 14px;
     cursor: pointer;
     color: #374151;
-    font-size: .875rem;
+    font-size: 0.875rem;
     margin-top: 2px;
-    transition: background .2s;
+    transition: background 0.2s;
   }
-  .btn-back:hover { background: #f9fafb; }
+  .btn-back:hover {
+    background: #f9fafb;
+  }
 
   .form-card {
     background: white;
     border-radius: 12px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
     padding: 2rem;
   }
 
@@ -100,30 +154,42 @@ const isNew = id === "nueva";
     margin-bottom: 1.5rem;
   }
 
-  .form-group { display: flex; flex-direction: column; gap: 6px; }
-  .form-group.full { grid-column: 1 / -1; }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
 
   label {
-    font-size: .875rem;
+    font-size: 0.875rem;
     font-weight: 500;
     color: #374151;
   }
-  .required { color: #ef4444; }
+  .required {
+    color: #ef4444;
+  }
 
-  input, textarea {
+  input,
+  textarea {
     padding: 10px 14px;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
-    font-size: .9rem;
+    font-size: 0.9rem;
     outline: none;
     color: #111827;
-    transition: border .2s, box-shadow .2s;
+    transition:
+      border 0.2s,
+      box-shadow 0.2s;
     font-family: inherit;
     resize: vertical;
   }
-  input:focus, textarea:focus {
+  input:focus,
+  textarea:focus {
     border-color: #16a34a;
-    box-shadow: 0 0 0 3px rgba(22,163,74,.1);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
   }
 
   .preview-wrap {
@@ -133,7 +199,11 @@ const isNew = id === "nueva";
     overflow: hidden;
     max-height: 160px;
   }
-  .preview-wrap img { width: 100%; height: 160px; object-fit: cover; }
+  .preview-wrap img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+  }
 
   .file-preview {
     display: flex;
@@ -145,10 +215,16 @@ const isNew = id === "nueva";
     border: 1px solid #bbf7d0;
     border-radius: 8px;
     color: #16a34a;
-    font-size: .875rem;
+    font-size: 0.875rem;
   }
-  .file-preview a { color: #16a34a; text-decoration: none; font-weight: 500; }
-  .file-preview a:hover { text-decoration: underline; }
+  .file-preview a {
+    color: #16a34a;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .file-preview a:hover {
+    text-decoration: underline;
+  }
 
   .error-msg {
     background: #fef2f2;
@@ -156,14 +232,14 @@ const isNew = id === "nueva";
     color: #dc2626;
     border-radius: 8px;
     padding: 10px 14px;
-    font-size: .875rem;
+    font-size: 0.875rem;
     margin-bottom: 1rem;
   }
 
   .form-actions {
     display: flex;
     justify-content: flex-end;
-    gap: .75rem;
+    gap: 0.75rem;
     border-top: 1px solid #f3f4f6;
     padding-top: 1.5rem;
   }
@@ -174,11 +250,13 @@ const isNew = id === "nueva";
     border-radius: 8px;
     background: white;
     color: #374151;
-    font-size: .9rem;
+    font-size: 0.9rem;
     cursor: pointer;
-    transition: background .2s;
+    transition: background 0.2s;
   }
-  .btn-cancel:hover { background: #f9fafb; }
+  .btn-cancel:hover {
+    background: #f9fafb;
+  }
 
   .btn-save {
     padding: 10px 24px;
@@ -186,22 +264,31 @@ const isNew = id === "nueva";
     color: white;
     border: none;
     border-radius: 8px;
-    font-size: .9rem;
+    font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background .2s;
+    transition: background 0.2s;
     min-width: 130px;
   }
-  .btn-save:hover    { background: #15803d; }
-  .btn-save:disabled { opacity: .6; cursor: not-allowed; }
+  .btn-save:hover {
+    background: #15803d;
+  }
+  .btn-save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 
-  .loading { text-align: center; color: #9ca3af; padding: 3rem; }
+  .loading {
+    text-align: center;
+    color: #9ca3af;
+    padding: 3rem;
+  }
 </style>
 
 <script define:vars={{ id, isNew }}>
   // Solo variables, sin TypeScript
   window.__PAGE_ID__ = id;
-  window.__IS_NEW__  = isNew;
+  window.__IS_NEW__ = isNew;
 </script>
 
 <script>
@@ -212,26 +299,32 @@ const isNew = id === "nueva";
   } from "../../../libs/api/admin/adminGuideApi";
   import type { GuideData } from "../../../libs/api/admin/adminGuideApi";
 
-  const id    = (window as any).__PAGE_ID__;
+  const id = (window as any).__PAGE_ID__;
   const isNew = (window as any).__IS_NEW__;
 
-  const titleInput   = document.getElementById("title") as HTMLInputElement;
-  const descInput    = document.getElementById("description") as HTMLTextAreaElement;
-  const imageInput   = document.getElementById("image_url") as HTMLInputElement;
-  const fileInput    = document.getElementById("file_name") as HTMLInputElement;
-  const btnSave      = document.getElementById("btn-save") as HTMLButtonElement;
-  const btnLabel     = document.getElementById("btn-label") as HTMLElement;
-  const btnCancel    = document.getElementById("btn-cancel") as HTMLElement;
-  const btnBack      = document.getElementById("btn-back") as HTMLElement;
-  const errorMsg     = document.getElementById("error-msg") as HTMLElement;
+  const titleInput = document.getElementById("title") as HTMLInputElement;
+  const descInput = document.getElementById(
+    "description",
+  ) as HTMLTextAreaElement;
+  const imageInput = document.getElementById("image_url") as HTMLInputElement;
+  const fileInput = document.getElementById("file_name") as HTMLInputElement;
+  const btnSave = document.getElementById("btn-save") as HTMLButtonElement;
+  const btnLabel = document.getElementById("btn-label") as HTMLElement;
+  const btnCancel = document.getElementById("btn-cancel") as HTMLElement;
+  const btnBack = document.getElementById("btn-back") as HTMLElement;
+  const errorMsg = document.getElementById("error-msg") as HTMLElement;
   const loadingState = document.getElementById("loading-state") as HTMLElement;
-  const formContent  = document.getElementById("form-content") as HTMLElement;
-  const imagePreview = document.getElementById("image-preview") as HTMLImageElement;
-  const imageWrap    = document.getElementById("image-preview-wrap") as HTMLElement;
-  const fileWrap     = document.getElementById("file-preview-wrap") as HTMLElement;
-  const fileLink     = document.getElementById("file-link") as HTMLAnchorElement;
+  const formContent = document.getElementById("form-content") as HTMLElement;
+  const imagePreview = document.getElementById(
+    "image-preview",
+  ) as HTMLImageElement;
+  const imageWrap = document.getElementById(
+    "image-preview-wrap",
+  ) as HTMLElement;
+  const fileWrap = document.getElementById("file-preview-wrap") as HTMLElement;
+  const fileLink = document.getElementById("file-link") as HTMLAnchorElement;
 
-  const goBack = () => window.location.href = "/admin/guias";
+  const goBack = () => (window.location.href = "/admin/guias");
   btnBack.addEventListener("click", goBack);
   btnCancel.addEventListener("click", goBack);
 
@@ -250,34 +343,46 @@ const isNew = id === "nueva";
   async function init() {
     if (isNew) {
       loadingState.style.display = "none";
-      formContent.style.display  = "block";
+      formContent.style.display = "block";
       return;
     }
     try {
       const guide = await getAdminGuideById(Number(id));
-      titleInput.value = guide.title       ?? "";
-      descInput.value  = guide.description ?? "";
-      imageInput.value = guide.image_url   ?? "";
-      fileInput.value  = guide.file_name   ?? "";
+      titleInput.value = guide.title ?? "";
+      descInput.value = guide.description ?? "";
+      imageInput.value = guide.image_url ?? "";
+      fileInput.value = guide.file_name ?? "";
       imageInput.dispatchEvent(new Event("input"));
       fileInput.dispatchEvent(new Event("input"));
       loadingState.style.display = "none";
-      formContent.style.display  = "block";
+      formContent.style.display = "block";
     } catch {
       loadingState.textContent = "Error al cargar la guía";
     }
   }
 
   function showError(msg: string) {
-    errorMsg.textContent   = msg;
+    errorMsg.textContent = msg;
     errorMsg.style.display = "block";
   }
 
   function validate(): boolean {
-    if (!titleInput.value.trim()) { showError("El título es requerido");       return false; }
-    if (!descInput.value.trim())  { showError("La descripción es requerida");  return false; }
-    if (!imageInput.value.trim()) { showError("La URL de imagen es requerida"); return false; }
-    if (!fileInput.value.trim())  { showError("La URL del archivo es requerida"); return false; }
+    if (!titleInput.value.trim()) {
+      showError("El título es requerido");
+      return false;
+    }
+    if (!descInput.value.trim()) {
+      showError("La descripción es requerida");
+      return false;
+    }
+    if (!imageInput.value.trim()) {
+      showError("La URL de imagen es requerida");
+      return false;
+    }
+    if (!fileInput.value.trim()) {
+      showError("La URL del archivo es requerida");
+      return false;
+    }
     return true;
   }
 
@@ -286,13 +391,13 @@ const isNew = id === "nueva";
     if (!validate()) return;
 
     const payload: GuideData = {
-      title:       titleInput.value.trim(),
+      title: titleInput.value.trim(),
       description: descInput.value.trim(),
-      image_url:   imageInput.value.trim(),
-      file_name:   fileInput.value.trim(),
+      image_url: imageInput.value.trim(),
+      file_name: fileInput.value.trim(),
     };
 
-    btnSave.disabled     = true;
+    btnSave.disabled = true;
     btnLabel.textContent = isNew ? "Guardando..." : "Actualizando...";
 
     try {
@@ -304,7 +409,7 @@ const isNew = id === "nueva";
       window.location.href = "/admin/guias";
     } catch (e: any) {
       showError(e.message ?? "Error al guardar la guía");
-      btnSave.disabled     = false;
+      btnSave.disabled = false;
       btnLabel.textContent = "Guardar Guía";
     }
   });
