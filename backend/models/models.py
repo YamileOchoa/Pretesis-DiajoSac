@@ -3,6 +3,10 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 from sqlalchemy.types import JSON
+import uuid
+import enum
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Enum as SAEnum
 
 Base = declarative_base()
 
@@ -150,13 +154,29 @@ class WebinarRegistration(Base):
     webinar = relationship("Webinar", back_populates="registrations")
 
 # =====================
-# ADMIN
+# USUARIOS
 # =====================
-class AdminUser(Base):
-    __tablename__ = 'admin_users'
-    id              = Column(Integer, primary_key=True, index=True)
-    username        = Column(String(100), unique=True, nullable=False)
+class UserRole(str, enum.Enum):
+    admin  = "admin"
+    client = "client"
+
+class AuthProvider(str, enum.Enum):
+    local  = "local"
+    google = "google"
+
+class User(Base):
+    __tablename__ = 'users'
+    id              = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    first_name      = Column(String(100), nullable=False)
+    last_name       = Column(String(100), nullable=False)
     email           = Column(String(255), unique=True, nullable=False)
-    hashed_password = Column(String(255), nullable=False)
-    is_active       = Column(Integer, default=1)
-    created_at      = Column(DateTime, default=func.now(), nullable=False)
+    hashed_password = Column(String(255), nullable=True)
+    role            = Column(SAEnum(UserRole), nullable=False, default=UserRole.client)
+    auth_provider   = Column(SAEnum(AuthProvider), nullable=False, default=AuthProvider.local)
+    google_id       = Column(String(255), unique=True, nullable=True)
+    avatar_url      = Column(String(500), nullable=True)
+    phone           = Column(String(15), nullable=True)
+    is_active       = Column(Boolean, default=True, nullable=False)
+    email_verified  = Column(Boolean, default=False, nullable=False)
+    created_at      = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    updated_at      = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)

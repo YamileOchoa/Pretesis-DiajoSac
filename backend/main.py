@@ -1,9 +1,12 @@
-from fastapi import FastAPI,Depends
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from config.db import engine
 from models.models import Base
-# crear tablas automáticamente
+import os
+from fastapi.staticfiles import StaticFiles
+
 Base.metadata.create_all(bind=engine)
+
 # Rutas públicas
 from routes.categories import category
 from routes.products import product
@@ -14,8 +17,7 @@ from routes.video_categories import video_categories
 from routes.training_videos import training_videos
 from routes.webinars import webinars
 from routes.webinar_registrations import webinar_registrations
-import os
-from fastapi.staticfiles import StaticFiles
+
 # Auth
 from routes.auth import auth
 
@@ -29,8 +31,8 @@ from routes.admin.admin_videos import admin_videos
 from routes.admin.admin_contacts import admin_contacts
 from routes.admin.admin_dashboard import admin_dashboard
 
-# Guard
-from config.admin_guard import get_current_admin
+# Guard ← nombre actualizado
+from config.auth import get_current_admin
 
 # Use venv: python -m venv venv
 # Activate venv: .\venv\Scripts\activate
@@ -56,13 +58,13 @@ app = FastAPI(
     openapi_url="/openapi.json"
 )
 
-# Configuración de CORS
+# CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Permitir todas las origines
+    allow_origins=["*"],
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], # Permitir todos los métodos, pero puedes restringirlo si es necesario
-    allow_headers=["*"],  # Permitir todos los headers
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["*"],
 )
 
 # ── Rutas públicas ──────────────────────────────
@@ -79,7 +81,7 @@ app.include_router(webinar_registrations, prefix="/api")
 # ── Auth ────────────────────────────────────────
 app.include_router(auth, prefix="/api")
 
-# ── Rutas admin (todas protegidas de una vez) ───
+# ── Rutas admin (todas protegidas) ─────────────
 app.include_router(admin_dashboard,   prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_brands,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_categories,  prefix="/api/admin", dependencies=[Depends(get_current_admin)])
@@ -88,6 +90,7 @@ app.include_router(admin_guides,      prefix="/api/admin", dependencies=[Depends
 app.include_router(admin_webinars,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_videos,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_contacts,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PDF_DIR  = os.path.join(BASE_DIR, "fichas_tecnicas")
 os.makedirs(PDF_DIR, exist_ok=True)
