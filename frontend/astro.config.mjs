@@ -4,7 +4,14 @@ import node from "@astrojs/node";
 
 export default defineConfig({
   output: "static",
-  integrations: [icon()],
+  integrations: [
+    icon({
+      include: {
+        mdi: ["*"],
+        lucide: ["*"]
+      }
+    })
+  ],
   adapter: node({ mode: "standalone" }),
   build: {
     inlineStylesheets: "never",

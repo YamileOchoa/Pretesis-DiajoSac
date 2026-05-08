@@ -105,11 +105,39 @@ const navbarClasses = [
           ))
         }
 
-        <li class={styles.navItem}>
-          <Button tag="a" variant="normal" color="primary" href="/contacto">
-            Contáctanos
-          </Button>
-        </li>
+        <!-- Authenticated State -->
+        <div id="userLinks" class={styles.userWrapper} style="display: none;">
+          <li class={styles.navItem}>
+            <a href="/carrito" class={styles.iconLink} aria-label="Ver carrito">
+              <Icon name="mdi:cart-outline" />
+            </a>
+          </li>
+          <li class={styles.navItem}>
+            <a href="/perfil" class={styles.iconLink} aria-label="Mi Cuenta">
+              <Icon name="mdi:account-circle-outline" />
+            </a>
+          </li>
+          <li class={styles.navItem}>
+             <button id="logoutBtn" class={styles.logoutBtn} aria-label="Cerrar Sesión">
+                <Icon name="mdi:logout" />
+             </button>
+          </li>
+        </div>
+
+        <!-- Guest State -->
+        <div id="authLinks" class={styles.authWrapper}>
+          <li class={styles.navItem}>
+            <Button tag="a" variant="outline" color="primary" href="/login">
+              Iniciar Sesión
+            </Button>
+          </li>
+
+          <li class={styles.navItem}>
+            <Button tag="a" variant="normal" color="primary" href="/contacto">
+              Contáctanos
+            </Button>
+          </li>
+        </div>
       </ul>
     </div>
   </div>
@@ -168,6 +196,31 @@ const navbarClasses = [
     };
 
     handleScroll();
+
+    const checkAuth = () => {
+      const token = localStorage.getItem("token");
+      const authLinks = document.getElementById("authLinks");
+      const userLinks = document.getElementById("userLinks");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      if (token) {
+        if (authLinks) authLinks.style.display = "none";
+        if (userLinks) userLinks.style.display = "flex";
+      } else {
+        if (authLinks) authLinks.style.display = "flex";
+        if (userLinks) userLinks.style.display = "none";
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("token");
+          localStorage.removeItem("role");
+          window.location.href = "/";
+        });
+      }
+    };
+
+    checkAuth();
 
     window.addEventListener("scroll", handleScroll);
     menuToggle.addEventListener("click", handleMenuToggle);

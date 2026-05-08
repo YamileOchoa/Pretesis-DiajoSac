@@ -435,3 +435,64 @@
     padding-left: 2rem;
   }
 }
+
+/* Auth and User Wrappers */
+.authWrapper, .userWrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.iconLink, .logoutBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.navbarLight .iconLink, .navbarLight .logoutBtn, 
+.navbarNoHero .iconLink, .navbarNoHero .logoutBtn, 
+:global(.navbar-scrolled) .iconLink, :global(.navbar-scrolled) .logoutBtn {
+  color: var(--black-color);
+}
+
+.iconLink:hover, .logoutBtn:hover {
+  background-color: rgba(1, 176, 81, 0.1);
+  color: var(--primary-color-500);
+}
+
+.iconLink svg, .logoutBtn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@media (max-width: 1023px) {
+  .authWrapper, .userWrapper {
+    flex-direction: column;
+    width: 100%;
+    align-items: flex-start;
+    gap: 0;
+  }
+  
+  .iconLink, .logoutBtn {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 1rem 0;
+    border-radius: 0;
+    color: var(--black-color);
+  }
+  
+  .iconLink svg, .logoutBtn svg {
+    margin-right: 12px;
+  }
+}

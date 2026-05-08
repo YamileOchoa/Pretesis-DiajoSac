@@ -36,7 +36,7 @@ async def login(
     if not user.is_active:
         raise HTTPException(status_code=403, detail="Cuenta desactivada")
 
-    token = create_access_token(data={"sub": user.email, "role": user.role})
+    token = create_access_token(data={"sub": user.email, "role": user.role.value})
 
     return {
         "access_token": token,
@@ -163,10 +163,9 @@ async def google_callback(
         session.commit()
 
     # 4. Generar token JWT
-    token_jwt = create_access_token(data={"sub": user.email, "role": user.role})
+    token_jwt = create_access_token(data={"sub": user.email, "role": user.role.value})
+    frontend_url = os.getenv("FRONTEND_URL")
 
-    return {
-        "access_token": token_jwt,
-        "token_type":   "bearer",
-        "role":         user.role
-    }
+    return RedirectResponse(
+    f"{frontend_url}/auth/google/callback?token={token_jwt}&role={user.role.value}"
+)

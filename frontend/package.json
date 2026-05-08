@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@astrojs/node": "^9.5.4",
+    "@iconify-json/lucide": "^1.2.105",
+    "@iconify-json/mdi": "^1.2.3",
     "astro": "^5.4.0",
     "astro-sitemap": "^1.0.0",
     "axios": "^1.7.9",
