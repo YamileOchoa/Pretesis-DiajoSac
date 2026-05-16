@@ -1,0 +1,238 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
+import Button from "../components/buttons/button.astro";
+import styles from "../styles/register.module.css";
+const pageTitle = "Crea tu cuenta | DIAJO SAC";
+---
+
+<Layout title={pageTitle} hasHero={false} hideHeader={true} hideFooter={true}>
+  <main class={styles.registerContainer}>
+    <a href="/" class={styles.backButton}>
+      <Icon name="mdi:arrow-left" />
+      <span>Volver</span>
+    </a>
+    <div class={styles.splitLayout}>
+      <div class={styles.imageSection}>
+        <img
+          src="/images/auth-bg.png"
+          alt="Seguridad Protec"
+          class={styles.bgImage}
+        />
+        <div class={styles.logoOverlay}>
+          <Icon name="logo-diajo" class={styles.logo} />
+        </div>
+      </div>
+
+      <div class={styles.formSection}>
+        <div class={styles.formCard}>
+          <h1 class={styles.title}>Crea tu cuenta - Diajo SAC</h1>
+          <p class={styles.subtitle}>
+            Registrate para acceder a equipos de protección industrial de alta
+            protección
+          </p>
+
+          <form id="registerForm" class={styles.authForm}>
+            <div class={styles.formGroup}>
+              <label for="fullName">NOMBRE COMPLETO</label>
+              <div class={styles.inputWrapper}>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="Ej. Juan Perez"
+                  required
+                />
+              </div>
+              <span id="error-fullName" class="error-message-field"></span>
+            </div>
+
+            <div class={styles.formGroup}>
+              <label for="email">CORREO ELECTRÓNICO</label>
+              <div class={styles.inputWrapper}>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="ejemplo@email.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class={styles.formGroup}>
+              <label for="phone">CELULAR</label>
+              <div class={styles.inputWrapper}>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="999999999"
+                  pattern="[0-9]{9}"
+                  maxlength="9"
+                  inputmode="numeric"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class={styles.row}>
+              <div class={`${styles.formGroup} ${styles.flex1}`}>
+                <label for="password">CONTRASEÑA</label>
+                <div class={styles.inputWrapper}>
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="**********"
+                    required
+                  />
+                </div>
+              </div>
+              <div class={`${styles.formGroup} ${styles.flex1}`}>
+                <label for="confirm">CONFIRMAR</label>
+                <div class={styles.inputWrapper}>
+                  <input
+                    type="password"
+                    id="confirm"
+                    name="confirm"
+                    placeholder="**********"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+            <p class={styles.helperText}>
+              Minimo 8 caracteres, una mayúscula y un número
+            </p>
+
+            <Button
+              tag="button"
+              type="submit"
+              fullWidth
+              color="primary"
+              size="lg"
+              class={styles.submitBtn}
+            >
+              Registrarme
+            </Button>
+            <p id="formError" class={styles.errorMessage}></p>
+
+            <p class={styles.footerText}>
+              ¿Ya tienes una cuenta? <a href="/login">Inicia sesión</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { register } from "../libs/api/authApi";
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("registerForm");
+    const errorElement = document.getElementById("formError");
+
+    if (!(form instanceof HTMLFormElement)) return;
+
+    const showError = (msg) => {
+      if (!errorElement) return;
+      errorElement.textContent = msg;
+      errorElement.style.display = "block";
+    };
+
+    const hideError = () => {
+      if (!errorElement) return;
+      errorElement.textContent = "";
+      errorElement.style.display = "none";
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault(); // 🔥 evita que se vaya a la URL
+
+      hideError();
+
+      const formData = new FormData(form);
+
+      const fullName = formData.get("fullName");
+      const email = formData.get("email");
+      const password = formData.get("password");
+      const confirm = formData.get("confirm");
+
+      if (
+        typeof fullName !== "string" ||
+        typeof email !== "string" ||
+        typeof password !== "string" ||
+        typeof confirm !== "string"
+      ) {
+        showError("Datos inválidos");
+        return;
+      }
+
+      // validación contraseña
+      if (password !== confirm) {
+        showError("Las contraseñas no coinciden");
+        return;
+      }
+
+      const parts = fullName.trim().split(" ");
+      const first_name = parts[0] || "";
+      const last_name = parts.slice(1).join(" ") || "";
+
+      try {
+        const response = await register({
+          first_name,
+          last_name,
+          email,
+          password,
+        });
+
+        localStorage.setItem("token", response.access_token);
+        localStorage.setItem("role", response.role);
+
+        window.location.href = "/";
+      } catch (err: any) {
+        const data = err?.response?.data;
+
+        const mapMessages: Record<string, string> = {
+          "last_name no puede estar vacío": "Ingrese su apellido",
+          "first_name no puede estar vacío": "Ingrese su nombre",
+          password: "Mínimo 8 caracteres, una mayúscula y un número",
+        };
+
+        let message = "Error al registrarse";
+
+        if (Array.isArray(data?.detail)) {
+          message = data.detail
+            .map((e: any) => {
+              let msg = e.msg?.replace("Value error, ", "") || "";
+
+              for (const key in mapMessages) {
+                if (msg.includes(key)) {
+                  return mapMessages[key];
+                }
+              }
+
+              return msg;
+            })
+            .join("\n");
+        } else if (typeof data?.detail === "string") {
+          let msg = data.detail.replace("Value error, ", "");
+
+          for (const key in mapMessages) {
+            if (msg.includes(key)) {
+              message = mapMessages[key];
+              break;
+            }
+          }
+          if (message === "Error al registrarse") {
+            message = msg;
+          }
+        }
+        showError(message);
+      }
+    });
+  });
+</script>

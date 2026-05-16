@@ -1,0 +1,114 @@
+.achievementsContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rem;
+  width: 100%;
+  margin: 3rem 0;
+  align-items: start;
+}
+
+.achievementItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.achievementItem:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.25rem;
+  right: -2rem;
+  width: 4rem;
+  height: 2px;
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.iconWrapper {
+  width: 4.5rem;
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--primary-color-500, #01b051);
+  color: white;
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+
+.iconWrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.25) 0%,
+    transparent 70%
+  );
+  opacity: 0.6;
+}
+
+.icon {
+  width: 2rem;
+  height: 2rem;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: 600;
+  color: var(--primary-color-500, #01b051);
+  margin: 0 0 0.5rem;
+}
+
+.description {
+  font-size: var(--font-size-base, 1rem);
+  line-height: 1.6;
+  color: var(--text-color, #545454);
+  margin: 0;
+  max-width: 280px;
+}
+
+@media (max-width: 1024px) {
+  .achievementsContainer {
+    gap: 3rem;
+  }
+
+  .achievementItem:not(:last-child)::after {
+    width: 3rem;
+    right: -1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .achievementsContainer {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .achievementItem::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .iconWrapper {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .title {
+    font-size: 1.05rem;
+  }
+}

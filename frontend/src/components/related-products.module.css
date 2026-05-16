@@ -1,0 +1,91 @@
+.relatedProducts {
+  margin: 4rem 0;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--heading-color, #1a1a1a);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.carouselContainer {
+  position: relative;
+  padding: 0 3rem;
+}
+
+.carouselTrack {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0.5rem 0;
+}
+
+.carouselTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.productCard {
+  flex: 0 0 auto;
+  width: calc(100% - 1.5rem);
+  max-width: 220px;
+  scroll-snap-align: start;
+}
+
+.carouselButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.carouselButton:hover:not(.disabled) {
+  background-color: var(--primary-color-500, #01b051);
+  border-color: var(--primary-color-500, #01b051);
+  color: white;
+}
+
+.prevButton {
+  left: 0;
+}
+
+.nextButton {
+  right: 0;
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (min-width: 640px) {
+  .productCard {
+    width: calc(50% - 1.5rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .productCard {
+    width: calc(33.333% - 1.5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .productCard {
+    width: calc(25% - 1.5rem);
+  }
+}

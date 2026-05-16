@@ -1,0 +1,129 @@
+.card {
+  --card-width: 300px;
+  --img-height: 200px;
+  --card-radius: 0.75rem;
+  --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  --card-transition: transform 0.3s ease, box-shadow 0.3s ease;
+  --card-bg: var(--white-color, #fafafa);
+  --card-content-bg: var(--white-color, #fafafa);
+
+  width: var(--card-width);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: var(--card-transition);
+  background-color: var(--card-bg);
+  height: 100%;
+  contain: content;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.imageContainer {
+  height: var(--img-height);
+  background-color: #f3f4f6;
+  overflow: hidden;
+  position: relative;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+.content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background-color: var(--card-content-bg);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.title {
+  font-size: var(--font-size-xl, 1.25rem);
+  color: var(--heading-color, #404742);
+  font-weight: var(--font-weight-semibold, 600);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.subtitle {
+  padding: 0.5rem 0;
+  font-size: var(--font-size-base, 1rem);
+  color: var(--primary-color-500, #01b051);
+  font-weight: var(--font-weight-medium, 600);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.description {
+  flex-grow: 1;
+  padding-bottom: 1rem;
+  color: var(--text-color, #545454);
+  font-size: var(--font-size-sm, 0.875rem);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: auto;
+  font-style: normal;
+}
+
+.contactLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-color, #545454);
+  text-decoration: none;
+  font-size: var(--font-size-sm, 0.875rem);
+  transition: color 0.2s ease-in-out;
+  padding: 0.25rem 0;
+}
+
+.contactLink:hover,
+.contactLink:focus-visible {
+  color: var(--primary-color-500, #01b051);
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--primary-color-500, #01b051);
+  flex-shrink: 0;
+}
+
+.card:focus-within {
+  box-shadow: 0 0 0 2px var(--primary-color-500, #01b051), var(--card-shadow);
+}
+
+.contactLink:focus-visible {
+  outline: 2px solid var(--primary-color-500, #01b051);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .card {
+    --card-width: 100%;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+}

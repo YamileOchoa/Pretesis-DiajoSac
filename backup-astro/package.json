@@ -1,0 +1,25 @@
+{
+  "name": "diajo-frontend",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.5.4",
+    "@iconify-json/lucide": "^1.2.105",
+    "@iconify-json/mdi": "^1.2.3",
+    "astro": "^5.4.0",
+    "astro-sitemap": "^1.0.0",
+    "axios": "^1.7.9",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "@astrojs/vercel": "^9.0.4",
+    "astro-icon": "^1.1.5",
+    "typescript": "^5.8.2"
+  }
+}
