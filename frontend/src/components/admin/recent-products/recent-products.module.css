@@ -1,0 +1,143 @@
+.card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.cardHeader h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.cardHeader p {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0.2rem 0 0 0;
+}
+
+.verTodos {
+  font-size: 0.8rem;
+  color: #01b051;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tableResponsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dataTable thead {
+  border-bottom: 2px solid #eeeeee;
+}
+
+.dataTable th {
+  text-align: left;
+  font-size: 0.75rem;
+  color: #aaa;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+}
+
+.dataTable tbody tr {
+  border-bottom: 1px solid #eeeeee;
+}
+
+.dataTable tbody tr:hover {
+  background-color: #fafafa;
+}
+
+.dataTable td {
+  padding: 0.9rem 1rem;
+  font-size: 0.875rem;
+  color: #1a1a1a;
+}
+
+.productName {
+  font-weight: 600;
+}
+
+.ficha {
+  color: #888;
+}
+
+.loadingCell {
+  text-align: center;
+  color: #aaa;
+  font-size: 0.85rem;
+  padding: 1.5rem;
+}
+
+.tableFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #eeeeee;
+}
+
+.tableInfo {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pageBtn,
+.pageNum {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.4rem;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.pageNumbers {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.pageBtn:hover:not(:disabled),
+.pageNum:hover {
+  border-color: #01b051;
+  color: #01b051;
+}
+
+.pageBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.active {
+  background: #01b051;
+  color: #fff;
+  border-color: #01b051;
+  font-weight: 600;
+}

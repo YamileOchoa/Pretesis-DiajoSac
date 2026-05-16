@@ -85,6 +85,11 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--primary-background);
   color: var(--primary-text);

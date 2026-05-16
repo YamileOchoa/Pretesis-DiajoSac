@@ -1,0 +1,132 @@
+.section {
+  --section-spacing: clamp(3rem, 8vh, 5.5rem);
+  --header-spacing: clamp(1.5rem, 4vh, 3rem);
+  --title-color: var(--primary-color-500);
+  --subtitle-color: var(--heading-color, #1a1a1a);
+  --description-color: var(--text-color, #4a4a4a);
+  width: 100%;
+  margin: var(--section-spacing) 0;
+  position: relative;
+  padding: 0 var(--safe-area-padding);
+}
+
+.header {
+  margin-bottom: var(--header-spacing);
+  max-width: 800px;
+  position: relative;
+}
+
+.align-center .header {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.align-right .header {
+  margin-left: auto;
+  text-align: right;
+}
+
+.title {
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: 800;
+  color: var(--title-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.5rem 0;
+  position: relative;
+  display: inline-block;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  background-color: var(--title-color);
+  bottom: -0.25rem;
+  left: 0;
+  width: 2.5rem;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.align-center .title::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.align-right .title::after {
+  left: auto;
+  right: 0;
+}
+
+.section:hover .title::after {
+  width: 3.5rem;
+}
+
+.subtitle {
+  font-size: var(--font-size-5xl, 2.5rem);
+  font-weight: var(--font-weight-medium, 600);
+  color: var(--subtitle-color);
+  margin: 0.75rem 0 1rem 0;
+  line-height: 1.2;
+}
+
+.description {
+  font-size: var(--font-size-lg, 1.125rem);
+  line-height: 1.6;
+  color: var(--description-color);
+  margin: 0.75rem 0 0 0;
+  max-width: 650px;
+}
+
+.align-center .description {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.align-right .description {
+  margin-left: auto;
+}
+
+.content {
+  width: 100%;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.8s ease forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .subtitle {
+    font-size: var(--font-size-4xl, 2rem);
+  }
+
+  .description {
+    font-size: var(--font-size-base, 1rem);
+    width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .title {
+    font-size: var(--font-size-base, 1rem);
+  }
+
+  .subtitle {
+    font-size: var(--font-size-3xl, 1.75rem);
+  }
+
+  .description {
+    font-size: var(--font-size-base, 1rem);
+    line-height: 1.5;
+  }
+}

@@ -40,7 +40,8 @@
   z-index: 10;
 }
 
-.logoContainer svg {
+.logoContainer svg,
+.logoContainer img {
   height: 100%;
   width: auto;
 }
@@ -436,6 +437,17 @@
   }
 }
 
+/* Login Button Contrast */
+.navbarDark:not(:global(.navbar-scrolled)) .loginBtn {
+  color: white !important;
+  border-color: white !important;
+}
+
+.navbarDark:not(:global(.navbar-scrolled)) .loginBtn:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
 /* Auth and User Wrappers */
 .authWrapper, .userWrapper {
   display: flex;
@@ -477,22 +489,38 @@
 }
 
 @media (max-width: 1023px) {
-  .authWrapper, .userWrapper {
+
+  .authWrapper,
+  .userWrapper {
     flex-direction: column;
     width: 100%;
     align-items: flex-start;
     gap: 0;
   }
-  
-  .iconLink, .logoutBtn {
+
+  .authWrapper li,
+  .userWrapper li {
+    width: 100%;
+  }
+
+  .authWrapper a,
+  .authWrapper button {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .iconLink,
+  .logoutBtn {
     width: 100%;
     justify-content: flex-start;
     padding: 1rem 0;
     border-radius: 0;
     color: var(--black-color);
   }
-  
-  .iconLink svg, .logoutBtn svg {
+
+  .iconLink svg,
+  .logoutBtn svg {
     margin-right: 12px;
   }
 }

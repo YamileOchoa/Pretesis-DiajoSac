@@ -1,0 +1,95 @@
+.relatedGuides {
+  margin-top: 3rem;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.carouselContainer {
+  position: relative;
+}
+
+.carouselTrack {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0.5rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carouselTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.guideCardItem {
+  flex: 0 0 auto;
+  width: 280px;
+  scroll-snap-align: start;
+}
+
+.carouselButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  color: #374151;
+}
+
+.carouselButton:hover:not(.disabled) {
+  background-color: #01b051;
+  border-color: #01b051;
+  color: white;
+}
+
+.prevButton {
+  left: -1.25rem;
+}
+
+.nextButton {
+  right: -1.25rem;
+}
+
+.carouselButton.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1280px) {
+  .prevButton { left: 0; }
+  .nextButton { right: 0; }
+}
+
+@media (max-width: 768px) {
+  .guideCardItem {
+    width: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carouselButton {
+    width: 2rem;
+    height: 2rem;
+  }
+  .guideCardItem {
+    width: 200px;
+  }
+}

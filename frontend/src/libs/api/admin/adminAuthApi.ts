@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = import.meta.env.PUBLIC_API_URL;
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export const loginAdmin = async (
     username: string,
@@ -19,7 +19,9 @@ export const loginAdmin = async (
         });
 
         // Guardar token en localStorage
-        localStorage.setItem("admin_token", response.data.access_token);
+        if (typeof window !== "undefined") {
+            localStorage.setItem("admin_token", response.data.access_token);
+        }
 
         return response.data;
     } catch (error: any) {
@@ -31,10 +33,15 @@ export const loginAdmin = async (
 };
 
 export const logoutAdmin = () => {
-    localStorage.removeItem("admin_token");
-    window.location.href = "/admin/login";
+    if (typeof window !== "undefined") {
+        localStorage.removeItem("admin_token");
+        window.location.href = "/admin/login";
+    }
 };
 
 export const isAuthenticated = (): boolean => {
-    return !!localStorage.getItem("admin_token");
+    if (typeof window !== "undefined") {
+        return !!localStorage.getItem("admin_token");
+    }
+    return false;
 };

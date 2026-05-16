@@ -1,7 +1,7 @@
 import axios from "axios";
 import type { LoginCredentials, RegisterData, AuthResponse } from "@/types/Auth";
 
-const API_URL = import.meta.env.PUBLIC_API_URL || "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export const login = async (credentials: LoginCredentials): Promise<AuthResponse> => {
   const params = new URLSearchParams();
@@ -22,5 +22,7 @@ export const register = async (data: RegisterData): Promise<AuthResponse> => {
 };
 
 export const googleLogin = () => {
-  window.location.href = `${API_URL}/auth/google`;
+  if (typeof window !== "undefined") {
+    window.location.href = `${API_URL}/auth/google`;
+  }
 };
