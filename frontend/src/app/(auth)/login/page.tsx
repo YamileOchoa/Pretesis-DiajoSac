@@ -1,22 +1,39 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, AlertCircle } from "lucide-react";
 import Button from "@/components/ui/Button";
 import styles from "@/styles/login.module.css";
 import { login } from "@/libs/api/authApi";
+import { useRouter, useSearchParams } from "next/navigation";
+
+const cleanErrorMessage = (msg: string) => {
+  let cleaned = msg.replace(/^Value error,?\s*/i, "");
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+};
 
 export default function LoginPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (searchParams?.get("registered") === "true") {
+      setSuccess("¡Cuenta creada exitosamente! Por favor, inicie sesión.");
+    }
+  }, [searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setFieldErrors({});
     setLoading(true);
 
     try {
@@ -29,7 +46,31 @@ export default function LoginPage() {
       }
     } catch (err: any) {
       console.error("Login failed", err);
-      setError("Credenciales incorrectas. Por favor, intente de nuevo.");
+      const data = err?.response?.data;
+      
+      if (data?.detail) {
+        if (typeof data.detail === "string") {
+          setError(data.detail);
+        } else if (Array.isArray(data.detail)) {
+          const newFieldErrors: Record<string, string> = {};
+          let generalError = "";
+          data.detail.forEach((errItem: any) => {
+            const loc = errItem.loc;
+            let msg = cleanErrorMessage(errItem.msg);
+            if (loc && loc.length > 1) {
+              let field = loc[loc.length - 1];
+              if (field === "username") field = "email";
+              newFieldErrors[field] = msg;
+            } else {
+              generalError += msg + " ";
+            }
+          });
+          setFieldErrors(newFieldErrors);
+          if (generalError) setError(generalError);
+        }
+      } else {
+        setError("Credenciales incorrectas. Por favor, intente de nuevo.");
+      }
     } finally {
       setLoading(false);
     }
@@ -54,10 +95,6 @@ export default function LoginPage() {
             alt="Seguridad Protec"
             className={styles.bgImage}
           />
-          <div className={styles.logoOverlay}>
-            {/* Logo would go here, using a simple placeholder or img for now */}
-            <div className="text-white font-bold text-4xl">DIAJO</div>
-          </div>
         </div>
 
         <div className={styles.formSection}>
@@ -75,11 +112,20 @@ export default function LoginPage() {
                     id="email"
                     name="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (fieldErrors.email) setFieldErrors({ ...fieldErrors, email: "" });
+                    }}
                     placeholder="Ingresa tu correo electrónico"
                     required
                   />
                 </div>
+                {fieldErrors.email && (
+                  <div className="flex items-start gap-1.5 mt-1.5 text-red-500">
+                    <AlertCircle size={14} className="mt-0.5 flex-shrink-0" />
+                    <span className="text-xs font-medium leading-tight">{fieldErrors.email}</span>
+                  </div>
+                )}
               </div>
 
               <div className={styles.formGroup}>
@@ -90,7 +136,10 @@ export default function LoginPage() {
                     id="password"
                     name="password"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      if (fieldErrors.password) setFieldErrors({ ...fieldErrors, password: "" });
+                    }}
                     placeholder="Escriba su contraseña"
                     required
                   />
@@ -102,6 +151,12 @@ export default function LoginPage() {
                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
                 </div>
+                {fieldErrors.password && (
+                  <div className="flex items-start gap-1.5 mt-1.5 text-red-500">
+                    <AlertCircle size={14} className="mt-0.5 flex-shrink-0" />
+                    <span className="text-xs font-medium leading-tight">{fieldErrors.password}</span>
+                  </div>
+                )}
               </div>
 
               <div className={styles.forgotPassword}>
@@ -118,6 +173,12 @@ export default function LoginPage() {
               >
                 Iniciar sesión
               </Button>
+
+              {success && (
+                <p className="text-green-600 bg-green-50 p-3 rounded-md text-sm text-center font-medium mt-4">
+                  {success}
+                </p>
+              )}
 
               {error && (
                 <p className={styles.loginError} style={{ display: "block" }}>

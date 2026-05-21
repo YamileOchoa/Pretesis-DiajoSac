@@ -411,6 +411,20 @@
   color: #01B051 !important;
 }
 
+.navbar:has(.hasSubmenu:hover) .loginBtn {
+  color: var(--primary-color-500) !important;
+  border-color: var(--primary-color-500) !important;
+}
+
+.navbar:has(.hasSubmenu:hover) .loginBtn:hover {
+  background-color: rgba(1, 176, 81, 0.1) !important;
+}
+
+.navbar:has(.hasSubmenu:hover) .iconLink,
+.navbar:has(.hasSubmenu:hover) .logoutBtn {
+  color: var(--black-color) !important;
+}
+
 @media (max-width: 1023px) {
   .hasSubmenu .submenu {
     position: static;

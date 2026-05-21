@@ -1,5 +1,5 @@
   .loginContainer {
-      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       display: flex;
       background-color: #f5f5f5;
@@ -68,18 +68,21 @@
   }
 
   .formSection {
-      flex: 1;
-      background-color: white;
-      display: flex;
-      align-items: flex-start;
-      padding-top: 40px;
-      justify-content: center;
-      position: relative;
-      border-top-left-radius: 80px;
-      border-bottom-left-radius: 80px;
-      margin-left: -80px;
-      z-index: 5;
-  }
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+    background-color: white;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    border-top-left-radius: 80px;
+    border-bottom-left-radius: 80px;
+    margin-left: -80px;
+    z-index: 5;
+
+    padding-top: 40px;
+}
 
   .formCard {
       width: 100%;
@@ -237,13 +240,11 @@
       .formSection {
           border-radius: 0;
           margin-left: 0;
+          padding: 24px 16px;
       }
 
       .logoOverlay {
-          position: static;
-          margin-bottom: 20px;
-          display: flex;
-          justify-content: center;
+          display: none;
       }
   }
 
