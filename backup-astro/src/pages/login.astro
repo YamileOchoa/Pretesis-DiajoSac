@@ -1,0 +1,169 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
+import Button from "../components/buttons/button.astro";
+import styles from "../styles/login.module.css";
+
+const pageTitle = "Iniciar Sesión | DIAJO SAC";
+---
+
+<Layout title={pageTitle} hasHero={false} hideHeader={true} hideFooter={true}>
+  <main class={styles.loginContainer}>
+    <a href="/" class={styles.backButton}>
+      <Icon name="mdi:arrow-left" />
+      <span>Volver</span>
+    </a>
+
+    <div class={styles.splitLayout}>
+      <div class={styles.imageSection}>
+        <img
+          src="/images/auth-bg.png"
+          alt="Seguridad Protec"
+          class={styles.bgImage}
+        />
+        <div class={styles.logoOverlay}>
+          <Icon name="logo-diajo" class={styles.logo} />
+        </div>
+      </div>
+
+      <div class={styles.formSection}>
+        <div class={styles.formCard}>
+          <h1 class={styles.title}>
+            Bienvenido de nuevo a <span>Diajo SAC</span>
+          </h1>
+
+          <form id="loginForm" class={styles.authForm}>
+            <div class={styles.formGroup}>
+              <label for="email">CORREO ELECTRÓNICO</label>
+              <div class={styles.inputWrapper}>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Ingresa tu correo electrónico"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class={styles.formGroup}>
+              <label for="password">CONTRASEÑA</label>
+              <div class={styles.inputWrapper}>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Escriba su contraseña"
+                  required
+                />
+                <button
+                  type="button"
+                  class={styles.togglePassword}
+                  id="togglePassword"
+                >
+                  <Icon name="mdi:eye" />
+                </button>
+              </div>
+            </div>
+
+            <div class={styles.forgotPassword}>
+              <a href="/forgot-password">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <Button
+              tag="button"
+              type="submit"
+              fullWidth
+              color="primary"
+              size="lg"
+              class={styles.submitBtn}
+            >
+              Iniciar sesión
+            </Button>
+
+            <p id="loginError" class={styles.loginError}></p>
+
+            <div class={styles.divider}>
+              <span>O inicia sesión con</span>
+            </div>
+
+            <button type="button" class={styles.googleBtn} id="googleBtn">
+              <img src="/assets/google-icon.svg" alt="Google" />
+              Iniciar Sesión con Google
+            </button>
+
+            <p class={styles.footerText}>
+              ¿Es tu primera vez en Diajo SAC?
+              <a href="/register"> Registra tu cuenta</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { login } from "../libs/api/authApi";
+  const loginForm = document.querySelector("#loginForm");
+  const googleBtn = document.getElementById("googleBtn");
+  const togglePassword = document.getElementById("togglePassword");
+  const passwordInput = document.getElementById("password");
+  const errorElement = document.getElementById("loginError");
+
+  // ocultar error al inicio
+  if (errorElement) {
+    errorElement.style.display = "none";
+  }
+
+  // LOGIN
+  if (loginForm) {
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (errorElement) {
+        errorElement.style.display = "none";
+      }
+
+      const formData = new FormData(loginForm);
+      const email = formData.get("email");
+      const password = formData.get("password");
+
+      try {
+        const response = await login({ email, password });
+
+        localStorage.setItem("token", response.access_token);
+        localStorage.setItem("role", response.role);
+
+        window.location.href = "/";
+      } catch (error) {
+        console.error("Login failed", error);
+
+        if (errorElement) {
+          errorElement.textContent =
+            "Credenciales incorrectas. Por favor, intente de nuevo.";
+          errorElement.style.display = "block";
+        }
+      }
+    });
+  }
+
+  // GOOGLE LOGIN
+  if (googleBtn) {
+    googleBtn.addEventListener("click", () => {
+      const API_URL = import.meta.env.PUBLIC_API_URL || "http://localhost:8000";
+
+      window.location.href = `${API_URL}/auth/google`;
+    });
+  }
+
+  // TOGGLE PASSWORD
+  if (togglePassword && passwordInput) {
+    togglePassword.addEventListener("click", () => {
+      const type =
+        passwordInput.getAttribute("type") === "password" ? "text" : "password";
+
+      passwordInput.setAttribute("type", type);
+    });
+  }
+</script>

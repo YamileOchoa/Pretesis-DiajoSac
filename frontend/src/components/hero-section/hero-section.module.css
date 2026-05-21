@@ -1,0 +1,275 @@
+.heroSection {
+  position: relative;
+  min-height: 80vh;
+  padding-top: var(--navbar-height);
+
+  background-image: var(--hero-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  overflow: hidden;
+}
+
+.heroSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem max(1.5rem, 5vw);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 650px;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: transform, opacity;
+}
+
+.loaded .content {
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.statsContainer {
+  display: flex;
+  gap: 4rem;
+  margin: 1rem 0;
+  padding: 1.5rem 0;
+}
+
+.statsContainer :global(.statItem) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.statsContainer :global(.statNumber) {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--primary-color-500);
+}
+
+.statsContainer :global(.statLabel) {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.heroDark .statsContainer :global(.statLabel) {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.heroDark .title {
+  color: #ffffff;
+}
+
+.heroDark .paragraph {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.heroDark .slogan {
+  color: #ffffff;
+}
+
+.heroLight .title {
+  color: var(--black-color, #1a1a1a);
+}
+
+.heroLight .paragraph {
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.heroLight .slogan {
+  color: var(--black-color, #1a1a1a);
+}
+
+.title {
+  font-size: 3rem;
+  line-height: 1.1;
+  font-weight: 700;
+  margin: 0;
+  position: relative;
+}
+
+.title :global(span) {
+  color: #01b051;
+  position: relative;
+  display: inline-block;
+}
+
+.paragraph {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.paragraph :global(span) {
+  font-size: 1.25rem;
+  color: #01b051;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.slogan {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0;
+  position: relative;
+}
+
+.slogan::before {
+  content: "";
+  position: absolute;
+  width: 3rem;
+  height: 3px;
+  background-color: #01b051;
+  top: -0.75rem;
+  left: 0;
+  border-radius: 2px;
+}
+
+.ctaWrapper {
+  margin-top: 0.5rem;
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+}
+
+.ctaDecoration {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0.5rem;
+  left: 0.5rem;
+  background-image: repeating-linear-gradient(-45deg,
+      #01b051,
+      #01b051 5px,
+      transparent 5px,
+      transparent 10px);
+  opacity: 0.15;
+  border-radius: 0.5rem;
+  z-index: -1;
+  transition: transform 0.3s ease;
+}
+
+.ctaWrapper:hover .ctaDecoration {
+  transform: translate(2px, 2px);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .heroSection {
+    min-height: 60vh;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .slogan {
+    font-size: 1.75rem;
+  }
+
+  .statsContainer {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    min-height: 55vh;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1.5rem max(1.5rem, 5vw);
+  }
+
+  .content {
+    order: 2;
+    text-align: center;
+    max-width: 100%;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .slogan::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .ctaWrapper {
+    margin: 0 auto;
+  }
+
+  .statsContainer {
+    justify-content: center;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroSection {
+    min-height: 50vh;
+  }
+
+  .container {
+    padding: 1.25rem max(1.25rem, 5vw);
+    gap: 1.5rem;
+  }
+
+  .content {
+    gap: 1rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .paragraph {
+    font-size: 1rem;
+  }
+
+  .slogan {
+    font-size: 1.25rem;
+  }
+}

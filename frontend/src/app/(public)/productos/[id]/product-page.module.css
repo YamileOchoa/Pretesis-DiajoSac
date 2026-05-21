@@ -1,0 +1,9 @@
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+}
+
+.breadcrumbSection {
+  margin-bottom: 0.5rem;
+}

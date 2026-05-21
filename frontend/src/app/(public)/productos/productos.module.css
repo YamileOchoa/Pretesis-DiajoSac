@@ -1,0 +1,165 @@
+.pageWrapper {
+  width: 100%;
+}
+
+.breadcrumbSection {
+  margin-bottom: 0.5rem;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.pageTitle {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #404742;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.productSearchContainer {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.searchWrapper {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.searchWrapper input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #d0e6da;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.searchWrapper input:focus {
+  border-color: #01b051;
+  box-shadow: 0 0 0 2px rgba(1, 176, 81, 0.15);
+}
+
+.searchWrapper button {
+  background: #01b051;
+  color: white;
+  border: none;
+  padding: 0 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.productsLayout {
+  margin: 1.5rem 0 3rem;
+}
+
+.productsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebarFilters {
+  width: 100%;
+}
+
+.productsMain {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 16px;
+  flex: 1;
+  min-width: 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+}
+
+.productsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.productsCount {
+  font-size: 0.875rem;
+  color: #545454;
+}
+
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.paginationNav {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.noResultsContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  background-color: rgba(0, 0, 0, 0.02);
+  border-radius: 0.75rem;
+}
+
+.noResultsIcon {
+  color: #545454;
+  opacity: 0.5;
+  margin-bottom: 1rem;
+}
+
+.noResultsTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #404742;
+  margin: 0 0 0.75rem 0;
+}
+
+.noResultsMessage {
+  color: #545454;
+  max-width: 400px;
+  margin: 0 auto 1.5rem auto;
+}
+
+.noResultsButton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #01b051;
+  color: white;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (min-width: 769px) {
+  .productsContainer {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .sidebarFilters {
+    width: 250px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 6rem;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+  }
+}
