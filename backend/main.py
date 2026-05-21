@@ -20,6 +20,7 @@ from routes.webinar_registrations import webinar_registrations
 
 # Auth
 from routes.auth import auth
+from routes.password_reset import password_reset
 
 # Rutas admin
 from routes.admin.admin_brands import admin_brands
@@ -80,6 +81,7 @@ app.include_router(webinar_registrations, prefix="/api")
 
 # ── Auth ────────────────────────────────────────
 app.include_router(auth, prefix="/api")
+app.include_router(password_reset, prefix="/api")
 
 # ── Rutas admin (todas protegidas) ─────────────
 app.include_router(admin_dashboard,   prefix="/api/admin", dependencies=[Depends(get_current_admin)])
