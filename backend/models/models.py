@@ -167,8 +167,8 @@ class AuthProvider(str, enum.Enum):
 class User(Base):
     __tablename__ = 'users'
     id              = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    first_name      = Column(String(100), nullable=False)
-    last_name       = Column(String(100), nullable=False)
+    first_name      = Column(String(100), nullable=True)
+    last_name       = Column(String(100), nullable=True)
     email           = Column(String(255), unique=True, nullable=False)
     hashed_password = Column(String(255), nullable=True)
     role            = Column(SAEnum(UserRole), nullable=False, default=UserRole.client)
