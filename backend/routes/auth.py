@@ -1,10 +1,9 @@
 from fastapi import APIRouter, HTTPException, Depends
+from fastapi.responses import RedirectResponse
 from fastapi.security import OAuth2PasswordRequestForm
-from starlette.responses import RedirectResponse
 from sqlalchemy.orm import Session
 import httpx
 import os
-
 from config.db import get_session
 from config.security import verify_password, hash_password, create_access_token
 from models.models import User, UserRole, AuthProvider
@@ -15,7 +14,6 @@ auth = APIRouter(prefix="/auth", tags=["Auth"])
 GOOGLE_AUTH_URL     = "https://accounts.google.com/o/oauth2/v2/auth"
 GOOGLE_TOKEN_URL    = "https://oauth2.googleapis.com/token"
 GOOGLE_USERINFO_URL = "https://www.googleapis.com/oauth2/v3/userinfo"
-
 
 # ── LOGIN ─────────────────────────────────────────────────
 @auth.post("/login")
@@ -29,21 +27,17 @@ async def login(
 
     if not user or not user.hashed_password:
         raise HTTPException(status_code=401, detail="Credenciales incorrectas")
-
     if not verify_password(form_data.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Credenciales incorrectas")
-
     if not user.is_active:
         raise HTTPException(status_code=403, detail="Cuenta desactivada")
 
-    token = create_access_token(data={"sub": user.email, "role": user.role})
-
+    token = create_access_token(data={"sub": user.email, "role": user.role.value})
     return {
         "access_token": token,
         "token_type":   "bearer",
         "role":         user.role
     }
-
 
 # ── REGISTER ──────────────────────────────────────────────
 @auth.post("/register", status_code=201)
@@ -65,26 +59,22 @@ async def register(
         is_active       = True,
         email_verified  = False
     )
-
     session.add(new_user)
     session.commit()
     session.refresh(new_user)
 
-    token = create_access_token(data={"sub": new_user.email, "role": new_user.role})
-
+    token = create_access_token(data={"sub": new_user.email, "role": new_user.role.value})
     return {
         "access_token": token,
         "token_type":   "bearer",
         "role":         new_user.role
     }
 
-
 # ── GOOGLE LOGIN ──────────────────────────────────────────
 @auth.get("/google")
 async def google_login():
     client_id    = os.getenv("GOOGLE_CLIENT_ID")
     redirect_uri = os.getenv("GOOGLE_REDIRECT_URI")
-
     url = (
         f"{GOOGLE_AUTH_URL}"
         f"?client_id={client_id}"
@@ -94,7 +84,6 @@ async def google_login():
         f"&access_type=offline"
     )
     return RedirectResponse(url)
-
 
 # ── GOOGLE CALLBACK ───────────────────────────────────────
 @auth.get("/google/callback")
@@ -130,7 +119,7 @@ async def google_callback(
 
     email      = user_info.get("email")
     google_id  = user_info.get("sub")
-    first_name = user_info.get("given_name")
+    first_name = user_info.get("given_name") or user_info.get("name", "Usuario")
     last_name  = user_info.get("family_name")
     avatar     = user_info.get("picture")
 
@@ -139,7 +128,6 @@ async def google_callback(
 
     # 3. Buscar o crear usuario
     user = session.query(User).filter(User.email == email).first()
-
     if not user:
         user = User(
             first_name     = first_name,
@@ -155,18 +143,23 @@ async def google_callback(
         session.add(user)
         session.commit()
         session.refresh(user)
-
     elif not user.google_id:
         user.google_id      = google_id
         user.avatar_url     = avatar
         user.email_verified = True
         session.commit()
 
-    # 4. Generar token JWT
-    token_jwt = create_access_token(data={"sub": user.email, "role": user.role})
+    # 4. Generar JWT y redirigir con cookie temporal (60s) en vez de URL
+    token_jwt    = create_access_token(data={"sub": user.email, "role": user.role.value})
+    frontend_url = os.getenv("FRONTEND_URL")
 
-    return {
-        "access_token": token_jwt,
-        "token_type":   "bearer",
-        "role":         user.role
-    }
+    response = RedirectResponse(url=f"{frontend_url}/auth/google/callback")
+    response.set_cookie(
+        key      = "auth_token_temp",
+        value    = token_jwt,
+        max_age  = 60,       # Solo 60 segundos, es el puente hacia el frontend
+        secure   = True,     # Solo HTTPS
+        samesite = "lax",
+        path     = "/"
+    )
+    return response
