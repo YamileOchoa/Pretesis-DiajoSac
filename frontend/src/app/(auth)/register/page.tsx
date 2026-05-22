@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, AlertCircle } from "lucide-react";
 import Button from "@/components/ui/Button";
-import styles from "@/styles/register.module.css";
+import styles from "@/styles/(auth)/register.module.css";
 import { register } from "@/libs/api/authApi";
 import { useRouter } from "next/navigation";
 

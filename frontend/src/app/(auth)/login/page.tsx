@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff, AlertCircle } from "lucide-react";
 import Button from "@/components/ui/Button";
-import styles from "@/styles/login.module.css";
+import styles from "@/styles/(auth)/login.module.css";
 import { login } from "@/libs/api/authApi";
 import { useRouter, useSearchParams } from "next/navigation";
 
