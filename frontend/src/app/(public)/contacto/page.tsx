@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="w-full max-w-[1600px] mx-auto pb-12">
+    <div className="w-full flex-grow pb-12">
       <HeroSection
         backgroundUrl="/images/contacto.webp"
         title={
@@ -40,6 +40,6 @@ export default function ContactPage() {
       >
         <LocationInfo />
       </SectionContainer>
-    </main>
+    </div>
   );
 }

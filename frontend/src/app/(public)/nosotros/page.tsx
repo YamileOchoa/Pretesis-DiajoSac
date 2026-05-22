@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="w-full max-w-[1600px] mx-auto pb-12">
+    <div className="w-full flex-grow pb-12">
       <HeroSection
         backgroundUrl="/images/Nosotros.webp"
         darkHero={false}
@@ -99,6 +99,6 @@ export default function AboutPage() {
       >
         <ContactCta />
       </SectionContainer>
-    </main>
+    </div>
   );
 }

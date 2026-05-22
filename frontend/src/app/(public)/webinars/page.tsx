@@ -17,7 +17,7 @@ export default async function WebinarsPage() {
   }
 
   return (
-    <main>
+    <div className="w-full flex-grow">
       <HeroSection 
         backgroundUrl="/images/webinars.webp"
         title={<><span className="text-[#01b051]">Sesiones en Vivo</span> con Expertos</>}
@@ -36,6 +36,6 @@ export default async function WebinarsPage() {
           <ContactWebinar webinars={webinars} />
         </div>
       </SectionContainer>
-    </main>
+    </div>
   );
 }

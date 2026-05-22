@@ -28,7 +28,7 @@ export default async function GuiasPage({ searchParams }: PageProps) {
   const baseUrl = `/guias${search ? `?search=${encodeURIComponent(search)}` : ""}`;
 
   return (
-    <main>
+    <div className="w-full flex-grow">
       <HeroSection 
         backgroundUrl="/images/blog-seguridad.webp" 
         darkHero={false}
@@ -102,6 +102,6 @@ export default async function GuiasPage({ searchParams }: PageProps) {
           </div>
         )}
       </SectionContainer>
-    </main>
+    </div>
   );
 }

@@ -55,7 +55,7 @@ export default async function CapacitacionPage({ searchParams }: PageProps) {
   }
 
   return (
-    <main>
+    <div className="w-full flex-grow">
       <HeroSection
         backgroundUrl="/images/capacitacion.webp"
         title={<>Aprende <span className="text-[#01b051]">Seguridad Industrial</span> con Expertos</>}
@@ -117,6 +117,6 @@ export default async function CapacitacionPage({ searchParams }: PageProps) {
           </div>
         </SectionContainer>
       )}
-    </main>
+    </div>
   );
 }
