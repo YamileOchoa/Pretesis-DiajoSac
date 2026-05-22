@@ -42,7 +42,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
   const pdfUrl = `${process.env.NEXT_PUBLIC_API_URL}/guides/${guide.id}/pdf`;
 
   return (
-    <main className="pt-24 pb-16 bg-gray-50 min-h-screen">
+    <div className="pb-16 bg-gray-50 flex-grow">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
           <Link href="/guias" className="inline-flex items-center gap-2 text-[#01b051] font-medium hover:text-[#019645] transition-colors mb-4">
@@ -89,6 +89,6 @@ export default async function GuideDetailPage({ params }: PageProps) {
           <RelatedGuides guides={relatedGuides} />
         </section>
       </div>
-    </main>
+    </div>
   );
 }

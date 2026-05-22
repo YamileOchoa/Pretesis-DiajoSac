@@ -11,6 +11,7 @@ interface HeroSectionProps {
   slogan?: React.ReactNode;
   stats?: React.ReactNode;
   button?: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 const HeroSection: React.FC<HeroSectionProps> = ({

@@ -120,3 +120,9 @@ body {
 .no-scroll {
   overflow: hidden;
 }
+
+/* Padding for pages without a hero to avoid overlap with fixed navbar */
+body.no-hero .public-main {
+  padding-top: var(--navbar-height, 4.5rem);
+}
+

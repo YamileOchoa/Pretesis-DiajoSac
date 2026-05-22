@@ -20,7 +20,7 @@ export default async function HomePage() {
   );
 
   return (
-    <main className="w-full max-w-[1600px] mx-auto">
+    <div className="w-full flex-grow">
       <HeroSection
         backgroundUrl="/images/portada-inicio.webp"
         title={
@@ -97,6 +97,6 @@ export default async function HomePage() {
       >
         <LocationInfo />
       </SectionContainer>
-    </main>
+    </div>
   );
 }

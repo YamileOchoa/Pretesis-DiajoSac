@@ -107,7 +107,7 @@ export default async function ProductsPage({
               />
             </aside>
 
-            <main className={styles.productsMain}>
+            <div className={styles.productsMain}>
               <section className={styles.activeFiltersSection}>
                 <ActiveFilters filters={activeFilters} baseUrl="/productos" />
               </section>
@@ -157,7 +157,7 @@ export default async function ProductsPage({
                   </div>
                 )}
               </section>
-            </main>
+            </div>
           </div>
         </div>
       </div>

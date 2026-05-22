@@ -42,6 +42,36 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [hasHero]);
 
+  // Dynamically measure navbar height and set CSS variable
+  useEffect(() => {
+    const updateNavbarHeight = () => {
+      const navbar = document.getElementById("mainNavbar");
+      if (navbar) {
+        const height = navbar.getBoundingClientRect().height;
+        document.documentElement.style.setProperty("--navbar-height", `${height}px`);
+      }
+    };
+
+    updateNavbarHeight();
+    window.addEventListener("resize", updateNavbarHeight);
+
+    let resizeObserver: ResizeObserver | null = null;
+    const navbar = document.getElementById("mainNavbar");
+    if (navbar && typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(() => {
+        updateNavbarHeight();
+      });
+      resizeObserver.observe(navbar);
+    }
+
+    return () => {
+      window.removeEventListener("resize", updateNavbarHeight);
+      if (resizeObserver && navbar) {
+        resizeObserver.unobserve(navbar);
+      }
+    };
+  }, []);
+
   const handleLogout = () => {
     if (typeof window !== "undefined") {
       localStorage.removeItem("token");

@@ -5,7 +5,8 @@
   --subtitle-color: var(--heading-color, #1a1a1a);
   --description-color: var(--text-color, #4a4a4a);
   width: 100%;
-  margin: var(--section-spacing) 0;
+  max-width: 1400px;
+  margin: var(--section-spacing) auto;
   position: relative;
   padding: 0 var(--safe-area-padding);
 }
