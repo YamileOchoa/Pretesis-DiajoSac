@@ -58,12 +58,14 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
           <div className={styles.featuresSection}>
             <h2 className={styles.sectionTitle}>Características principales</h2>
             <ul className={styles.featuresList}>
-              {characteristics.map((feature, index) => (
-                <li key={index} className={styles.featureItem}>
-                  <CheckCircle2 className={styles.checkIcon} size={20} />
-                  {feature}
-                </li>
-              ))}
+              {Array.isArray(characteristics) &&
+                characteristics.map((feature, index) => (
+                  <li key={index} className={styles.featureItem}>
+                    <CheckCircle2 className={styles.checkIcon} size={20} />
+                    {feature}
+                  </li>
+                ))
+              }
             </ul>
           </div>
           <div className={styles.actionsSection}>
@@ -107,17 +109,17 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 />
               </div>
               <div className={styles.zoomControls}>
-                <button 
-                  className={styles.zoomControlButton} 
-                  onClick={handleZoomOut} 
+                <button
+                  className={styles.zoomControlButton}
+                  onClick={handleZoomOut}
                   disabled={zoomLevel <= 1}
                 >
                   <Minus size={20} />
                 </button>
                 <span className={styles.zoomLevel}>{Math.round(zoomLevel * 100)}%</span>
-                <button 
-                  className={styles.zoomControlButton} 
-                  onClick={handleZoomIn} 
+                <button
+                  className={styles.zoomControlButton}
+                  onClick={handleZoomIn}
                   disabled={zoomLevel >= 3}
                 >
                   <Plus size={20} />
