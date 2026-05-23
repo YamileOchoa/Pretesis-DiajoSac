@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShoppingCart, User, LogOut, ChevronDown, Menu, X } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { useAuth } from "@/context/AuthContext";
 import styles from "./navbar.module.css";
 
 interface NavbarProps {
@@ -14,9 +15,9 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
   const pathname = usePathname();
+  const { isAuthenticated: isAuth, logout } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isAuth, setIsAuth] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,11 +33,6 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
       handleScroll();
     } else {
       setScrolled(true);
-    }
-
-    // Check auth
-    if (typeof window !== "undefined") {
-      setIsAuth(!!localStorage.getItem("token"));
     }
 
     return () => window.removeEventListener("scroll", handleScroll);
@@ -73,11 +69,7 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
   }, []);
 
   const handleLogout = () => {
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("token");
-      localStorage.removeItem("role");
-      window.location.href = "/";
-    }
+    logout();
   };
 
   const navLinks = [

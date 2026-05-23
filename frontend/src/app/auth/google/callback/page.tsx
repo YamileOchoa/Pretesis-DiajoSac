@@ -11,47 +11,80 @@ function CallbackHandler() {
 
   useEffect(() => {
     const handleAuth = () => {
-      const token = searchParams.get("token");
-      const role = searchParams.get("role");
+      // 1. Try query params first
+      let token = searchParams.get("token");
+      let role = searchParams.get("role") ?? "client";
 
+      // 2. Fallback to cookie
+      if (!token) {
+        const cookies = document.cookie.split(";");
+
+        const authCookie = cookies.find((cookie) =>
+          cookie.trim().startsWith("auth_token_temp=")
+        );
+
+        if (authCookie) {
+          token = authCookie.split("=")[1];
+        }
+      }
+
+      // 3. Validate token
       if (!token) {
         setError("Error: No se recibió token de autenticación.");
+
         setTimeout(() => {
-          window.location.href = "/login?error=no_token";
+          router.replace("/login?error=no_token");
         }, 2000);
+
         return;
       }
 
       try {
+        // Save session
         localStorage.setItem("token", token);
-        localStorage.setItem("role", role ?? "client");
-        
-        // Use window.location to force a full refresh, so the navbar updates with the token
-        window.location.replace("/");
+        localStorage.setItem("role", role);
+
+        // Clear temporary cookie
+        document.cookie =
+          "auth_token_temp=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+
+        // Redirect
+        router.replace("/");
       } catch (err) {
+        console.error(err);
+
         setError("Error al guardar la sesión.");
+
         setTimeout(() => {
-          window.location.href = "/login?error=callback_error";
+          router.replace("/login?error=callback_error");
         }, 2000);
       }
     };
 
     handleAuth();
-  }, [searchParams]);
+  }, [searchParams, router]);
 
   return (
     <div className={styles.loaderCard}>
       {error ? (
         <div className="text-center">
           <div className="text-red-500 mb-4 text-4xl">⚠️</div>
-          <h1 className="text-xl font-bold mb-2">Error de autenticación</h1>
+
+          <h1 className="text-xl font-bold mb-2">
+            Error de autenticación
+          </h1>
+
           <p className="text-gray-600">{error}</p>
         </div>
       ) : (
         <>
           <div className={styles.spinner}></div>
+
           <h1>Verificando cuenta...</h1>
-          <p>Estamos conectando con Google, un momento por favor.</p>
+
+          <p>
+            Estamos conectando con Google, un momento por favor.
+          </p>
         </>
       )}
     </div>
@@ -61,9 +94,16 @@ function CallbackHandler() {
 export default function GoogleCallbackPage() {
   return (
     <main className={styles.callbackContainer}>
-      <React.Suspense fallback={<div className={styles.loaderCard}><div className={styles.spinner}></div></div>}>
+      <React.Suspense
+        fallback={
+          <div className={styles.loaderCard}>
+            <div className={styles.spinner}></div>
+          </div>
+        }
+      >
         <CallbackHandler />
       </React.Suspense>
     </main>
   );
 }
+
