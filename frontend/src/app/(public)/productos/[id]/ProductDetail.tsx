@@ -2,17 +2,31 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Maximize2, CheckCircle2, Download, Phone, X, Minus, Plus } from "lucide-react";
+import Link from "next/link";
+import {
+  Maximize2,
+  CheckCircle2,
+  Download,
+  Phone,
+  X,
+  Minus,
+  Plus,
+  ShoppingCart,
+  LogIn,
+} from "lucide-react";
 import styles from "./product-detail.module.css";
 import type { Product } from "@/types/Product";
+import { useAuth } from "@/context/AuthContext";
 
 interface ProductDetailProps {
   product: Product;
 }
 
 const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
+  const { isAuthenticated } = useAuth();
   const [isZoomActive, setIsZoomActive] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
+  const [quantity, setQuantity] = useState(1);
 
   const {
     name,
@@ -21,10 +35,22 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
     image_url,
     characteristics,
     brand,
+    price,
+    stock,
+    max_units_per_order,
   } = product;
 
-  const handleZoomIn = () => setZoomLevel(prev => Math.min(prev + 0.25, 3));
-  const handleZoomOut = () => setZoomLevel(prev => Math.max(prev - 0.25, 1));
+  const maxQty = Math.min(max_units_per_order || 10, stock || 10);
+
+  const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 0.25, 3));
+  const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.25, 1));
+
+  const handleQuantityChange = (delta: number) => {
+    setQuantity((prev) => Math.max(1, Math.min(maxQty, prev + delta)));
+  };
+
+  const unitPrice = price != null ? Number(price) : 0;
+  const totalPrice = unitPrice * quantity;
 
   return (
     <>
@@ -64,10 +90,78 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                     <CheckCircle2 className={styles.checkIcon} size={20} />
                     {feature}
                   </li>
-                ))
-              }
+                ))}
             </ul>
           </div>
+
+          {/* === AUTH-CONDITIONAL: Price & Cart Section === */}
+          {isAuthenticated && price != null ? (
+            <div className={styles.priceBox}>
+              <div className={styles.priceHeader}>
+                <span className={styles.priceValue}>
+                  S/ {unitPrice.toFixed(2)}
+                </span>
+                {stock > 0 && (
+                  <span className={styles.stockBadge}>
+                    En stock
+                  </span>
+                )}
+              </div>
+              <p className={styles.priceNote}>
+                Precio sin IGV · Recojo gratuito en tienda
+              </p>
+
+              <div className={styles.quantitySection}>
+                <span className={styles.quantityLabel}>CANT.</span>
+                <div className={styles.quantityControls}>
+                  <button
+                    className={styles.quantityBtn}
+                    onClick={() => handleQuantityChange(-1)}
+                    disabled={quantity <= 1}
+                    aria-label="Reducir cantidad"
+                  >
+                    <Minus size={16} />
+                  </button>
+                  <span className={styles.quantityInput}>{quantity}</span>
+                  <button
+                    className={styles.quantityBtn}
+                    onClick={() => handleQuantityChange(1)}
+                    disabled={quantity >= maxQty}
+                    aria-label="Aumentar cantidad"
+                  >
+                    <Plus size={16} />
+                  </button>
+                </div>
+                <div className={styles.totalRow}>
+                  <span className={styles.totalLabel}>Total</span>
+                  <span className={styles.totalValue}>
+                    S/ {totalPrice.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+
+              <button className={styles.addToCartBtn}>
+                <ShoppingCart size={20} />
+                Añadir al carrito
+              </button>
+            </div>
+          ) : !isAuthenticated ? (
+            <div className={styles.loginPrompt}>
+              <LogIn size={20} />
+              <div>
+                <p className={styles.loginPromptTitle}>
+                  Inicia sesión para ver precios
+                </p>
+                <p className={styles.loginPromptText}>
+                  Accede a precios, stock y compra directa
+                </p>
+              </div>
+              <Link href="/login" className={styles.loginPromptBtn}>
+                Iniciar sesión
+              </Link>
+            </div>
+          ) : null}
+
           <div className={styles.actionsSection}>
             {technical_sheet_name !== "NA" && (
               <a
@@ -77,23 +171,32 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 rel="noopener noreferrer"
               >
                 <Download size={20} />
-                VER FICHA TÉCNICA
+                Ver ficha técnica
               </a>
             )}
             <a href="/contacto" className={styles.contactButton}>
               <Phone size={20} />
-              HACER CONSULTA
+              Hacer consulta
             </a>
           </div>
         </div>
       </div>
 
       {isZoomActive && (
-        <div className={`${styles.zoomModal} ${styles.active}`} onClick={() => setIsZoomActive(false)}>
-          <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
+        <div
+          className={`${styles.zoomModal} ${styles.active}`}
+          onClick={() => setIsZoomActive(false)}
+        >
+          <div
+            className={styles.modalContent}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className={styles.modalHeader}>
               <h3 className={styles.modalTitle}>{name}</h3>
-              <button className={styles.closeButton} onClick={() => setIsZoomActive(false)}>
+              <button
+                className={styles.closeButton}
+                onClick={() => setIsZoomActive(false)}
+              >
                 <X size={24} />
               </button>
             </div>
@@ -116,7 +219,9 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 >
                   <Minus size={20} />
                 </button>
-                <span className={styles.zoomLevel}>{Math.round(zoomLevel * 100)}%</span>
+                <span className={styles.zoomLevel}>
+                  {Math.round(zoomLevel * 100)}%
+                </span>
                 <button
                   className={styles.zoomControlButton}
                   onClick={handleZoomIn}
@@ -134,3 +239,4 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
 };
 
 export default ProductDetail;
+

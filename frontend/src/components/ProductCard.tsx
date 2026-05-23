@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Button from "./ui/Button";
 import type { Product } from "../types/Product";
+import { useAuth } from "@/context/AuthContext";
 import styles from "./product-card.module.css";
 
 interface ProductCardProps {
@@ -9,7 +12,7 @@ interface ProductCardProps {
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { id, name, image_url, brand } = product;
+  const { isAuthenticated } = useAuth();
 
   return (
     <article className={styles.productCard}>
@@ -26,6 +29,13 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <div className={styles.productContent}>
           <p className={styles.productBrand}>{product.brand.name}</p>
           <h3 className={styles.productName}>{product.name}</h3>
+
+          {isAuthenticated && product.price != null && (
+            <p className={styles.productPrice}>
+              S/ {Number(product.price).toFixed(2)}
+            </p>
+          )}
+
           <Button
             tag="a"
             href={`/productos/${product.id}`}
@@ -33,7 +43,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             size="sm"
             fullWidth
           >
-            Ver detalle
+            Ver Detalles
           </Button>
         </div>
       </div>
@@ -41,4 +51,4 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   );
 };
 
-export default ProductCard;
+export default ProductCard;
