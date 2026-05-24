@@ -17,6 +17,7 @@ from routes.video_categories import video_categories
 from routes.training_videos import training_videos
 from routes.webinars import webinars
 from routes.webinar_registrations import webinar_registrations
+from routes.cart import cart_router
 
 # Auth
 from routes.auth import auth
@@ -78,6 +79,7 @@ app.include_router(video_categories,      prefix="/api")
 app.include_router(training_videos,       prefix="/api")
 app.include_router(webinars,              prefix="/api")
 app.include_router(webinar_registrations, prefix="/api")
+app.include_router(cart_router,           prefix="/api")
 
 # ── Auth ────────────────────────────────────────
 app.include_router(auth, prefix="/api")
