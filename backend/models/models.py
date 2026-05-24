@@ -215,6 +215,7 @@ class User(Base):
     orders        = relationship("Order", back_populates="client")
     notifications = relationship("Notification", back_populates="user")
     product_views = relationship("ProductView", back_populates="user")
+    cart          = relationship("Cart", back_populates="user", uselist=False)
 
 # =====================
 # TOKENS DE RECUPERACIÓN
@@ -386,3 +387,30 @@ class BulkQuoteRequest(Base):
 
     contact_form   = relationship("ContactMessage")
     assigned_admin = relationship("User")
+
+# =====================
+# CARRITO
+# =====================
+class Cart(Base):
+    __tablename__ = 'carts'
+    id         = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id    = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False, unique=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+
+    user  = relationship("User", back_populates="cart")
+    items = relationship("CartItem", back_populates="cart", cascade="all, delete-orphan")
+
+class CartItem(Base):
+    __tablename__ = 'cart_items'
+    id         = Column(Integer, primary_key=True, index=True)
+    cart_id    = Column(UUID(as_uuid=True), ForeignKey("carts.id"), nullable=False)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
+    variant_id = Column(Integer, ForeignKey("product_variants.id"), nullable=True)
+    quantity   = Column(Integer, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+
+    cart    = relationship("Cart", back_populates="items")
+    product = relationship("Product")
+    variant = relationship("ProductVariant")
