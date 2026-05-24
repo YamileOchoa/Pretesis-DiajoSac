@@ -51,29 +51,15 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           )}
 
           {/* BOTÓN */}
-          {isAuthenticated ? (
-            <Button
-              tag={isOutOfStock ? "button" : "a"}
-              href={isOutOfStock ? undefined : `/productos/${product.id}`}
-              color="primary"
-              size="sm"
-              fullWidth
-              disabled={isOutOfStock}
-              className={isOutOfStock ? styles.disabledButton : ""}
-            >
-              {isOutOfStock ? "No disponible" : "Ver detalles"}
-            </Button>
-          ) : (
-            <Button
-              tag="a"
-              href={`/productos/${product.id}`}
-              color="primary"
-              size="sm"
-              fullWidth
-            >
-              Ver detalles
-            </Button>
-          )}
+          <Button
+            tag="a"
+            href={`/productos/${product.id}`}
+            color="primary"
+            size="sm"
+            fullWidth
+          >
+            Ver detalles
+          </Button>
         </div>
 
       </div>

@@ -5,8 +5,9 @@ import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff, AlertCircle } from "lucide-react";
 import Button from "@/components/ui/Button";
 import styles from "@/styles/(auth)/login.module.css";
-import { login } from "@/libs/api/authApi";
+import { login as loginApi } from "@/libs/api/authApi";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
 const cleanErrorMessage = (msg: string) => {
   let cleaned = msg.replace(/^Value error,?\s*/i, "");
@@ -16,6 +17,7 @@ const cleanErrorMessage = (msg: string) => {
 export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { login: setAuthContext } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -37,12 +39,11 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await login({ email, password });
+      const response = await loginApi({ email, password });
 
       if (typeof window !== "undefined") {
-        localStorage.setItem("token", response.access_token);
-        localStorage.setItem("role", response.role);
-        window.location.href = "/";
+        setAuthContext(response.access_token, response.role);
+        router.push("/");
       }
     } catch (err: any) {
       console.error("Login failed", err);

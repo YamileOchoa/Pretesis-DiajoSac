@@ -60,8 +60,9 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
             <Image
               src={image_url || "/placeholder.svg"}
               alt={name}
-              width={600}
-              height={600}
+              fill
+              sizes="100vw"
+              style={{ objectFit: "contain" }}
               priority
               className={styles.productImage}
             />
@@ -95,89 +96,99 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
           </div>
 
           {/* === AUTH-CONDITIONAL: Price & Cart Section === */}
-          {isAuthenticated && price != null ? (
-            <div className={styles.priceBox}>
-              <div className={styles.priceHeader}>
-                <span className={styles.priceValue}>
-                  S/ {unitPrice.toFixed(2)}
-                </span>
-                {stock > 0 && (
-                  <span className={styles.stockBadge}>
-                    En stock
+          <div className={styles.actionCard}>
+            {isAuthenticated && price != null ? (
+              <>
+                <div className={styles.priceHeader}>
+                  <span className={styles.priceValue}>
+                    S/ {unitPrice.toFixed(2)}
                   </span>
-                )}
-              </div>
-              <p className={styles.priceNote}>
-                Precio sin IGV · Recojo gratuito en tienda
-              </p>
-
-              <div className={styles.quantitySection}>
-                <span className={styles.quantityLabel}>CANT.</span>
-                <div className={styles.quantityControls}>
-                  <button
-                    className={styles.quantityBtn}
-                    onClick={() => handleQuantityChange(-1)}
-                    disabled={quantity <= 1}
-                    aria-label="Reducir cantidad"
-                  >
-                    <Minus size={16} />
-                  </button>
-                  <span className={styles.quantityInput}>{quantity}</span>
-                  <button
-                    className={styles.quantityBtn}
-                    onClick={() => handleQuantityChange(1)}
-                    disabled={quantity >= maxQty}
-                    aria-label="Aumentar cantidad"
-                  >
-                    <Plus size={16} />
-                  </button>
+                  <p className={styles.priceNote}>
+                    Precio sin IGV · Recojo gratuito en tienda
+                  </p>
+                  {stock === 0 && (
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-600 border border-red-200 w-max mt-2">
+                      Agotado
+                    </span>
+                  )}
                 </div>
-                <div className={styles.totalRow}>
-                  <span className={styles.totalLabel}>Total</span>
-                  <span className={styles.totalValue}>
-                    S/ {totalPrice.toFixed(2)}
-                  </span>
+
+                <div className={styles.quantityRow}>
+                  <div className={styles.quantityGroup}>
+                    <span className={styles.quantityLabel}>CANT.</span>
+                    <div className={styles.quantityControls}>
+                      <button
+                        className={styles.quantityBtn}
+                        onClick={() => handleQuantityChange(-1)}
+                        disabled={quantity <= 1 || stock === 0}
+                        aria-label="Reducir cantidad"
+                      >
+                        <Minus size={14} strokeWidth={3} />
+                      </button>
+                      <span className={styles.quantityInput}>{quantity}</span>
+                      <button
+                        className={styles.quantityBtn}
+                        onClick={() => handleQuantityChange(1)}
+                        disabled={quantity >= maxQty || stock === 0}
+                        aria-label="Aumentar cantidad"
+                      >
+                        <Plus size={14} strokeWidth={3} />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className={styles.totalGroup}>
+                    <span className={styles.totalLabel}>Total</span>
+                    <span className={styles.totalValue}>
+                      S/ {totalPrice.toFixed(2)}
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              <button className={styles.addToCartBtn}>
-                <ShoppingCart size={20} />
-                Añadir al carrito
-              </button>
-            </div>
-          ) : !isAuthenticated ? (
-            <div className={styles.loginPrompt}>
-              <LogIn size={20} />
-              <div>
-                <p className={styles.loginPromptTitle}>
-                  Inicia sesión para ver precios
-                </p>
-                <p className={styles.loginPromptText}>
-                  Accede a precios, stock y compra directa
-                </p>
+                <button
+                  className={`${styles.addToCartBtn} ${stock === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
+                  disabled={stock === 0}
+                >
+                  <ShoppingCart size={20} />
+                  {stock === 0 ? "Agotado" : "Añadir al carrito"}
+                </button>
+              </>
+            ) : !isAuthenticated ? (
+              <div className={styles.loginPrompt}>
+                <div className={styles.loginIconWrapper}>
+                  <LogIn size={24} />
+                </div>
+                <div>
+                  <p className={styles.loginPromptTitle}>
+                    Inicia sesión para ver precios y comprar
+                  </p>
+                  <p className={styles.loginPromptText}>
+                    Puedes consultar o iniciar sesión para adquirir este producto
+                  </p>
+                </div>
+                <Link href="/login" className={styles.loginPromptBtn}>
+                  Iniciar sesión
+                </Link>
               </div>
-              <Link href="/login" className={styles.loginPromptBtn}>
-                Iniciar sesión
-              </Link>
-            </div>
-          ) : null}
+            ) : null}
 
-          <div className={styles.actionsSection}>
-            {technical_sheet_name !== "NA" && (
-              <a
-                href={`https://diajosac.com/fichas_tecnicas/${technical_sheet_name}`}
-                className={styles.technicalButton}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Download size={20} />
-                Ver ficha técnica
+            <div className={styles.actionsSection}>
+              {technical_sheet_name !== "NA" && (
+                <a
+                  href={`https://diajosac.com/fichas_tecnicas/${technical_sheet_name}`}
+                  className={styles.technicalButton}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Download size={18} />
+                  Ver ficha técnica
+                </a>
+              )}
+              <a href="/contacto" className={styles.contactButton}>
+                <Phone size={18} />
+                Hacer consulta
               </a>
-            )}
-            <a href="/contacto" className={styles.contactButton}>
-              <Phone size={20} />
-              Hacer consulta
-            </a>
+            </div>
           </div>
         </div>
       </div>
