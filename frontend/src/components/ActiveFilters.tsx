@@ -6,8 +6,8 @@ import { X } from "lucide-react";
 import styles from "./active-filters.module.css";
 
 interface FilterItem {
-  id: number;
-  type: "category" | "brand";
+  id: number | string;
+  type: "category" | "brand" | "price";
   name: string;
 }
 
@@ -24,15 +24,20 @@ const ActiveFilters: React.FC<ActiveFiltersProps> = ({ filters = [], baseUrl, cl
 
   if (filters.length === 0) return null;
 
-  const removeFilter = (type: string, id: number) => {
+  const removeFilter = (type: string, id: number | string) => {
     const params = new URLSearchParams(searchParams.toString());
-    const currentValues = params.get(type)?.split(",") || [];
-    const newValues = currentValues.filter(val => val !== id.toString());
-    
-    if (newValues.length > 0) {
-      params.set(type, newValues.join(","));
+    if (type === "price") {
+      params.delete("min_price");
+      params.delete("max_price");
     } else {
-      params.delete(type);
+      const currentValues = params.get(type)?.split(",") || [];
+      const newValues = currentValues.filter(val => val !== id.toString());
+      
+      if (newValues.length > 0) {
+        params.set(type, newValues.join(","));
+      } else {
+        params.delete(type);
+      }
     }
     
     params.delete("page");
@@ -43,6 +48,8 @@ const ActiveFilters: React.FC<ActiveFiltersProps> = ({ filters = [], baseUrl, cl
     const params = new URLSearchParams(searchParams.toString());
     params.delete("category");
     params.delete("brand");
+    params.delete("min_price");
+    params.delete("max_price");
     params.delete("page");
     router.push(`${pathname}?${params.toString()}`);
   };

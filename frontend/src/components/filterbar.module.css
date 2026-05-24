@@ -271,3 +271,47 @@
     display: flex;
   }
 }
+
+.priceInputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.priceInput {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.priceInput:focus {
+  border-color: var(--primary-color-500, #01b051);
+}
+
+.priceSeparator {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.priceApplyButton {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: white;
+  border: 1px solid var(--primary-color-500, #01b051);
+  color: var(--primary-color-500, #01b051);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.priceApplyButton:hover {
+  background-color: var(--primary-color-500, #01b051);
+  color: white;
+}

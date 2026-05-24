@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Check, SlidersHorizontal, X } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import styles from "./filterbar.module.css";
 
 export interface FilterOption {
@@ -15,6 +16,8 @@ export interface FilterBarProps {
   brands: FilterOption[];
   selectedCategories: number[];
   selectedBrands: number[];
+  minPrice?: string;
+  maxPrice?: string;
   className?: string;
 }
 
@@ -23,22 +26,48 @@ const FilterBar: React.FC<FilterBarProps> = ({
   brands,
   selectedCategories = [],
   selectedBrands = [],
+  minPrice = "",
+  maxPrice = "",
   className = "",
 }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const { isAuthenticated } = useAuth();
 
   const [localSelectedCategories, setLocalSelectedCategories] = useState<number[]>(selectedCategories);
   const [localSelectedBrands, setLocalSelectedBrands] = useState<number[]>(selectedBrands);
+  const [localMinPrice, setLocalMinPrice] = useState<string>(minPrice);
+  const [localMaxPrice, setLocalMaxPrice] = useState<string>(maxPrice);
 
   useEffect(() => {
     setLocalSelectedCategories(selectedCategories);
     setLocalSelectedBrands(selectedBrands);
-  }, [selectedCategories, selectedBrands]);
+    setLocalMinPrice(minPrice);
+    setLocalMaxPrice(maxPrice);
+  }, [selectedCategories, selectedBrands, minPrice, maxPrice]);
 
-  const totalSelectedFilters = localSelectedCategories.length + localSelectedBrands.length;
+  const totalSelectedFilters = localSelectedCategories.length + localSelectedBrands.length + (localMinPrice ? 1 : 0) + (localMaxPrice ? 1 : 0);
+
+  const handlePriceSubmit = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    
+    if (localMinPrice) {
+      params.set("min_price", localMinPrice);
+    } else {
+      params.delete("min_price");
+    }
+
+    if (localMaxPrice) {
+      params.set("max_price", localMaxPrice);
+    } else {
+      params.delete("max_price");
+    }
+
+    params.delete("page");
+    router.push(`${pathname}?${params.toString()}`);
+  };
 
   const updateFilters = (type: "category" | "brand", id: number, isSelected: boolean) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -96,6 +125,18 @@ const FilterBar: React.FC<FilterBarProps> = ({
       params.delete("brand");
     }
 
+    if (localMinPrice) {
+      params.set("min_price", localMinPrice);
+    } else {
+      params.delete("min_price");
+    }
+
+    if (localMaxPrice) {
+      params.set("max_price", localMaxPrice);
+    } else {
+      params.delete("max_price");
+    }
+
     params.delete("page");
     router.push(`${pathname}?${params.toString()}`);
     setIsDrawerOpen(false);
@@ -104,10 +145,14 @@ const FilterBar: React.FC<FilterBarProps> = ({
   const clearFilters = () => {
     setLocalSelectedCategories([]);
     setLocalSelectedBrands([]);
+    setLocalMinPrice("");
+    setLocalMaxPrice("");
     
     const params = new URLSearchParams(searchParams.toString());
     params.delete("category");
     params.delete("brand");
+    params.delete("min_price");
+    params.delete("max_price");
     params.delete("page");
     
     router.push(`${pathname}?${params.toString()}`);
@@ -120,11 +165,6 @@ const FilterBar: React.FC<FilterBarProps> = ({
       <div className={styles.desktopFilters}>
         <div className={styles.filterHeader}>
           <h2 className={styles.filterTitle}>Filtros</h2>
-          {totalSelectedFilters > 0 && (
-            <button onClick={clearFilters} className={styles.clearButton}>
-              Limpiar todos
-            </button>
-          )}
         </div>
 
         {/* Categories Filter */}
@@ -174,6 +214,35 @@ const FilterBar: React.FC<FilterBarProps> = ({
             </div>
           </div>
         )}
+
+        {/* Price Filter */}
+        {isAuthenticated && (
+          <div className={styles.filterSection}>
+            <h3 className={styles.sectionTitle}>Precio (S/)</h3>
+            <div className={styles.priceInputs}>
+              <input
+                type="number"
+                placeholder="Mín"
+                className={styles.priceInput}
+                value={localMinPrice}
+                onChange={(e) => setLocalMinPrice(e.target.value)}
+                min="0"
+              />
+              <span className={styles.priceSeparator}>-</span>
+              <input
+                type="number"
+                placeholder="Máx"
+                className={styles.priceInput}
+                value={localMaxPrice}
+                onChange={(e) => setLocalMaxPrice(e.target.value)}
+                min="0"
+              />
+            </div>
+            <button onClick={handlePriceSubmit} className={styles.priceApplyButton}>
+              Aplicar Precio
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Mobile Filter Button */}
@@ -215,9 +284,11 @@ const FilterBar: React.FC<FilterBarProps> = ({
                   onClick={() => {
                     setLocalSelectedCategories([]);
                     setLocalSelectedBrands([]);
+                    setLocalMinPrice("");
+                    setLocalMaxPrice("");
                   }}
                 >
-                  Limpiar todos
+                  Limpiar 
                 </button>
               </div>
             )}
@@ -270,6 +341,32 @@ const FilterBar: React.FC<FilterBarProps> = ({
                       </label>
                     );
                   })}
+                </div>
+              </div>
+            )}
+
+            {/* Mobile Price Filter */}
+            {isAuthenticated && (
+              <div className={styles.filterSection}>
+                <h3 className={styles.sectionTitle}>Precio (S/)</h3>
+                <div className={styles.priceInputs}>
+                  <input
+                    type="number"
+                    placeholder="Mín"
+                    className={styles.priceInput}
+                    value={localMinPrice}
+                    onChange={(e) => setLocalMinPrice(e.target.value)}
+                    min="0"
+                  />
+                  <span className={styles.priceSeparator}>-</span>
+                  <input
+                    type="number"
+                    placeholder="Máx"
+                    className={styles.priceInput}
+                    value={localMaxPrice}
+                    onChange={(e) => setLocalMaxPrice(e.target.value)}
+                    min="0"
+                  />
                 </div>
               </div>
             )}
