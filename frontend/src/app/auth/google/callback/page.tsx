@@ -3,10 +3,12 @@
 import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import styles from "./callback.module.css";
+import { useAuth } from "@/context/AuthContext";
 
 function CallbackHandler() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { login } = useAuth();
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -40,9 +42,7 @@ function CallbackHandler() {
       }
 
       try {
-        // Save session
-        localStorage.setItem("token", token);
-        localStorage.setItem("role", role);
+        login(token, role);
 
         // Clear temporary cookie
         document.cookie =

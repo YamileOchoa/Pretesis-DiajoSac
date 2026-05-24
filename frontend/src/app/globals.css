@@ -80,11 +80,15 @@
 html {
   font-family: var(--font-outfit), "Segoe UI", sans-serif;
   scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   background-color: var(--primary-background);
   color: var(--primary-text);
+  width: 100%;
+  overflow-x: hidden;
 }
 
 /* Animation Classes */
@@ -123,6 +127,15 @@ body {
 
 /* Padding for pages without a hero to avoid overlap with fixed navbar */
 body.no-hero .public-main {
-  padding-top: var(--navbar-height, 4.5rem);
+  padding-top: var(--navbar-height, 4rem);
 }
 
+* {
+  box-sizing: border-box;
+}
+
+.public-main {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}

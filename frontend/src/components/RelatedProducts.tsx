@@ -36,9 +36,8 @@ const RelatedProducts: React.FC<RelatedProductsProps> = ({ products, currentProd
 
   const scroll = (direction: "left" | "right") => {
     if (carouselRef.current) {
-      const scrollAmount = 300;
       carouselRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
+        left: direction === "left" ? -300 : 300,
         behavior: "smooth",
       });
     }
@@ -49,37 +48,57 @@ const RelatedProducts: React.FC<RelatedProductsProps> = ({ products, currentProd
   return (
     <section className={styles.relatedProducts}>
       <h2 className={styles.sectionTitle}>Productos Relacionados</h2>
-
-      <div className={styles.carouselContainer}>
-        <button
-          className={`${styles.carouselButton} ${styles.prevButton} ${!canScrollLeft ? styles.disabled : ""}`}
-          onClick={() => scroll("left")}
-          disabled={!canScrollLeft}
-          aria-label="Ver productos anteriores"
-        >
-          <ChevronLeft size={24} />
-        </button>
-
-        <div 
-          className={styles.carouselTrack} 
-          ref={carouselRef}
-          onScroll={updateScrollButtons}
-        >
-          {relatedProducts.map((product) => (
-            <div key={product.id} className={styles.productCard}>
-              <ProductCard product={product} />
-            </div>
-          ))}
+      <div className={styles.carouselWrapper}>
+        <div className={styles.carouselControls}>
+          <button
+            className={`${styles.carouselButton} ${styles.prevButton} ${!canScrollLeft ? styles.disabled : ""}`}
+            onClick={() => scroll("left")}
+            disabled={!canScrollLeft}
+            aria-label="Ver productos anteriores"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            className={`${styles.carouselButton} ${styles.nextButton} ${!canScrollRight ? styles.disabled : ""}`}
+            onClick={() => scroll("right")}
+            disabled={!canScrollRight}
+            aria-label="Ver más productos"
+          >
+            <ChevronRight size={20} />
+          </button>
         </div>
 
-        <button
-          className={`${styles.carouselButton} ${styles.nextButton} ${!canScrollRight ? styles.disabled : ""}`}
-          onClick={() => scroll("right")}
-          disabled={!canScrollRight}
-          aria-label="Ver más productos"
-        >
-          <ChevronRight size={24} />
-        </button>
+        <div className={styles.carouselContainer}>
+          <button
+            className={`${styles.carouselButton} ${styles.prevButton} ${styles.desktopOnly} ${!canScrollLeft ? styles.disabled : ""}`}
+            onClick={() => scroll("left")}
+            disabled={!canScrollLeft}
+            aria-label="Ver productos anteriores"
+          >
+            <ChevronLeft size={24} />
+          </button>
+
+          <div
+            className={styles.carouselTrack}
+            ref={carouselRef}
+            onScroll={updateScrollButtons}
+          >
+            {relatedProducts.map((product) => (
+              <div key={product.id} className={styles.productCard}>
+                <ProductCard product={product} />
+              </div>
+            ))}
+          </div>
+
+          <button
+            className={`${styles.carouselButton} ${styles.nextButton} ${styles.desktopOnly} ${!canScrollRight ? styles.disabled : ""}`}
+            onClick={() => scroll("right")}
+            disabled={!canScrollRight}
+            aria-label="Ver más productos"
+          >
+            <ChevronRight size={24} />
+          </button>
+        </div>
       </div>
     </section>
   );

@@ -1,9 +1,12 @@
 .container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 1rem 4rem;
-}
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
 
+  padding: 0 1rem 3rem;
+}
 .breadcrumbSection {
   margin-bottom: 0.5rem;
 }
