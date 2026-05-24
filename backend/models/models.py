@@ -294,8 +294,8 @@ class Payment(Base):
     __tablename__ = 'payments'
     id              = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     order_id        = Column(UUID(as_uuid=True), ForeignKey("orders.id"), nullable=False)
-    culqi_charge_id = Column(String(255), nullable=True)
-    culqi_token     = Column(String(255), nullable=True)
+    mp_payment_id   = Column(String(255), nullable=True)
+    mp_token        = Column(String(255), nullable=True)
     amount          = Column(Numeric(10, 2), nullable=False)
     currency        = Column(String(3), default="PEN", nullable=False)
     status          = Column(SAEnum(PaymentStatus), default=PaymentStatus.pendiente, nullable=False)
