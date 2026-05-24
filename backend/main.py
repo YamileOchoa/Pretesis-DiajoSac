@@ -18,6 +18,7 @@ from routes.training_videos import training_videos
 from routes.webinars import webinars
 from routes.webinar_registrations import webinar_registrations
 from routes.cart import cart_router
+from routes.checkout import checkout_router
 
 # Auth
 from routes.auth import auth
@@ -32,6 +33,7 @@ from routes.admin.admin_webinars import admin_webinars
 from routes.admin.admin_videos import admin_videos
 from routes.admin.admin_contacts import admin_contacts
 from routes.admin.admin_dashboard import admin_dashboard
+from routes.admin.admin_orders import admin_orders
 
 # Guard ← nombre actualizado
 from config.auth import get_current_admin
@@ -80,6 +82,7 @@ app.include_router(training_videos,       prefix="/api")
 app.include_router(webinars,              prefix="/api")
 app.include_router(webinar_registrations, prefix="/api")
 app.include_router(cart_router,           prefix="/api")
+app.include_router(checkout_router,       prefix="/api")
 
 # ── Auth ────────────────────────────────────────
 app.include_router(auth, prefix="/api")
@@ -94,6 +97,7 @@ app.include_router(admin_guides,      prefix="/api/admin", dependencies=[Depends
 app.include_router(admin_webinars,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_videos,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_contacts,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+app.include_router(admin_orders,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PDF_DIR  = os.path.join(BASE_DIR, "fichas_tecnicas")
