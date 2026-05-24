@@ -11,6 +11,10 @@ import { SearchX } from "lucide-react";
 import styles from "./productos.module.css";
 
 export const dynamic = "force-dynamic";
+type FilterItem =
+  | { id: number; name: string; type: "category" }
+  | { id: number; name: string; type: "brand" }
+  | { id: string; name: string; type: "price" };
 
 export default async function ProductsPage({
   searchParams,
@@ -31,6 +35,8 @@ export default async function ProductsPage({
   const categoryParam = params.category as string;
   const brandParam = params.brand as string;
   const searchParam = (params.name as string) || "";
+  const minPriceParam = params.min_price as string | undefined;
+  const maxPriceParam = params.max_price as string | undefined;
 
   const selectedCategories = categoryParam
     ? categoryParam.split(",").map((id) => parseInt(id))
@@ -50,27 +56,51 @@ export default async function ProductsPage({
     pageSize,
     selectedBrands,
     selectedCategories,
-    searchParam
+    searchParam,
+    minPriceParam ? parseFloat(minPriceParam) : undefined,
+    maxPriceParam ? parseFloat(maxPriceParam) : undefined
   );
 
   const activeFilters = [
-    ...selectedCategories.map((id) => {
-      const category = allCategories.find((c) => c.id === id);
-      return category
-        ? { id, name: category.name, type: "category" as const }
-        : null;
-    }),
-    ...selectedBrands.map((id) => {
-      const brand = allBrands.find((b) => b.id === id);
-      return brand ? { id, name: brand.name, type: "brand" as const } : null;
-    }),
-  ].filter((filter): filter is { id: number; name: string; type: "category" | "brand" } => filter !== null);
+  ...selectedCategories.map((id) => {
+    const category = allCategories.find((c) => c.id === id);
+    return category
+      ? { id, name: category.name, type: "category" as const }
+      : null;
+  }),
+
+  ...selectedBrands.map((id) => {
+    const brand = allBrands.find((b) => b.id === id);
+    return brand
+      ? { id, name: brand.name, type: "brand" as const }
+      : null;
+  }),
+].filter(Boolean) as FilterItem[];
+
+  if (minPriceParam || maxPriceParam) {
+    let priceName = "";
+    if (minPriceParam && maxPriceParam) {
+      priceName = `Precio: S/ ${minPriceParam} - S/ ${maxPriceParam}`;
+    } else if (minPriceParam) {
+      priceName = `Precio: Desde S/ ${minPriceParam}`;
+    } else if (maxPriceParam) {
+      priceName = `Precio: Hasta S/ ${maxPriceParam}`;
+    }
+
+    activeFilters.push({
+      id: "price",
+      name: priceName,
+      type: "price" as const
+    });
+  }
 
   // Reconstruct base URL without page for pagination
   const urlParams = new URLSearchParams();
   if (categoryParam) urlParams.set("category", categoryParam);
   if (brandParam) urlParams.set("brand", brandParam);
   if (searchParam) urlParams.set("name", searchParam);
+  if (minPriceParam) urlParams.set("min_price", minPriceParam);
+  if (maxPriceParam) urlParams.set("max_price", maxPriceParam);
   const paginationBaseUrl = `/productos${urlParams.toString() ? `?${urlParams.toString()}` : ""}`;
 
   return (
@@ -104,6 +134,8 @@ export default async function ProductsPage({
                 brands={allBrands}
                 selectedCategories={selectedCategories}
                 selectedBrands={selectedBrands}
+                minPrice={minPriceParam}
+                maxPrice={maxPriceParam}
               />
             </aside>
 

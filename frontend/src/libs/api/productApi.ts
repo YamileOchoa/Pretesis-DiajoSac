@@ -8,7 +8,9 @@ export const getProducts = async (
   size: number = 10,
   brands: number[] = [],
   categories: number[] = [],
-  search: string = ""
+  search: string = "",
+  minPrice?: number,
+  maxPrice?: number
 )
   : Promise<{
     items: Product[];
@@ -20,14 +22,16 @@ export const getProducts = async (
   const axiosInstance = getAxiosInstance(env);
   const cleanedSearch = search.trim();
 
-try {
+  try {
     const response = await axiosInstance.get("/products/", {
       params: {
         page,
         size,
-        ...(brands.length > 0 ? { brand_id: brands } : {}),        // ✅ solo si hay valores
-        ...(categories.length > 0 ? { category_id: categories } : {}), // ✅ solo si hay valores
-        ...(cleanedSearch ? { name: cleanedSearch } : {}),          // ✅ usa el valor limpio
+        ...(brands.length > 0 ? { brand_id: brands } : {}),       
+        ...(categories.length > 0 ? { category_id: categories } : {}), 
+        ...(cleanedSearch ? { name: cleanedSearch } : {}),       
+        ...(minPrice !== undefined ? { precio_min: minPrice } : {}),
+        ...(maxPrice !== undefined ? { precio_max: maxPrice } : {}),
       },
       paramsSerializer: (params) => {
         const searchParams = new URLSearchParams();
