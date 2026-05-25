@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import styles from "@/styles/reset-password.module.css";
 import {
@@ -11,7 +11,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-export default function ResetPasswordPage() {
+function ResetPasswordForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -213,5 +213,17 @@ export default function ResetPasswordPage() {
         )}
       </div>
     </main>
+  );
+}
+
+export default function ResetPasswordPage() {
+  return (
+    <React.Suspense fallback={
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh" }}>
+        <div className="w-10 h-10 border-4 border-[#01b051]/20 border-t-[#01b051] rounded-full animate-spin"></div>
+      </div>
+    }>
+      <ResetPasswordForm />
+    </React.Suspense>
   );
 }

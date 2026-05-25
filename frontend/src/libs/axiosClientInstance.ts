@@ -18,4 +18,15 @@ const axiosClientInstance = axios.create({
   },
 });
 
+// Interceptor para agregar el token de cliente automáticamente en cada request
+axiosClientInstance.interceptors.request.use((config) => {
+  if (typeof window !== "undefined") {
+    const token = localStorage.getItem("token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return config;
+});
+
 export default axiosClientInstance;
