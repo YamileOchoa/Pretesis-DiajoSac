@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { CartProvider } from "@/context/CartContext";
+import { ToastProvider } from "@/context/ToastContext";
+import ToastContainer from "@/components/ui/Toast/Toast";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -30,11 +33,15 @@ export default function RootLayout({
       className={`${outfit.variable} h-full antialiased`}
     >
       <body className={`${outfit.className} min-h-screen flex flex-col`}>
-        <AuthProvider>
-          {children}
-        </AuthProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <CartProvider>
+              {children}
+              <ToastContainer />
+            </CartProvider>
+          </AuthProvider>
+        </ToastProvider>
       </body>
     </html>
   );
 }
-

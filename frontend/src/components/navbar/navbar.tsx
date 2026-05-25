@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { ShoppingCart, User, LogOut, ChevronDown, Menu, X, ClipboardList } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { useAuth } from "@/context/AuthContext";
+import { useCart } from "@/context/CartContext";
+import CartDrawer from "@/components/cart/CartDrawer";
 import styles from "./navbar.module.css";
 import { useProfile } from "@/hooks/useProfile";
 
@@ -17,6 +19,7 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
   const pathname = usePathname();
   const { isAuthenticated: isAuth, logout } = useAuth();
+  const { cartCount, openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -241,9 +244,21 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
             {isAuth && !isMobile && (
               <div className={styles.userWrapper}>
                 <li className={styles.navItem}>
-                  <Link href="/carrito" className={styles.iconLink}>
-                    <ShoppingCart size={24} />
-                  </Link>
+                  <div className={styles.cartIconContainer}>
+                    <button
+                      onClick={() => {
+                        openCart();
+                        setMenuOpen(false);
+                      }}
+                      className={styles.iconLink}
+                      aria-label="Abrir carrito"
+                    >
+                      <ShoppingCart size={24} />
+                      {cartCount > 0 && (
+                        <span className={styles.cartBadge}>{cartCount}</span>
+                      )}
+                    </button>
+                  </div>
                 </li>
 
                 <li className={`${styles.navItem} ${styles.userMenuWrapper}`}>
@@ -298,6 +313,7 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
           </ul>
         </div>
       </div>
+      <CartDrawer />
     </nav>
   );
 };

@@ -14,7 +14,7 @@ const cleanErrorMessage = (msg: string) => {
   return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
 };
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { login: setAuthContext } = useAuth();
@@ -209,5 +209,17 @@ export default function LoginPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <React.Suspense fallback={
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh" }}>
+        <div className="w-10 h-10 border-4 border-[#01b051]/20 border-t-[#01b051] rounded-full animate-spin"></div>
+      </div>
+    }>
+      <LoginForm />
+    </React.Suspense>
   );
 }

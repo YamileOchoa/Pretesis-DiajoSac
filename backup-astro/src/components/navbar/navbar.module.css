@@ -9,7 +9,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 20;
+  z-index: 9990;
   background-color: transparent;
   transition:
     background-color var(--transition-speed) ease,
