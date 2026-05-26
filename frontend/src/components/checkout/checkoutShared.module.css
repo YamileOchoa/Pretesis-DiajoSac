@@ -1,0 +1,170 @@
+.card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  animation: fadeSlideUp 0.35s ease both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cardTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--black-color);
+  margin-bottom: 1.5rem;
+
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.cardTitleIcon {
+  width: 32px;
+  height: 32px;
+
+  border-radius: 8px;
+
+  background-color: var(--primary-color-100);
+  color: var(--primary-color-600);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.btnRow {
+  display: flex;
+  gap: 0.875rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  background-color: var(--primary-color-500);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  padding: 0.9rem 1.75rem;
+
+  font-size: 0.9375rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background-color: var(--primary-color-600);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(1, 176, 81, 0.3);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btnSecondary {
+  background: none;
+
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+
+  color: #888;
+
+  padding: 0.9rem 1.5rem;
+
+  font-size: 0.9375rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  white-space: nowrap;
+}
+
+.btnSecondary:hover {
+  background-color: rgba(0, 0, 0, 0.025);
+  color: var(--black-color);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.errorBanner {
+  background-color: rgba(244, 67, 54, 0.06);
+  border: 1px solid rgba(244, 67, 54, 0.2);
+
+  color: var(--danger-color-700);
+
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.errorBannerIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 1.25rem;
+    border-radius: 12px;
+  }
+
+  .btnRow {
+    flex-direction: column;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    width: 100%;
+    flex: unset;
+  }
+}

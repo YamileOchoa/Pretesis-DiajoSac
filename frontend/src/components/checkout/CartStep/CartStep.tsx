@@ -10,8 +10,8 @@ import {
   ShoppingBag,
 } from "lucide-react";
 
-import styles from "@/app/(public)/carrito/checkout.module.css";
-
+import styles from "./CartStep.module.css";
+import shared from "../checkoutShared.module.css";
 interface Props {
   cartItems: any[];
   handleUpdateQty: (
@@ -30,9 +30,9 @@ export default function CartStep({
   setStep,
 }: Props) {
   return (
-    <div className={styles.card}>
-      <h2 className={styles.cardTitle}>
-        <span className={styles.cardTitleIcon}>
+    <div className={shared.card}>
+      <h2 className={shared.cardTitle}>
+        <span className={shared.cardTitleIcon}>
           <ShoppingBag size={16} />
         </span>
 
@@ -211,9 +211,9 @@ export default function CartStep({
             })}
           </div>
 
-          <div className={styles.btnRow}>
+          <div className={shared.btnRow}>
             <button
-              className={styles.btnPrimary}
+              className={shared.btnPrimary}
               onClick={() => setStep(2)}
             >
               <span>Continuar con mis datos</span>

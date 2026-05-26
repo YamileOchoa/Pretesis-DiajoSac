@@ -7,7 +7,8 @@ import {
   ArrowLeft,
 } from "lucide-react";
 
-import styles from "@/app/(public)/carrito/checkout.module.css";
+import styles from "./PaymentStep.module.css";
+import shared from "../checkoutShared.module.css";
 
 type PaymentMethod = "card" | "yape";
 
@@ -52,9 +53,9 @@ export default function PaymentStep({
   cartTotal,
 }: Props) {
   return (
-    <div className={styles.card}>
-      <h2 className={styles.cardTitle}>
-        <span className={styles.cardTitleIcon}>
+    <div className={shared.card}>
+      <h2 className={shared.cardTitle}>
+        <span className={shared.cardTitleIcon}>
           <CreditCard size={16} />
         </span>
         Método de pago
@@ -130,7 +131,7 @@ export default function PaymentStep({
           <button
             onClick={handleYapeSubmit}
             disabled={isProcessingPayment}
-            className={styles.btnPrimary}
+            className={shared.btnPrimary}
           >
             <CheckCircle2 size={16} />
             Confirmar Yape
@@ -138,9 +139,9 @@ export default function PaymentStep({
         </div>
       )}
 
-      <div className={styles.btnRow}>
+      <div className={shared.btnRow}>
         <button
-          className={styles.btnSecondary}
+          className={shared.btnSecondary}
           onClick={() => setStep(2)}
         >
           <ArrowLeft size={16} />

@@ -1,0 +1,141 @@
+.stepsWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  padding: 0 1rem;
+}
+
+.stepsList {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 640px;
+  justify-content: space-between;
+  position: relative;
+}
+
+.stepsList::before {
+  content: "";
+
+  position: absolute;
+  top: 19px;
+  left: 0;
+
+  transform: translateY(-50%);
+
+  width: 100%;
+  height: 2px;
+
+  background-color: rgba(0, 0, 0, 0.08);
+
+  z-index: 1;
+}
+
+.stepProgressLine {
+  position: absolute;
+  top: 19px;
+  left: 0;
+
+  transform: translateY(-50%);
+
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    var(--primary-color-500),
+    var(--primary-color-400)
+  );
+
+  z-index: 2;
+
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stepItem {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+
+  background-color: transparent;
+}
+
+.stepCircle {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+
+  background-color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 0.8125rem;
+  font-weight: 700;
+
+  color: #aaa;
+
+  transition: all 0.3s ease;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.active .stepCircle {
+  border-color: var(--primary-color-500);
+  background-color: var(--primary-color-500);
+
+  color: #ffffff;
+
+  box-shadow: 0 0 0 5px rgba(1, 176, 81, 0.18);
+
+  transform: scale(1.08);
+}
+
+.completed .stepCircle {
+  border-color: var(--primary-color-500);
+  background-color: var(--primary-color-500);
+
+  color: #ffffff;
+}
+
+.stepLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  color: #aaa;
+
+  transition: color 0.3s ease;
+
+  white-space: nowrap;
+  text-align: center;
+}
+
+.active .stepLabel {
+  color: var(--primary-color-600);
+}
+
+.completed .stepLabel {
+  color: var(--black-color);
+}
+
+.active {
+}
+
+.completed {
+}
+
+@media (max-width: 768px) {
+  .stepsWrapper {
+    margin-bottom: 1.75rem;
+  }
+
+  .stepsList {
+    max-width: 100%;
+  }
+}

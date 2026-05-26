@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import {Check,Phone,CreditCard,MapPin,Bell,Download,Store, Clock3,} from "lucide-react";
-import styles from "@/app/(public)/carrito/checkout.module.css";
-
+import styles from "./ConfirmationStep.module.css";
 interface Props {
   completedOrder: any;
   STORE_ADDRESS: string;

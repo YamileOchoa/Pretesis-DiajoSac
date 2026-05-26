@@ -1,0 +1,212 @@
+/* =========================
+   PAYMENT METHOD TABS
+========================= */
+
+.paymentMethodTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+  margin-bottom: 1.75rem;
+}
+
+.paymentTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  padding: 1rem;
+  border-radius: 12px;
+
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  background: #fff;
+
+  cursor: pointer;
+
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #888;
+
+  transition: all 0.2s ease;
+}
+
+.paymentTab:hover {
+  border-color: var(--primary-color-300);
+  color: var(--primary-color-700);
+  background-color: var(--primary-color-100);
+}
+
+.activeTab {
+  border-color: var(--primary-color-500);
+  background-color: var(--primary-color-100);
+  color: var(--primary-color-700);
+  box-shadow: 0 0 0 3px rgba(1, 176, 81, 0.12);
+}
+
+/* =========================
+   MP / CARD CONTAINER
+========================= */
+
+.mpWrapper {
+  background-color: #fdfdfd;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 12px;
+  padding: 1.25rem;
+  min-height: 180px;
+}
+
+/* =========================
+   YAPE SECTION
+========================= */
+
+.yapeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: fadeSlideUp 0.28s ease both;
+}
+
+/* inputs simples para Yape (antes no existían estilos) */
+.yapeSection input {
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  padding: 0.875rem 1rem;
+
+  font-size: 0.9375rem;
+  font-family: var(--primary-font), sans-serif;
+
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.yapeSection input:focus {
+  border-color: var(--primary-color-500);
+  box-shadow: 0 0 0 3px rgba(1, 176, 81, 0.12);
+}
+
+/* =========================
+   TOOLTIP (YAPE HELP)
+   (se mantiene por si lo usas luego)
+========================= */
+
+.helpIconWrapper {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.helpIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.08);
+  color: #888;
+
+  font-size: 0.6875rem;
+  font-weight: 700;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.2s ease;
+}
+
+.helpIconWrapper:hover .helpIcon {
+  background-color: var(--primary-color-500);
+  color: #fff;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  background-color: #2f2e3a;
+  color: #fff;
+
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+
+  width: 230px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+
+  z-index: 100;
+}
+
+.helpIconWrapper:hover .tooltip {
+  opacity: 1;
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.errorBanner {
+  background-color: rgba(244, 67, 54, 0.06);
+  border: 1px solid rgba(244, 67, 54, 0.2);
+  color: var(--danger-color-700);
+
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+/* =========================
+   BUTTONS (reuse global style idea)
+========================= */
+
+.btnSecondary {
+  background: none;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  color: #888;
+
+  padding: 0.9rem 1.5rem;
+  border-radius: 10px;
+
+  font-size: 0.9375rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  transition: all 0.2s ease;
+}
+
+.btnSecondary:hover {
+  background-color: rgba(0, 0, 0, 0.025);
+  color: var(--black-color);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,288 @@
+.confirmScreen {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* HERO */
+
+.confirmHero {
+  background: #232332;
+  border-radius: 24px;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.confirmCheckIcon {
+  width: 82px;
+  height: 82px;
+  border-radius: 999px;
+
+  background: #dff7e8;
+  color: var(--primary-color-500);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmTitle {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.confirmSubtitle {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.confirmOrderBadge {
+  background: rgba(1, 176, 81, 0.18);
+  color: #9ef0be;
+
+  border: 1px solid rgba(1, 176, 81, 0.35);
+
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* TOP GRID */
+
+.confirmTopGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.confirmTopCard {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.5rem;
+
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.confirmTopCard svg {
+  color: var(--primary-color-500);
+}
+
+.confirmTopCard h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--black-color);
+}
+
+.confirmTopCard p {
+  margin: 0;
+  color: #777;
+  line-height: 1.5;
+  font-size: 0.85rem;
+}
+
+/* ALERT */
+
+.confirmNotifBanner {
+  background: #edf9f1;
+  border: 1px solid #ccefd7;
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+
+  display: flex;
+  gap: 0.8rem;
+}
+
+.confirmNotifBanner svg {
+  color: var(--primary-color-500);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.confirmNotifBanner strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #166534;
+  font-size: 0.9rem;
+}
+
+.confirmNotifBanner p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* DETAIL CARD */
+
+.confirmDetailCard {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.confirmDetailHeader {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  margin-bottom: 1rem;
+}
+
+.confirmDetailHeader h3 {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #888;
+  letter-spacing: 0.08em;
+}
+
+.confirmItems {
+  display: flex;
+  flex-direction: column;
+}
+
+.confirmItemRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 1rem 0;
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.confirmItemRow:last-child {
+  border-bottom: none;
+}
+
+.confirmItemName {
+  margin: 0;
+  font-weight: 700;
+  color: var(--black-color);
+  line-height: 1.4;
+}
+
+.confirmItemMeta {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.confirmTotalRow {
+  padding-top: 1rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.confirmTotalRow strong {
+  color: var(--primary-color-500);
+  font-size: 1.3rem;
+}
+
+/* BOTTOM GRID */
+
+.confirmBottomGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.confirmInfoCard {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.25rem;
+
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.confirmInfoTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  font-size: 0.72rem;
+  font-weight: 800;
+
+  color: #888;
+}
+
+.confirmInfoCard strong {
+  font-size: 0.95rem;
+  color: #111;
+}
+
+.confirmInfoCard p {
+  margin: 0;
+  color: #555;
+  line-height: 1.45;
+}
+
+.confirmInfoCard span {
+  color: #888;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+/* ACTIONS */
+
+.confirmActions {
+  display: flex;
+  gap: 1rem;
+}
+
+.confirmActions button,
+.confirmActions a {
+  flex: 1;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .confirmTopGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmBottomGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmActions {
+    flex-direction: column;
+  }
+
+  .confirmTitle {
+    font-size: 1.6rem;
+  }
+
+  .confirmHero {
+    padding: 2.5rem 1rem;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2 } from "lucide-react";
-import styles from "@/app/(public)/carrito/checkout.module.css";
+import styles from "./CheckoutStepper.module.css";
 
 type Step = 1 | 2 | 3 | 4;
 

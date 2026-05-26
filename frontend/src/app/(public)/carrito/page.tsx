@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import OrderSummary from "@/components/checkout/OrderSummary";
-import CartStep from "@/components/checkout/CartStep";
-import BuyerStep from "@/components/checkout/BuyerStep";
-import CheckoutStepper from "@/components/checkout/CheckoutStepper";
-import PaymentStep from "@/components/checkout/PaymentStep";
-import ConfirmationStep from "@/components/checkout/ConfirmationStep";
+import OrderSummary from "@/components/checkout/SummaryCard/OrderSummary";
+import CartStep from "@/components/checkout/CartStep/CartStep";
+import BuyerStep from "@/components/checkout/BuyerStep/BuyerStep";
+import CheckoutStepper from "@/components/checkout/CheckoutStepper/CheckoutStepper";
+import PaymentStep from "@/components/checkout/PaymentStep/PaymentStep";
+import ConfirmationStep from "@/components/checkout/ConfirmationStep/ConfirmationStep";
 import { useRouter } from "next/navigation";
 import { AlertTriangle} from "lucide-react";
 import { useCart } from "@/context/CartContext";
@@ -55,21 +55,6 @@ interface CompletedOrder {
 
 const STORE_ADDRESS = "Av. Nicolás de Piérola 123, Oficina 402, Lima, Perú";
 const STORE_HOURS = "Lun–Vie 8am–6pm";
-const STORE_YAPE_NUMBER = "999 999 999"; 
-
-const stepLabels: Record<Step, string> = {
-  1: "Carrito",
-  2: "Datos",
-  3: "Pago",
-  4: "Confirmación",
-};
-
-const progressWidths: Record<Step, string> = {
-  1: "0%",
-  2: "33.3%",
-  3: "66.6%",
-  4: "100%",
-};
 
 export default function CheckoutPage() {
   const { isAuthenticated, token } = useAuth();
@@ -101,7 +86,6 @@ export default function CheckoutPage() {
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [completedOrder, setCompletedOrder] = useState<CompletedOrder | null>(null);
-  const brickContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { setMounted(true); }, []);
 
