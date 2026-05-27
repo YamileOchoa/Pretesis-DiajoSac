@@ -14,6 +14,7 @@ class ProfileResponse(BaseModel):
     last_name     : Optional[str] = None
     email         : str
     phone         : Optional[str] = None
+    dni           : Optional[str] = None
     avatar_url    : Optional[str] = None
     auth_provider : str
     email_verified: bool
@@ -30,6 +31,7 @@ class ProfileUpdate(BaseModel):
     first_name: Optional[str] = None
     last_name : Optional[str] = None
     phone     : Optional[str] = None
+    dni       : Optional[str] = None 
 
 
 # =====================
