@@ -47,18 +47,21 @@ def test_get_profile():
     assert "email" in data
     assert "first_name" in data
     assert "auth_provider" in data
+    assert "dni" in data 
 
 def test_update_profile():
     response = client.patch("/api/profile", headers=auth_headers(), json={
         "first_name": "NuevoNombre",
         "last_name":  "NuevoApellido",
-        "phone":      "999888777"
+        "phone":      "999888777",
+        "dni":        "12345678"
     })
     assert response.status_code == 200
     data = response.json()
     assert data["first_name"] == "NuevoNombre"
     assert data["last_name"]  == "NuevoApellido"
     assert data["phone"]      == "999888777"
+    assert data["dni"]        == "12345678"
 
 def test_update_profile_parcial():
     response = client.patch("/api/profile", headers=auth_headers(), json={
@@ -66,6 +69,13 @@ def test_update_profile_parcial():
     })
     assert response.status_code == 200
     assert response.json()["phone"] == "111222333"
+
+def test_update_profile_parcial():
+    response = client.patch("/api/profile", headers=auth_headers(), json={
+        "dni": "87654321"  
+    })
+    assert response.status_code == 200
+    assert response.json()["dni"] == "87654321"
 
 def test_update_avatar():
     response = client.patch("/api/profile/avatar", headers=auth_headers(), json={
