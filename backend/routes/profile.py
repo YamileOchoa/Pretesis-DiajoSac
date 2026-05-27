@@ -30,6 +30,8 @@ def update_profile(
         user.last_name = body.last_name
     if body.phone is not None:
         user.phone = body.phone
+    if body.dni is not None:          
+        user.dni = body.dni 
 
     session.commit()
     session.refresh(user)
