@@ -1,27 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 import {
   getProfile,
   updateProfile,
   changePassword,
 } from "@/services/profile.service";
+import { useAuth } from "@/context/AuthContext";
 
 import type { UserProfile } from "@/types/Profile";
 
 export const useProfile = () => {
-  const [profile, setProfile] =
-    useState<UserProfile | null>(null);
-
+  const { isAuthenticated } = useAuth();
+  const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
 
-  const fetchProfile = async () => {
+  const fetchProfile = useCallback(async () => {
     try {
       setLoading(true);
-
       const data = await getProfile();
-
       setProfile(data);
     } catch (err: any) {
       setError(
@@ -31,16 +28,16 @@ export const useProfile = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
   const updateUserProfile = async (data: {
     first_name?: string;
     last_name?: string;
     phone?: string;
+    dni?: string;
   }) => {
     const updated = await updateProfile(data);
-
     setProfile(updated);
-
     return updated;
   };
 
@@ -52,8 +49,13 @@ export const useProfile = () => {
   };
 
   useEffect(() => {
-    fetchProfile();
-  }, []);
+    if (isAuthenticated) {
+      fetchProfile();
+    } else {
+      setProfile(null);
+      setLoading(false);
+    }
+  }, [isAuthenticated, fetchProfile]);
 
   return {
     profile,

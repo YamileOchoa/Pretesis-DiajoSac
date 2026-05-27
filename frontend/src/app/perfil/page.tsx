@@ -20,7 +20,7 @@ export default function PerfilPage() {
 
   const [showPass, setShowPass] = useState({ current: false, new: false, confirm: false });
 
-  const [formData, setFormData] = useState({ first_name: "", last_name: "", phone: "" });
+  const [formData, setFormData] = useState({ first_name: "", last_name: "", phone: "", dni: "" });
   const [passwordData, setPasswordData] = useState({
     current_password: "",
     new_password: "",
@@ -34,6 +34,7 @@ export default function PerfilPage() {
         first_name: profile.first_name || "",
         last_name: profile.last_name || "",
         phone: profile.phone || "",
+        dni: profile.dni || "",
       });
       setAvatarUrl(profile.avatar_url || "");
     }
@@ -50,6 +51,7 @@ export default function PerfilPage() {
         first_name: profile.first_name || "",
         last_name: profile.last_name || "",
         phone: profile.phone || "",
+        dni: profile.dni || "",
       });
       setAvatarUrl(profile.avatar_url || "");
     }
@@ -230,6 +232,17 @@ export default function PerfilPage() {
                       disabled={!isEditingProfile}
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                      className={!isEditingProfile ? styles.disabledInput : ""}
+                    />
+                  </div>
+                  <div className={styles.group}>
+                    <label>DNI</label>
+                    <input
+                      disabled={!isEditingProfile}
+                      value={formData.dni}
+                      onChange={e => setFormData({ ...formData, dni: e.target.value.replace(/\D/g, "").slice(0, 8) })}
+                      placeholder="8 dígitos"
+                      maxLength={8}
                       className={!isEditingProfile ? styles.disabledInput : ""}
                     />
                   </div>

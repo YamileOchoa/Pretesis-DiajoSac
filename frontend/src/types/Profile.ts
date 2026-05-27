@@ -6,6 +6,7 @@ export interface UserProfile {
 
   email: string;
   phone: string | null;
+  dni: string | null;
 
   avatar_url: string | null;
 

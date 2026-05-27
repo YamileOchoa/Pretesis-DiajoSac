@@ -9,7 +9,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 1001;
+  z-index: 99999;
   background-color: transparent;
   transition:
     background-color var(--transition-speed) ease,
@@ -46,14 +46,50 @@
   width: auto;
 }
 
-.menuToggle {
+.mobileControls {
   display: none;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1005;
+}
+
+.menuToggle {
   background: transparent;
   border: none;
   cursor: pointer;
   padding: 0.5rem;
-  z-index: 1005;
   touch-action: manipulation;
+  color: white;
+}
+
+.navbarDark .menuToggle {
+  color: white;
+}
+
+.navbarLight .menuToggle,
+.navbarNoHero .menuToggle,
+:global(.navbar-scrolled) .menuToggle {
+  color: var(--black-color);
+}
+
+.iconLinkMobile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  color: white;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.navbarLight .iconLinkMobile,
+.navbarNoHero .iconLinkMobile,
+:global(.navbar-scrolled) .iconLinkMobile {
+  color: var(--black-color);
 }
 
 .menuIcon {
@@ -161,8 +197,8 @@
 
 
 @media (max-width: 1023px) {
-  .menuToggle {
-    display: block;
+  .mobileControls {
+    display: flex;
   }
 
   .menuContainer {

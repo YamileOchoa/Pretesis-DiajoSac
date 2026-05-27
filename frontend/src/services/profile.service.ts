@@ -9,6 +9,7 @@ export const updateProfile = async (data: {
   first_name?: string;
   last_name?: string;
   phone?: string;
+  dni?: string;
 }) => {
   const response = await apiClient.patch("/profile", data);
   return response.data;

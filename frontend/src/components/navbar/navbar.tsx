@@ -7,7 +7,6 @@ import { ShoppingCart, User, LogOut, ChevronDown, Menu, X, ClipboardList } from 
 import Button from "@/components/ui/Button";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
-import CartDrawer from "@/components/cart/CartDrawer";
 import styles from "./navbar.module.css";
 import { useProfile } from "@/hooks/useProfile";
 
@@ -107,14 +106,31 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
           <img src="/logo-diajo.svg" alt="DIAJO SAC" className="h-10 w-auto" />
         </Link>
 
-        <button
-          className={styles.menuToggle}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
+        <div className={styles.mobileControls}>
+          {isAuth && isMobile && (
+            <button
+              onClick={() => {
+                openCart();
+                setMenuOpen(false);
+              }}
+              className={styles.iconLinkMobile}
+              aria-label="Abrir carrito"
+            >
+              <ShoppingCart size={24} />
+              {cartCount > 0 && (
+                <span className={styles.cartBadge}>{cartCount}</span>
+              )}
+            </button>
+          )}
+          <button
+            className={styles.menuToggle}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
 
         <div className={`${styles.menuContainer} ${menuOpen ? styles.menuOpen : ""}`}>
           <ul className={styles.navList}>
@@ -169,16 +185,6 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
             {/* ── MOBILE: Links de usuario con mismo estilo que navLinks ── */}
             {isAuth && isMobile && menuOpen && (
               <>
-                <li className={styles.navItem}>
-                  <Link
-                    href="/carrito"
-                    className={styles.navLink}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <ShoppingCart size={16} className={styles.arrowIcon} />
-                    Carrito
-                  </Link>
-                </li>
                 <li className={styles.navItem}>
                   <Link
                     href="/perfil"
@@ -313,7 +319,6 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
           </ul>
         </div>
       </div>
-      <CartDrawer />
     </nav>
   );
 };

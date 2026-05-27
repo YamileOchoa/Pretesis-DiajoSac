@@ -87,10 +87,6 @@ export default function OrderSummary({
         <span className={styles.pickupCardHours}>
           Lun–Vie 8am–6pm
         </span>
-
-        <div className={styles.pickupCardBadge}>
-          Envío gratis
-        </div>
       </div>
     </div>
   );

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {Check,Phone,CreditCard,MapPin,Bell,Download,Store, Clock3,} from "lucide-react";
 import styles from "./ConfirmationStep.module.css";
+import shared from "../checkoutShared.module.css";
 interface Props {
   completedOrder: any;
   STORE_ADDRESS: string;
@@ -202,7 +203,7 @@ export default function ConfirmationStep({
       <div className={styles.confirmActions}>
         <button
           onClick={handleDownloadReceipt}
-          className={styles.btnPrimary}
+          className={shared.btnPrimary}
         >
           <Download size={16} />
           Descargar comprobante
@@ -210,7 +211,7 @@ export default function ConfirmationStep({
 
         <Link
           href="/"
-          className={styles.btnSecondary}
+          className={shared.btnSecondary}
         >
           Volver al inicio
         </Link>
