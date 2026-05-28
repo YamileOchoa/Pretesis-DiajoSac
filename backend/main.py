@@ -21,6 +21,7 @@ from routes.cart import cart_router
 from routes.checkout import checkout_router
 from routes.orders import orders_router
 from routes.recommendations import router as recommendations_router
+from routes.notifications import notifications_router
 
 # Auth
 from routes.auth import auth
@@ -88,6 +89,7 @@ app.include_router(cart_router,             prefix="/api")
 app.include_router(checkout_router,         prefix="/api")
 app.include_router(orders_router,           prefix="/api")
 app.include_router(recommendations_router,  prefix="/api")
+app.include_router(notifications_router,    prefix="/api")
 
 # ── Auth ────────────────────────────────────────
 app.include_router(auth,           prefix="/api")
