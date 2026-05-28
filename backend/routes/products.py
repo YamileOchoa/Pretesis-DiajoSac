@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.future import select
 from typing import List, Optional
 from decimal import Decimal
-from config.dependencies import get_current_user_optional
+from config.auth import get_current_user_optional
 from models.models import Product, ProductView
 from schemas.product import ProductDetail, ProductFullDetail
 from config.db import get_session

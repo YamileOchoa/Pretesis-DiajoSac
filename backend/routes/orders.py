@@ -1,4 +1,3 @@
-# routes/orders.py
 import uuid
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -9,7 +8,7 @@ from config.db import get_session
 from models.models import Order, OrderItem, Payment, OrderStatus
 from schemas.order import (OrderDetail, OrderListResponse, OrderSummary, OrderPaymentDetail
 )
-from config.dependencies import get_current_user
+from config.auth import get_current_user
 from models.models import User
 
 orders_router = APIRouter(prefix="/orders", tags=["Orders"])

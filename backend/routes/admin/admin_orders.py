@@ -7,12 +7,23 @@ from sqlalchemy.orm import Session, selectinload
 
 from config.db import get_session
 from models.models import (
-    Order, OrderItem, Payment, User, OrderStatus, PaymentStatus
+    Order, OrderItem, Payment, User, OrderStatus, PaymentStatus, NotificationType
 )
 from schemas.order import OrderDetail, OrderListItem, OrderItemDetail, OrderStatusUpdate
 from schemas.payment import PaymentDetail
+from services.notification_service import notify_order_status
 
 admin_orders = APIRouter(prefix="/orders", tags=["Admin - Órdenes"])
+
+
+# ── STATUS → TIPO DE NOTIFICACIÓN ─────────────────────────────────────────────
+
+STATUS_NOTIFICATION_MAP = {
+    OrderStatus.confirmado: NotificationType.pedido_confirmado,
+    OrderStatus.listo      : NotificationType.pedido_listo,
+    OrderStatus.entregado  : NotificationType.pedido_entregado,
+    OrderStatus.cancelado  : NotificationType.pedido_cancelado,
+}
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
@@ -69,10 +80,9 @@ def _order_item_detail(oi: OrderItem) -> OrderItemDetail:
 
 @admin_orders.get("/", response_model=List[OrderListItem])
 def list_orders(
-    status:     Optional[str]  = Query(None, description="Filtrar por status de la orden"),
-    session:    Session        = Depends(get_session),
+    status:  Optional[str] = Query(None, description="Filtrar por status de la orden"),
+    session: Session       = Depends(get_session),
 ):
-    """Lista todas las órdenes. Se puede filtrar por status."""
     query = session.query(Order).options(selectinload(Order.client))
 
     if status:
@@ -80,14 +90,10 @@ def list_orders(
             status_enum = OrderStatus(status)
         except ValueError:
             valid = [s.value for s in OrderStatus]
-            raise HTTPException(
-                status_code=400,
-                detail=f"Status inválido. Valores válidos: {valid}"
-            )
+            raise HTTPException(status_code=400, detail=f"Status inválido. Valores válidos: {valid}")
         query = query.filter(Order.status == status_enum)
 
     orders = query.order_by(Order.created_at.desc()).all()
-
     return [_order_list_item(o, o.client) for o in orders]
 
 
@@ -98,7 +104,6 @@ def get_order(
     order_id: UUID,
     session:  Session = Depends(get_session),
 ):
-    """Detalle completo de una orden (items + pagos)."""
     order = (
         session.query(Order)
         .filter(Order.id == order_id)
@@ -132,15 +137,12 @@ def update_order_status(
     body:     OrderStatusUpdate,
     session:  Session = Depends(get_session),
 ):
-    """
-    Cambia el status de la orden y registra timestamps correspondientes.
-
-    Transiciones válidas:
-      pendiente  → confirmado | cancelado
-      confirmado → listo      | cancelado
-      listo      → entregado  | cancelado
-    """
-    order = session.query(Order).filter(Order.id == order_id).first()
+    order = (
+        session.query(Order)
+        .filter(Order.id == order_id)
+        .options(selectinload(Order.client))
+        .first()
+    )
     if not order:
         raise HTTPException(status_code=404, detail="Orden no encontrada")
 
@@ -148,10 +150,7 @@ def update_order_status(
         new_status = OrderStatus(body.status)
     except ValueError:
         valid = [s.value for s in OrderStatus]
-        raise HTTPException(
-            status_code=400,
-            detail=f"Status inválido. Valores válidos: {valid}"
-        )
+        raise HTTPException(status_code=400, detail=f"Status inválido. Valores válidos: {valid}")
 
     now = datetime.now(timezone.utc)
 
@@ -169,4 +168,11 @@ def update_order_status(
     order.admin_notes = body.admin_notes or order.admin_notes
 
     session.commit()
+
+    # ── Notificación + Email ──────────────────────────────────────────────────
+    ntype = STATUS_NOTIFICATION_MAP.get(new_status)
+    if ntype:
+        notify_order_status(db=session, order=order, ntype=ntype)
+        session.commit()
+
     return {"message": f"Orden actualizada a '{new_status.value}'", "order_id": str(order.id)}

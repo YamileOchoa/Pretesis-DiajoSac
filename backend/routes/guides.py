@@ -9,7 +9,6 @@ from sqlalchemy import or_
 import os
 import subprocess
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# backend/
 
 PDF_DIR = os.path.join(BASE_DIR, "pdf", "output")
 JSON_DIR = os.path.join(BASE_DIR, "pdf", "data")

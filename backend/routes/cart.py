@@ -4,7 +4,7 @@ from sqlalchemy.future import select
 from sqlalchemy.orm import selectinload
 
 from config.db import get_session
-from config.dependencies import get_current_user
+from config.auth import get_current_user
 from models.models import Cart, CartItem, Product, ProductVariant, User
 from schemas.cart import CartItemAdd, CartItemUpdate, CartDetail
 

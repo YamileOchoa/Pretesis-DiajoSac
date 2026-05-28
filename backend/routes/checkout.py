@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session, selectinload
 
 from config.db import get_session
-from config.dependencies import get_current_user
+from config.auth import get_current_user
 from models.models import (
     Cart, CartItem, Order, OrderItem, Payment, Product, ProductVariant,
     User, OrderStatus, PaymentStatus
@@ -204,6 +204,18 @@ def process_checkout(
 
     # ── 9. Commit y respuesta ──────────────────────────────────
     session.commit()
+
+    if is_approved:
+        from services.notification_service import notify_order_status
+        from models.models import NotificationType
+        order_with_client = (
+            session.query(Order)
+            .filter(Order.id == order.id)
+            .options(selectinload(Order.client))
+            .first()
+        )
+        notify_order_status(db=session, order=order_with_client, ntype=NotificationType.pedido_nuevo)
+        session.commit()
 
     if is_approved:
         return PaymentResponse(

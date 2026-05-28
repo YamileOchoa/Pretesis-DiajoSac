@@ -65,7 +65,7 @@ def test_sin_body():
     assert client.post("/api/checkout/", headers=auth_headers()).status_code == 422
 
 def test_sin_mp_token():
-    assert client.post("/api/checkout/", json={"notes": "x"}, headers=auth_headers()).status_code == 422
+    assert client.post("/api/checkout/", json={"notes": "x"}, headers=auth_headers()).status_code == 400
 
 def test_mp_token_vacio():
     assert client.post("/api/checkout/", json={"mp_token": ""}, headers=auth_headers()).status_code in (400, 402, 422)

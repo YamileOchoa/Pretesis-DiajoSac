@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from config.db import get_session
-from config.dependencies import get_current_user
+from config.auth import get_current_user
 from schemas.recommendations import RecommendationResponse, RelatedProductResponse
 from services.recommendation_service import get_recommendations, get_related_products
 
