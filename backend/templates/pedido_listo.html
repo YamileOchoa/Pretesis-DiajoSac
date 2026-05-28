@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tu pedido está listo</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      background-color: #f6f6f6;
+      font-family: &quot;Inter&quot;, Arial, sans-serif;
+    "
+  >
+    <table
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      style="background-color: #f6f6f6; padding: 40px 0"
+    >
+      <tr>
+        <td align="center">
+          <table
+            width="600"
+            cellpadding="0"
+            cellspacing="0"
+            style="
+              background: #ffffff;
+              border-radius: 8px;
+              overflow: hidden;
+              border: 1px solid #e8e8e8;
+            "
+          >
+            <!-- HEADER -->
+            <tr>
+              <td style="padding: 32px 40px; border-bottom: 1px solid #f0f0f0">
+                <img
+                  src="https://res.cloudinary.com/dwdb2ozng/image/upload/v1738601976/brands/logo.png"
+                  alt="DIAJO SAC"
+                  height="36"
+                  style="display: block"
+                />
+              </td>
+            </tr>
+
+            <!-- BODY -->
+            <tr>
+              <td style="padding: 40px 40px 32px">
+                <p
+                  style="
+                    margin: 0 0 8px;
+                    font-size: 13px;
+                    color: #999;
+                    letter-spacing: 0.5px;
+                    text-transform: uppercase;
+                  "
+                >
+                  Estado del pedido
+                </p>
+                <h1
+                  style="
+                    margin: 0 0 24px;
+                    font-size: 24px;
+                    font-weight: 600;
+                    color: #111;
+                  "
+                >
+                  ¡Tu pedido está listo, $first_name! 📦
+                </h1>
+                <p
+                  style="
+                    margin: 0 0 24px;
+                    font-size: 15px;
+                    color: #444;
+                    line-height: 1.6;
+                  "
+                >
+                  Tu pedido <strong style="color: #111">#$short_id</strong> está
+                  listo para ser recogido. Pasa por nuestras instalaciones en el
+                  siguiente horario:
+                </p>
+
+                <!-- RECOJO INFO -->
+                <table
+                  width="100%"
+                  cellpadding="0"
+                  cellspacing="0"
+                  style="
+                    background: #f9f9f9;
+                    border-radius: 6px;
+                    border: 1px solid #efefef;
+                    margin-bottom: 28px;
+                  "
+                >
+                  <tr>
+                    <td style="padding: 20px 24px">
+                      <p
+                        style="
+                          margin: 0 0 12px;
+                          font-size: 12px;
+                          color: #999;
+                          text-transform: uppercase;
+                          letter-spacing: 0.5px;
+                        "
+                      >
+                        Información de recojo
+                      </p>
+                      <table width="100%" cellpadding="0" cellspacing="0">
+                        <tr>
+                          <td
+                            style="font-size: 14px; color: #666; padding: 4px 0"
+                          >
+                            📍 Dirección
+                          </td>
+                          <td
+                            align="right"
+                            style="
+                              font-size: 14px;
+                              color: #111;
+                              font-weight: 500;
+                            "
+                          >
+                            Av. El Sauce 567, Surquillo, Lima
+                          </td>
+                        </tr>
+                        <tr>
+                          <td
+                            style="font-size: 14px; color: #666; padding: 4px 0"
+                          >
+                            🕐 Horario
+                          </td>
+                          <td
+                            align="right"
+                            style="
+                              font-size: 14px;
+                              color: #111;
+                              font-weight: 500;
+                            "
+                          >
+                            Lunes a Viernes: 8:00 AM - 5:00 PM
+                          </td>
+                        </tr>
+                        <tr>
+                          <td
+                            style="font-size: 14px; color: #666; padding: 4px 0"
+                          >
+                            N° de pedido
+                          </td>
+                          <td
+                            align="right"
+                            style="
+                              font-size: 14px;
+                              color: #111;
+                              font-weight: 500;
+                            "
+                          >
+                            #$short_id
+                          </td>
+                        </tr>
+                        <tr>
+                          <td
+                            style="font-size: 14px; color: #666; padding: 4px 0"
+                          >
+                            Total
+                          </td>
+                          <td
+                            align="right"
+                            style="
+                              font-size: 14px;
+                              color: #111;
+                              font-weight: 500;
+                            "
+                          >
+                            S/ $total_amount
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+
+                <p
+                  style="
+                    margin: 0 0 28px;
+                    font-size: 14px;
+                    color: #666;
+                    line-height: 1.6;
+                  "
+                >
+                  Recuerda presentar tu DNI o el número de pedido al momento del
+                  recojo.
+                </p>
+
+                <a
+                  href="https://www.diajosac.com/mis-pedidos"
+                  style="
+                    display: inline-block;
+                    background: #111;
+                    color: #fff;
+                    text-decoration: none;
+                    padding: 12px 28px;
+                    border-radius: 6px;
+                    font-size: 14px;
+                    font-weight: 500;
+                  "
+                >
+                  Ver mis pedidos
+                </a>
+              </td>
+            </tr>
+
+            <!-- FOOTER -->
+            <tr>
+              <td style="padding: 24px 40px; border-top: 1px solid #f0f0f0">
+                <p style="margin: 0 0 4px; font-size: 13px; color: #999">
+                  ¿Tienes dudas? Contáctanos
+                </p>
+                <p style="margin: 0 0 2px; font-size: 13px; color: #666">
+                  📧 jmercado@diajosac.com &nbsp;|&nbsp; 📞 987-246-440
+                </p>
+                <p style="margin: 0 0 2px; font-size: 13px; color: #666">
+                  📍 Av. El Sauce 567, Surquillo, Lima, Perú
+                </p>
+                <p style="margin: 16px 0 0; font-size: 12px; color: #bbb">
+                  &copy; 2026 DIAJO SAC. Todos los derechos reservados.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
