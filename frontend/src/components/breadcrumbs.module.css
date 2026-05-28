@@ -1,0 +1,48 @@
+.breadcrumb {
+  padding: 1rem 0;
+}
+
+.breadcrumbList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbItem {
+  display: flex;
+  align-items: center;
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.breadcrumbLink {
+  display: flex;
+  align-items: center;
+  color: var(--text-color, #6b7280);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumbLink:hover {
+  color: var(--primary-color-500, #01b051);
+}
+
+.chevronIcon {
+  color: var(--text-color, #6b7280);
+  opacity: 0.6;
+  margin: 0 0.25rem;
+}
+
+.breadcrumbCurrent {
+  font-weight: 500;
+  color: var(--heading-color, #1a1a1a);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}

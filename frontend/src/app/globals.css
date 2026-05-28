@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-outfit: var(--font-outfit);
+
+  --color-primary-100: #e6f7ee;
+  --color-primary-200: #ccf0dd;
+  --color-primary-300: #99e1bb;
+  --color-primary-400: #66d299;
+  --color-primary-500: #01b051;
+  --color-primary-600: #019745;
+  --color-primary-700: #017536;
+  --color-primary-800: #015c2b;
+  --color-primary-900: #004420;
+
+  --color-heading: #404742;
+  --color-text: #545454;
+  --color-background-custom: #fafafa;
+  --color-white-custom: #fafafa;
+  --color-black-custom: #2f2e3a;
+  --color-gray-custom: #545454;
+
+  --color-danger-500: #f44336;
+  --color-danger-600: #d63a2f;
+  --color-danger-700: #b62c22;
+}
+
+:root {
+  --size: 0.25rem;
+  --primary-color-100: #e6f7ee;
+  --primary-color-200: #ccf0dd;
+  --primary-color-300: #99e1bb;
+  --primary-color-400: #66d299;
+  --primary-color-500: #01b051;
+  --primary-color-600: #019745;
+  --primary-color-700: #017536;
+  --primary-color-800: #015c2b;
+  --primary-color-900: #004420;
+
+  --heading-color: #404742;
+  --text-color: #545454;
+  --background-color: #fafafa;
+  --white-color: #fafafa;
+  --black-color: #2f2e3a;
+  --gray-color: #545454;
+
+  --danger-color-500: #f44336;
+  --danger-color-600: #d63a2f;
+  --danger-color-700: #b62c22;
+
+  --font-size-xs: calc(var(--size) * 3.25);
+  --font-size-sm: calc(var(--size) * 3.5);
+  --font-size-base: calc(var(--size) * 4);
+  --font-size-lg: calc(var(--size) * 4.5);
+  --font-size-xl: calc(var(--size) * 5);
+  --font-size-2xl: calc(var(--size) * 6);
+  --font-size-3xl: calc(var(--size) * 7.5);
+  --font-size-4xl: calc(var(--size) * 9);
+  --font-size-5xl: calc(var(--size) * 12);
+  --font-size-6xl: calc(var(--size) * 15);
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 600;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 800;
+
+  --navbar-height: 4.5rem;
+  --content-visible: calc(100vh - var(--navbar-height));
+  --safe-area-padding: clamp(10px, 4vw, 100px);
+
+  --primary-background: var(--white-color);
+  --primary-text: var(--gray-color);
+
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* Base styles from original project */
+html {
+  font-family: var(--font-outfit), "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--primary-background);
+  color: var(--primary-text);
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Animation Classes */
+@keyframes fadeIn {
+  from {
+    opacity: 0.1;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section {
+  opacity: 0.1;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--safe-area-padding);
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+/* Padding for pages without a hero to avoid overlap with fixed navbar */
+body.no-hero .public-main {
+  padding-top: var(--navbar-height, 4rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.public-main {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}

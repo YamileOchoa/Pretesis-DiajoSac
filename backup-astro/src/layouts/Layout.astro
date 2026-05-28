@@ -1,0 +1,114 @@
+---
+import "../styles/globals.css";
+import Header from "../components/header/header.astro";
+import Footer from "../components/footer/footer.astro";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  hasHero?: boolean;
+  darkHero?: boolean;
+  hideHeader?: boolean;
+  hideFooter?: boolean;
+}
+
+const {
+  title = "DIAJO SAC | Equipos de Seguridad Industrial",
+  description = "DIAJO S.A.C. es una empresa peruana especializada en equipos de protección personal y seguridad industrial.",
+  ogImage = "https://res.cloudinary.com/...",
+
+  hasHero = true,
+  darkHero = true,
+  hideHeader = false,
+  hideFooter = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+
+    <meta
+      name="keywords"
+      content="DIAJO S.A.C., equipos de protección personal, EPP, seguridad laboral, protección industrial, Lima, Perú"
+    />
+
+    <meta
+      property="og:title"
+      content="DIAJO S.A.C. - Distribuidor de Equipos de Protección Personal en Perú"
+    />
+
+    <meta
+      property="og:description"
+      content="Brindamos soluciones productivas y efectivas en seguridad laboral, ofreciendo una amplia gama de EPP para diversos sectores industriales en Perú."
+    />
+
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={`https://diajosac.com${Astro.url.pathname}`} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap"
+      as="style"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <slot name="head" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    {!hideHeader && (
+      <Header hasHero={hasHero} darkHero={darkHero} />
+    )}
+
+    <!-- CONTENT -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- FOOTER -->
+    {!hideFooter && <Footer />}
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.1,
+        };
+
+        const handleIntersection = (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        };
+
+        const observer = new IntersectionObserver(handleIntersection, observerOptions);
+
+        document.querySelectorAll(".section").forEach((section) => {
+          observer.observe(section);
+        });
+      });
+    </script>
+  </body>
+</html>

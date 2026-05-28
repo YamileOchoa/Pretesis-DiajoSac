@@ -1,0 +1,217 @@
+.cardTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--black-color);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.cardTitleIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--primary-color-100);
+  color: var(--primary-color-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--black-color);
+  letter-spacing: 0.01em;
+}
+
+.inputReadOnly {
+  background-color: #f5f5f5;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 10px;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  color: #888;
+  cursor: not-allowed;
+  width: 100%;
+}
+
+.input {
+  background-color: #ffffff;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--black-color);
+  width: 100%;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  font-family: var(--primary-font), sans-serif;
+}
+
+.input:focus {
+  border-color: var(--primary-color-500);
+  box-shadow: 0 0 0 3px rgba(1, 176, 81, 0.12);
+}
+
+.input::placeholder {
+  color: #c0c0c0;
+}
+
+.textarea {
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  font-family: var(--primary-font), sans-serif;
+  color: var(--black-color);
+  resize: vertical;
+  min-height: 110px;
+  outline: none;
+  width: 100%;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  line-height: 1.5;
+}
+
+.textarea:focus {
+  border-color: var(--primary-color-500);
+  box-shadow: 0 0 0 3px rgba(1, 176, 81, 0.12);
+}
+
+.pickupBanner {
+  background: linear-gradient(135deg, #f0fdf6, #e6f7ee);
+  border: 1px solid var(--primary-color-200);
+  border-left: 4px solid var(--primary-color-500);
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+}
+
+.pickupBannerIcon {
+  color: var(--primary-color-500);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pickupBannerTitle {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--primary-color-800);
+  margin-bottom: 0.25rem;
+}
+
+.pickupBannerText {
+  font-size: 0.8125rem;
+  color: var(--primary-color-700);
+  line-height: 1.45;
+}
+
+.btnRow {
+  display: flex;
+  gap: 0.875rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  background-color: var(--primary-color-500);
+  color: #ffffff;
+  border: none;
+  padding: 0.9rem 1.75rem;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.btnPrimary:hover {
+  background-color: var(--primary-color-600);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(1, 176, 81, 0.3);
+}
+
+.btnSecondary {
+  background: none;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  color: #888;
+  padding: 0.9rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btnSecondary:hover {
+  background-color: rgba(0, 0, 0, 0.025);
+  color: var(--black-color);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 600px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .btnRow {
+    flex-direction: column;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    width: 100%;
+  }
+}
+.card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}

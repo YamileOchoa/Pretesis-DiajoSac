@@ -1,0 +1,756 @@
+.pageWrapper {
+  background-color: #f8fafc;
+  min-height: 100vh;
+  color: #334155;
+}
+
+.mainContainer {
+  margin-top: var(--navbar-height);
+  padding: 10px 0;
+}
+
+.contentLimit {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px 60px;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.headerSection {
+  margin-bottom: 28px;
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.headerIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #01b051, #019745);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(1, 176, 81, 0.25);
+}
+
+.headerTitle {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+  flex-wrap: wrap;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+  color: #038640;
+}
+
+.breadcrumbActive {
+  color: #01b051;
+  font-weight: 600;
+}
+
+/* ── Barra de filtros ───────────────────────────────────── */
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #e2e8f0;
+  background: white;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.filterBtn:hover {
+  border-color: #01b051;
+  color: #01b051;
+}
+
+.filterBtnActive {
+  background: #01b051;
+  border-color: #01b051;
+  color: white;
+  box-shadow: 0 2px 8px rgba(1, 176, 81, 0.25);
+}
+
+.filterBtnActive:hover {
+  color: white;
+  border-color: #019745;
+  background: #019745;
+}
+
+/* ── Lista de pedidos ───────────────────────────────────── */
+.ordersList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Tarjeta de pedido ──────────────────────────────────── */
+.orderCard {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.orderCard:hover {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  border-color: #c8e6d4;
+}
+
+/* Cabecera de la tarjeta */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.orderMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.orderId {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  font-family: 'Courier New', monospace;
+}
+
+.orderDate {
+  font-size: 12px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Chips de estado */
+.statusChip {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.statusPendiente {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.statusConfirmado {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.statusListo {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.statusEntregado {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.statusCancelado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Items del pedido */
+.cardItems {
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orderItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.itemThumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px solid #d1fae5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.itemThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.itemThumb svg {
+  color: #01b051;
+}
+
+.itemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemVariant {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 1px;
+}
+
+.itemPrice {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.moreItems {
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 4px 0;
+}
+
+/* Footer de la tarjeta */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px 16px;
+  border-top: 1px solid #f1f5f9;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.totalLabel {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.totalAmount {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btnDetail {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1.5px solid #01b051;
+  background: transparent;
+  color: #01b051;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btnDetail:hover {
+  background: #01b051;
+  color: white;
+}
+
+.btnReceipt {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+/* ── Estados de carga / vacío / error ───────────────────── */
+.stateBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.stateIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #f0fdf4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #01b051;
+}
+
+.stateTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.stateText {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+  max-width: 340px;
+  line-height: 1.55;
+}
+
+.btnPrimary {
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  background: #01b051;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btnPrimary:hover {
+  background: #019745;
+}
+
+/* Skeleton loader */
+.skeletonCard {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeletonLine {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeletonShort { width: 40%; }
+.skeletonMed   { width: 65%; }
+.skeletonFull  { width: 100%; }
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Paginación ─────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.pageBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1.5px solid #e2e8f0;
+  background: white;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+}
+
+.pageBtn:hover:not(:disabled) {
+  border-color: #01b051;
+  color: #01b051;
+}
+
+.pageBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pageBtnActive {
+  background: #01b051;
+  border-color: #01b051;
+  color: white;
+}
+
+.pageBtnActive:hover {
+  background: #019745 !important;
+  border-color: #019745 !important;
+  color: white !important;
+}
+
+.paginationInfo {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-left: 8px;
+}
+
+/* ── Modal de detalle ───────────────────────────────────── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 99998;
+  display: flex;
+  align-items: flex-start;
+  padding: 80px 20px 40px;
+  overflow-y: auto;
+  justify-content: center;
+  animation: fadeOverlay 0.2s ease;
+}
+
+@keyframes fadeOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modalBox {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 12px;
+}
+
+.modalTitle {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.modalSubtitle {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 2px 0 0;
+}
+
+.modalClose {
+  background: #f1f5f9;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #475569;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.modalClose:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.modalBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Info del pedido en el modal */
+.modalInfoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.modalInfoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.modalInfoLabel {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+}
+
+.modalInfoValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Items en modal */
+.modalSectionTitle {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+.modalItemRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.modalItemRow:last-child {
+  border-bottom: none;
+}
+
+.modalItemThumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px solid #d1fae5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.modalItemThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.modalItemThumb svg {
+  color: #01b051;
+}
+
+.modalItemDetails {
+  flex: 1;
+  min-width: 0;
+}
+
+.modalItemName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modalItemMeta {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.modalItemPrices {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.modalItemSubtotal {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.modalItemUnit {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Total en modal */
+.modalTotalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  border-radius: 10px;
+  border: 1px solid #bbf7d0;
+}
+
+.modalTotalLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #166534;
+}
+
+.modalTotalAmount {
+  font-size: 20px;
+  font-weight: 800;
+  color: #014421;
+}
+
+.modalFooter {
+  padding: 16px 24px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .contentLimit {
+    padding: 10px 14px 40px;
+  }
+
+  .headerTitle {
+    font-size: 21px;
+  }
+
+  .filterBar {
+    gap: 8px;
+  }
+
+  .filterBtn {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+
+  .cardHeader,
+  .cardFooter {
+    padding: 12px 14px;
+  }
+
+  .cardItems {
+    padding: 10px 14px;
+  }
+
+  .cardActions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .btnReceipt {
+    display: none;
+  }
+
+  .modalInfoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .modalBox {
+    max-height: 92vh;
+  }
+}

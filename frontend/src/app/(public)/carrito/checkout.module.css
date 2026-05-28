@@ -1,0 +1,51 @@
+.checkoutContainer {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem var(--safe-area-padding) 4rem;
+  color: var(--heading-color);
+  font-family: var(--primary-font), sans-serif;
+  min-height: 80vh;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 7fr 4fr;
+  }
+}
+
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sideCol {
+  position: sticky;
+  top: calc(var(--navbar-height) + 1.25rem);
+}
+
+.errorBanner {
+  background-color: rgba(244, 67, 54, 0.06);
+  border: 1px solid rgba(244, 67, 54, 0.2);
+  color: var(--danger-color-700);
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.errorBannerIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}

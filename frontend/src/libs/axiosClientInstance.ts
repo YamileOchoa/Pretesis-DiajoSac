@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axiosClientInstance = axios.create({
-  baseURL: import.meta.env.PUBLIC_API_URL,
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
   headers: {
     "Content-Type": "application/json",
   },
@@ -16,6 +16,17 @@ const axiosClientInstance = axios.create({
       })
       .join("&");
   },
+});
+
+// Interceptor para agregar el token de cliente automáticamente en cada request
+axiosClientInstance.interceptors.request.use((config) => {
+  if (typeof window !== "undefined") {
+    const token = localStorage.getItem("token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return config;
 });
 
 export default axiosClientInstance;

@@ -1,0 +1,164 @@
+.loginWrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: #f0f0f0;
+  font-family: var(--font-outfit), sans-serif;
+}
+
+.loginCard {
+  background: #fff;
+  border-radius: 1.5rem;
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 580px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ── IZQUIERDO ── */
+.loginLeft {
+  flex: 1;
+  padding: 3.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.loginLogo {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.loginLogo img {
+  height: 110px;
+  width: 280px;
+  object-fit: contain;
+}
+
+.loginTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.4rem;
+  text-align: center;
+  margin-top: -0.5rem;
+}
+
+.loginSubtitle {
+  color: #888;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.errorMsg {
+  background-color: #fff0f0;
+  border: 1px solid #ffcccc;
+  color: #cc0000;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.formGroup label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.formGroup input {
+  padding: 0.85rem 1rem;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 0.6rem;
+  font-size: 1.05rem;
+  font-family: var(--font-outfit), sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.formGroup input:focus {
+  border-color: #01b051;
+}
+
+.passwordWrapper {
+  position: relative;
+}
+
+.passwordWrapper input {
+  padding-right: 2.5rem;
+}
+
+.togglePass {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #aaa;
+}
+
+.loginBtn {
+  width: 100%;
+  padding: 1rem;
+  background-color: #01b051;
+  color: #fff;
+  border: none;
+  border-radius: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+.loginBtn:hover {
+  background-color: #019444;
+}
+.loginBtn:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+/* ── DERECHO ── */
+.loginRight {
+  width: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.loginImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (max-width: 640px) {
+  .loginRight {
+    display: none;
+  }
+  .loginLeft {
+    padding: 2rem 1.5rem;
+  }
+}

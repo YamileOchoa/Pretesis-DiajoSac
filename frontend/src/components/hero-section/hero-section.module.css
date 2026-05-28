@@ -1,0 +1,297 @@
+.heroSection {
+  position: relative;
+  min-height: clamp(60vh, 80vh, 900px);
+  padding-top: var(--navbar-height);
+
+  background-image: var(--hero-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Beautiful dynamic gradients for background overlays to ensure high contrast/readability */
+.heroSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
+
+.heroDark::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 24, 21, 0.85) 0%,
+    rgba(20, 24, 21, 0.7) 100%
+  );
+}
+
+.heroLight::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 252, 250, 0.9) 0%,
+    rgba(250, 252, 250, 0.75) 100%
+  );
+}
+
+/* Desktop right-facing gradients for asymmetric layouts */
+@media (min-width: 1024px) {
+  .heroDark::before {
+    background: linear-gradient(
+      to right,
+      rgba(20, 24, 21, 0.9) 0%,
+      rgba(20, 24, 21, 0.7) 45%,
+      rgba(20, 24, 21, 0.2) 100%
+    );
+  }
+
+  .heroLight::before {
+    background: linear-gradient(
+      to right,
+      rgba(250, 252, 250, 0.95) 0%,
+      rgba(250, 252, 250, 0.75) 50%,
+      rgba(250, 252, 250, 0.2) 100%
+    );
+  }
+}
+
+/* Container limits the text content width but background spans full-width */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem max(1.5rem, 5vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  gap: 2.5rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 800px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: transform, opacity;
+}
+
+.loaded .content {
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.2s;
+}
+
+/* Fluid, responsive typography utilizing clamp */
+.title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 0;
+  position: relative;
+  letter-spacing: -0.02em;
+}
+
+.title :global(span) {
+  color: #01b051;
+  position: relative;
+  display: inline-block;
+}
+
+.paragraph {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 680px;
+}
+
+.paragraph :global(span) {
+  color: #01b051;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.slogan {
+  display: block;
+  font-size: clamp(1.25rem, 3.5vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0;
+  position: relative;
+  letter-spacing: -0.01em;
+}
+
+.slogan::before {
+  content: "";
+  position: absolute;
+  width: 3.5rem;
+  height: 4px;
+  background-color: #01b051;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/* Stats section styling */
+.statsContainer {
+  display: flex;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin: 1rem 0;
+  padding: 1.5rem 0;
+  justify-content: center;
+}
+
+.statsContainer :global(.statItem) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.statsContainer :global(.statNumber) {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary-color-500);
+}
+
+.statsContainer :global(.statLabel) {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+/* Hero Themes */
+.heroDark .statsContainer :global(.statLabel) {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.heroDark .title {
+  color: #ffffff;
+}
+
+.heroDark .paragraph {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.heroDark .slogan {
+  color: #ffffff;
+}
+
+.heroLight .title {
+  color: #2f2e3a;
+}
+
+.heroLight .paragraph {
+  color: #545454;
+}
+
+.heroLight .slogan {
+  color: #2f2e3a;
+}
+
+/* Call to action wrappers */
+.ctaWrapper {
+  margin-top: 0.5rem;
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ctaDecoration {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0.5rem;
+  left: 0.5rem;
+  background-image: repeating-linear-gradient(-45deg,
+      #01b051,
+      #01b051 5px,
+      transparent 5px,
+      transparent 10px);
+  opacity: 0.15;
+  border-radius: 0.5rem;
+  z-index: -1;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ctaWrapper:hover .ctaDecoration {
+  transform: translate(2px, 2px);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Overrides for Desktop screens (1024px and up) */
+@media (min-width: 1024px) {
+  .heroSection {
+    min-height: 80vh;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+    text-align: left;
+    padding: 4rem max(1.5rem, 5vw);
+  }
+
+  .content {
+    align-items: flex-start;
+    max-width: 680px;
+    text-align: left;
+  }
+
+  .slogan::before {
+    left: 0;
+    transform: none;
+  }
+
+  .statsContainer {
+    justify-content: flex-start;
+    gap: 4rem;
+  }
+
+  .statsContainer :global(.statItem) {
+    align-items: flex-start;
+  }
+
+  .ctaWrapper {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* Safe Area Paddings on ultra-wide viewports */
+@media (min-width: 1920px) {
+  .container {
+    padding: 6rem 0;
+  }
+}
