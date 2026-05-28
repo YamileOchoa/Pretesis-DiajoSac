@@ -7,6 +7,7 @@ import { Loader2 } from "lucide-react";
 interface ButtonProps {
   tag?: "a" | "button";
   href?: string;
+  target?: string;
   variant?: "normal" | "outline" | "ghost";
   color?: "primary" | "danger" | "neutral";
   size?: "sm" | "md" | "lg";
@@ -24,6 +25,7 @@ interface ButtonProps {
 const Button: React.FC<ButtonProps> = ({
   tag = "button",
   href,
+  target,
   variant = "normal",
   color = "primary",
   size = "md",
@@ -88,7 +90,7 @@ const Button: React.FC<ButtonProps> = ({
 
   if (tag === "a" && href) {
     return (
-      <Link href={href} className={combinedClasses} onClick={onClick}>
+      <Link href={href} className={combinedClasses} onClick={onClick} target={target}>
         {content}
       </Link>
     );

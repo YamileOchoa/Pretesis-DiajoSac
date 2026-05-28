@@ -4,14 +4,25 @@ from uuid import UUID
 from decimal import Decimal
 from datetime import datetime
 
-
+# =====================
+# CARD DATA (tokenización en backend)
+# =====================
+class CardData(BaseModel):
+    card_number:      str
+    expiration_month: int
+    expiration_year:  int
+    security_code:    str
+    cardholder_name:  str
+    cardholder_dni:   str
+ 
+ 
 # =====================
 # CHECKOUT REQUEST
 # =====================
 class CheckoutRequest(BaseModel):
-    mp_token: str               
-    notes:    Optional[str] = None  
-
+    card_data: Optional[CardData] = None  # ← Optional
+    mp_token:  Optional[str]      = None  # ← Optional, NO requerido
+    notes:     Optional[str]      = None
 
 # =====================
 # PAYMENT RESPONSE

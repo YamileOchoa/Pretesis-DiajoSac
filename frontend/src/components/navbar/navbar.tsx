@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ShoppingCart, User, LogOut, ChevronDown, Menu, X, ClipboardList } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { useAuth } from "@/context/AuthContext";
+import { useCart } from "@/context/CartContext";
 import styles from "./navbar.module.css";
 import { useProfile } from "@/hooks/useProfile";
 
@@ -17,6 +18,7 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
   const pathname = usePathname();
   const { isAuthenticated: isAuth, logout } = useAuth();
+  const { cartCount, openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -104,14 +106,31 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
           <img src="/logo-diajo.svg" alt="DIAJO SAC" className="h-10 w-auto" />
         </Link>
 
-        <button
-          className={styles.menuToggle}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
+        <div className={styles.mobileControls}>
+          {isAuth && isMobile && (
+            <button
+              onClick={() => {
+                openCart();
+                setMenuOpen(false);
+              }}
+              className={styles.iconLinkMobile}
+              aria-label="Abrir carrito"
+            >
+              <ShoppingCart size={24} />
+              {cartCount > 0 && (
+                <span className={styles.cartBadge}>{cartCount}</span>
+              )}
+            </button>
+          )}
+          <button
+            className={styles.menuToggle}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
 
         <div className={`${styles.menuContainer} ${menuOpen ? styles.menuOpen : ""}`}>
           <ul className={styles.navList}>
@@ -168,16 +187,6 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
               <>
                 <li className={styles.navItem}>
                   <Link
-                    href="/carrito"
-                    className={styles.navLink}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <ShoppingCart size={16} className={styles.arrowIcon} />
-                    Carrito
-                  </Link>
-                </li>
-                <li className={styles.navItem}>
-                  <Link
                     href="/perfil"
                     className={styles.navLink}
                     onClick={() => setMenuOpen(false)}
@@ -216,7 +225,11 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
                     tag="a"
                     variant="outline"
                     color="primary"
-                    className={styles.loginBtn}
+                    className={
+                      isMobile || menuOpen
+                        ? `${styles.loginBtn} !text-[var(--primary-color-500)] !border-[var(--primary-color-500)] !bg-transparent`
+                        : styles.loginBtn
+                    }
                     href="/login"
                     onClick={() => setMenuOpen(false)}
                   >
@@ -237,13 +250,26 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
               </div>
             )}
 
+
             {/* ── DESKTOP: carrito + dropdown usuario ── */}
             {isAuth && !isMobile && (
               <div className={styles.userWrapper}>
                 <li className={styles.navItem}>
-                  <Link href="/carrito" className={styles.iconLink}>
-                    <ShoppingCart size={24} />
-                  </Link>
+                  <div className={styles.cartIconContainer}>
+                    <button
+                      onClick={() => {
+                        openCart();
+                        setMenuOpen(false);
+                      }}
+                      className={styles.iconLink}
+                      aria-label="Abrir carrito"
+                    >
+                      <ShoppingCart size={24} />
+                      {cartCount > 0 && (
+                        <span className={styles.cartBadge}>{cartCount}</span>
+                      )}
+                    </button>
+                  </div>
                 </li>
 
                 <li className={`${styles.navItem} ${styles.userMenuWrapper}`}>

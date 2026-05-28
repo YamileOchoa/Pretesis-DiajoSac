@@ -93,22 +93,47 @@ def process_checkout(
             )
 
         total += unit_price * item.quantity
+        
+        # ── 3. Obtener token MP ────────────────────────────────────
+    mp_token = None
+ 
+    if body.card_data:
+        # Tokenizar desde el backend (evita CORS del browser)
+        try:
+            mp_token = mercadopago_service.create_card_token(
+                card_number      = body.card_data.card_number,
+                expiration_month = body.card_data.expiration_month,
+                expiration_year  = body.card_data.expiration_year,
+                security_code    = body.card_data.security_code,
+                cardholder_name  = body.card_data.cardholder_name,
+                cardholder_dni   = body.card_data.cardholder_dni,
+            )
+        except ValueError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+    elif body.mp_token:
+        mp_token = body.mp_token
+    else:
+        raise HTTPException(status_code=422, detail="Se requiere card_data o mp_token")
 
-    # ── 3. Llamar a Mercado Pago ───────────────────────────────
+    # ── 4. Llamar a Mercado Pago ───────────────────────────────
+# ── 4. Llamar a Mercado Pago ───────────────────────────────
     description = _build_description(cart.items)
     mp_data     = None
     mp_error    = None
 
-    try:
-        mp_data = mercadopago_service.charge_card(
-            token           = body.mp_token,
-            amount          = float(total),
-            description     = description,
-            payer_email     = user.email,
-            idempotency_key = str(uuid.uuid4()),
-        )
-    except ValueError as exc:
-        mp_error = str(exc)
+    is_yape = mp_token and mp_token.startswith("YAPE-")
+
+    if not is_yape:
+        try:
+            mp_data = mercadopago_service.charge_card(
+                token           = mp_token,  # ← era body.mp_token, debe ser mp_token
+                amount          = float(total),
+                description     = description,
+                payer_email     = user.email,
+                idempotency_key = str(uuid.uuid4()),
+            )
+        except ValueError as exc:
+            mp_error = str(exc)
 
     mp_status        = mp_data.get("status")        if mp_data else "rejected"
     mp_status_detail = mp_data.get("status_detail") if mp_data else mp_error
@@ -116,7 +141,7 @@ def process_checkout(
     mp_method        = mp_data.get("payment_method_id") if mp_data else None
     is_approved      = mp_status == "approved"
 
-    # ── 4. Crear Order ─────────────────────────────────────────
+    # ── 5. Crear Order ─────────────────────────────────────────
     order = Order(
         client_id    = user.id,
         status       = OrderStatus.confirmado if is_approved else OrderStatus.cancelado,
@@ -129,7 +154,7 @@ def process_checkout(
     session.add(order)
     session.flush()   
 
-    # ── 5. Crear OrderItems ────────────────────────────────────
+    # ── 6. Crear OrderItems ────────────────────────────────────
     for item in cart.items:
         variant    = item.variant
         unit_price = _get_price(item.product, variant)
@@ -143,12 +168,12 @@ def process_checkout(
         )
         session.add(order_item)
 
-    # ── 6. Crear Payment ───────────────────────────────────────
+    # ── 7. Crear Payment ───────────────────────────────────────
     payment_status = PaymentStatus.aprobado if is_approved else PaymentStatus.rechazado
     payment = Payment(
         order_id      = order.id,
         mp_payment_id = mp_payment_id,
-        mp_token      = body.mp_token,
+        mp_token      = mp_token,
         amount        = total,
         currency      = "PEN",
         status        = payment_status,
@@ -158,7 +183,7 @@ def process_checkout(
     )
     session.add(payment)
 
-    # ── 7. Si aprobado: descontar stock y vaciar carrito ───────
+    # ── 8. Si aprobado: descontar stock y vaciar carrito ───────
     if is_approved:
         for item in cart.items:
             if item.variant_id:
@@ -177,7 +202,7 @@ def process_checkout(
         # Vaciar carrito
         session.query(CartItem).filter(CartItem.cart_id == cart.id).delete()
 
-    # ── 8. Commit y respuesta ──────────────────────────────────
+    # ── 9. Commit y respuesta ──────────────────────────────────
     session.commit()
 
     if is_approved:

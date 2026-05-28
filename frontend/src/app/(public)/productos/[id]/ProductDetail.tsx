@@ -17,6 +17,7 @@ import {
 import styles from "./product-detail.module.css";
 import type { Product } from "@/types/Product";
 import { useAuth } from "@/context/AuthContext";
+import { useCart } from "@/context/CartContext";
 
 interface ProductDetailProps {
   product: Product;
@@ -24,9 +25,11 @@ interface ProductDetailProps {
 
 const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
   const { isAuthenticated } = useAuth();
+  const { addToCart, isLoading } = useCart();
   const [isZoomActive, setIsZoomActive] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [quantity, setQuantity] = useState(1);
+  const [adding, setAdding] = useState(false);
 
   const {
     name,
@@ -51,6 +54,17 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
 
   const unitPrice = price != null ? Number(price) : 0;
   const totalPrice = unitPrice * quantity;
+
+  const handleAddToCart = async () => {
+    setAdding(true);
+    try {
+      await addToCart(product, null, quantity);
+    } catch (err: any) {
+      alert(err.message || "Error al agregar el producto al carrito");
+    } finally {
+      setAdding(false);
+    }
+  };
 
   return (
     <>
@@ -146,11 +160,12 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 </div>
 
                 <button
-                  className={`${styles.addToCartBtn} ${stock === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
-                  disabled={stock === 0}
+                  className={`${styles.addToCartBtn} ${(stock === 0 || adding || isLoading) ? "opacity-50 cursor-not-allowed" : ""}`}
+                  disabled={stock === 0 || adding || isLoading}
+                  onClick={handleAddToCart}
                 >
                   <ShoppingCart size={20} />
-                  {stock === 0 ? "Agotado" : "Añadir al carrito"}
+                  {stock === 0 ? "Agotado" : adding ? "Añadiendo..." : "Añadir al carrito"}
                 </button>
               </>
             ) : !isAuthenticated ? (

@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Phone, ShieldCheck, ChevronRight, Pencil, Home, Eye, EyeOff, Plus, Check, X, Calendar
+  Phone, ShieldCheck, ChevronRight, Pencil, Home, Eye, EyeOff, Plus, Check, X, Calendar, BadgeCheck
 } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import styles from "./perfil.module.css";
@@ -20,7 +20,7 @@ export default function PerfilPage() {
 
   const [showPass, setShowPass] = useState({ current: false, new: false, confirm: false });
 
-  const [formData, setFormData] = useState({ first_name: "", last_name: "", phone: "" });
+  const [formData, setFormData] = useState({ first_name: "", last_name: "", phone: "", dni: "" });
   const [passwordData, setPasswordData] = useState({
     current_password: "",
     new_password: "",
@@ -34,6 +34,7 @@ export default function PerfilPage() {
         first_name: profile.first_name || "",
         last_name: profile.last_name || "",
         phone: profile.phone || "",
+        dni: profile.dni || "",
       });
       setAvatarUrl(profile.avatar_url || "");
     }
@@ -50,6 +51,7 @@ export default function PerfilPage() {
         first_name: profile.first_name || "",
         last_name: profile.last_name || "",
         phone: profile.phone || "",
+        dni: profile.dni || "",
       });
       setAvatarUrl(profile.avatar_url || "");
     }
@@ -117,7 +119,7 @@ export default function PerfilPage() {
 
     try {
       await updateAvatar(avatarUrl);
-      await refetch(); 
+      await refetch();
 
       toast.success("Avatar actualizado");
     } catch (err: any) {
@@ -166,6 +168,9 @@ export default function PerfilPage() {
                 <div className={styles.miniStats}>
                   <div className={styles.statItem}><Phone size={14} /> {profile.phone || "---"}</div>
                   <div className={styles.statItem}><ShieldCheck size={14} /> {profile.auth_provider}</div>
+                  <div className={styles.statItem}>
+                    <BadgeCheck size={14} /> {profile.dni || "---"}
+                  </div>
                   {profile.created_at && (
                     <div className={styles.statItem}>
                       <Calendar size={14} /> Miembro desde {formatDate(profile.created_at)}
@@ -230,6 +235,17 @@ export default function PerfilPage() {
                       disabled={!isEditingProfile}
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                      className={!isEditingProfile ? styles.disabledInput : ""}
+                    />
+                  </div>
+                  <div className={styles.group}>
+                    <label>DNI</label>
+                    <input
+                      disabled={!isEditingProfile}
+                      value={formData.dni}
+                      onChange={e => setFormData({ ...formData, dni: e.target.value.replace(/\D/g, "").slice(0, 8) })}
+                      placeholder="8 dígitos"
+                      maxLength={8}
                       className={!isEditingProfile ? styles.disabledInput : ""}
                     />
                   </div>
