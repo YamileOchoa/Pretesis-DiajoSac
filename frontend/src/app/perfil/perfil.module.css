@@ -12,20 +12,49 @@
   margin: 0 auto;
   padding: 10px 20px 40px;
 }
+.headerTitle {
+  margin: 0;
+  line-height: 1.2;
+}
+.headerTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.headerIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #01b051, #019745);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(1, 176, 81, 0.25);
+}
+.headerSection {
+  margin-bottom: 28px;
+}
+
 .headerSection h1 {
   font-size: 28px;
   font-weight: 800;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   color: #0f172a;
 }
 .breadcrumb {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
+  gap: 8px;
+  font-size: 13px;
   color: #64748b;
-  margin-bottom: 40px;
   flex-wrap: wrap;
+}
+.headerText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .breadcrumb a {
   text-decoration: none;

@@ -118,7 +118,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                     S/ {unitPrice.toFixed(2)}
                   </span>
                   <p className={styles.priceNote}>
-                    Precio sin IGV · Recojo gratuito en tienda
+                    Precio con IGV · Recojo gratuito en tienda
                   </p>
                   {stock === 0 && (
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-600 border border-red-200 w-max mt-2">

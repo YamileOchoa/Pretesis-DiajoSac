@@ -133,14 +133,24 @@ export default function PerfilPage() {
       <Navbar hasHero={false} />
       <main className={styles.mainContainer}>
         <div className={styles.contentLimit}>
-
+          {/* Header */}
           <div className={styles.headerSection}>
-            <h1>Mi Perfil</h1>
-            <nav className={styles.breadcrumb}>
-              <Link href="/"><Home size={14} /> Inicio</Link>
-              <ChevronRight size={12} />
-              <Link href="/perfil" className="text-semibold">Mi perfil</Link>
-            </nav>
+            <div className={styles.headerTop}>
+
+              <div className={styles.headerIcon}>
+                <Home size={26} />
+              </div>
+              <div className={styles.headerText}>
+                <h1 className={styles.headerTitle}>Mi perfil</h1>
+                <nav className={styles.breadcrumb} aria-label="Migas de pan">
+                  <Link href="/">
+                    <Home size={13} /> Inicio
+                  </Link>
+                  <ChevronRight size={11} />
+                  <span className={styles.breadcrumbActive}>Mi perfil</span>
+                </nav>
+              </div>
+            </div>
           </div>
 
           <div className={styles.mainLayout}>
