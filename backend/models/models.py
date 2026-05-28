@@ -415,3 +415,31 @@ class CartItem(Base):
     cart    = relationship("Cart", back_populates="items")
     product = relationship("Product")
     variant = relationship("ProductVariant")
+
+# =====================
+# HISTORIAL DE COMPRAS (desnormalizado para recomendaciones)
+# =====================
+class PurchaseHistory(Base):
+    __tablename__ = 'purchase_history'
+    id           = Column(Integer, primary_key=True, index=True)
+    user_id      = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False, index=True)
+    product_id   = Column(Integer, ForeignKey("products.id"), nullable=False, index=True)
+    category_id  = Column(Integer, ForeignKey("categories.id"), nullable=False, index=True)
+    brand_id     = Column(Integer, ForeignKey("brands.id"), nullable=True, index=True)
+    quantity     = Column(Integer, nullable=False)
+    purchased_at = Column(DateTime(timezone=True), nullable=False)
+
+    user     = relationship("User")
+    product  = relationship("Product")
+    category = relationship("Category")
+    brand    = relationship("Brand")
+
+# =====================
+# CONTROL DE TOKENS GEMINI
+# =====================
+class GeminiTokenUsage(Base):
+    __tablename__ = 'gemini_token_usage'
+    id           = Column(Integer, primary_key=True, index=True)
+    date         = Column(DateTime(timezone=True), server_default=func.now(), nullable=False, index=True)
+    tokens_used  = Column(Integer, default=0, nullable=False)
+    request_type = Column(String(50), nullable=True)
