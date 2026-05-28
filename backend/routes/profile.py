@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from config.db import get_session
-from config.dependencies import get_current_user
+from config.auth import get_current_user
 from config.security import verify_password, hash_password
 from models.models import User, AuthProvider
 from schemas.profile import ProfileResponse, ProfileUpdate, PasswordChange, AvatarUpdate
