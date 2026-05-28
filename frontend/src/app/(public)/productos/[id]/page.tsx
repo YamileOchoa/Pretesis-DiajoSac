@@ -4,6 +4,7 @@ import { getProductById, getProducts } from "@/libs/api/productApi";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedProducts from "@/components/RelatedProducts";
 import ProductDetail from "./ProductDetail";
+import TrackProductView from "./TrackProductView";
 import styles from "./product-page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -27,12 +28,15 @@ export default async function ProductPage({
       1,
       10,
       [],
-      [product.category.id]
+      [product.category.id],
     );
 
     const breadcrumbItems = [
       { label: "Productos", href: "/productos" },
-      { label: product.category.name, href: `/productos?category=${product.category.id}` },
+      {
+        label: product.category.name,
+        href: `/productos?category=${product.category.id}`,
+      },
       { label: product.name, href: `/productos/${id}`, current: true },
     ];
 
@@ -43,6 +47,7 @@ export default async function ProductPage({
         </section>
 
         <ProductDetail product={product} />
+        <TrackProductView id={parseInt(id)} />
 
         {relatedProducts.items.length > 0 && (
           <RelatedProducts

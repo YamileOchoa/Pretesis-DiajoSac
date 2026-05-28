@@ -1,18 +1,25 @@
 from fastapi import APIRouter, HTTPException, Query, Depends
+from fastapi.security import OAuth2PasswordBearer
 from fastapi_pagination import Page, Params, add_pagination
 from fastapi_pagination.ext.sqlalchemy import paginate
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.future import select
 from typing import List, Optional
 from decimal import Decimal
-
-from models.models import Product
+from config.dependencies import get_current_user_optional
+from models.models import Product, ProductView
 from schemas.product import ProductDetail, ProductFullDetail
 from config.db import get_session
+from config.security import decode_token
+from jose import JWTError
 
 product = APIRouter(prefix="/products", tags=["products"])
 add_pagination(product)
 
+
+# =====================
+# LISTADO DE PRODUCTOS (con filtros y paginación)
+# =====================
 @product.get("/", response_model=Page[ProductDetail])
 async def get_products(
     brand:      Optional[List[int]] = Query(None, alias="brand_id"),
@@ -53,8 +60,15 @@ async def get_products(
     return paginate(session, query, params)
 
 
+# =====================
+# DETALLE DE PRODUCTO + REGISTRO DE VISTA
+# =====================
 @product.get("/{id}", response_model=ProductFullDetail)
-async def get_product(id: int, session: Session = Depends(get_session)):
+async def get_product(
+    id:           int,
+    session:      Session = Depends(get_session),
+    current_user          = Depends(get_current_user_optional)
+):
     query = (
         select(Product)
         .where(Product.id == id)
@@ -66,10 +80,19 @@ async def get_product(id: int, session: Session = Depends(get_session)):
         )
     )
 
-    result = session.execute(query)
+    result      = session.execute(query)
     product_row = result.scalars().first()
 
     if product_row is None:
         raise HTTPException(status_code=404, detail="Producto no encontrado")
+
+    # registrar vista solo si el usuario está autenticado
+    if current_user:
+        vista = ProductView(
+            user_id    = current_user.id,
+            product_id = id
+        )
+        session.add(vista)
+        session.commit()
 
     return product_row
