@@ -20,6 +20,7 @@ from routes.webinar_registrations import webinar_registrations
 from routes.cart import cart_router
 from routes.checkout import checkout_router
 from routes.orders import orders_router
+from routes.recommendations import router as recommendations_router
 
 # Auth
 from routes.auth import auth
@@ -74,18 +75,19 @@ app.add_middleware(
 )
 
 # ── Rutas públicas ──────────────────────────────
-app.include_router(category,              prefix="/api")
-app.include_router(product,               prefix="/api")
-app.include_router(brand,                 prefix="/api")
-app.include_router(contact_form_router,   prefix="/api")
-app.include_router(guide,                 prefix="/api")
-app.include_router(video_categories,      prefix="/api")
-app.include_router(training_videos,       prefix="/api")
-app.include_router(webinars,              prefix="/api")
-app.include_router(webinar_registrations, prefix="/api")
-app.include_router(cart_router,           prefix="/api")
-app.include_router(checkout_router,       prefix="/api")
-app.include_router(orders_router,         prefix="/api")
+app.include_router(category,                prefix="/api")
+app.include_router(product,                 prefix="/api")
+app.include_router(brand,                   prefix="/api")
+app.include_router(contact_form_router,     prefix="/api")
+app.include_router(guide,                   prefix="/api")
+app.include_router(video_categories,        prefix="/api")
+app.include_router(training_videos,         prefix="/api")
+app.include_router(webinars,                prefix="/api")
+app.include_router(webinar_registrations,   prefix="/api")
+app.include_router(cart_router,             prefix="/api")
+app.include_router(checkout_router,         prefix="/api")
+app.include_router(orders_router,           prefix="/api")
+app.include_router(recommendations_router,  prefix="/api")
 
 # ── Auth ────────────────────────────────────────
 app.include_router(auth,           prefix="/api")
