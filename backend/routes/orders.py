@@ -1,15 +1,19 @@
+import io
 import uuid
 from typing import Optional
+
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session, selectinload
-from sqlalchemy import desc, func
+from sqlalchemy import desc
 
 from config.db import get_session
-from models.models import Order, OrderItem, Payment, OrderStatus
-from schemas.order import (OrderDetail, OrderListResponse, OrderSummary, OrderPaymentDetail
-)
 from config.auth import get_current_user
-from models.models import User
+from models.models import Order, OrderItem, Payment, OrderStatus, User
+from schemas.order import (
+    OrderDetail, OrderListResponse, OrderSummary, OrderPaymentDetail
+)
+from utils.comprobante_generator import generar_comprobante_pdf
 
 orders_router = APIRouter(prefix="/orders", tags=["Orders"])
 
@@ -19,18 +23,14 @@ orders_router = APIRouter(prefix="/orders", tags=["Orders"])
 # ══════════════════════════════════════════════════════════════
 @orders_router.get("", response_model=OrderListResponse, summary="Historial de pedidos del cliente")
 def get_orders(
-    page   : int            = Query(1, ge=1),
-    limit  : int            = Query(10, ge=1, le=50),
-    status : Optional[str]  = Query(None, description="Filtrar por estado: pendiente, confirmado, listo, entregado, cancelado"),
-    session: Session        = Depends(get_session),
-    user   : User           = Depends(get_current_user),
+    page   : int           = Query(1, ge=1),
+    limit  : int           = Query(10, ge=1, le=50),
+    status : Optional[str] = Query(None, description="Filtrar por estado: pendiente, confirmado, listo, entregado, cancelado"),
+    session: Session       = Depends(get_session),
+    user   : User          = Depends(get_current_user),
 ):
-    query = (
-        session.query(Order)
-        .filter(Order.client_id == user.id)
-    )
+    query = session.query(Order).filter(Order.client_id == user.id)
 
-    # Filtro por estado
     if status:
         try:
             status_enum = OrderStatus(status)
@@ -38,8 +38,8 @@ def get_orders(
         except ValueError:
             raise HTTPException(status_code=400, detail=f"Estado inválido: {status}")
 
-    total = query.count()
-    pages = max(1, (total + limit - 1) // limit)
+    total  = query.count()
+    pages  = max(1, (total + limit - 1) // limit)
     offset = (page - 1) * limit
 
     orders = (
@@ -130,4 +130,43 @@ def get_order_detail(
             amount         = payment.amount,
             paid_at        = payment.paid_at,
         ) if payment else None,
+    )
+
+
+# ══════════════════════════════════════════════════════════════
+#  GET /api/orders/{order_id}/comprobante — Descarga el PDF
+# ══════════════════════════════════════════════════════════════
+@orders_router.get("/{order_id}/comprobante", summary="Descargar comprobante en PDF")
+def descargar_comprobante(
+    order_id: uuid.UUID,
+    session : Session = Depends(get_session),
+    user    : User    = Depends(get_current_user),
+):
+    order = (
+        session.query(Order)
+        .filter(Order.id == order_id)
+        .options(
+            selectinload(Order.client),
+            selectinload(Order.payments),
+            selectinload(Order.items).selectinload(OrderItem.product),
+            selectinload(Order.items).selectinload(OrderItem.variant),
+        )
+        .first()
+    )
+
+    if not order:
+        raise HTTPException(status_code=404, detail="Pedido no encontrado")
+
+    if str(order.client_id) != str(user.id):
+        raise HTTPException(status_code=403, detail="No autorizado")
+
+    pdf_bytes      = generar_comprobante_pdf(order)
+    order_id_short = str(order.id).upper().replace("-", "")[:8]
+
+    return StreamingResponse(
+        io.BytesIO(pdf_bytes),
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f"attachment; filename=comprobante-{order_id_short}.pdf"
+        },
     )

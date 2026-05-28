@@ -94,7 +94,6 @@ def process_checkout(
 
         total += unit_price * item.quantity
         
-        # ── 3. Obtener token MP ────────────────────────────────────
     mp_token = None
  
     if body.card_data:
@@ -116,7 +115,6 @@ def process_checkout(
         raise HTTPException(status_code=422, detail="Se requiere card_data o mp_token")
 
     # ── 4. Llamar a Mercado Pago ───────────────────────────────
-# ── 4. Llamar a Mercado Pago ───────────────────────────────
     description = _build_description(cart.items)
     mp_data     = None
     mp_error    = None
@@ -126,7 +124,7 @@ def process_checkout(
     if not is_yape:
         try:
             mp_data = mercadopago_service.charge_card(
-                token           = mp_token,  # ← era body.mp_token, debe ser mp_token
+                token           = mp_token,  
                 amount          = float(total),
                 description     = description,
                 payer_email     = user.email,
