@@ -225,7 +225,11 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
                     tag="a"
                     variant="outline"
                     color="primary"
-                    className={styles.loginBtn}
+                    className={
+                      isMobile || menuOpen
+                        ? `${styles.loginBtn} !text-[var(--primary-color-500)] !border-[var(--primary-color-500)] !bg-transparent`
+                        : styles.loginBtn
+                    }
                     href="/login"
                     onClick={() => setMenuOpen(false)}
                   >
@@ -245,6 +249,7 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
                 </li>
               </div>
             )}
+
 
             {/* ── DESKTOP: carrito + dropdown usuario ── */}
             {isAuth && !isMobile && (

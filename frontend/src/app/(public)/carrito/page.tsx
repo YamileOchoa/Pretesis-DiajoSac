@@ -41,9 +41,12 @@ interface CompletedOrder {
   total: number;
   items: ReturnType<typeof useCart>["cartItems"];
   paymentMethod: PaymentMethod;
+  paymentLabel?: string;
+  customerName?: string;
+  email?: string;
+  phone?: string;
   yapePhone?: string;
   yapeCode?: string;
-  paymentLabel?: string;
 }
 
 const STORE_ADDRESS = "Av. Nicolás de Piérola 123, Oficina 402, Lima, Perú";
@@ -56,13 +59,13 @@ export default function CheckoutPage() {
   const { showToast } = useToast();
   const { cartItems, updateQuantity, removeItem, clearCart, cartTotal, cartCount } = useCart();
 
-  const [mounted, setMounted]   = useState(false);
-  const [step, setStep]         = useState<Step>(1);
+  const [mounted, setMounted]       = useState(false);
+  const [step, setStep]             = useState<Step>(1);
   const [buyerEmail, setBuyerEmail] = useState("");
-  const [phone, setPhone]       = useState("");
-  const [buyerDni, setBuyerDni] = useState("");
-  const [dniError, setDniError] = useState("");
-  const [notes, setNotes]       = useState("");
+  const [phone, setPhone]           = useState("");
+  const [buyerDni, setBuyerDni]     = useState("");
+  const [dniError, setDniError]     = useState("");
+  const [notes, setNotes]           = useState("");
   const { profile, updateUserProfile } = useProfile();
 
   useEffect(() => {
@@ -71,13 +74,13 @@ export default function CheckoutPage() {
     if (profile.dni)   setBuyerDni((d) => d || profile.dni!);
   }, [profile]);
 
-  const [paymentMethod, setPaymentMethod]         = useState<PaymentMethod>("card");
-  const [yapePhone, setYapePhone]                 = useState("");
-  const [yapeCode, setYapeCode]                   = useState("");
-  const [yapePhoneError, setYapePhoneError]       = useState("");
+  const [paymentMethod, setPaymentMethod]             = useState<PaymentMethod>("card");
+  const [yapePhone, setYapePhone]                     = useState("");
+  const [yapeCode, setYapeCode]                       = useState("");
+  const [yapePhoneError, setYapePhoneError]           = useState("");
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
-  const [paymentError, setPaymentError]           = useState<string | null>(null);
-  const [completedOrder, setCompletedOrder]       = useState<CompletedOrder | null>(null);
+  const [paymentError, setPaymentError]               = useState<string | null>(null);
+  const [completedOrder, setCompletedOrder]           = useState<CompletedOrder | null>(null);
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -153,6 +156,11 @@ export default function CheckoutPage() {
         items:         snapshot,
         paymentMethod: "card",
         paymentLabel:  "Tarjeta (Mercado Pago)",
+        customerName:  profile?.first_name
+          ? `${profile.first_name} ${profile.last_name ?? ""}`.trim()
+          : buyerEmail,
+        email:         buyerEmail,
+        phone:         phone,
       });
       await clearCart();
       setStep(4);
@@ -161,7 +169,7 @@ export default function CheckoutPage() {
     } finally {
       setIsProcessingPayment(false);
     }
-  }, [cartItems, cartTotal, notes, clearCart, handleCheckoutError]);
+  }, [cartItems, cartTotal, notes, clearCart, handleCheckoutError, profile, buyerEmail, phone]);
 
   // ── Pago con Yape ─────────────────────────────────────────
   const handleYapeSubmit = useCallback(async () => {
@@ -194,9 +202,14 @@ export default function CheckoutPage() {
         total:         Number(data.total_amount || cartTotal),
         items:         snapshot,
         paymentMethod: "yape",
+        paymentLabel:  `Yape (${yapePhone})`,
+        customerName:  profile?.first_name
+          ? `${profile.first_name} ${profile.last_name ?? ""}`.trim()
+          : buyerEmail,
+        email:         buyerEmail,
+        phone:         phone,
         yapePhone,
         yapeCode,
-        paymentLabel:  `Yape (${yapePhone})`,
       });
       await clearCart();
       setStep(4);
@@ -205,7 +218,7 @@ export default function CheckoutPage() {
     } finally {
       setIsProcessingPayment(false);
     }
-  }, [yapePhone, yapeCode, notes, cartItems, cartTotal, clearCart, showToast, handleCheckoutError]);
+  }, [yapePhone, yapeCode, notes, cartItems, cartTotal, clearCart, showToast, handleCheckoutError, profile, buyerEmail, phone]);
 
   const handleBuyerContinue = async () => {
     const dni = buyerDni.trim();
@@ -317,7 +330,7 @@ export default function CheckoutPage() {
           completedOrder={completedOrder}
           STORE_ADDRESS={STORE_ADDRESS}
           STORE_HOURS={STORE_HOURS}
-          handleDownloadReceipt={() => showToast("El comprobante será enviado a tu correo.", "info")}
+          handleDownloadReceipt={() => {}}
         />
       )}
     </div>

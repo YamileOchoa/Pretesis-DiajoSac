@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Phone, ShieldCheck, ChevronRight, Pencil, Home, Eye, EyeOff, Plus, Check, X, Calendar
+  Phone, ShieldCheck, ChevronRight, Pencil, Home, Eye, EyeOff, Plus, Check, X, Calendar, BadgeCheck
 } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import styles from "./perfil.module.css";
@@ -119,7 +119,7 @@ export default function PerfilPage() {
 
     try {
       await updateAvatar(avatarUrl);
-      await refetch(); 
+      await refetch();
 
       toast.success("Avatar actualizado");
     } catch (err: any) {
@@ -168,6 +168,9 @@ export default function PerfilPage() {
                 <div className={styles.miniStats}>
                   <div className={styles.statItem}><Phone size={14} /> {profile.phone || "---"}</div>
                   <div className={styles.statItem}><ShieldCheck size={14} /> {profile.auth_provider}</div>
+                  <div className={styles.statItem}>
+                    <BadgeCheck size={14} /> {profile.dni || "---"}
+                  </div>
                   {profile.created_at && (
                     <div className={styles.statItem}>
                       <Calendar size={14} /> Miembro desde {formatDate(profile.created_at)}

@@ -215,7 +215,24 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (isAuthenticated) {
         try {
-          await deleteCartItemApi(itemId);
+          let realItemId = itemId;
+          if (itemId > 9_999_999_999) {
+            const freshData = await import("@/libs/api/cartApi").then((m) => m.getCart());
+            const freshItem = freshData.items.find(
+              (i) =>
+                i.product_id === item?.product_id &&
+                i.variant_id === item?.variant_id
+            );
+            if (freshItem) {
+              realItemId = freshItem.id;
+              const freshUpdated = freshData.items.filter((i) => i.id !== realItemId);
+              setCartItems(freshUpdated);
+              persistCart(freshUpdated);
+            } else {
+              return;
+            }
+          }
+          await deleteCartItemApi(realItemId);
         } catch (error: any) {
           // Revert on error
           setCartItems(prevItems);

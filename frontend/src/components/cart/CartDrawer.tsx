@@ -6,6 +6,7 @@ import Link from "next/link";
 import { X, Minus, Plus, Trash2, ShoppingCart as CartIcon, ArrowRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/context/ToastContext";
+import { ArrowLeft } from "lucide-react";
 import styles from "./CartDrawer.module.css";
 
 const CartDrawer: React.FC = () => {
@@ -205,9 +206,9 @@ const CartDrawer: React.FC = () => {
                 <span>Continuar Compra</span>
                 <ArrowRight size={18} />
               </Link>
-              <button className={styles.continueShoppingBtn} onClick={closeCart}>
-                Regresar a la tienda
-              </button>
+              <Link href="/productos" className={styles.continueShoppingBtn} onClick={closeCart}>
+                <ArrowLeft size={16} /> Regresar a la tienda
+              </Link>
             </div>
           </>
         )}

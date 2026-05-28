@@ -60,6 +60,8 @@
   padding: 0.5rem;
   touch-action: manipulation;
   color: white;
+  z-index: 1010;
+  position: relative;
 }
 
 .navbarDark .menuToggle {
@@ -70,6 +72,11 @@
 .navbarNoHero .menuToggle,
 :global(.navbar-scrolled) .menuToggle {
   color: var(--black-color);
+}
+
+/* Cuando el menú está abierto la X debe verse sobre el fondo blanco */
+.menuToggle[aria-expanded="true"] {
+  color: var(--black-color) !important;
 }
 
 .iconLinkMobile {
@@ -487,7 +494,7 @@
   }
 }
 
-/* Login Button Contrast */
+/* Login Button Contrast — solo desktop con hero oscuro */
 .navbarDark:not(:global(.navbar-scrolled)) .loginBtn {
   color: white !important;
   border-color: white !important;
@@ -497,6 +504,22 @@
   background-color: rgba(255, 255, 255, 0.1) !important;
   color: white !important;
 }
+
+/* En mobile/tablet el menú tiene fondo blanco → el botón SIEMPRE debe ser verde */
+@media (max-width: 1023px) {
+  .menuContainer .loginBtn {
+    color: var(--primary-color-500) !important;
+    border-color: var(--primary-color-500) !important;
+    background-color: transparent !important;
+    border-width: 2px !important;
+  }
+
+  .menuContainer .loginBtn:hover {
+    background-color: rgba(1, 140, 65, 0.08) !important;
+    color: var(--primary-color-500) !important;
+  }
+}
+
 
 /* Auth and User Wrappers */
 .authWrapper,
@@ -579,6 +602,19 @@
   .iconLink svg,
   .logoutBtn svg {
     margin-right: 12px;
+  }
+
+  /* Botón "Iniciar Sesión" en mobile/tablet: outline verde */
+  .loginBtn {
+    color: var(--primary-color-500) !important;
+    border-color: var(--primary-color-500) !important;
+    background: transparent !important;
+    border-width: 2px !important;
+  }
+
+  .loginBtn:hover {
+    background-color: rgba(1, 140, 65, 0.08) !important;
+    color: var(--primary-color-500) !important;
   }
 }
 

@@ -350,6 +350,7 @@
 .totalValue {
   font-size: 1.4rem;
   font-weight: 700;
+  color: var(--primary-color-500);
 }
 
 /* =========================
@@ -381,15 +382,23 @@
 }
 
 .continueShoppingBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  width: 100%;
+
   background: none;
   border: 1px solid rgba(0, 0, 0, 0.1);
 
-  padding: 0.75rem;
+  padding: 0.75rem 1rem;
   border-radius: 10px;
 
   cursor: pointer;
 
   color: var(--gray-color);
+  text-decoration: none;
 
   transition: all 0.2s ease;
 }
@@ -398,7 +407,6 @@
   background-color: rgba(0, 0, 0, 0.03);
   color: var(--black-color);
 }
-
 /* =========================
    EMPTY STATE
 ========================= */
