@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import styles from "./ConfirmationStep.module.css";
 import shared from "../checkoutShared.module.css";
-import { generateReceipt } from "@/libs/utils/generateReceipt";
+import { downloadOrderReceiptApi } from "@/libs/api/ordersApi";
 
 interface Props {
   completedOrder: any;
@@ -22,31 +22,13 @@ export default function ConfirmationStep({
   STORE_HOURS,
 }: Props) {
 
-  const handleDownload = () => {
-    if (!completedOrder) return;
-
-    // Mapear cartItems al formato del recibo
-    const items = (completedOrder.items ?? []).map((item: any) => ({
-      name: item.product?.name ?? item.name ?? "Producto",
-      quantity: item.quantity ?? 1,
-      price: Number(item.variant?.price ?? item.product?.price ?? item.price ?? 0),
-      variant: item.variant?.size || item.variant?.color
-        ? `${item.variant?.size ?? ""} ${item.variant?.color ?? ""}`.trim()
-        : null,
-    }));
-
-    generateReceipt({
-      orderId: completedOrder.id ?? "000000",
-      date: new Date(),
-      customerName: completedOrder.customerName ?? "—",
-      email: completedOrder.email ?? "",
-      phone: completedOrder.phone ?? "",
-      paymentLabel: completedOrder.paymentLabel ?? "Tarjeta",
-      items,
-      total: Number(completedOrder.total ?? 0),
-      storeAddress: STORE_ADDRESS,
-      storeHours: STORE_HOURS,
-    });
+  const handleDownload = async () => {
+    if (!completedOrder?.id) return;
+    try {
+      await downloadOrderReceiptApi(completedOrder.id);
+    } catch (err) {
+      console.error("Error descargando comprobante:", err);
+    }
   };
 
   return (

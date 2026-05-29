@@ -86,15 +86,6 @@ export function OrderCard({ order, onViewDetail }: OrderCardProps) {
         </div>
         <div className={styles.cardActions}>
           <button
-            className={styles.btnReceipt}
-            disabled
-            title="Próximamente disponible"
-            aria-disabled="true"
-          >
-            <FileText size={13} />
-            Comprobante
-          </button>
-          <button
             className={styles.btnDetail}
             onClick={() => onViewDetail(order.id)}
             aria-label={`Ver detalle del pedido ${formatOrderId(order.id)}`}

@@ -111,3 +111,26 @@ export const getOrderDetailApi = async (
     throw errorHandler(error);
   }
 };
+
+/** GET /api/orders/{order_id}/comprobante — descargar PDF real */
+export async function downloadOrderReceiptApi(orderId: string): Promise<void> {
+  try {
+    const response = await axiosClientInstance.get(`/orders/${orderId}/comprobante`, {
+      responseType: "blob",
+    });
+    
+    const blob = new Blob([response.data], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+    
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `comprobante-${orderId.slice(0, 8).toUpperCase()}.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    throw errorHandler(error);
+  }
+}

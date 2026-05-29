@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { X, Download, Package } from "lucide-react";
-import { getOrderDetailApi, type OrderDetail } from "@/libs/api/ordersApi";
+import { getOrderDetailApi, downloadOrderReceiptApi, type OrderDetail } from "@/libs/api/ordersApi";
 import { StatusChip } from "./OrderCard";
 import styles from "../mis-pedidos.module.css";
 
@@ -27,6 +27,15 @@ export function OrderDetailModal({ orderId, onClose }: DetailModalProps) {
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const handleDownloadReceipt = async () => {
+    if (!order?.id) return;
+    try {
+      await downloadOrderReceiptApi(order.id);
+    } catch (err) {
+      console.error("Error descargando comprobante:", err);
+    }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -208,9 +217,8 @@ export function OrderDetailModal({ orderId, onClose }: DetailModalProps) {
         <div className={styles.modalFooter}>
           <button
             className={styles.btnReceipt}
-            disabled
-            title="Próximamente disponible"
-            aria-label="Descargar comprobante (no disponible)"
+            onClick={handleDownloadReceipt}
+            aria-label="Descargar comprobante"
           >
             <Download size={14} />
             Descargar comprobante
