@@ -5,219 +5,152 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gracias por tu compra</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body
-    style="
-      margin: 0;
-      padding: 0;
-      background-color: #f6f6f6;
-      font-family: &quot;Inter&quot;, Arial, sans-serif;
-    "
-  >
-    <table
-      width="100%"
-      cellpadding="0"
-      cellspacing="0"
-      style="background-color: #f6f6f6; padding: 40px 0"
-    >
+  <body style="margin:0;padding:0;background-color:#f2f4f3;font-family:'DM Sans',Arial,sans-serif;">
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f2f4f3;padding:40px 0;">
       <tr>
         <td align="center">
-          <table
-            width="600"
-            cellpadding="0"
-            cellspacing="0"
-            style="
-              background: #ffffff;
-              border-radius: 8px;
-              overflow: hidden;
-              border: 1px solid #e8e8e8;
-            "
-          >
-            <!-- HEADER -->
-            <tr>
-              <td style="padding: 32px 40px; border-bottom: 1px solid #f0f0f0">
-                <img
-                  src="https://res.cloudinary.com/dwdb2ozng/image/upload/v1738601976/brands/logo.png"
-                  alt="DIAJO SAC"
-                  height="36"
-                  style="display: block"
-                />
-              </td>
-            </tr>
+          <table width="600" cellpadding="0" cellspacing="0"
+            style="background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e0e4e2;">
 
-            <!-- BODY -->
+            <!-- ═══ HEADER OSCURO (Opción 3) ═══ -->
             <tr>
-              <td style="padding: 40px 40px 32px">
-                <p
-                  style="
-                    margin: 0 0 8px;
-                    font-size: 13px;
-                    color: #999;
-                    letter-spacing: 0.5px;
-                    text-transform: uppercase;
-                  "
-                >
-                  Confirmación de pedido
-                </p>
-                <h1
-                  style="
-                    margin: 0 0 24px;
-                    font-size: 24px;
-                    font-weight: 600;
-                    color: #111;
-                  "
-                >
-                  ¡Gracias por tu compra, $first_name!
-                </h1>
-                <p
-                  style="
-                    margin: 0 0 24px;
-                    font-size: 15px;
-                    color: #444;
-                    line-height: 1.6;
-                  "
-                >
-                  Recibimos tu pedido
-                  <strong style="color: #111">#$short_id</strong> correctamente.
-                  En breve lo confirmaremos y te avisaremos cuando esté listo
-                  para recoger.
-                </p>
-
-                <!-- RESUMEN -->
-                <table
-                  width="100%"
-                  cellpadding="0"
-                  cellspacing="0"
-                  style="
-                    background: #f9f9f9;
-                    border-radius: 6px;
-                    border: 1px solid #efefef;
-                    margin-bottom: 28px;
-                  "
-                >
+              <td style="background:#04342C;padding:28px 40px 24px;">
+                <table width="100%" cellpadding="0" cellspacing="0">
                   <tr>
-                    <td style="padding: 20px 24px">
-                      <p
-                        style="
-                          margin: 0 0 12px;
-                          font-size: 12px;
-                          color: #999;
-                          text-transform: uppercase;
-                          letter-spacing: 0.5px;
-                        "
-                      >
-                        Resumen
+                    <td>
+                      <img
+                        src="https://res.cloudinary.com/dwdb2ozng/image/upload/v1738601976/brands/logo_white.png"
+                        alt="DIAJO SAC"
+                        height="36"
+                        style="display:block;filter:brightness(0) invert(1);"
+                      />
+                    </td>
+                    <td align="right" valign="middle">
+                      <span style="
+                        display:inline-block;
+                        background:#1D9E75;
+                        color:#ffffff;
+                        font-size:11px;
+                        font-weight:500;
+                        letter-spacing:0.5px;
+                        padding:5px 14px;
+                        border-radius:20px;
+                      ">Confirmación de pedido</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" style="padding-top:18px;border-top:1px solid rgb(255, 255, 255);margin-top:18px;">
+                      <!-- spacer -->
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" style="padding-top:6px;">
+                      <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:0.3px;">
+                        Equipos de Seguridad Industrial &nbsp;·&nbsp; www.diajosac.com
                       </p>
-                      <table width="100%" cellpadding="0" cellspacing="0">
-                        <tr>
-                          <td
-                            style="font-size: 14px; color: #666; padding: 4px 0"
-                          >
-                            N° de pedido
-                          </td>
-                          <td
-                            align="right"
-                            style="
-                              font-size: 14px;
-                              color: #111;
-                              font-weight: 500;
-                            "
-                          >
-                            #$short_id
-                          </td>
-                        </tr>
-                        <tr>
-                          <td
-                            style="font-size: 14px; color: #666; padding: 4px 0"
-                          >
-                            Total
-                          </td>
-                          <td
-                            align="right"
-                            style="
-                              font-size: 14px;
-                              color: #111;
-                              font-weight: 500;
-                            "
-                          >
-                            S/ $total_amount
-                          </td>
-                        </tr>
-                        <tr>
-                          <td
-                            style="font-size: 14px; color: #666; padding: 4px 0"
-                          >
-                            Estado
-                          </td>
-                          <td
-                            align="right"
-                            style="
-                              font-size: 14px;
-                              color: #111;
-                              font-weight: 500;
-                            "
-                          >
-                            Pendiente de confirmación
-                          </td>
-                        </tr>
-                      </table>
                     </td>
                   </tr>
                 </table>
+              </td>
+            </tr>
 
-                <p
-                  style="
-                    margin: 0 0 28px;
-                    font-size: 14px;
-                    color: #666;
-                    line-height: 1.6;
-                  "
-                >
-                  Te notificaremos por correo y en tu bandeja de notificaciones
-                  cuando el estado de tu pedido cambie.
+            <!-- ═══ BODY MINIMALISTA (Opción 2) ═══ -->
+            <tr>
+              <td style="padding:40px 40px 32px;">
+
+                <h1 style="margin:0 0 16px;font-size:23px;font-weight:600;color:#111;line-height:1.3;">
+                  ¡Gracias por tu compra, $first_name!
+                </h1>
+                <p style="margin:0 0 28px;font-size:15px;color:#555;line-height:1.65;">
+                  Recibimos tu pedido <strong style="color:#0F6E56;">#$short_id</strong> correctamente.
+                  En breve lo confirmaremos y te avisaremos cuando esté listo para recoger.
                 </p>
 
-                <a
-                  href="https://www.diajosac.com/mis-pedidos"
-                  style="
-                    display: inline-block;
-                    background: #111;
-                    color: #fff;
-                    text-decoration: none;
-                    padding: 12px 28px;
-                    border-radius: 6px;
-                    font-size: 14px;
-                    font-weight: 500;
-                  "
-                >
+                <!-- LÍNEA DIVISORIA SUTIL -->
+                <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+                  <tr><td style="border-top:1px solid #eeeeee;"></td></tr>
+                </table>
+
+                <!-- RESUMEN TIPO OPCIÓN 2 (limpio, con IGV desglosado) -->
+                <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+                  <tr>
+                    <td style="font-size:11px;color:#999;text-transform:uppercase;letter-spacing:0.6px;padding-bottom:14px;">
+                      Resumen del pedido
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size:14px;color:#666;padding:6px 0;border-bottom:1px solid #f5f5f5;">N° de pedido</td>
+                    <td align="right" style="font-size:14px;color:#111;font-weight:500;padding:6px 0;border-bottom:1px solid #f5f5f5;">#$short_id</td>
+                  </tr>
+                  <tr>
+                    <td style="font-size:14px;color:#666;padding:6px 0;border-bottom:1px solid #f5f5f5;">Estado</td>
+                    <td align="right" style="font-size:14px;padding:6px 0;border-bottom:1px solid #f5f5f5;">
+                      <span style="background:#E1F5EE;color:#085041;font-size:12px;font-weight:500;padding:3px 10px;border-radius:12px;">Pendiente de confirmación</span>
+                    </td>
+                  </tr>
+                  <!-- FILA TOTAL DESTACADA -->
+                  <tr>
+                    <td style="font-size:15px;color:#111;font-weight:600;padding:12px 0 0;">Total pagado</td>
+                    <td align="right" style="font-size:16px;color:#0F6E56;font-weight:600;padding:12px 0 0;">S/ $total_amount</td>
+                  </tr>
+                </table>
+
+                <p style="margin:0 0 28px;font-size:14px;color:#777;line-height:1.65;">
+                  Te notificaremos por correo y en tu bandeja de notificaciones cuando el estado de tu pedido cambie.
+                </p>
+
+                <!-- CTA -->
+                <a href="https://www.diajosac.com/mis-pedidos"
+                  style="display:inline-block;background:#04342C;color:#ffffff;text-decoration:none;padding:13px 30px;border-radius:6px;font-size:14px;font-weight:500;letter-spacing:0.2px;">
                   Ver mis pedidos
                 </a>
               </td>
             </tr>
 
-            <!-- FOOTER -->
+            <!-- ═══ PUNTO DE RECOJO (igual que la boleta) ═══ -->
             <tr>
-              <td style="padding: 24px 40px; border-top: 1px solid #f0f0f0">
-                <p style="margin: 0 0 4px; font-size: 13px; color: #999">
-                  ¿Tienes dudas? Contáctanos
-                </p>
-                <p style="margin: 0 0 2px; font-size: 13px; color: #666">
-                  📧 jmercado@diajosac.com &nbsp;|&nbsp; 📞 987-246-440
-                </p>
-                <p style="margin: 0 0 2px; font-size: 13px; color: #666">
-                  📍 Av. El Sauce 567, Surquillo, Lima, Perú
-                </p>
-                <p style="margin: 16px 0 0; font-size: 12px; color: #bbb">
-                  &copy; 2026 DIAJO SAC. Todos los derechos reservados.
-                </p>
+              <td style="padding:0 40px 28px;">
+                <table width="100%" cellpadding="0" cellspacing="0"
+                  style="background:#f8faf9;border:1px solid #d4ece3;border-radius:6px;">
+                  <tr>
+                    <td style="padding:16px 20px;">
+                      <p style="margin:0 0 6px;font-size:11px;color:#0F6E56;text-transform:uppercase;letter-spacing:0.6px;font-weight:500;">
+                        Punto de recojo
+                      </p>
+                      <p style="margin:0 0 2px;font-size:14px;color:#333;">
+                        Av. El Sauce 567, Surquillo, Lima, Perú
+                      </p>
+                      <p style="margin:0;font-size:13px;color:#777;">Lun–Vie 8am–6pm</p>
+                    </td>
+                  </tr>
+                </table>
               </td>
             </tr>
+
+            <!-- ═══ FOOTER ═══ -->
+            <tr>
+              <td style="padding:20px 40px 28px;border-top:1px solid #f0f0f0;">
+                  <p style="margin:0 0 6px;font-size:13px;color:#999;">
+                    ¿Tienes dudas? Contáctanos
+                  </p>
+                  <p style="margin:0 0 6px;font-size:13px;color:#666; line-height:1.6;">
+                    jmercado@diajosac.com &nbsp;|&nbsp; 987-246-440 &nbsp;|&nbsp; Av. El Sauce 567, Surquillo, Lima, Perú
+                  </p>
+                  <p style="margin:0;font-size:12px;color:#999;">
+                    © 2026 DIAJO SAC. Todos los derechos reservados.
+                  </p>
+              </td>
+            </tr>
+
           </table>
         </td>
       </tr>
     </table>
+
   </body>
 </html>
