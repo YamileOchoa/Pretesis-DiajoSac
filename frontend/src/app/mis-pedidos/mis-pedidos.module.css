@@ -322,21 +322,32 @@
 }
 
 .btnReceipt {
-  padding: 8px 16px;
+  padding: 8px 14px;
   border-radius: 8px;
-  border: 1.5px solid #e2e8f0;
-  background: #f8fafc;
-  color: #94a3b8;
+
+  border: 1.5px solid #01b051;
+  background: #f0fdf4;
+
+  color: #01b051;
   font-size: 13px;
   font-weight: 600;
-  cursor: not-allowed;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  opacity: 0.7;
-}
 
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  white-space: nowrap;
+
+  transition: all 0.18s ease;
+}
+.btnReceipt:hover:not(:disabled) {
+  background: #01b051;
+  color: white;
+  box-shadow: 0 2px 10px rgba(1, 176, 81, 0.2);
+}
 /* ── Estados de carga / vacío / error ───────────────────── */
 .stateBox {
   display: flex;
