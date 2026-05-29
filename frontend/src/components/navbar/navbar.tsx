@@ -7,6 +7,7 @@ import { ShoppingCart, User, LogOut, ChevronDown, Menu, X, ClipboardList } from 
 import Button from "@/components/ui/Button";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import styles from "./navbar.module.css";
 import { useProfile } from "@/hooks/useProfile";
 
@@ -108,9 +109,11 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
 
         <div className={styles.mobileControls}>
           {isAuth && isMobile && (
-            <button
-              onClick={() => {
-                openCart();
+            <>
+              <NotificationBell isScrolled={scrolled} />
+              <button
+                onClick={() => {
+                  openCart();
                 setMenuOpen(false);
               }}
               className={styles.iconLinkMobile}
@@ -121,6 +124,7 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
                 <span className={styles.cartBadge}>{cartCount}</span>
               )}
             </button>
+            </>
           )}
           <button
             className={styles.menuToggle}
@@ -254,6 +258,9 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
             {/* ── DESKTOP: carrito + dropdown usuario ── */}
             {isAuth && !isMobile && (
               <div className={styles.userWrapper}>
+                <li className={styles.navItem}>
+                  <NotificationBell isScrolled={scrolled} />
+                </li>
                 <li className={styles.navItem}>
                   <div className={styles.cartIconContainer}>
                     <button

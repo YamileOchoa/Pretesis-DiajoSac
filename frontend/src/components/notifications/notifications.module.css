@@ -1,0 +1,273 @@
+.bellWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* BOTÓN CAMPANA */
+.bellButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 12px;
+  position: relative;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* hover suave verde */
+.bellButton:hover {
+  background: rgba(22, 163, 74, 0.08);
+}
+
+/* ICONO CAMPANA (FIX IMPORTANTE) */
+.bellIcon {
+  color: #111827; /* ✅ FIX: antes estaba blanco fijo */
+  transition: all 0.2s ease;
+}
+
+/* navbar oscuro */
+.darkNavbar .bellIcon {
+  color: #ffffff;
+}
+
+/* hover */
+.bellButton:hover .bellIcon {
+  color: #15803d;
+  transform: scale(1.05);
+}
+
+/* BADGE */
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  height: 18px;
+  min-width: 18px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+/* DROPDOWN */
+.dropdownPanel {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  width: 340px;
+  max-width: 92vw; /* ✅ FIX responsive */
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eaeaea;
+  overflow: hidden;
+  animation: fadeIn 0.15s ease-out;
+  z-index: 9999;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADER */
+.header {
+  padding: 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* TAG */
+.unreadTag {
+  background: rgba(22, 163, 74, 0.12);
+  color: #16a34a;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+/* BOTONES */
+.actionButtonsRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.greenActionBtn {
+  background: rgba(22, 163, 74, 0.08);
+  color: #16a34a;
+  border: 1px solid rgba(22, 163, 74, 0.15);
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.greenActionBtn:hover {
+  background: rgba(22, 163, 74, 0.12);
+}
+
+.grayActionBtn {
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.grayActionBtn:hover {
+  background: #f1f5f9;
+}
+
+/* LISTA */
+.list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+/* ITEM */
+.item {
+  display: flex;
+  padding: 14px 16px;
+  gap: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.15s ease;
+}
+
+.item:hover {
+  background: #f9fafb;
+}
+
+.unreadBg {
+  background: rgba(22, 163, 74, 0.05);
+}
+
+/* ICONO */
+.iconContainer {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* TEXTO */
+.itemBody {
+  flex: 1;
+}
+
+.itemMainLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.itemTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.itemMessage {
+  font-size: 12.5px;
+  color: #6b7280;
+  margin: 2px 0;
+}
+
+.itemTime {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* DOT */
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #16a34a;
+  border-radius: 999px;
+}
+
+/* EMPTY */
+.emptyState {
+  padding: 40px 20px;
+  text-align: center;
+  color: #94a3b8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.emptyState p {
+  font-weight: 600;
+  color: #475569;
+  margin: 0;
+}
+
+.emptyIcon {
+  color: #cbd5e1;
+}
+.bellButton.dark {
+  color: #fff;
+}
+
+.bellButton.light {
+  color: #111827;
+}
+
+.bellIcon {
+  color: currentColor;
+}
+
+/* 📱 MOBILE FIX */
+@media (max-width: 480px) {
+  .dropdownPanel {
+    position: fixed;
+    top: 70px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
