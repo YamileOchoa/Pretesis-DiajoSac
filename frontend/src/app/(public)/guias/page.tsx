@@ -33,18 +33,22 @@ export default async function GuiasPage({ searchParams }: PageProps) {
         backgroundUrl="/images/blog-seguridad.webp" 
         darkHero={false}
         title={<>Conozca nuestro <span className="text-[#01b051]">blog de seguridad</span> en el trabajo</>}
-        paragraph={<>En esta sección, encontrarás recursos clave con recomendaciones prácticas para mantener un <span className="text-[#01b051]">entorno laboral seguro.</span> Nuestros blogs están diseñados para ayudar a empresas y trabajadores a cumplir con las mejores prácticas en seguridad industrial.</>}
+        paragraph={<>En esta sección, encontrarás recursos clave con recomendaciones prácticas para mantene
+        r un <span className="text-[#01b051]">entorno laboral seguro.</span> Nuestros blogs están diseñados 
+        para ayudar a empresas y trabajadores a cumplir con las mejores prácticas en seguridad industrial.</>}
+        stats={
+          <>
+            <div className="statItem">
+              <span className="statNumber">100+</span>
+              <span className="statLabel">GUÍAS DISPONIBLES</span>
+            </div>
+            <div className="statItem">
+              <span className="statNumber">100%</span>
+              <span className="statLabel">GRATIS</span>
+            </div>
+          </>
+        }
       >
-        <div className="flex gap-8 mt-8">
-          <div className="flex flex-col">
-            <span className="text-3xl font-bold text-[#01b051]">100+</span>
-            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">GUÍAS DISPONIBLES</span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-3xl font-bold text-[#01b051]">100%</span>
-            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">GRATIS</span>
-          </div>
-        </div>
       </HeroSection>
 
       <SectionContainer
