@@ -19,20 +19,23 @@ export default function AboutPage() {
         backgroundUrl="/images/Nosotros.webp"
         darkHero={false}
         title={
-          <>Protegemos lo que más importa: <span className="text-[#01b051]">Tu equipo de colaboradores</span></>
+          <>Protegemos lo que más importa: <span>Tu equipo de {" "}colaboradores</span></>
         }
         paragraph={
-          <>Nos enfocamos en ofrecer equipos de seguridad industrial que protegen la vida de los trabajadores. Con más de <span className="text-[#01b051] font-bold">18 años</span> de experiencia, nos hemos ganado la confianza de nuestros clientes y logrado construir una sólida reputación en el sector de la seguridad industrial en Perú.</>
+          <>Nos enfocamos en ofrecer equipos de seguridad industrial que protegen la vida de los trabajadores.
+           Con más de <span className="text-[#01b051] font-bold">18 años </span> 
+           de experiencia, nos hemos ganado la confianza de nuestros clientes y logrado construir 
+          una sólida reputación en el sector de la seguridad industrial en Perú.</>
         }
         stats={
           <>
-            <div className="flex flex-col items-center">
-              <span className="text-3xl font-bold text-[#01b051]">18</span>
-              <span className="text-xs font-semibold text-gray-500 tracking-wider">AÑOS PROTEGIENDO</span>
+            <div className="statItem">
+              <span className="statNumber">18</span>
+              <span className="statLabel">AÑOS PROTEGIENDO</span>
             </div>
-            <div className="flex flex-col items-center">
-              <span className="text-3xl font-bold text-[#01b051]">100%</span>
-              <span className="text-xs font-semibold text-gray-500 tracking-wider">COMPROMISO</span>
+            <div className="statItem">
+              <span className="statNumber">100%</span>
+              <span className="statLabel">COMPROMISO</span>
             </div>
           </>
         }
