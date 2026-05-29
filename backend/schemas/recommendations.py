@@ -4,13 +4,17 @@ from typing import Optional
 # =====================
 # SCHEMA DE PRODUCTO RECOMENDADO
 # =====================
+class BrandRecommended(BaseModel):
+    id: Optional[int]
+    name: str
+
 class ProductRecommended(BaseModel):
     id                  : int
     name                : str
     price               : Optional[float] = None
     image_url           : Optional[str]   = None
     category_id         : int
-    brand_id            : Optional[int]   = None
+    brand               : Optional[BrandRecommended] = None
     is_available_online : bool
     reason              : Optional[str]   = None  
     class Config:

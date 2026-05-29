@@ -47,7 +47,7 @@ const RelatedProducts: React.FC<RelatedProductsProps> = ({ products, currentProd
 
   return (
     <section className={styles.relatedProducts}>
-      <h2 className={styles.sectionTitle}>Productos Relacionados</h2>
+      <h2 className={styles.sectionTitle}>También podría interesarte</h2>
       <div className={styles.carouselWrapper}>
         <div className={styles.carouselControls}>
           <button

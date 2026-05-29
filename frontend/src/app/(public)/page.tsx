@@ -8,6 +8,7 @@ import ContactList from "@/components/contact-list/ContactList";
 import LocationInfo from "@/components/location-info/LocationInfo";
 import FormSection from "@/components/form-section/FormSection";
 import Button from "@/components/ui/Button";
+import PersonalizedRecommendations from "@/components/PersonalizedRecommendations";
 import { getCategories } from "@/libs/api/categoryApi";
 import { getBrands } from "@/libs/api/brandApi";
 
@@ -41,6 +42,8 @@ export default async function HomePage() {
           </Button>
         }
       />
+
+      <PersonalizedRecommendations />
 
       <SectionContainer
         id="servicios"
