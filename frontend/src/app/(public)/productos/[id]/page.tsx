@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { getProductById, getProducts } from "@/libs/api/productApi";
+import { getProductById } from "@/libs/api/productApi";
+import { getRelatedProducts } from "@/services/recommendation.service";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedProducts from "@/components/RelatedProducts";
 import ProductDetail from "./ProductDetail";
@@ -23,12 +24,9 @@ export default async function ProductPage({
 
   try {
     const product = await getProductById("server", parseInt(id));
-    const relatedProducts = await getProducts(
+    const relatedProducts = await getRelatedProducts(
       "server",
-      1,
-      10,
-      [],
-      [product.category.id],
+      parseInt(id)
     );
 
     const breadcrumbItems = [
@@ -48,10 +46,11 @@ export default async function ProductPage({
 
         <ProductDetail product={product} />
         <TrackProductView id={parseInt(id)} />
+        
 
-        {relatedProducts.items.length > 0 && (
+        {relatedProducts?.productos?.length > 0 && (
           <RelatedProducts
-            products={relatedProducts.items}
+            products={relatedProducts.productos}
             currentProductId={parseInt(id)}
           />
         )}

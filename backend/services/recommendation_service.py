@@ -6,6 +6,7 @@ from models.models import (
 )
 from services.gemini_service import ask_gemini, build_recommendation_prompt, can_use_gemini
 import json
+from sqlalchemy.orm import selectinload
 
 RECOMMENDATIONS_LIMIT = 8
 
@@ -34,6 +35,7 @@ def get_best_sellers(db: Session, limit: int = RECOMMENDATIONS_LIMIT) -> list[di
             Product,
             func.sum(OrderItem.quantity).label("total_vendido")
         )
+        .options(selectinload(Product.brand))
         .join(OrderItem, OrderItem.product_id == Product.id)
         .join(Order, Order.id == OrderItem.order_id)
         .filter(
@@ -56,9 +58,12 @@ def get_best_sellers(db: Session, limit: int = RECOMMENDATIONS_LIMIT) -> list[di
             "price"              : float(product.price) if product.price else None,
             "image_url"          : product.image_url,
             "category_id"        : product.category_id,
-            "brand_id"           : product.brand_id,
             "is_available_online": product.is_available_online,
-            "reason"             : None
+            "reason"             : None,
+            "brand": {
+                "id": product.brand.id if product.brand else None,
+                "name": product.brand.name if product.brand else "Sin marca"
+            }
         })
         if len(productos) >= limit:
             break
@@ -134,7 +139,7 @@ def get_candidate_products(
     limit      : int = 30
 ) -> list[dict]:
     productos = (
-        db.query(Product)
+        db.query(Product).options(selectinload(Product.brand))
         .filter(
             Product.is_active == True,
             Product.category_id.in_(category_ids),
@@ -152,7 +157,10 @@ def get_candidate_products(
             "product_id"         : p.id,
             "name"               : p.name,
             "category_id"        : p.category_id,
-            "brand_id"           : p.brand_id,
+            "brand": {
+                "id": p.brand.id if p.brand else None,
+                "name": p.brand.name if p.brand else "Sin marca"
+            },
             "is_available_online": p.is_available_online,
             "price"              : float(p.price) if p.price else None,
             "image_url"          : p.image_url,
@@ -195,6 +203,10 @@ async def get_recommendations(db: Session, user_id: str) -> dict:
     # obtener productos candidatos
     category_ids = [c["category_id"] for c in contexto["categorias_vistas"]]
     candidatos   = get_candidate_products(db, category_ids, contexto["ids_excluir"])
+    print("TOTAL VISTAS:", total_vistas)
+    print("CATEGORIAS:", contexto["categorias_vistas"])
+    print("CANDIDATOS:", len(candidatos))
+    print("CAN USE GEMINI:", can_use_gemini(db))
 
     # sin candidatos → fallback
     if not candidatos:
@@ -216,7 +228,14 @@ async def get_recommendations(db: Session, user_id: str) -> dict:
 
         if response["success"]:
             try:
-                data            = json.loads(response["text"])
+                text = response["text"].strip()
+                if text.startswith("```json"):
+                    text = text[7:]
+                if text.endswith("```"):
+                    text = text[:-3]
+                text = text.strip()
+                
+                data            = json.loads(text)
                 recomendaciones = data.get("recomendaciones", [])
 
                 # mapear IDs de Gemini a productos completos
@@ -228,6 +247,7 @@ async def get_recommendations(db: Session, user_id: str) -> dict:
                     if pid in candidatos_map:
                         producto = candidatos_map[pid].copy()
                         producto["reason"] = rec.get("reason")
+                        producto["id"] = pid
                         productos_finales.append(producto)
 
                 if productos_finales:
@@ -259,7 +279,7 @@ def get_related_products(db: Session, product_id: int, limit: int = 8) -> dict:
 
     # productos de la misma categoría excluyendo el actual
     candidatos = (
-        db.query(Product)
+        db.query(Product).options(selectinload(Product.brand))
         .filter(
             Product.category_id == product.category_id,
             Product.is_active   == True,
@@ -279,7 +299,10 @@ def get_related_products(db: Session, product_id: int, limit: int = 8) -> dict:
             "price"              : float(p.price) if p.price else None,
             "image_url"          : p.image_url,
             "category_id"        : p.category_id,
-            "brand_id"           : p.brand_id,
+            "brand": {
+                "id": p.brand.id if p.brand else None,
+                "name": p.brand.name if p.brand else "Sin marca"
+            },
             "is_available_online": p.is_available_online,
             "reason"             : None
         })

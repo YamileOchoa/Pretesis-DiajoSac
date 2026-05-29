@@ -12,6 +12,8 @@ interface ProductCardProps {
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  console.log("PRODUCTO RECIBIDO:", product); 
+
   const { isAuthenticated } = useAuth();
 
   const isOutOfStock = product.stock === 0;
@@ -19,7 +21,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
     <article className={styles.productCard}>
       <div className={styles.innerCard}>
-        
+
         <div className={styles.imageContainer}>
           <Image
             src={product.image_url || "/placeholder.svg"}
@@ -41,7 +43,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </div>
 
         <div className={styles.productContent}>
-          <p className={styles.productBrand}>{product.brand.name}</p>
+          <p className={styles.productBrand}>
+            {product.brand?.name ?? "Sin marca"}
+          </p>
           <h3 className={styles.productName}>{product.name}</h3>
 
           {isAuthenticated && product.price != null && (

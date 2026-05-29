@@ -17,13 +17,18 @@ DAILY_TOKEN_LIMIT = 900_000  # límite diario free tier es 1M, usamos 90%
 # =====================
 def can_use_gemini(db: Session) -> bool:
     today = datetime.now(timezone.utc).date()
-    usage = (
-        db.query(GeminiTokenUsage)
-        .filter(GeminiTokenUsage.date >= datetime.combine(today, datetime.min.time()))
-        .all()
-    )
-    total_used = sum(u.tokens_used for u in usage)
-    return total_used < DAILY_TOKEN_LIMIT
+    start_of_day = datetime.combine(today, datetime.min.time()).replace(tzinfo=timezone.utc)
+    try:
+        usage = (
+            db.query(GeminiTokenUsage)
+            .filter(GeminiTokenUsage.date >= start_of_day)
+            .all()
+        )
+        total_used = sum(u.tokens_used for u in usage)
+        return total_used < DAILY_TOKEN_LIMIT
+    except Exception as e:
+        print(f"Error in can_use_gemini: {e}")
+        return False
 
 # =====================
 # REGISTRAR USO DE TOKENS

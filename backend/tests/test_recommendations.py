@@ -140,7 +140,7 @@ def test_estructura_producto_recomendado():
         headers=auth_headers()
     )
     producto = r.json()["productos"][0]
-    for campo in ["id", "name", "price", "image_url", "category_id", "brand_id", "is_available_online", "reason"]:
+    for campo in ["id", "name", "price", "image_url", "category_id", "brand", "is_available_online", "reason"]:
         assert campo in producto, f"Falta campo '{campo}' en producto recomendado"
 
 def test_producto_recomendado_is_available_online_es_bool():
@@ -214,7 +214,7 @@ def test_relacionados_estructura_cada_producto():
         headers=auth_headers()
     )
     for producto in r.json()["productos"]:
-        for campo in ["id", "name", "price", "image_url", "category_id", "brand_id", "is_available_online"]:
+        for campo in ["id", "name", "price", "image_url", "category_id", "brand", "is_available_online"]:
             assert campo in producto, f"Falta campo '{campo}' en producto relacionado"
 
 
