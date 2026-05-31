@@ -12,8 +12,6 @@ interface ProductCardProps {
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  console.log("PRODUCTO RECIBIDO:", product); 
-
   const { isAuthenticated } = useAuth();
 
   const isOutOfStock = product.stock === 0;
