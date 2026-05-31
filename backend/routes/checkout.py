@@ -185,21 +185,41 @@ def process_checkout(
     if is_approved:
         for item in cart.items:
             if item.variant_id:
-                variant = session.query(ProductVariant).filter(
-                    ProductVariant.id == item.variant_id
-                ).first()
+                # FOR UPDATE bloquea la fila hasta que termine el commit
+                variant = (
+                    session.query(ProductVariant)
+                    .filter(ProductVariant.id == item.variant_id)
+                    .with_for_update()  # ← aquí
+                    .first()
+                )
                 if variant:
+                    if variant.stock < item.quantity:
+                        session.rollback()
+                        raise HTTPException(
+                            status_code=400,
+                            detail=f"Stock insuficiente para '{item.product.name}': "
+                                   f"otro usuario se adelantó"
+                        )
                     variant.stock -= item.quantity
             else:
-                product = session.query(Product).filter(
-                    Product.id == item.product_id
-                ).first()
+                product = (
+                    session.query(Product)
+                    .filter(Product.id == item.product_id)
+                    .with_for_update()  # ← aquí
+                    .first()
+                )
                 if product:
+                    if product.stock < item.quantity:
+                        session.rollback()
+                        raise HTTPException(
+                            status_code=400,
+                            detail=f"Stock insuficiente para '{product.name}': "
+                                   f"otro usuario se adelantó"
+                        )
                     product.stock -= item.quantity
 
         # Vaciar carrito
         session.query(CartItem).filter(CartItem.cart_id == cart.id).delete()
-
     # ── 9. Commit y respuesta ──────────────────────────────────
     session.commit()
 
