@@ -132,10 +132,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           // Sync accurate data from server in background
           await fetchCartFromBackend();
         } catch (error: any) {
-          // Revert on error
           setCartItems(cartItems);
           persistCart(cartItems);
-          throw new Error(error.message || "Error al añadir el producto al carrito");
+          const msg =
+            error?.response?.data?.detail ||
+            error?.message ||
+            "Error al añadir el producto al carrito";
+          showToast(msg, "error");  
         }
       } else {
         const newLocalItem: CartItemResponse = {
@@ -188,10 +191,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           await updateCartItemApi(itemId, quantity);
           // No fetchCartFromBackend — optimistic is accurate enough
         } catch (error: any) {
-          // Revert on error
           setCartItems(prevItems);
           persistCart(prevItems);
-          throw new Error(error.message || "Error al actualizar la cantidad");
+          const msg =
+            error?.response?.data?.detail ||
+            error?.message ||
+            "Error al actualizar la cantidad";
+          throw new Error(msg);
         }
       }
     },
@@ -268,12 +274,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const cartTotal = isMounted
     ? cartItems.reduce((acc, item) => {
-        const price =
-          item.variant?.price !== null && item.variant?.price !== undefined
-            ? Number(item.variant.price)
-            : Number(item.product.price || 0);
-        return acc + price * item.quantity;
-      }, 0)
+      const price =
+        item.variant?.price !== null && item.variant?.price !== undefined
+          ? Number(item.variant.price)
+          : Number(item.product.price || 0);
+      return acc + price * item.quantity;
+    }, 0)
     : 0;
 
   const value: CartContextType = {

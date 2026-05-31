@@ -21,8 +21,9 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ id, name, image, descriptio
       <div className={styles.imageContainer}>
         <Image
           src={image || "/placeholder.svg"}
-          alt=""
+          alt={name}
           className={styles.image}
+          title={name}
           width={400}
           height={400}
         />

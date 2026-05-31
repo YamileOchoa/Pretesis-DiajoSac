@@ -22,6 +22,7 @@ const ContactCard: React.FC<ContactCardProps> = ({ img, name, position, desc, te
           alt={`${name} - ${position}`}
           width={300}
           height={300}
+          title={`${name} | DIAJO SAC`}
           style={{ objectFit: "cover", width: "100%", height: "100%" }}
         />
       </div>
