@@ -27,7 +27,7 @@ class ProductBase(BaseModel):
     description:         str
     technical_sheet_name:Optional[str]  = None
     image_url:           Optional[str]  = None
-    characteristics:     Optional[dict] = None
+    characteristics:     Optional[List[str]] = None
     price:               Optional[Decimal] = None
     stock:               int = 0
     has_variants:        bool = False
@@ -64,7 +64,7 @@ class ProductDetail(BaseModel):
     description:         str
     technical_sheet_name:Optional[str]     = None
     image_url:           Optional[str]     = None
-    characteristics:     Optional[dict]    = None
+    characteristics:     Optional[List[str]] = None
     price:               Optional[Decimal] = None
     stock:               int
     has_variants:        bool
@@ -86,7 +86,7 @@ class ProductFullDetail(BaseModel):
     description:         str
     technical_sheet_name:Optional[str]     = None
     image_url:           Optional[str]     = None
-    characteristics:     Optional[dict]    = None
+    characteristics:     Optional[List[str]] = None
     price:               Optional[Decimal] = None
     stock:               int
     has_variants:        bool

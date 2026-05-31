@@ -170,20 +170,15 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
               </>
             ) : !isAuthenticated ? (
               <div className={styles.loginPrompt}>
-                <div className={styles.loginIconWrapper}>
-                  <LogIn size={24} />
-                </div>
                 <div>
                   <p className={styles.loginPromptTitle}>
-                    Inicia sesión para ver precios y comprar
+                    Compra como cliente registrado
                   </p>
+
                   <p className={styles.loginPromptText}>
-                    Puedes consultar o iniciar sesión para adquirir este producto
+                    Para compras minoristas (1 a 10 unidades), inicia sesión en tu cuenta o regístrate para acceder a precios y realizar tu pedido.
                   </p>
                 </div>
-                <Link href="/login" className={styles.loginPromptBtn}>
-                  Iniciar sesión
-                </Link>
               </div>
             ) : null}
 

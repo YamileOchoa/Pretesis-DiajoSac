@@ -21,6 +21,7 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
   const { isAuthenticated: isAuth, logout } = useAuth();
   const { cartCount, openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
+  const [avatarImgError, setAvatarImgError] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -114,16 +115,16 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
               <button
                 onClick={() => {
                   openCart();
-                setMenuOpen(false);
-              }}
-              className={styles.iconLinkMobile}
-              aria-label="Abrir carrito"
-            >
-              <ShoppingCart size={24} />
-              {cartCount > 0 && (
-                <span className={styles.cartBadge}>{cartCount}</span>
-              )}
-            </button>
+                  setMenuOpen(false);
+                }}
+                className={styles.iconLinkMobile}
+                aria-label="Abrir carrito"
+              >
+                <ShoppingCart size={24} />
+                {cartCount > 0 && (
+                  <span className={styles.cartBadge}>{cartCount}</span>
+                )}
+              </button>
             </>
           )}
           <button
@@ -285,8 +286,8 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
                     onClick={() => setDropdownOpen(!dropdownOpen)}
                     aria-label="Menú de usuario"
                   >
-                    {profile?.avatar_url
-                      ? <img src={profile.avatar_url} alt="avatar" className={styles.avatarSmall} />
+                    {profile?.avatar_url && !avatarImgError
+                      ? <img src={profile.avatar_url} alt="avatar" className={styles.avatarSmall} onError={() => setAvatarImgError(true)} />
                       : <User size={24} />}
                   </button>
 

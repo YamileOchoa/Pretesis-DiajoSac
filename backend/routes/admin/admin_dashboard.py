@@ -57,7 +57,7 @@ async def get_dashboard(session: Session = Depends(get_session)):
 
         recent_videos_raw = session.execute(
             select(TrainingVideoModel)
-            .where(TrainingVideoModel.is_active == 1)
+            .where(TrainingVideoModel.is_active == True)
             .order_by(TrainingVideoModel.created_at.desc())
             .limit(6)
         ).scalars().all()
@@ -67,7 +67,7 @@ async def get_dashboard(session: Session = Depends(get_session)):
         upcoming_webinars_raw = session.execute(
             select(WebinarModel, func.count(WebinarRegistrationModel.id).label("registration_count"))
             .outerjoin(WebinarRegistrationModel, WebinarRegistrationModel.webinar_id == WebinarModel.id)
-            .where(WebinarModel.is_active == 1, WebinarModel.event_date >= datetime.now())
+            .where(WebinarModel.is_active == True, WebinarModel.event_date >= datetime.now())
             .group_by(WebinarModel.id)
             .order_by(WebinarModel.event_date.asc())
             .limit(3)

@@ -10,6 +10,7 @@ interface PdfViewerProps {
 }
 
 export default function PdfViewer({ url }: PdfViewerProps) {
+  const renderTaskRef = useRef<any>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [pdfDoc, setPdfDoc] = useState<any>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -39,35 +40,49 @@ export default function PdfViewer({ url }: PdfViewerProps) {
     loadPdf();
   }, [url]);
 
+
   const renderPage = async (pageNum: number, doc = pdfDoc) => {
-    if (!doc || !canvasRef.current) return;
+  if (!doc || !canvasRef.current) return;
 
-    try {
-      const page = await doc.getPage(pageNum);
-      const viewport = page.getViewport({ scale: 1.5 });
-      const canvas = canvasRef.current;
-      const context = canvas.getContext("2d");
+  try {
+    const page = await doc.getPage(pageNum);
 
-      if (context) {
-        canvas.height = viewport.height;
-        canvas.width = viewport.width;
+    const viewport = page.getViewport({ scale: 1.5 });
 
-        const renderContext = {
-          canvasContext: context,
-          viewport: viewport,
-        };
-        await page.render(renderContext).promise;
-      }
-    } catch (err) {
-      console.error("Error rendering page:", err);
+    const canvas = canvasRef.current;
+    const context = canvas.getContext("2d");
+
+    if (!context) return;
+
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    const renderContext = {
+      canvasContext: context,
+      viewport,
+    };
+
+    if (renderTaskRef.current) {
+      try {
+        renderTaskRef.current.cancel();
+      } catch {}
     }
-  };
+
+    renderTaskRef.current = page.render(renderContext);
+
+    await renderTaskRef.current.promise;
+
+  } catch (err: any) {
+    if (err?.name !== "RenderingCancelledException") {
+      console.error(err);
+    }
+  }
+};
 
   const handlePrev = () => {
     if (currentPage > 1) {
       const newPage = currentPage - 1;
       setCurrentPage(newPage);
-      renderPage(newPage);
     }
   };
 
@@ -75,40 +90,43 @@ export default function PdfViewer({ url }: PdfViewerProps) {
     if (currentPage < totalPages) {
       const newPage = currentPage + 1;
       setCurrentPage(newPage);
-      renderPage(newPage);
     }
   };
 
   return (
     <div className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col">
       <div className="flex items-center justify-between p-4 border-bottom border-gray-100 flex-wrap gap-4">
-        <div className="flex items-center gap-4">
-          <Button
-            tag="button"
-            variant="outline"
-            color="primary"
-            size="sm"
-            onClick={handlePrev}
-            disabled={currentPage <= 1 || loading}
-          >
-            <ChevronLeft size={18} />
-            Atrás
-          </Button>
-          <span className="text-sm font-medium text-gray-600 bg-gray-50 px-3 py-1 rounded-lg">
-            Página {currentPage} de {totalPages || "-"}
-          </span>
-          <Button
-            tag="button"
-            variant="outline"
-            color="primary"
-            size="sm"
-            onClick={handleNext}
-            disabled={currentPage >= totalPages || loading}
-          >
-            Siguiente
-            <ChevronRight size={18} />
-          </Button>
-        </div>
+        {totalPages > 1 && (
+          <div className="flex items-center gap-4">
+            <Button
+              tag="button"
+              variant="outline"
+              color="primary"
+              size="sm"
+              onClick={handlePrev}
+              disabled={currentPage <= 1 || loading}
+            >
+              <ChevronLeft size={18} />
+              Atrás
+            </Button>
+
+            <span className="text-sm font-medium text-gray-600 bg-gray-50 px-3 py-1 rounded-lg">
+              Página {currentPage} de {totalPages}
+            </span>
+
+            <Button
+              tag="button"
+              variant="outline"
+              color="primary"
+              size="sm"
+              onClick={handleNext}
+              disabled={currentPage >= totalPages || loading}
+            >
+              Siguiente
+              <ChevronRight size={18} />
+            </Button>
+          </div>
+        )}
 
         <Button
           tag="a"
@@ -130,7 +148,7 @@ export default function PdfViewer({ url }: PdfViewerProps) {
             <p className="text-gray-500 font-medium">Cargando documento...</p>
           </div>
         )}
-        
+
         {error && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center bg-gray-50">
             <div className="text-red-500 bg-red-50 p-4 rounded-full">
@@ -140,8 +158,8 @@ export default function PdfViewer({ url }: PdfViewerProps) {
           </div>
         )}
 
-        <canvas 
-          ref={canvasRef} 
+        <canvas
+          ref={canvasRef}
           className={`shadow-2xl bg-white max-w-full h-auto rounded-sm ${loading ? 'opacity-0' : 'opacity-100'}`}
         />
       </div>
@@ -151,15 +169,15 @@ export default function PdfViewer({ url }: PdfViewerProps) {
 
 function AlertCircle({ size }: { size: number }) {
   return (
-    <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      width={size} 
-      height={size} 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
-      strokeWidth="2" 
-      strokeLinecap="round" 
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
       strokeLinejoin="round"
     >
       <circle cx="12" cy="12" r="10" />

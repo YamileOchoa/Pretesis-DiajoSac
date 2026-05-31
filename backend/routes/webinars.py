@@ -25,13 +25,10 @@ async def get_webinars(session: Session = Depends(get_session)):
 
     webinars_list = (
         session.query(WebinarModel)
-        .filter(WebinarModel.is_active == 1)
+        .filter(WebinarModel.is_active == True)
         .order_by(WebinarModel.event_date.asc())
         .all()
     )
-
-    if not webinars_list:
-        raise HTTPException(status_code=404, detail="Webinars not found")
 
     return webinars_list
 

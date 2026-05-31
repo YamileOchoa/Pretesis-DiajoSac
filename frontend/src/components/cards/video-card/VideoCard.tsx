@@ -32,9 +32,6 @@ export default function VideoCard({ video }: VideoCardProps) {
     >
       <div className={styles.thumbnail}>
         {video.is_new === 1 && <span className={styles.badgeNew}>NUEVO</span>}
-        <div className={styles.playOverlay}>
-          <div className={styles.playButton}>▶</div>
-        </div>
         <img src={video.thumbnail_url} alt={video.title} loading="lazy" />
         <span className={styles.duration}>{video.duration}</span>
       </div>

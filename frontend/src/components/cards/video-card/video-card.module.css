@@ -48,26 +48,6 @@
   background: rgba(0, 0, 0, 0.25);
 }
 
-.playButton {
-  width: 64px;
-  height: 64px;
-  background: #16a34a;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 1.5rem;
-  color: white;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
-  padding-left: 4px;
-}
-
-.videoCard:hover .playButton {
-  transform: scale(1.15);
-  background: #15803d;
-  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.5);
-}
-
 .badgeNew {
   position: absolute;
   top: 12px;
