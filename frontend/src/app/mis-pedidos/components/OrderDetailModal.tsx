@@ -23,6 +23,22 @@ interface DetailModalProps {
   onClose: () => void;
 }
 
+const getColorValue = (colorName: string): string | null => {
+  const name = colorName.toLowerCase().trim();
+  switch (name) {
+    case "amarillo": return "yellow";
+    case "rojo": return "red";
+    case "azul": return "blue";
+    case "blanco": return "white";
+    case "verde": return "green";
+    case "negro": return "black";
+    case "naranja": return "orange";
+    case "celeste": return "lightblue";
+    case "gris": return "gray";
+    default: return null;
+  }
+};
+
 export function OrderDetailModal({ orderId, onClose }: DetailModalProps) {
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -160,13 +176,6 @@ export function OrderDetailModal({ orderId, onClose }: DetailModalProps) {
                   const subtotal = qty * price;
                   const productName = item.product?.name ?? "Producto desconocido";
                   const productImage = item.product?.image_url;
-                  
-                  // Construct variant string
-                  const variantParts = [];
-                  if (item.variant?.color) variantParts.push(`Color: ${item.variant.color}`);
-                  if (item.variant?.size) variantParts.push(`Talla: ${item.variant.size}`);
-                  const variantString = variantParts.join(" - ");
-
                   return (
                     <div key={item.id} className={styles.modalItemRow}>
                       <div className={styles.modalItemThumb}>
@@ -184,8 +193,43 @@ export function OrderDetailModal({ orderId, onClose }: DetailModalProps) {
                       </div>
                       <div className={styles.modalItemDetails}>
                         <p className={styles.modalItemName}>{productName}</p>
+                        {item.variant && (item.variant.color || item.variant.size) && (
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "0.375rem",
+                              fontSize: "0.8125rem",
+                              color: "#6b7280",
+                              marginTop: "0.125rem",
+                              marginBottom: "0.125rem"
+                            }}
+                          >
+                            {item.variant.color && (
+                              <div style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
+                                {getColorValue(item.variant.color) && (
+                                  <span
+                                    style={{
+                                      width: "14px",
+                                      height: "14px",
+                                      borderRadius: "50%",
+                                      backgroundColor: getColorValue(item.variant.color)!,
+                                      border: "1px solid #d1d5db",
+                                      display: "inline-block",
+                                      flexShrink: 0
+                                    }}
+                                  />
+                                )}
+                                <span>{item.variant.color}</span>
+                              </div>
+                            )}
+                            {item.variant.color && item.variant.size && <span>·</span>}
+                            {item.variant.size && (
+                              <span>Talla: {item.variant.size}</span>
+                            )}
+                          </div>
+                        )}
                         <p className={styles.modalItemMeta}>
-                          {variantString && `${variantString} · `}
                           {qty} unid.
                         </p>
                       </div>
