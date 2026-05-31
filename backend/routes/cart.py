@@ -1,14 +1,14 @@
 from fastapi import APIRouter, HTTPException, Depends
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.future import select
-from sqlalchemy.orm import selectinload
-
 from config.db import get_session
 from config.auth import get_current_user
 from models.models import Cart, CartItem, Product, ProductVariant, User
 from schemas.cart import CartItemAdd, CartItemUpdate, CartDetail
 
 cart_router = APIRouter(prefix="/cart", tags=["Cart"])
+
+MAX_UNITS_TOTAL = 10
 
 def get_or_create_cart(user: User, session: Session) -> Cart:
     cart = session.query(Cart).filter(Cart.user_id == user.id).first()
@@ -18,6 +18,13 @@ def get_or_create_cart(user: User, session: Session) -> Cart:
         session.commit()
         session.refresh(cart)
     return cart
+
+def get_total_units(cart_id: int, session: Session, exclude_item_id: int = None) -> int:
+    items = session.query(CartItem).filter(CartItem.cart_id == cart_id).all()
+    return sum(
+        item.quantity for item in items
+        if exclude_item_id is None or item.id != exclude_item_id
+    )
 
 # ── GET CARRITO ───────────────────────────────────────────
 @cart_router.get("/", response_model=CartDetail)
@@ -30,10 +37,8 @@ async def get_cart(
         selectinload(Cart.items).selectinload(CartItem.product).selectinload(Product.brand),
         selectinload(Cart.items).selectinload(CartItem.variant)
     ).first()
-
     if not cart:
         cart = get_or_create_cart(user, session)
-
     return cart
 
 # ── AGREGAR ITEM ──────────────────────────────────────────
@@ -45,12 +50,13 @@ async def add_item(
 ):
     cart = get_or_create_cart(user, session)
 
-    # Validar producto
-    product = session.query(Product).filter(Product.id == body.product_id, Product.is_active == True).first()
+    product = session.query(Product).filter(
+        Product.id == body.product_id,
+        Product.is_active == True
+    ).first()
     if not product:
         raise HTTPException(status_code=404, detail="Producto no encontrado")
 
-    # Validar stock
     if body.variant_id:
         variant = session.query(ProductVariant).filter(
             ProductVariant.id == body.variant_id,
@@ -65,16 +71,25 @@ async def add_item(
         if product.stock < body.quantity:
             raise HTTPException(status_code=400, detail=f"Stock insuficiente, disponible: {product.stock}")
 
-    # Validar max_units_per_order
     if body.quantity > product.max_units_per_order:
         raise HTTPException(status_code=400, detail=f"Máximo {product.max_units_per_order} unidades por pedido")
 
-    # Si ya existe el item en el carrito, actualizar cantidad
     existing = session.query(CartItem).filter(
         CartItem.cart_id    == cart.id,
         CartItem.product_id == body.product_id,
         CartItem.variant_id == body.variant_id
     ).first()
+
+    # Validar límite total del carrito
+    total_actual  = get_total_units(cart.id, session)
+    unidades_nuevas = body.quantity if not existing else body.quantity
+    if total_actual + unidades_nuevas > MAX_UNITS_TOTAL:
+        disponible = MAX_UNITS_TOTAL - total_actual
+        raise HTTPException(
+            status_code=400,
+            detail=f"Límite del carrito: máximo {MAX_UNITS_TOTAL} unidades en total. "
+                   f"Puedes agregar {disponible} unidad(es) más."
+        )
 
     if existing:
         nueva_cantidad = existing.quantity + body.quantity
@@ -112,7 +127,6 @@ async def update_item(
     if not item:
         raise HTTPException(status_code=404, detail="Item no encontrado")
 
-    # Validar stock
     if item.variant_id:
         variant = session.query(ProductVariant).filter(ProductVariant.id == item.variant_id).first()
         if variant.stock < body.quantity:
@@ -123,6 +137,16 @@ async def update_item(
             raise HTTPException(status_code=400, detail=f"Stock insuficiente, disponible: {product.stock}")
         if body.quantity > product.max_units_per_order:
             raise HTTPException(status_code=400, detail=f"Máximo {product.max_units_per_order} unidades por pedido")
+
+    # Validar límite total del carrito
+    total_sin_item = get_total_units(cart.id, session, exclude_item_id=item_id)
+    if total_sin_item + body.quantity > MAX_UNITS_TOTAL:
+        disponible = MAX_UNITS_TOTAL - total_sin_item
+        raise HTTPException(
+            status_code=400,
+            detail=f"Límite del carrito: máximo {MAX_UNITS_TOTAL} unidades en total. "
+                   f"Puedes tener {disponible} unidad(es) de este producto."
+        )
 
     item.quantity = body.quantity
     session.commit()
