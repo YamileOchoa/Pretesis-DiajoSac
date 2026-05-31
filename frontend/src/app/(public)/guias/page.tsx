@@ -88,7 +88,7 @@ export default async function GuiasPage({ searchParams }: PageProps) {
               <p className="text-gray-500 text-lg">No se encontraron resultados para tu búsqueda</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mt-8">
               {guides.map((guide) => (
                 <GuideCard key={guide.id} guide={guide} />
               ))}

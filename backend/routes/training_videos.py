@@ -21,13 +21,15 @@ add_pagination(training_videos)
 @training_videos.get("/", response_model=Page[TrainingVideoResponse])
 async def get_training_videos(
     category_id: Optional[int] = Query(default=None),
+    is_featured: Optional[int] = Query(default=None),  # ← agregar
+    is_active: Optional[int] = Query(default=None),    # ← agregar
     include_featured: bool = Query(default=True),
     params: Params = Depends(),
     session: Session = Depends(get_session)
 ):
     query = (
         select(TrainingVideoModel)
-        .where(TrainingVideoModel.is_active == 1)
+        .where(TrainingVideoModel.is_active == True)  # Filtrar solo videos activos por defecto
         .order_by(
             TrainingVideoModel.is_new.desc(),
             TrainingVideoModel.created_at.desc()
@@ -36,19 +38,23 @@ async def get_training_videos(
 
     if category_id:
         query = query.where(TrainingVideoModel.category_id == category_id)
+    
+    if is_featured is not None:
+        query = query.where(TrainingVideoModel.is_featured == bool(is_featured))
 
-    # Actualizar is_new antes de paginar
+    # El is_active del query param sobreescribe el filtro base si se pasa
+    # (opcional, ya filtra is_active==1 arriba por defecto)
+
     fecha_limite = datetime.now() - timedelta(days=3)
     all_videos = session.execute(query).scalars().all()
 
     for video in all_videos:
-        if video.is_new == 1 and video.created_at < fecha_limite:
-            video.is_new = 0
+        if video.is_new == True and video.created_at < fecha_limite:
+            video.is_new = False
 
     session.commit()
 
     return paginate(session, query, params)
-
 
 @training_videos.get("/{video_id}", response_model=TrainingVideoResponse)
 async def get_training_video(

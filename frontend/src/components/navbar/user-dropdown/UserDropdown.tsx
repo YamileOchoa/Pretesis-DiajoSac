@@ -6,6 +6,7 @@ import {
   ClipboardList,
   LogOut,
 } from "lucide-react";
+import { useState } from "react";
 
 import styles from "./user-dropdown.module.css";
 
@@ -24,17 +25,18 @@ export default function UserDropdown({
   user,
   onLogout,
 }: Props) {
-  const initials = `${user?.first_name?.[0] || ""}
-${user?.last_name?.[0] || ""}`;
+  const [imgError, setImgError] = useState(false);
+  const initials = `${user?.first_name?.[0] || ""}${user?.last_name?.[0] || ""}`;
 
   return (
     <div className={styles.dropdown}>
       <div className={styles.userHeader}>
         <div className={styles.avatar}>
-          {user?.avatar_url ? (
+          {user?.avatar_url && !imgError ? (  // ← agrega && !imgError
             <img
               src={user.avatar_url}
               alt="Avatar"
+              onError={() => setImgError(true)}
               className={styles.avatarImage}
             />
           ) : (
