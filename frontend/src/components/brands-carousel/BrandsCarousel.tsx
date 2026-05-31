@@ -84,6 +84,7 @@ const BrandsCarousel: React.FC<BrandsCarouselProps> = ({ brands }) => {
                 <Image
                   src={brand.image_url}
                   alt={brand.name}
+                  title={brand.name}
                   width={100}
                   height={100}
                   className={styles.brandLogo}

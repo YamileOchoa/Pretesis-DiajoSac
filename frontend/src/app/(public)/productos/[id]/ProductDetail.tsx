@@ -8,6 +8,7 @@ import styles from "./product-detail.module.css";
 import type { Product, ProductVariant } from "@/types/Product";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
+import toast from "react-hot-toast";
 
 interface ProductDetailProps {
   product: Product;
@@ -162,8 +163,6 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
     setAdding(true);
     try {
       await addToCart(product, selectedVariant || null, quantity);
-    } catch (err: any) {
-      alert(err.message || "Error al agregar el producto al carrito");
     } finally {
       setAdding(false);
     }
@@ -366,32 +365,32 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
             </div>
           </div>
         </div>
-        
-          {/* Descripción y características — solo autenticados, debajo de imagen */}
-          {isAuthenticated && (
-            <>
-              <div className={styles.featuresAccordion}>
-                <button
-                  className={styles.featuresToggle}
-                  onClick={() => setShowFeatures(!showFeatures)}
-                >
-                  <span className={styles.sectionTitle}>Características principales</span>
-                  <span className={styles.toggleIcon}>{showFeatures ? "−" : "+"}</span>
-                </button>
-                {showFeatures && (
-                  <ul className={styles.featuresList}>
-                    {Array.isArray(characteristics) &&
-                      characteristics.map((feature, index) => (
-                        <li key={index} className={styles.featureItem}>
-                          <CheckCircle2 className={styles.checkIcon} size={20} />
-                          {feature}
-                        </li>
-                      ))}
-                  </ul>
-                )}
-              </div>
-            </>
-          )}
+
+        {/* Descripción y características — solo autenticados, debajo de imagen */}
+        {isAuthenticated && (
+          <>
+            <div className={styles.featuresAccordion}>
+              <button
+                className={styles.featuresToggle}
+                onClick={() => setShowFeatures(!showFeatures)}
+              >
+                <span className={styles.sectionTitle}>Características principales</span>
+                <span className={styles.toggleIcon}>{showFeatures ? "−" : "+"}</span>
+              </button>
+              {showFeatures && (
+                <ul className={styles.featuresList}>
+                  {Array.isArray(characteristics) &&
+                    characteristics.map((feature, index) => (
+                      <li key={index} className={styles.featureItem}>
+                        <CheckCircle2 className={styles.checkIcon} size={20} />
+                        {feature}
+                      </li>
+                    ))}
+                </ul>
+              )}
+            </div>
+          </>
+        )}
       </div>
 
       {isZoomActive && (

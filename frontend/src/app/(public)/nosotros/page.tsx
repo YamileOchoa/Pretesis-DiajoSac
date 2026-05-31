@@ -10,6 +10,18 @@ import ContactCta from "@/components/contact-cta/ContactCta";
 export const metadata = {
   title: "DIAJO SAC - Seguridad y Protección Industrial B2B de Alta Calidad",
   description: "Conoce a DIAJO SAC, expertos en soluciones de seguridad y protección industrial para empresas. Ofrecemos productos y servicios de calidad que garantizan un entorno seguro, eficiente y el cumplimiento de los estándares industriales.",
+  openGraph: {
+    title: "Nosotros | DIAJO SAC",
+    description: "Conoce a DIAJO SAC, expertos en soluciones de seguridad y protección industrial para empresas. Ofrecemos productos y servicios de calidad que garantizan un entorno seguro, eficiente y el cumplimiento de los estándares industriales.",
+    images: [
+      {
+        url: "https://res.cloudinary.com/diajosac/image/upload/q_auto,f_auto/v1741485268/assets/snfldf370dh7r4swjrqm.webp",
+        width: 1200,
+        height: 630,
+        alt: "Sobre DIAJO SAC",
+      },
+    ],
+  },
 };
 
 export default function AboutPage() {
@@ -23,9 +35,9 @@ export default function AboutPage() {
         }
         paragraph={
           <>Nos enfocamos en ofrecer equipos de seguridad industrial que protegen la vida de los trabajadores.
-           Con más de <span className="text-[#01b051] font-bold">18 años </span> 
-           de experiencia, nos hemos ganado la confianza de nuestros clientes y logrado construir 
-          una sólida reputación en el sector de la seguridad industrial en Perú.</>
+            Con más de <span className="text-[#01b051] font-bold">18 años </span>
+            de experiencia, nos hemos ganado la confianza de nuestros clientes y logrado construir
+            una sólida reputación en el sector de la seguridad industrial en Perú.</>
         }
         stats={
           <>

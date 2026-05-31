@@ -105,7 +105,7 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
       <div className={styles.navbarInner}>
 
         <Link href="/" className={styles.logoContainer} aria-label="Ir a Inicio">
-          <img src="/logo-diajo.svg" alt="DIAJO SAC" className="h-10 w-auto" />
+          <img src="/logo-diajo.svg" alt="DIAJO SAC" className="h-10 w-auto" title="DIAJO SAC"/>
         </Link>
 
         <div className={styles.mobileControls}>

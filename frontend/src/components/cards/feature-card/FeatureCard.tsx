@@ -54,6 +54,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
             <Image
               src={image || "/placeholder.svg"}
               alt={imageAlt}
+              title={imageAlt || `${title} | DIAJO SAC`}
               width={400}
               height={300}
               className={styles.image}
