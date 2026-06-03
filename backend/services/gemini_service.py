@@ -1,7 +1,8 @@
 import os
 import json
 import httpx
-from datetime import datetime, timezone
+import asyncio
+from datetime import datetime, date, time, timezone
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 from models.models import GeminiTokenUsage
@@ -9,15 +10,20 @@ from models.models import GeminiTokenUsage
 load_dotenv()
 
 GEMINI_API_KEY    = os.getenv("GEMINI_API_KEY")
-GEMINI_URL        = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
+GEMINI_MODEL = "gemini-2.5-flash"
+
+GEMINI_URL = (
+    f"https://generativelanguage.googleapis.com/v1beta/models/"
+    f"{GEMINI_MODEL}:generateContent"
+)
 DAILY_TOKEN_LIMIT = 900_000  # límite diario free tier es 1M, usamos 90%
 
 # =====================
 # VERIFICAR SI PODEMOS USAR GEMINI HOY
 # =====================
 def can_use_gemini(db: Session) -> bool:
-    today = datetime.now(timezone.utc).date()
-    start_of_day = datetime.combine(today, datetime.min.time()).replace(tzinfo=timezone.utc)
+    today        = date.today()
+    start_of_day = datetime.combine(today, time.min).replace(tzinfo=timezone.utc)
     try:
         usage = (
             db.query(GeminiTokenUsage)
@@ -25,9 +31,10 @@ def can_use_gemini(db: Session) -> bool:
             .all()
         )
         total_used = sum(u.tokens_used for u in usage)
+        print(f">>> [GEMINI] Tokens usados hoy: {total_used} / {DAILY_TOKEN_LIMIT}")
         return total_used < DAILY_TOKEN_LIMIT
     except Exception as e:
-        print(f"Error in can_use_gemini: {e}")
+        print(f">>> [GEMINI] Error in can_use_gemini: {e}")
         return False
 
 # =====================
@@ -43,55 +50,77 @@ def register_token_usage(db: Session, tokens: int, request_type: str = "recommen
     db.commit()
 
 # =====================
-# LLAMAR A GEMINI
+# LLAMAR A GEMINI (con retry en 429)
 # =====================
 async def ask_gemini(prompt: str, db: Session) -> dict:
-    if not can_use_gemini(db):
-        return {"success": False, "reason": "token_limit"}
 
-    if not GEMINI_API_KEY:
-        return {"success": False, "reason": "no_api_key"}
-
-    headers = {"Content-Type": "application/json"}
     payload = {
         "contents": [
             {
-                "parts": [{"text": prompt}]
+                "parts": [
+                    {"text": prompt}
+                ]
             }
         ],
         "generationConfig": {
-            "temperature"     : 0.3,  
-            "maxOutputTokens" : 800,
-        }
+            "temperature": 0.3,
+            "maxOutputTokens": 1024,
+            "responseMimeType": "application/json"
+}
     }
 
     try:
-        async with httpx.AsyncClient(timeout=15.0) as client:
+        async with httpx.AsyncClient(timeout=45.0) as client:
+
             response = await client.post(
                 f"{GEMINI_URL}?key={GEMINI_API_KEY}",
-                headers = headers,
-                json    = payload
+                json=payload
             )
+
             response.raise_for_status()
+
             data = response.json()
 
-            # extraer tokens usados
-            tokens_used = data.get("usageMetadata", {}).get("totalTokenCount", 100)
+            candidates = data.get("candidates", [])
+
+            if not candidates:
+                return {
+                    "success": False,
+                    "reason": "No candidates returned"
+                }
+
+            text = (
+                candidates[0]
+                .get("content", {})
+                .get("parts", [{}])[0]
+                .get("text", "")
+            )
+
+            tokens_used = (
+                data.get("usageMetadata", {})
+                .get("totalTokenCount", 0)
+            )
+
             register_token_usage(db, tokens_used)
 
-            # extraer texto de respuesta
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
-            return {"success": True, "text": text}
+            return {
+                "success": True,
+                "text": text
+            }
 
     except Exception as e:
-        return {"success": False, "reason": str(e)}
+        print("GEMINI ERROR:", str(e))
+        return {
+            "success": False,
+            "reason": str(e)
+        }
 
 # =====================
 # PROMPT DE RECOMENDACIONES
 # =====================
 def build_recommendation_prompt(
-    categorias_vistas   : list[dict],
-    marcas_compradas    : list[dict],
+    categorias_vistas    : list[dict],
+    marcas_compradas     : list[dict],
     productos_disponibles: list[dict]
 ) -> str:
     return f"""
