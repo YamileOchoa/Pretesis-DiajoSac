@@ -39,7 +39,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
   const prevGuide = allGuides[index - 1];
   const nextGuide = allGuides[index + 1];
 
-  const pdfUrl = `${process.env.NEXT_PUBLIC_API_URL}/guides/${guide.id}/pdf`;
+  const pdfUrl = `/api/guides/${guide.id}/pdf`;
 
   return (
     <div className="pb-16 pt-8 bg-gray-50 flex-grow">
