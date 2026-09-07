@@ -1,0 +1,401 @@
+/* ─── Main Card ──────────────────────────────────────────────────────────── */
+.mainCard {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+/* ─── Toolbar ────────────────────────────────────────────────────────────── */
+.toolbar {
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ─── Tabs ───────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 2px;
+}
+.tabBtn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: #6b7280;
+  box-shadow: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.tabBtn.active {
+  background: #fff;
+  color: #16a34a;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.tabCount {
+  background: #e5e7eb;
+  color: #9ca3af;
+  border-radius: 20px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.tabBtn.active .tabCount {
+  background: #dcfce7;
+  color: #16a34a;
+}
+.tabPending {
+  background: #ef4444;
+  color: #fff;
+  border-radius: 20px;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* ─── Search ─────────────────────────────────────────────────────────────── */
+.searchWrap {
+  position: relative;
+  flex: 1;
+  max-width: 300px;
+}
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+.searchInput {
+  width: 100%;
+  padding: 9px 14px 9px 36px;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  font-size: 13px;
+  outline: none;
+  color: #1f2937;
+  background: #fafafa;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.searchInput:focus {
+  border-color: #16a34a;
+}
+
+/* ─── Loading ────────────────────────────────────────────────────────────── */
+.tableLoading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  gap: 12px;
+  color: #9ca3af;
+  font-size: 14px;
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #16a34a;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Error ──────────────────────────────────────────────────────────────── */
+.tableError {
+  padding: 48px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+.retryBtn {
+  color: #16a34a;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: underline;
+}
+
+/* ─── Table ──────────────────────────────────────────────────────────────── */
+.msgTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+.msgTable thead tr {
+  background: #f9fafb;
+}
+.msgTable th {
+  padding: 12px 20px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid #f0f0f0;
+  white-space: nowrap;
+}
+.msgTable tbody tr {
+  border-bottom: 1px solid #f9f9f9;
+  transition: background 0.15s;
+}
+.msgTable tbody tr:hover {
+  background: #f0fdf4 !important;
+}
+.msgTable td {
+  padding: 14px 20px;
+  vertical-align: middle;
+}
+.emptyRow {
+  text-align: center;
+  padding: 48px !important;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* ─── Sender cell ────────────────────────────────────────────────────────── */
+.senderCell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  position: relative;
+}
+.avatarDot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f59e0b;
+  border: 2px solid #fff;
+}
+.senderName {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+.senderEmail {
+  margin: 0;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* ─── Webinar badge ──────────────────────────────────────────────────────── */
+.webinarBadge {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ─── Cell text ──────────────────────────────────────────────────────────── */
+.cellCompany {
+  margin: 0;
+  font-size: 13px;
+  color: #374151;
+  font-weight: 500;
+}
+.cellPhone {
+  margin: 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+.cellMessage {
+  max-width: 220px;
+}
+.messagePreview {
+  margin: 0;
+  font-size: 12px;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+.noMessage {
+  font-size: 12px;
+  color: #d1d5db;
+  font-style: italic;
+}
+.cellDate {
+  margin: 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+.cellTime {
+  margin: 0;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* ─── Status badges ──────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badgeResponded {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+.badgePending {
+  background: #fef9c3;
+  color: #a16207;
+  border: 1px solid #fde68a;
+}
+
+/* ─── Action buttons ─────────────────────────────────────────────────────── */
+.actionBtns {
+  display: flex;
+  gap: 6px;
+}
+.actionBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.actionBtn:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+.btnEye {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+}
+.btnCheckPending {
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #d97706;
+}
+.btnCheckDone {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #16a34a;
+}
+.btnTrash {
+  border: 1px solid #fecaca;
+  background: #fff5f5;
+  color: #dc2626;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
+.tableFooter {
+  padding: 14px 24px;
+  border-top: 1px solid #f0f0f0;
+}
+.footerText {
+  margin: 0;
+  font-size: 13px;
+  color: #9ca3af;
+}
+.footerText strong {
+  color: #374151;
+}
+.footerPending {
+  color: #ea580c;
+  font-weight: 700;
+}
+
+/* ─── Pagination ─────────────────────────────────────────────────────────── */
+.tableFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 24px;
+  border-top: 1px solid #f0f0f0;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pageBtn {
+  min-width: 35px;
+  height: 35px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.6rem;
+  background: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #555;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.pageBtn:hover:not([disabled]) {
+  border-color: #01b051;
+  color: #01b051;
+  background: #f0fdf4;
+}
+.pageBtn.active {
+  background: #01b051;
+  color: white;
+  border-color: #01b051;
+  font-weight: 700;
+}
+.pageBtn[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.pageDots {
+  font-size: 0.85rem;
+  color: #bbb;
+  padding: 0 2px;
+  user-select: none;
+}
