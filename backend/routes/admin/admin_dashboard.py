@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import select, func
 from config.db import get_session
-from datetime import datetime
+from datetime import datetime, timezone
 
 from models.models import (
     Product as ProductModel,
@@ -67,7 +67,7 @@ async def get_dashboard(session: Session = Depends(get_session)):
         upcoming_webinars_raw = session.execute(
             select(WebinarModel, func.count(WebinarRegistrationModel.id).label("registration_count"))
             .outerjoin(WebinarRegistrationModel, WebinarRegistrationModel.webinar_id == WebinarModel.id)
-            .where(WebinarModel.is_active == True, WebinarModel.event_date >= datetime.now())
+            .where(WebinarModel.is_active == True, WebinarModel.event_date >= datetime.now(timezone.utc))
             .group_by(WebinarModel.id)
             .order_by(WebinarModel.event_date.asc())
             .limit(3)
