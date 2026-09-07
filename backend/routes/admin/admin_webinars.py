@@ -65,8 +65,6 @@ async def get_webinars(session: Session = Depends(get_session)):
         .order_by(WebinarModel.event_date.asc())
         .all()
     )
-    if not webinars:
-        raise HTTPException(status_code=404, detail="No se encontraron webinars")
     return webinars
 
 # Crear webinar

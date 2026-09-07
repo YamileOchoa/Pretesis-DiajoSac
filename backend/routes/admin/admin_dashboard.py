@@ -31,13 +31,13 @@ async def get_dashboard(session: Session = Depends(get_session)):
             return session.execute(q).scalar()
 
         total_products      = count(ProductModel)
-        total_videos        = count(TrainingVideoModel, TrainingVideoModel.is_active == 1)
+        total_videos        = count(TrainingVideoModel, TrainingVideoModel.is_active == True)
         total_registrations = count(WebinarRegistrationModel)
         total_messages      = count(ContactMessageModel)
         total_brands        = count(BrandModel)
         total_categories    = count(CategoryModel)
         total_guides        = count(GuideModel)
-        total_webinars      = count(WebinarModel, WebinarModel.is_active == 1)
+        total_webinars      = count(WebinarModel, WebinarModel.is_active == True)
 
         recent_products_raw = session.execute(
             select(ProductModel)
