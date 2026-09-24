@@ -4,7 +4,7 @@ from fastapi_pagination.ext.sqlalchemy import paginate
 from sqlalchemy.orm import Session
 from sqlalchemy.future import select
 from typing import Optional
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from config.db import get_session
 from models.models import TrainingVideo as TrainingVideoModel
@@ -45,7 +45,7 @@ async def get_training_videos(
     # El is_active del query param sobreescribe el filtro base si se pasa
     # (opcional, ya filtra is_active==1 arriba por defecto)
 
-    fecha_limite = datetime.now() - timedelta(days=3)
+    fecha_limite = datetime.now(timezone.utc) - timedelta(days=3)
     all_videos = session.execute(query).scalars().all()
 
     for video in all_videos:

@@ -1,0 +1,274 @@
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.searchWrapper {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  background: #fff;
+  padding: 0.6rem 1rem 0.6rem 2.25rem;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.searchInput:focus {
+  border-color: #01b051;
+}
+
+.filterSelect {
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  outline: none;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.2s;
+  flex-shrink: 0;
+  max-width: 200px;
+}
+
+.filterSelect:focus {
+  border-color: #01b051;
+}
+
+.btnNuevo {
+  padding: 0.6rem 1.25rem;
+  background: #01b051;
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btnNuevo:hover {
+  background: #019444;
+}
+
+.card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dataTable th {
+  text-align: left;
+  font-size: 0.75rem;
+  color: #aaa;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.dataTable tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dataTable tbody tr:last-child {
+  border-bottom: none;
+}
+
+.dataTable tbody tr:hover {
+  background-color: #fafafa;
+}
+
+.dataTable td {
+  padding: 0.85rem 1rem;
+  font-size: 0.875rem;
+  color: #1a1a1a;
+  vertical-align: middle;
+}
+
+.productName {
+  font-weight: 600;
+}
+
+.badgeCategory {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #e8f5ee;
+  color: #01b051;
+}
+
+.badgePdf {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pdfOk {
+  background: #e8f0ff;
+  color: #6c63ff;
+}
+
+.pdfNo {
+  background: #f0f0f0;
+  color: #888;
+}
+
+.productThumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 0.4rem;
+  border: 1px solid #f0f0f0;
+}
+
+.noImage {
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btnAction {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid #e0e0e0;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  color: #aaa;
+  transition: all 0.2s;
+}
+
+.btnAction:hover {
+  color: #555;
+  border-color: #d0d0d0;
+  background: #f9f9f9;
+}
+
+.edit:hover {
+  color: #f59e0b !important;
+  border-color: #fde68a !important;
+  background: #fffbeb !important;
+}
+
+.view:hover {
+  color: #3b82f6 !important;
+  border-color: #bfdbfe !important;
+  background: #eff6ff !important;
+}
+
+.delete:hover {
+  color: #ef4444 !important;
+  border-color: #fecaca !important;
+  background: #fff1f1 !important;
+}
+
+.loadingCell {
+  text-align: center;
+  color: #aaa;
+  font-size: 0.85rem;
+  padding: 2rem;
+}
+
+.tableFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f0f0f0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tableInfo {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pageBtn,
+.pageNum {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.4rem;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.pageNumbers {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.pageBtn:hover:not(:disabled),
+.pageNum:hover {
+  border-color: #01b051;
+  color: #01b051;
+}
+
+.pageBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.active {
+  background: #01b051;
+  color: #fff;
+  border-color: #01b051;
+  font-weight: 600;
+}

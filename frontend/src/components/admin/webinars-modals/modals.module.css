@@ -1,0 +1,139 @@
+/* ── Overlay ── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal {
+  background: white;
+  border-radius: 1rem;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: modalIn .2s ease;
+}
+.modalSm { max-width: 440px; }
+.modalMd { max-width: 580px; }
+.modalLg { max-width: 760px; }
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(.96) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+/* ── HEADER ── */
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+.modalTitleRow { display: flex; align-items: center; gap: .6rem; }
+.modalDot { width: 10px; height: 10px; background: #01b051; border-radius: 50%; flex-shrink: 0; }
+.modalHeader h3 { font-size: .85rem; font-weight: 700; color: #1a1a1a; margin: 0; letter-spacing: .05em; }
+.modalClose {
+  background: none; border: none; font-size: 1.1rem; color: #aaa;
+  cursor: pointer; padding: 4px 8px; border-radius: .4rem; transition: color .15s, background .15s; line-height: 1;
+}
+.modalClose:hover { color: #555; background: #f5f5f5; }
+
+/* ── BODY ── */
+.modalBodySingle { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.formGroup { display: flex; flex-direction: column; gap: 5px; }
+.formGroup label { font-size: .82rem; font-weight: 600; color: #374151; }
+.formGroup input,
+.formGroup textarea,
+.formGroup select {
+  padding: 9px 12px; border: 1px solid #e0e0e0; border-radius: .5rem;
+  font-size: .875rem; font-family: inherit; color: #1a1a1a; outline: none;
+  transition: border .2s; background: white;
+}
+.formGroup input:focus,
+.formGroup textarea:focus,
+.formGroup select:focus { border-color: #01b051; box-shadow: 0 0 0 3px rgba(1,176,81,.08); }
+.readonlyField { background: #f9fafb !important; color: #6b7280 !important; cursor: default !important; }
+.formRow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.req { color: #ef4444; }
+
+.modalError {
+  background: #fef2f2; border: 1px solid #fecaca;
+  color: #dc2626; border-radius: .5rem; padding: 8px 12px; font-size: .82rem;
+}
+
+/* ── ACTIONS ── */
+.modalActions { display: flex; gap: .75rem; margin-top: .5rem; }
+.btnCancelAction {
+  flex: 1; padding: 10px; border: 1px solid #e5e7eb; border-radius: .5rem;
+  background: white; color: #374151; font-size: .9rem; cursor: pointer;
+  font-family: inherit; transition: background .2s;
+}
+.btnCancelAction:hover { background: #f9fafb; }
+.btnSave {
+  flex: 2; background: #01b051; color: white; border: none; border-radius: .5rem;
+  padding: 11px; font-weight: 700; font-size: .9rem; cursor: pointer;
+  font-family: inherit; transition: filter .2s;
+}
+.btnSave:hover { filter: brightness(.92); }
+.btnSave:disabled { opacity: .6; cursor: not-allowed; }
+.btnAmber { background: #01b051; }
+
+/* ── DELETE ── */
+.deleteBody {
+  padding: 2rem 1.5rem; display: flex; flex-direction: column;
+  align-items: center; text-align: center; gap: .5rem;
+}
+.deleteIcon {
+  background: #fef2f2; border-radius: 50%; width: 64px; height: 64px;
+  display: flex; align-items: center; justify-content: center; margin-bottom: .5rem;
+}
+.deleteQuestion { font-size: 1rem; font-weight: 600; color: #111; margin: 0; }
+.deleteName {
+  font-size: .95rem; color: #ef4444; font-weight: 700; margin: 0;
+  padding: 6px 16px; background: #fef2f2; border-radius: .5rem;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.deleteWarning { font-size: .8rem; color: #9ca3af; margin: 0; }
+.deleteActions { display: flex; gap: .75rem; margin-top: 1rem; width: 100%; }
+.btnCancelDel {
+  flex: 1; padding: 10px; border: 1px solid #e5e7eb; border-radius: .5rem;
+  background: white; color: #374151; font-size: .9rem; cursor: pointer; font-family: inherit;
+}
+.btnCancelDel:hover { background: #f9fafb; }
+.btnDeleteConfirm {
+  flex: 1; padding: 10px; border: none; border-radius: .5rem;
+  background: #ef4444; color: white; font-size: .9rem; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+}
+.btnDeleteConfirm:hover { background: #dc2626; }
+.btnDeleteConfirm:disabled { opacity: .6; cursor: not-allowed; }
+
+/* ── REGISTRATIONS SECTION ── */
+.registrationsSection { border: 1px solid #f0f0f0; border-radius: .75rem; overflow: hidden; margin-top: .5rem; }
+.regHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .75rem 1rem; background: #f9fafb; border-bottom: 1px solid #f0f0f0;
+}
+.regTitle { font-size: .82rem; font-weight: 700; color: #374151; }
+.regBadge {
+  background: #01b051; color: white; border-radius: 20px;
+  font-size: .72rem; font-weight: 700; padding: 2px 10px;
+}
+.regTableWrap { max-height: 240px; overflow-y: auto; }
+.regTable { width: 100%; border-collapse: collapse; }
+.regTable thead th {
+  text-align: left; font-size: .7rem; color: #aaa; font-weight: 600;
+  padding: .6rem .75rem; letter-spacing: .05em; white-space: nowrap;
+  background: #f9fafb; position: sticky; top: 0;
+}
+.regTable tbody td { padding: .6rem .75rem; font-size: .82rem; color: #374151; border-top: 1px solid #f5f5f5; }
+.regEmpty { text-align: center; color: #aaa; font-size: .82rem; padding: 1.5rem; }
