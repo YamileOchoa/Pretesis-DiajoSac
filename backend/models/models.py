@@ -388,6 +388,22 @@ class BulkQuoteRequest(Base):
 
     contact_form   = relationship("ContactMessage")
     assigned_admin = relationship("User")
+    items          = relationship("BulkQuoteItem", back_populates="quote", cascade="all, delete-orphan")
+    
+# =====================
+# ITEMS DE COTIZACIÓN B2B
+# =====================
+class BulkQuoteItem(Base):
+    __tablename__ = 'bulk_quote_items'
+    id            = Column(Integer, primary_key=True, index=True)
+    quote_id      = Column(UUID(as_uuid=True), ForeignKey("bulk_quote_requests.id", ondelete="CASCADE"), nullable=False, index=True)
+    product_id    = Column(Integer, ForeignKey("products.id"), nullable=False, index=True)
+    product_name  = Column(String(500), nullable=False)
+    quantity      = Column(Integer, nullable=False)
+    created_at    = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+    quote   = relationship("BulkQuoteRequest", back_populates="items")
+    product = relationship("Product")
 
 # =====================
 # CARRITO
