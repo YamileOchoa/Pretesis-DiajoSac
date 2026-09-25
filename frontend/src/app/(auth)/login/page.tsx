@@ -78,8 +78,7 @@ function LoginForm() {
   };
 
   const handleGoogleLogin = () => {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-    window.location.href = `${API_URL}/auth/google`;
+    window.location.href = `/api/auth/google`;
   };
 
   return (

@@ -22,6 +22,7 @@ from routes.checkout import checkout_router
 from routes.orders import orders_router
 from routes.recommendations import router as recommendations_router
 from routes.notifications import notifications_router
+from routes.quote import quotes
 
 # Auth
 from routes.auth import auth
@@ -63,7 +64,8 @@ app = FastAPI(
     version="1.0.0",
     docs_url="/docs",
     redoc_url="/redoc",
-    openapi_url="/openapi.json"
+    openapi_url="/openapi.json",
+    redirect_slashes=False
 )
 
 # CORS
@@ -90,6 +92,7 @@ app.include_router(checkout_router,         prefix="/api")
 app.include_router(orders_router,           prefix="/api")
 app.include_router(recommendations_router,  prefix="/api")
 app.include_router(notifications_router,    prefix="/api")
+app.include_router(quotes,                  prefix="/api")
 
 # ── Auth ────────────────────────────────────────
 app.include_router(auth,           prefix="/api")

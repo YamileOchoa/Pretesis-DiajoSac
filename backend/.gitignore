@@ -19,6 +19,10 @@ env/
 ENV/
 
 
+create_admin.py
+
+node_modules/
+
 *.log
 logs/
 uvicorn.log

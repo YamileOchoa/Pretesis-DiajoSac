@@ -53,8 +53,7 @@ export default function AdminLayout({
       {/* SIDEBAR */}
       <aside className="w-[220px] min-h-screen bg-[#0d1f15] flex flex-col p-6 fixed top-0 left-0 bottom-0 z-50">
         <div className="flex items-center gap-3 mb-8 pb-4 border-b border-white/10">
-          <img src="/assets/logoadmin.png" alt="Diajo SAC" className="w-9 h-9" />
-          <span className="text-white text-[0.65rem] font-semibold tracking-wider">DIAJO ADMIN</span>
+          <img src="/assets/logoadmin.png" alt="Diajo SAC" className="w-100 h-12" />
         </div>
 
         <nav className="flex flex-col gap-1 flex-1 overflow-y-auto">
