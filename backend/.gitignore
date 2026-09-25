@@ -27,7 +27,8 @@ uvicorn.log
 .env
 .env.*
 !.env.example
-
+node_modules/
+create_admin.py
 
 *.sqlite3
 *.db
