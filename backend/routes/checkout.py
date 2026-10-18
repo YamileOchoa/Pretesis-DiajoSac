@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import logging
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException  # CAMBIO: BackgroundTasks
 from sqlalchemy.orm import Session, selectinload
 
 from config.db import get_session
@@ -13,7 +13,7 @@ from models.models import (
     User, OrderStatus, PaymentStatus, NotificationType
 )
 from schemas.payment import CheckoutRequest, PaymentResponse
-from services import mercadopago_service
+from services import mercadopago_service, notification_service  # CAMBIO: notification_service
 from services.notification_service import notify_order_status, notify_admins_new_order
 
 logger = logging.getLogger(__name__)
@@ -49,9 +49,10 @@ def _build_description(items) -> str:
 
 @checkout_router.post("/", status_code=201, response_model=PaymentResponse)
 def process_checkout(
-    body:    CheckoutRequest,
-    session: Session = Depends(get_session),
-    user:    User    = Depends(get_current_user),
+    body            : CheckoutRequest,
+    background_tasks: BackgroundTasks,  # CAMBIO
+    session         : Session = Depends(get_session),
+    user            : User    = Depends(get_current_user),
 ):
     # ── 1. Cargar carrito con relaciones ───────────────────────
     cart = (
@@ -97,9 +98,9 @@ def process_checkout(
             )
 
         total += unit_price * item.quantity
-        
+
     mp_token = None
- 
+
     if body.card_data:
         # Tokenizar desde el backend (evita CORS del browser)
         try:
@@ -128,7 +129,7 @@ def process_checkout(
     if not is_yape:
         try:
             mp_data = mercadopago_service.charge_card(
-                token           = mp_token,  
+                token           = mp_token,
                 amount          = float(total),
                 description     = description,
                 payer_email     = user.email,
@@ -144,17 +145,17 @@ def process_checkout(
     is_approved      = mp_status == "approved"
 
     # ── 5. Crear Order ─────────────────────────────────────────
+    # CAMBIO: pago aprobado -> 'pendiente' (el admin lo confirma luego), sin confirmed_at
     order = Order(
         client_id    = user.id,
-        status       = OrderStatus.confirmado if is_approved else OrderStatus.cancelado,
+        status       = OrderStatus.pendiente if is_approved else OrderStatus.cancelado,
         total_amount = total,
         notes        = body.notes,
-        confirmed_at = datetime.now(timezone.utc) if is_approved else None,
         cancelled_at = None if is_approved else datetime.now(timezone.utc),
         cancel_reason= None if is_approved else f"Pago rechazado: {mp_status_detail}",
     )
     session.add(order)
-    session.flush()   
+    session.flush()
 
     # ── 6. Crear OrderItems ────────────────────────────────────
     for item in cart.items:
@@ -193,7 +194,7 @@ def process_checkout(
                 variant = (
                     session.query(ProductVariant)
                     .filter(ProductVariant.id == item.variant_id)
-                    .with_for_update()  # ← aquí
+                    .with_for_update()
                     .first()
                 )
                 if variant:
@@ -209,7 +210,7 @@ def process_checkout(
                 product = (
                     session.query(Product)
                     .filter(Product.id == item.product_id)
-                    .with_for_update()  # ← aquí
+                    .with_for_update()
                     .first()
                 )
                 if product:
@@ -224,6 +225,7 @@ def process_checkout(
 
         # Vaciar carrito
         session.query(CartItem).filter(CartItem.cart_id == cart.id).delete()
+
     # ── 9. Commit y respuesta ──────────────────────────────────
     session.commit()
 
@@ -234,7 +236,24 @@ def process_checkout(
             .options(selectinload(Order.client))
             .first()
         )
-        notify_order_status(db=session, order=order_with_client, ntype=NotificationType.pedido_nuevo)
+
+        # CAMBIO: notificación al cliente protegida (un fallo no devuelve 500 con el pago ya cobrado)
+        email_payload = None
+        try:
+            with session.begin_nested():
+                notify_order_status(
+                    db    = session,
+                    order = order_with_client,
+                    ntype = NotificationType.pedido_nuevo,
+                )
+                email_payload = notification_service.build_order_email_payload(
+                    order_with_client, NotificationType.pedido_nuevo
+                )
+        except Exception:
+            logger.exception(
+                "Error al notificar al cliente sobre el pedido %s",
+                order.id,
+            )
 
         try:
             with session.begin_nested():
@@ -246,6 +265,13 @@ def process_checkout(
             )
 
         session.commit()
+
+        # CAMBIO: el correo se envía en segundo plano, después del commit
+        if email_payload:
+            background_tasks.add_task(
+                notification_service.send_notification_email,
+                email_payload,
+            )
 
     if is_approved:
         return PaymentResponse(
