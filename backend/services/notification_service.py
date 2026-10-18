@@ -1,5 +1,6 @@
 import os
 import smtplib
+import logging
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from string import Template
@@ -7,7 +8,40 @@ from pathlib import Path
 from uuid import UUID
 from sqlalchemy.orm import Session
 
-from models.models import Notification, NotificationType, Order, User
+from models.models import Notification, NotificationType, Order, User, UserRole
+
+logger = logging.getLogger(__name__)
+
+
+# =====================
+# TEXTOS DE NOTIFICACIONES (COPY)
+# =====================
+NOTIFICATION_COPY = {
+    NotificationType.pedido_nuevo: {
+        "title"  : lambda short_id: f"Pedido #{short_id} recibido",
+        "message": lambda short_id: "Recibimos tu pedido y tu pago. Te avisaremos cuando sea confirmado.",
+    },
+    NotificationType.pedido_pendiente: {
+        "title"  : lambda short_id: f"Pedido pendiente #{short_id}",
+        "message": lambda short_id: "Hay un nuevo pedido pagado esperando tu confirmación.",
+    },
+    NotificationType.pedido_confirmado: {
+        "title"  : lambda short_id: f"Pedido #{short_id} confirmado",
+        "message": lambda short_id: "Tu pedido fue confirmado. Te avisaremos cuando esté listo para recoger en tienda.",
+    },
+    NotificationType.pedido_listo: {
+        "title"  : lambda short_id: f"Pedido #{short_id} listo para recoger",
+        "message": lambda short_id: "Ya puedes recogerlo en nuestra tienda.",
+    },
+    NotificationType.pedido_entregado: {
+        "title"  : lambda short_id: f"Pedido #{short_id} entregado",
+        "message": lambda short_id: "Gracias por tu compra.",
+    },
+    NotificationType.pedido_cancelado: {
+        "title"  : lambda short_id: f"Pedido #{short_id} cancelado",
+        "message": lambda short_id: "Tu pedido fue cancelado.",
+    },
+}
 
 
 # =====================
@@ -51,11 +85,21 @@ def create_notification(
     ntype   : NotificationType,
     order_id: UUID,
 ) -> Notification:
+    short_id  = str(order_id)[:8].upper() if order_id else ""
+    copy_info = NOTIFICATION_COPY.get(ntype)
+
+    if copy_info:
+        title   = copy_info["title"](short_id)
+        message = copy_info["message"](short_id)
+    else:
+        title   = ntype.value
+        message = ntype.value
+
     notification = Notification(
         user_id        = user_id,
         type           = ntype,
-        title          = ntype.value,
-        message        = ntype.value,
+        title          = title,
+        message        = message,
         reference_id   = order_id,
         reference_type = "order",
         is_read        = False,
@@ -63,6 +107,50 @@ def create_notification(
     db.add(notification)
     db.flush()
     return notification
+
+
+# =====================
+# NOTIFICAR A ADMINISTRADORES
+# =====================
+def notify_admins_new_order(
+    db   : Session,
+    order: Order,
+) -> None:
+    active_admins = (
+        db.query(User)
+        .filter(
+            User.role == UserRole.admin,
+            User.is_active.is_(True),
+        )
+        .all()
+    )
+
+    if not active_admins:
+        logger.warning(
+            "No se encontraron administradores activos para notificar el pedido %s",
+            order.id,
+        )
+        return
+
+    # Consultar en una sola query los admins que ya tienen la notificación para esta orden
+    existing_admin_ids = {
+        row[0]
+        for row in db.query(Notification.user_id)
+        .filter(
+            Notification.reference_id == order.id,
+            Notification.type == NotificationType.pedido_pendiente,
+        )
+        .all()
+    }
+
+    for admin in active_admins:
+        if admin.id not in existing_admin_ids:
+            create_notification(
+                db       = db,
+                user_id  = admin.id,
+                ntype    = NotificationType.pedido_pendiente,
+                order_id = order.id,
+            )
 
 
 # =====================
