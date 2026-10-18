@@ -3,9 +3,11 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { CartProvider } from "@/context/CartContext";
+import { QuoteCartProvider } from "@/context/QuoteCartContext";
 import { ToastProvider } from "@/context/ToastContext";
 import ToastContainer from "@/components/ui/Toast/Toast";
 import CartDrawer from "@/components/cart/CartDrawer";
+import QuoteCartDrawer from "@/components/quote/QuoteCartDrawer";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -61,9 +63,12 @@ export default function RootLayout({
         <ToastProvider>
           <AuthProvider>
             <CartProvider>
-              {children}
-              <CartDrawer />
-              <ToastContainer />
+              <QuoteCartProvider>
+                {children}
+                <CartDrawer />
+                <QuoteCartDrawer />
+                <ToastContainer />
+              </QuoteCartProvider>
             </CartProvider>
           </AuthProvider>
         </ToastProvider>

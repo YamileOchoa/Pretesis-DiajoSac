@@ -3,11 +3,13 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Maximize2, CheckCircle2, Download, Phone, X, Minus, Plus, ShoppingCart, } from "lucide-react";
+import { Maximize2, CheckCircle2, Download, Phone, X, Minus, Plus, ShoppingCart, ClipboardList } from "lucide-react";
 import styles from "./product-detail.module.css";
 import type { Product, ProductVariant } from "@/types/Product";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
+import { useQuoteCart } from "@/context/QuoteCartContext";
+import { useToast } from "@/context/ToastContext";
 import toast from "react-hot-toast";
 
 interface ProductDetailProps {
@@ -16,9 +18,12 @@ interface ProductDetailProps {
 const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
   const { isAuthenticated } = useAuth();
   const { addToCart, isLoading } = useCart();
+  const { addToQuote } = useQuoteCart();
+  const { showToast } = useToast();
   const [isZoomActive, setIsZoomActive] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [quantity, setQuantity] = useState(1);
+  const [quoteQuantity, setQuoteQuantity] = useState(1);
   const [adding, setAdding] = useState(false);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
@@ -167,6 +172,20 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
       setAdding(false);
     }
   };
+
+  const handleQuoteQuantityChange = (delta: number) => {
+    setQuoteQuantity((prev) => Math.max(1, Math.min(100000, prev + delta)));
+  };
+
+  const handleAddToQuote = () => {
+    try {
+      addToQuote(product, quoteQuantity);
+      showToast(`"${product.name}" añadido a la cotización`, "success");
+    } catch (err: any) {
+      showToast(err.message || "Error al agregar a la cotización", "error");
+    }
+  };
+
 
   return (
     <>
@@ -333,16 +352,54 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 </button>
               </>
             ) : !isAuthenticated ? (
-              <div className={styles.loginPrompt}>
-                <div>
-                  <p className={styles.loginPromptTitle}>
-                    Compra como cliente registrado
-                  </p>
-
-                  <p className={styles.loginPromptText}>
-                    Para compras minoristas (1 a 10 unidades), inicia sesión en tu cuenta o regístrate para acceder a precios y realizar tu pedido.
-                  </p>
+              <div className={styles.quoteActionSection}>
+                <div className={styles.quoteHeader}>
+                  <p className={styles.quoteTitle}>Cotización</p>
                 </div>
+
+                <div className={styles.quoteQtyRow}>
+                  <div className={styles.quantityGroup}>
+                    <span className={styles.quantityLabel}>CANT.</span>
+                    <div className={styles.quantityControls}>
+                      <button
+                        type="button"
+                        className={styles.quantityBtn}
+                        onClick={() => handleQuoteQuantityChange(-1)}
+                        disabled={quoteQuantity <= 1}
+                        aria-label="Reducir cantidad"
+                      >
+                        <Minus size={14} strokeWidth={3} />
+                      </button>
+                      <span className={styles.quantityInput}>{quoteQuantity}</span>
+                      <button
+                        type="button"
+                        className={styles.quantityBtn}
+                        onClick={() => handleQuoteQuantityChange(1)}
+                        disabled={quoteQuantity >= 100000}
+                        aria-label="Aumentar cantidad"
+                      >
+                        <Plus size={14} strokeWidth={3} />
+                      </button>
+                    </div>
+                  </div>
+                  <span className="text-xs text-gray-500 font-medium">
+                    {quoteQuantity === 1 ? "1 unidad" : `${quoteQuantity.toLocaleString()} unidades`}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  className={styles.quoteBtn}
+                  onClick={handleAddToQuote}
+                >
+                  <ClipboardList size={20} />
+                  <span>Agregar a cotización</span>
+                </button>
+
+                <p className={styles.retailLoginLink}>
+                  ¿Deseas comprar como cliente minorista?{" "}
+                  <Link href="/login">Inicia sesión aquí</Link>
+                </p>
               </div>
             ) : null}
 

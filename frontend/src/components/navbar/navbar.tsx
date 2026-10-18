@@ -7,6 +7,7 @@ import { ShoppingCart, User, LogOut, ChevronDown, Menu, X, ClipboardList } from 
 import Button from "@/components/ui/Button";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
+import { useQuoteCart } from "@/context/QuoteCartContext";
 import NotificationBell from "@/components/notifications/NotificationBell";
 import styles from "./navbar.module.css";
 import { useProfile } from "@/hooks/useProfile";
@@ -20,6 +21,7 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
   const pathname = usePathname();
   const { isAuthenticated: isAuth, logout } = useAuth();
   const { cartCount, openCart } = useCart();
+  const { quoteCount, openQuoteCart } = useQuoteCart();
   const [scrolled, setScrolled] = useState(false);
   const [avatarImgError, setAvatarImgError] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -127,6 +129,22 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
               </button>
             </>
           )}
+          {!isAuth && isMobile && (
+            <button
+              onClick={() => {
+                openQuoteCart();
+                setMenuOpen(false);
+              }}
+              className={styles.iconLinkMobile}
+              aria-label="Abrir cotización"
+              title="Mi cotización"
+            >
+              <ClipboardList size={24} />
+              {quoteCount > 0 && (
+                <span className={styles.cartBadge}>{quoteCount}</span>
+              )}
+            </button>
+          )}
           <button
             className={styles.menuToggle}
             onClick={() => setMenuOpen(!menuOpen)}
@@ -225,6 +243,26 @@ const Navbar: React.FC<NavbarProps> = ({ hasHero = true, darkHero = true }) => {
             {/* ── NO AUTENTICADO ── */}
             {!isAuth && (
               <div className={styles.authWrapper}>
+                {!isMobile && (
+                  <li className={styles.navItem}>
+                    <div className={styles.cartIconContainer}>
+                      <button
+                        onClick={() => {
+                          openQuoteCart();
+                          setMenuOpen(false);
+                        }}
+                        className={styles.iconLink}
+                        aria-label="Abrir cotización"
+                        title="Mi cotización"
+                      >
+                        <ClipboardList size={24} />
+                        {quoteCount > 0 && (
+                          <span className={styles.cartBadge}>{quoteCount}</span>
+                        )}
+                      </button>
+                    </div>
+                  </li>
+                )}
                 <li className={styles.navItem}>
                   <Button
                     tag="a"
