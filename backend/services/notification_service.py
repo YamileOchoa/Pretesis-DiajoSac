@@ -1,16 +1,20 @@
+import html
+import logging
 import os
 import smtplib
-import logging
-from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-from string import Template
+from email.mime.text import MIMEText
 from pathlib import Path
+from string import Template
 from uuid import UUID
+
 from sqlalchemy.orm import Session
 
 from models.models import Notification, NotificationType, Order, User, UserRole
 
 logger = logging.getLogger(__name__)
+
+SMTP_TIMEOUT = 10
 
 
 # =====================
@@ -43,63 +47,69 @@ NOTIFICATION_COPY = {
     },
 }
 
-
-# =====================
-# EMAILS QUE SÍ SE ENVÍAN
-# =====================
 NOTIFY_BY_EMAIL = {
     NotificationType.pedido_nuevo,
+    NotificationType.pedido_confirmado,
     NotificationType.pedido_listo,
+    NotificationType.pedido_entregado,
+    NotificationType.pedido_cancelado,
 }
 
 EMAIL_TEMPLATES = {
-    NotificationType.pedido_nuevo : "pedido_nuevo.html",
-    NotificationType.pedido_listo : "pedido_listo.html",
+    NotificationType.pedido_nuevo      : "pedido_nuevo.html",
+    NotificationType.pedido_confirmado : "pedido_confirmado.html",
+    NotificationType.pedido_listo      : "pedido_listo.html",
+    NotificationType.pedido_entregado  : "pedido_entregado.html",
+    NotificationType.pedido_cancelado  : "pedido_cancelado.html",
 }
 
 EMAIL_SUBJECTS = {
-    NotificationType.pedido_nuevo : lambda short_id: f"¡Gracias por tu compra! Pedido #{short_id}",
-    NotificationType.pedido_listo : lambda short_id: f"Tu pedido #{short_id} está listo para recoger",
+    NotificationType.pedido_nuevo      : lambda short_id: f"¡Gracias por tu compra! Pedido #{short_id}",
+    NotificationType.pedido_confirmado : lambda short_id: f"Tu pedido #{short_id} ha sido confirmado",
+    NotificationType.pedido_listo      : lambda short_id: f"Tu pedido #{short_id} está listo para recoger",
+    NotificationType.pedido_entregado  : lambda short_id: f"Tu pedido #{short_id} fue entregado",
+    NotificationType.pedido_cancelado  : lambda short_id: f"Tu pedido #{short_id} fue cancelado",
 }
 
 
 # =====================
-# CARGAR TEMPLATE HTML
+# TEMPLATE HTML
 # =====================
 def _load_template(filename: str, **kwargs) -> str:
     base_dir      = Path(__file__).resolve().parent.parent
     template_path = base_dir / "templates" / filename
 
     with open(template_path, "r", encoding="utf-8") as f:
-        html = f.read()
+        raw = f.read()
 
-    return Template(html).safe_substitute(**kwargs)
+    return Template(raw).safe_substitute(**kwargs)
 
 
 # =====================
-# CREAR NOTIFICACIÓN EN BD
+# CREAR NOTIFICACIÓN EN BD (solo flush)
 # =====================
 def create_notification(
     db      : Session,
     user_id : UUID,
     ntype   : NotificationType,
     order_id: UUID,
+    message : str | None = None,
 ) -> Notification:
     short_id  = str(order_id)[:8].upper() if order_id else ""
     copy_info = NOTIFICATION_COPY.get(ntype)
 
     if copy_info:
-        title   = copy_info["title"](short_id)
-        message = copy_info["message"](short_id)
+        title      = copy_info["title"](short_id)
+        final_text = message or copy_info["message"](short_id)
     else:
-        title   = ntype.value
-        message = ntype.value
+        title      = ntype.value
+        final_text = message or ntype.value
 
     notification = Notification(
         user_id        = user_id,
         type           = ntype,
         title          = title,
-        message        = message,
+        message        = final_text,
         reference_id   = order_id,
         reference_type = "order",
         is_read        = False,
@@ -112,16 +122,10 @@ def create_notification(
 # =====================
 # NOTIFICAR A ADMINISTRADORES
 # =====================
-def notify_admins_new_order(
-    db   : Session,
-    order: Order,
-) -> None:
+def notify_admins_new_order(db: Session, order: Order) -> None:
     active_admins = (
         db.query(User)
-        .filter(
-            User.role == UserRole.admin,
-            User.is_active.is_(True),
-        )
+        .filter(User.role == UserRole.admin, User.is_active.is_(True))
         .all()
     )
 
@@ -132,7 +136,6 @@ def notify_admins_new_order(
         )
         return
 
-    # Consultar en una sola query los admins que ya tienen la notificación para esta orden
     existing_admin_ids = {
         row[0]
         for row in db.query(Notification.user_id)
@@ -154,71 +157,98 @@ def notify_admins_new_order(
 
 
 # =====================
-# ENVIAR EMAIL
+# NOTIFICAR AL CLIENTE (solo BD: flush, sin commit y sin SMTP)
 # =====================
-def send_notification_email(user: User, ntype: NotificationType, order: Order) -> None:
+def notify_order_status(
+    db           : Session,
+    order        : Order,
+    ntype        : NotificationType,
+    cancel_reason: str | None = None,
+) -> Notification | None:
+    user = order.client
+    if not user:
+        return None
+
+    message = None
+    if ntype == NotificationType.pedido_cancelado and cancel_reason:
+        message = f"Tu pedido fue cancelado. Motivo: {cancel_reason}"
+
+    return create_notification(
+        db       = db,
+        user_id  = user.id,
+        ntype    = ntype,
+        order_id = order.id,
+        message  = message,
+    )
+
+
+# =====================
+# DATOS PRIMITIVOS PARA EL CORREO
+# =====================
+def build_order_email_payload(
+    order        : Order,
+    ntype        : NotificationType,
+    cancel_reason: str | None = None,
+) -> dict | None:
+    """Devuelve datos primitivos o None si el tipo no envía correo."""
+    if ntype not in NOTIFY_BY_EMAIL:
+        return None
+
+    user = order.client
+    if not user or not user.email:
+        return None
+
+    return {
+        "ntype"        : ntype.value,
+        "email"        : user.email,
+        "first_name"   : user.first_name or user.email,
+        "short_id"     : str(order.id)[:8].upper(),
+        "total_amount" : f"{order.total_amount:,.2f}",
+        "cancel_reason": cancel_reason or "",
+    }
+
+
+# =====================
+# ENVIAR CORREO (se agenda con BackgroundTasks DESPUÉS del commit)
+# =====================
+def send_notification_email(payload: dict | None) -> None:
+    if not payload:
+        return
+
     smtp_host = os.getenv("SMTP_HOST")
     smtp_port = int(os.getenv("SMTP_PORT", 587))
     smtp_user = os.getenv("SMTP_USER")
     smtp_pass = os.getenv("SMTP_PASSWORD")
 
     if not all([smtp_host, smtp_user, smtp_pass]):
-        print("[EMAIL] Variables SMTP no configuradas, se omite envío.")
+        logger.info("Variables SMTP no configuradas, se omite el envío del correo.")
         return
 
-    short_id     = str(order.id)[:8].upper()
-    total_amount = f"{order.total_amount:,.2f}"
-    first_name   = user.first_name or user.email
-
-    subject       = EMAIL_SUBJECTS[ntype](short_id)
-    template_file = EMAIL_TEMPLATES[ntype]
-
     try:
+        ntype     = NotificationType(payload["ntype"])
+        subject   = EMAIL_SUBJECTS[ntype](payload["short_id"])
         html_body = _load_template(
-            template_file,
-            first_name   = first_name,
-            short_id     = short_id,
-            total_amount = total_amount,
+            EMAIL_TEMPLATES[ntype],
+            first_name    = html.escape(payload["first_name"]),
+            short_id      = html.escape(payload["short_id"]),
+            total_amount  = html.escape(payload["total_amount"]),
+            cancel_reason = html.escape(payload.get("cancel_reason", "")),
         )
-    except FileNotFoundError:
-        print(f"[EMAIL] Template no encontrado: {template_file}, se omite envío.")
+    except Exception:
+        logger.exception("No se pudo preparar el correo del pedido")
         return
 
     msg            = MIMEMultipart("alternative")
     msg["Subject"] = subject
     msg["From"]    = smtp_user
-    msg["To"]      = user.email
-
+    msg["To"]      = payload["email"]
     msg.attach(MIMEText(html_body, "html"))
 
     try:
-        with smtplib.SMTP(smtp_host, smtp_port) as server:
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=SMTP_TIMEOUT) as server:
             server.starttls()
             server.login(smtp_user, smtp_pass)
-            server.sendmail(smtp_user, user.email, msg.as_string())
-        print(f"[EMAIL] Enviado a {user.email} — {subject}")
-    except Exception as e:
-        print(f"[EMAIL] Error al enviar: {e}")
-
-
-# =====================
-# FUNCIÓN PRINCIPAL
-# =====================
-def notify_order_status(
-    db    : Session,
-    order : Order,
-    ntype : NotificationType,
-) -> None:
-    user = order.client
-    if not user:
-        return
-
-    create_notification(
-        db       = db,
-        user_id  = user.id,
-        ntype    = ntype,
-        order_id = order.id,
-    )
-
-    if ntype in NOTIFY_BY_EMAIL:
-        send_notification_email(user, ntype, order)
+            server.sendmail(smtp_user, payload["email"], msg.as_string())
+        logger.info("Correo enviado: %s", subject)
+    except Exception:
+        logger.exception("Error al enviar el correo del pedido")
