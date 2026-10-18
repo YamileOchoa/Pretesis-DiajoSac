@@ -23,3 +23,7 @@ class NotificationSummary(BaseModel):
     total       : int
     unread_count: int
     notifications: list[NotificationOut]
+
+
+class UnreadCountOut(BaseModel):
+    unread_count: int
