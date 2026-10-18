@@ -1,5 +1,6 @@
 from decimal import Decimal
 from datetime import datetime, timezone
+import logging
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -9,10 +10,13 @@ from config.db import get_session
 from config.auth import get_current_user
 from models.models import (
     Cart, CartItem, Order, OrderItem, Payment, Product, ProductVariant,
-    User, OrderStatus, PaymentStatus
+    User, OrderStatus, PaymentStatus, NotificationType
 )
 from schemas.payment import CheckoutRequest, PaymentResponse
 from services import mercadopago_service
+from services.notification_service import notify_order_status, notify_admins_new_order
+
+logger = logging.getLogger(__name__)
 
 checkout_router = APIRouter(prefix="/checkout", tags=["Checkout"])
 
@@ -224,8 +228,6 @@ def process_checkout(
     session.commit()
 
     if is_approved:
-        from services.notification_service import notify_order_status
-        from models.models import NotificationType
         order_with_client = (
             session.query(Order)
             .filter(Order.id == order.id)
@@ -233,6 +235,16 @@ def process_checkout(
             .first()
         )
         notify_order_status(db=session, order=order_with_client, ntype=NotificationType.pedido_nuevo)
+
+        try:
+            with session.begin_nested():
+                notify_admins_new_order(db=session, order=order_with_client)
+        except Exception:
+            logger.exception(
+                "Error al notificar a los administradores sobre el pedido %s",
+                order.id,
+            )
+
         session.commit()
 
     if is_approved:

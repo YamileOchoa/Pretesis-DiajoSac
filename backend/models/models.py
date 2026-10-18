@@ -312,6 +312,7 @@ class Payment(Base):
 # =====================
 class NotificationType(str, enum.Enum):
     pedido_nuevo      = "pedido_nuevo"
+    pedido_pendiente  = "pedido_pendiente"
     pedido_confirmado = "pedido_confirmado"
     pedido_listo      = "pedido_listo"
     pedido_entregado  = "pedido_entregado"

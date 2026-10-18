@@ -2,10 +2,11 @@ from uuid import UUID
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 
 from config.db import get_session
 from models.models import Notification, User
-from schemas.notification import NotificationOut, NotificationSummary
+from schemas.notification import NotificationOut, NotificationSummary, UnreadCountOut
 from config.auth import get_current_user
 
 notifications_router = APIRouter(prefix="/notifications", tags=["Notificaciones"])
@@ -31,6 +32,23 @@ def get_my_notifications(
         unread_count     = unread_count,
         notifications    = notifications,
     )
+
+
+# ── GET /api/notifications/unread-count ───────────────────────────────────────
+@notifications_router.get("/unread-count", response_model=UnreadCountOut)
+def get_unread_count(
+    session     : Session = Depends(get_session),
+    current_user: User    = Depends(get_current_user),
+):
+    count = (
+        session.query(func.count(Notification.id))
+        .filter(
+            Notification.user_id == current_user.id,
+            Notification.is_read.is_(False),
+        )
+        .scalar()
+    )
+    return UnreadCountOut(unread_count=count or 0)
 
 
 # ── PATCH /api/notifications/{id}/read ───────────────────────────────────────
