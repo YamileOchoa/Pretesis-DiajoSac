@@ -8,11 +8,34 @@ import {
   Info,
   Trash2,
   CheckCircle2,
+  PackageCheck,
+  XCircle,
   Inbox,
 } from "lucide-react";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useAuth } from "@/context/AuthContext";
 import styles from "./notifications.module.css";
+
+function formatRelativeTime(dateStr: string): string {
+  try {
+    const diffMs = Date.now() - new Date(dateStr).getTime();
+    const diffSec = Math.floor(diffMs / 1000);
+    if (diffSec < 60) return "hace un momento";
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `hace ${diffMin} min`;
+    const diffHours = Math.floor(diffMin / 60);
+    if (diffHours < 24) return `hace ${diffHours} h`;
+    const diffDays = Math.floor(diffHours / 24);
+    if (diffDays < 30) return `hace ${diffDays} d`;
+    return new Date(dateStr).toLocaleDateString("es-PE", {
+      day: "2-digit",
+      month: "short",
+    });
+  } catch {
+    return dateStr;
+  }
+}
+
 interface NotificationBellProps {
   isScrolled?: boolean;
 }
@@ -51,22 +74,13 @@ const NotificationBell: React.FC<NotificationBellProps> = ({
 
   if (!isAuthenticated) return null;
 
-  const getDisplayContent = (type: string, backendMessage: string) => {
+  const getDisplayContent = (type: string, backendTitle: string, backendMessage: string) => {
     switch (type) {
       case "pedido_nuevo":
         return {
           title: "Pedido registrado",
           message: "Tu pedido fue recibido correctamente.",
           icon: <ShoppingBag size={18} />,
-          color: "#16a34a",
-          bg: "rgba(22,163,74,0.10)",
-        };
-
-      case "pedido_listo":
-        return {
-          title: "Listo para recojo",
-          message: "Tu pedido ya está disponible para recoger.",
-          icon: <Truck size={18} />,
           color: "#16a34a",
           bg: "rgba(22,163,74,0.10)",
         };
@@ -80,9 +94,36 @@ const NotificationBell: React.FC<NotificationBellProps> = ({
           bg: "rgba(22,163,74,0.10)",
         };
 
+      case "pedido_listo":
+        return {
+          title: "Listo para recojo",
+          message: "Tu pedido ya está disponible para recoger.",
+          icon: <Truck size={18} />,
+          color: "#16a34a",
+          bg: "rgba(22,163,74,0.10)",
+        };
+
+      case "pedido_entregado":
+        return {
+          title: backendTitle || "Pedido entregado",
+          message: "Gracias por tu compra.",
+          icon: <PackageCheck size={18} />,
+          color: "#16a34a",
+          bg: "rgba(22,163,74,0.10)",
+        };
+
+      case "pedido_cancelado":
+        return {
+          title: backendTitle || "Pedido cancelado",
+          message: backendMessage || "Tu pedido fue cancelado.",
+          icon: <XCircle size={18} />,
+          color: "#dc2626",
+          bg: "rgba(220,38,38,0.10)",
+        };
+
       default:
         return {
-          title: "Notificación",
+          title: backendTitle || "Notificación",
           message: backendMessage,
           icon: <Info size={18} />,
           color: "#6b7280",
@@ -152,7 +193,7 @@ const NotificationBell: React.FC<NotificationBellProps> = ({
               </div>
             ) : (
               notifications.map((n) => {
-                const content = getDisplayContent(n.type, n.message);
+                const content = getDisplayContent(n.type, n.title, n.message);
 
                 return (
                   <div
@@ -189,7 +230,7 @@ const NotificationBell: React.FC<NotificationBellProps> = ({
                       </p>
 
                       <span className={styles.itemTime}>
-                        hace unos momentos
+                        {formatRelativeTime(n.created_at)}
                       </span>
                     </div>
                   </div>

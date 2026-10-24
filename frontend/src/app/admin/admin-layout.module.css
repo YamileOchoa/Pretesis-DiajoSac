@@ -1,0 +1,104 @@
+.layoutContainer {
+  display: flex;
+  min-height: 100vh;
+  font-family: var(--font-outfit), sans-serif;
+  background-color: #f5f5f5;
+}
+
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background-color: #0d1f15;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 50;
+  box-sizing: border-box;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-bottom: 1rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+}
+
+.logoImage {
+  height: auto;
+  max-height: 38px;
+  width: auto;
+  max-width: 165px;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none; /* Oculta barra nativa en Firefox */
+  -ms-overflow-style: none; /* Oculta barra en IE/Edge */
+}
+
+.sidebarNav::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.navLabel {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 1rem 0 0.25rem 0.5rem;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: all 0.15s ease;
+}
+
+.navLink:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.navLinkActive {
+  background-color: #01b051;
+  color: #ffffff;
+}
+
+/* CONTENIDO PRINCIPAL */
+.contentArea {
+  margin-left: 220px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-width: 0;
+}
+
+.mainContent {
+  flex: 1;
+  padding: 2rem;
+  min-width: 0;
+  overflow-x: hidden;
+}

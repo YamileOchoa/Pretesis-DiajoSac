@@ -15,3 +15,8 @@ export interface NotificationResponse {
   unread_count: number;
   notifications: NotificationItem[];
 }
+
+export interface UnreadCountResponse {
+  unread_count: number;
+}
+
