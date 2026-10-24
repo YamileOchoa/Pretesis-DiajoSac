@@ -12,6 +12,7 @@ import {
   SquarePlay,
   CalendarHeart,
   MessagesSquare,
+  ShoppingBag,
   Power,
 } from "lucide-react";
 import { logoutAdmin, isAuthenticated } from "@/libs/api/admin/adminAuthApi";
@@ -44,6 +45,8 @@ export default function AdminLayout({
     { label: "Blog de Seguridad", href: "/admin/guias", icon: <BookText size={20} />, id: "guias" },
     { label: "Videos", href: "/admin/videos", icon: <SquarePlay size={20} />, id: "videos" },
     { label: "Webinars", href: "/admin/webinars", icon: <CalendarHeart size={20} />, id: "webinars" },
+    { label: "VENTAS", type: "label" },
+    { label: "Pedidos", href: "/admin/pedidos", icon: <ShoppingBag size={20} />, id: "pedidos" },
     { label: "COMUNICACIÓN", type: "label" },
     { label: "Mensajes", href: "/admin/mensajes", icon: <MessagesSquare size={20} />, id: "mensajes" },
   ];

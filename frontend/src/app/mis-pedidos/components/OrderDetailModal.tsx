@@ -174,7 +174,7 @@ export function OrderDetailModal({ orderId, onClose }: DetailModalProps) {
                   const qty = Number(item.quantity) || 0;
                   const price = Number(item.unit_price) || 0;
                   const subtotal = qty * price;
-                  const productName = item.product?.name ?? "Producto desconocido";
+                  const productName = item.product?.name ?? item.product_name ?? "Producto desconocido";
                   const productImage = item.product?.image_url;
                   return (
                     <div key={item.id} className={styles.modalItemRow}>
@@ -193,7 +193,7 @@ export function OrderDetailModal({ orderId, onClose }: DetailModalProps) {
                       </div>
                       <div className={styles.modalItemDetails}>
                         <p className={styles.modalItemName}>{productName}</p>
-                        {item.variant && (item.variant.color || item.variant.size) && (
+                        {item.variant && (item.variant.color || item.variant.size) ? (
                           <div
                             style={{
                               display: "flex",
@@ -228,7 +228,9 @@ export function OrderDetailModal({ orderId, onClose }: DetailModalProps) {
                               <span>Talla: {item.variant.size}</span>
                             )}
                           </div>
-                        )}
+                        ) : item.variant_info ? (
+                          <p className={styles.itemVariant}>{item.variant_info}</p>
+                        ) : null}
                         <p className={styles.modalItemMeta}>
                           {qty} unid.
                         </p>

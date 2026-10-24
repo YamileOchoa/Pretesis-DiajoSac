@@ -1,0 +1,82 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 0.875rem;
+  padding: 1.15rem;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.iconWrapper {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cardTotal .iconWrapper {
+  background-color: #ecfdf5;
+  color: #01b051;
+}
+
+.cardPendiente .iconWrapper {
+  background-color: #fef9c3;
+  color: #ca8a04;
+}
+
+.cardConfirmado .iconWrapper {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.cardListo .iconWrapper {
+  background-color: #f3e8ff;
+  color: #9333ea;
+}
+
+.cardEntregado .iconWrapper {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.cardCancelado .iconWrapper {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.count {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.label {
+  margin: 0;
+  font-size: 0.775rem;
+  font-weight: 500;
+  color: #6b7280;
+}

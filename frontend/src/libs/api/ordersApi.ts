@@ -30,6 +30,8 @@ export interface OrderItemDetail {
   unit_price: number;
   product?: OrderItemProductDetail | null;
   variant?: OrderItemVariantDetail | null;
+  product_name?: string | null;
+  variant_info?: string | null;
 }
 
 export interface OrderPaymentDetail {
