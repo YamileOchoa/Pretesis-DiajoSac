@@ -31,7 +31,7 @@
   box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid #eee; overflow-x: auto;
 }
 .dataTable { width: 100%; border-collapse: collapse; }
-.dataTable thead tr { background: #f9fafb; }
+.dataTable thead tr { background: transparent; }
 .dataTable th {
   text-align: left; font-size: .72rem; color: #aaa; font-weight: 600;
   padding: 1rem .75rem; letter-spacing: .05em; white-space: nowrap; border-bottom: 1px solid #eee;
