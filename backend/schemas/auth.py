@@ -30,3 +30,7 @@ class LoginResponseSchema(BaseModel):
     access_token: str
     token_type:   str
     role:         str
+
+
+class GoogleExchangeSchema(BaseModel):
+    code: str
