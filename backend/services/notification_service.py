@@ -169,6 +169,19 @@ def notify_order_status(
     if not user:
         return None
 
+    # Evitar duplicados: solo crear si no existe notificación previa del mismo tipo para este pedido
+    existing = (
+        db.query(Notification)
+        .filter(
+            Notification.user_id == user.id,
+            Notification.reference_id == order.id,
+            Notification.type == ntype,
+        )
+        .first()
+    )
+    if existing:
+        return None
+
     message = None
     if ntype == NotificationType.pedido_cancelado and cancel_reason:
         message = f"Tu pedido fue cancelado. Motivo: {cancel_reason}"
