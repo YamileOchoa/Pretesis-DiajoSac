@@ -48,7 +48,7 @@ function LoginForm() {
     } catch (err: any) {
       console.error("Login failed", err);
       const data = err?.response?.data;
-      
+
       if (data?.detail) {
         if (typeof data.detail === "string") {
           setError(data.detail);
@@ -114,7 +114,8 @@ function LoginForm() {
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
-                      if (fieldErrors.email) setFieldErrors({ ...fieldErrors, email: "" });
+                      if (fieldErrors.email)
+                        setFieldErrors({ ...fieldErrors, email: "" });
                     }}
                     placeholder="Ingresa tu correo electrónico"
                     required
@@ -123,7 +124,9 @@ function LoginForm() {
                 {fieldErrors.email && (
                   <div className="flex items-start gap-1.5 mt-1.5 text-red-500">
                     <AlertCircle size={14} className="mt-0.5 flex-shrink-0" />
-                    <span className="text-xs font-medium leading-tight">{fieldErrors.email}</span>
+                    <span className="text-xs font-medium leading-tight">
+                      {fieldErrors.email}
+                    </span>
                   </div>
                 )}
               </div>
@@ -138,7 +141,8 @@ function LoginForm() {
                     value={password}
                     onChange={(e) => {
                       setPassword(e.target.value);
-                      if (fieldErrors.password) setFieldErrors({ ...fieldErrors, password: "" });
+                      if (fieldErrors.password)
+                        setFieldErrors({ ...fieldErrors, password: "" });
                     }}
                     placeholder="Escriba su contraseña"
                     required
@@ -154,7 +158,9 @@ function LoginForm() {
                 {fieldErrors.password && (
                   <div className="flex items-start gap-1.5 mt-1.5 text-red-500">
                     <AlertCircle size={14} className="mt-0.5 flex-shrink-0" />
-                    <span className="text-xs font-medium leading-tight">{fieldErrors.password}</span>
+                    <span className="text-xs font-medium leading-tight">
+                      {fieldErrors.password}
+                    </span>
                   </div>
                 )}
               </div>
@@ -213,11 +219,20 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <React.Suspense fallback={
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh" }}>
-        <div className="w-10 h-10 border-4 border-[#01b051]/20 border-t-[#01b051] rounded-full animate-spin"></div>
-      </div>
-    }>
+    <React.Suspense
+      fallback={
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            minHeight: "100vh",
+          }}
+        >
+          <div className="w-10 h-10 border-4 border-[#01b051]/20 border-t-[#01b051] rounded-full animate-spin"></div>
+        </div>
+      }
+    >
       <LoginForm />
     </React.Suspense>
   );

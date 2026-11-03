@@ -1,68 +1,46 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import styles from "./callback.module.css";
 import { useAuth } from "@/context/AuthContext";
+import { exchangeGoogleCode } from "@/libs/api/authApi";
 
 function CallbackHandler() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { login } = useAuth();
   const [error, setError] = useState<string | null>(null);
+  const called = useRef(false);
 
   useEffect(() => {
-    const handleAuth = () => {
-      // 1. Try query params first
-      let token = searchParams.get("token");
-      let role = searchParams.get("role") ?? "client";
+    if (called.current) return;
+    called.current = true;
 
-      // 2. Fallback to cookie
-      if (!token) {
-        const cookies = document.cookie.split(";");
+    const code = searchParams.get("code");
 
-        const authCookie = cookies.find((cookie) =>
-          cookie.trim().startsWith("auth_token_temp=")
-        );
+    window.history.replaceState({}, "", window.location.pathname);
 
-        if (authCookie) {
-          token = authCookie.split("=")[1];
-        }
-      }
+    if (!code) {
+      setError("No se recibió el código de autenticación.");
+      setTimeout(() => router.replace("/login?error=google_auth_failed"), 2000);
+      return;
+    }
 
-      // 3. Validate token
-      if (!token) {
-        setError("Error: No se recibió token de autenticación.");
-
-        setTimeout(() => {
-          router.replace("/login?error=no_token");
-        }, 2000);
-
-        return;
-      }
-
-      try {
-        login(token, role);
-
-        // Clear temporary cookie
-        document.cookie =
-          "auth_token_temp=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-
-        // Redirect
+    exchangeGoogleCode(code)
+      .then((data) => {
+        login(data.access_token, data.role);
         router.replace("/");
-      } catch (err) {
+      })
+      .catch((err) => {
         console.error(err);
-
-        setError("Error al guardar la sesión.");
-
-        setTimeout(() => {
-          router.replace("/login?error=callback_error");
-        }, 2000);
-      }
-    };
-
-    handleAuth();
-  }, [searchParams, router]);
+        setError("No se pudo iniciar sesión con Google.");
+        setTimeout(
+          () => router.replace("/login?error=google_auth_failed"),
+          2000,
+        );
+      });
+  }, [searchParams, router, login]);
 
   return (
     <div className={styles.loaderCard}>
@@ -70,9 +48,7 @@ function CallbackHandler() {
         <div className="text-center">
           <div className="text-red-500 mb-4 text-4xl">⚠️</div>
 
-          <h1 className="text-xl font-bold mb-2">
-            Error de autenticación
-          </h1>
+          <h1 className="text-xl font-bold mb-2">Error de autenticación</h1>
 
           <p className="text-gray-600">{error}</p>
         </div>
@@ -82,9 +58,7 @@ function CallbackHandler() {
 
           <h1>Verificando cuenta...</h1>
 
-          <p>
-            Estamos conectando con Google, un momento por favor.
-          </p>
+          <p>Estamos conectando con Google, un momento por favor.</p>
         </>
       )}
     </div>
@@ -106,4 +80,3 @@ export default function GoogleCallbackPage() {
     </main>
   );
 }
-
