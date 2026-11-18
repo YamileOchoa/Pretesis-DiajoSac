@@ -58,7 +58,7 @@
   overflow-x: auto;
 }
 .dataTable { width: 100%; border-collapse: collapse; }
-.dataTable thead tr { background: #f9fafb; }
+.dataTable thead tr { background: transparent; }
 .dataTable th {
   text-align: left;
   font-size: .72rem;
