@@ -401,6 +401,7 @@ class BulkQuoteItem(Base):
     product_id    = Column(Integer, ForeignKey("products.id"), nullable=False, index=True)
     product_name  = Column(String(500), nullable=False)
     quantity      = Column(Integer, nullable=False)
+    unit_price    = Column(Numeric(10, 2), nullable=True)   # precio neto congelado (sin IGV)
     created_at    = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     quote   = relationship("BulkQuoteRequest", back_populates="items")
