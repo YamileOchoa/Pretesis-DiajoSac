@@ -50,8 +50,8 @@ interface CompletedOrder {
 }
 
 const STORE_ADDRESS = "Av. Nicolás de Piérola 123, Oficina 402, Lima, Perú";
-const STORE_HOURS   = "Lun–Vie 8am–6pm";
-const isValidDni    = (v: string) => /^\d{8}$/.test(v.trim());
+const STORE_HOURS = "Lun–Vie 8am–6pm";
+const isValidDni = (v: string) => /^\d{8}$/.test(v.trim());
 
 export default function CheckoutPage() {
   const { isAuthenticated, token } = useAuth();
@@ -59,28 +59,28 @@ export default function CheckoutPage() {
   const { showToast } = useToast();
   const { cartItems, updateQuantity, removeItem, clearCart, cartTotal, cartCount } = useCart();
 
-  const [mounted, setMounted]       = useState(false);
-  const [step, setStep]             = useState<Step>(1);
+  const [mounted, setMounted] = useState(false);
+  const [step, setStep] = useState<Step>(1);
   const [buyerEmail, setBuyerEmail] = useState("");
-  const [phone, setPhone]           = useState("");
-  const [buyerDni, setBuyerDni]     = useState("");
-  const [dniError, setDniError]     = useState("");
-  const [notes, setNotes]           = useState("");
+  const [phone, setPhone] = useState("");
+  const [buyerDni, setBuyerDni] = useState("");
+  const [dniError, setDniError] = useState("");
+  const [notes, setNotes] = useState("");
   const { profile, updateUserProfile } = useProfile();
 
   useEffect(() => {
     if (!profile) return;
     if (profile.phone) setPhone((p) => p || profile.phone!);
-    if (profile.dni)   setBuyerDni((d) => d || profile.dni!);
+    if (profile.dni) setBuyerDni((d) => d || profile.dni!);
   }, [profile]);
 
-  const [paymentMethod, setPaymentMethod]             = useState<PaymentMethod>("card");
-  const [yapePhone, setYapePhone]                     = useState("");
-  const [yapeCode, setYapeCode]                       = useState("");
-  const [yapePhoneError, setYapePhoneError]           = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("card");
+  const [yapePhone, setYapePhone] = useState("");
+  const [yapeCode, setYapeCode] = useState("");
+  const [yapePhoneError, setYapePhoneError] = useState("");
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
-  const [paymentError, setPaymentError]               = useState<string | null>(null);
-  const [completedOrder, setCompletedOrder]           = useState<CompletedOrder | null>(null);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [completedOrder, setCompletedOrder] = useState<CompletedOrder | null>(null);
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -95,20 +95,20 @@ export default function CheckoutPage() {
   }, [token, isAuthenticated, mounted, step, router]);
 
   const translateStatusDetail: Record<string, string> = {
-    cc_rejected_bad_filled_card_number:   "Número de tarjeta incorrecto.",
-    cc_rejected_bad_filled_date:          "Fecha de expiración incorrecta.",
-    cc_rejected_bad_filled_other:         "Datos de tarjeta incorrectos.",
+    cc_rejected_bad_filled_card_number: "Número de tarjeta incorrecto.",
+    cc_rejected_bad_filled_date: "Fecha de expiración incorrecta.",
+    cc_rejected_bad_filled_other: "Datos de tarjeta incorrectos.",
     cc_rejected_bad_filled_security_code: "Código de seguridad (CVV) incorrecto.",
-    cc_rejected_blacklist:                "Tarjeta bloqueada o sospechosa.",
-    cc_rejected_call_for_authorize:       "Debes autorizar el pago con tu banco.",
-    cc_rejected_card_disabled:            "La tarjeta está inactiva.",
-    cc_rejected_card_error:               "Error general de la tarjeta.",
-    cc_rejected_duplicated_payment:       "Pago duplicado detectado.",
-    cc_rejected_high_risk:                "Transacción rechazada por prevención de fraudes.",
-    cc_rejected_insufficient_amount:      "Fondos insuficientes en la tarjeta.",
-    cc_rejected_invalid_installments:     "Cantidad de cuotas no válida.",
-    cc_rejected_max_attempts:             "Límite de intentos de pago superado.",
-    cc_rejected_other_reason:             "Rechazado por el banco emisor.",
+    cc_rejected_blacklist: "Tarjeta bloqueada o sospechosa.",
+    cc_rejected_call_for_authorize: "Debes autorizar el pago con tu banco.",
+    cc_rejected_card_disabled: "La tarjeta está inactiva.",
+    cc_rejected_card_error: "Error general de la tarjeta.",
+    cc_rejected_duplicated_payment: "Pago duplicado detectado.",
+    cc_rejected_high_risk: "Transacción rechazada por prevención de fraudes.",
+    cc_rejected_insufficient_amount: "Fondos insuficientes en la tarjeta.",
+    cc_rejected_invalid_installments: "Cantidad de cuotas no válida.",
+    cc_rejected_max_attempts: "Límite de intentos de pago superado.",
+    cc_rejected_other_reason: "Rechazado por el banco emisor.",
   };
 
   const handleCheckoutError = useCallback((error: any) => {
@@ -139,28 +139,28 @@ export default function CheckoutPage() {
     try {
       const response = await axiosClientInstance.post("/checkout/", {
         card_data: {
-          card_number:       cardData.cardNumber,
-          expiration_month:  cardData.expirationMonth,
-          expiration_year:   cardData.expirationYear,
-          security_code:     cardData.securityCode,
-          cardholder_name:   cardData.cardholderName,
-          cardholder_dni:    cardData.cardholderDni,
+          card_number: cardData.cardNumber,
+          expiration_month: cardData.expirationMonth,
+          expiration_year: cardData.expirationYear,
+          security_code: cardData.securityCode,
+          cardholder_name: cardData.cardholderName,
+          cardholder_dni: cardData.cardholderDni,
         },
         notes: notes || null,
       });
-      const data     = response.data;
+      const data = response.data;
       const snapshot = [...cartItems];
       setCompletedOrder({
-        id:            data.order_id,
-        total:         Number(data.total_amount || cartTotal),
-        items:         snapshot,
+        id: data.order_id,
+        total: Number(data.total_amount || cartTotal),
+        items: snapshot,
         paymentMethod: "card",
-        paymentLabel:  "Tarjeta (Mercado Pago)",
-        customerName:  profile?.first_name
+        paymentLabel: "Tarjeta (Mercado Pago)",
+        customerName: profile?.first_name
           ? `${profile.first_name} ${profile.last_name ?? ""}`.trim()
           : buyerEmail,
-        email:         buyerEmail,
-        phone:         phone,
+        email: buyerEmail,
+        phone: phone,
       });
       await clearCart();
       setStep(4);
@@ -193,21 +193,21 @@ export default function CheckoutPage() {
     try {
       const response = await axiosClientInstance.post("/checkout/", {
         mp_token: `YAPE-${yapePhone}-${yapeCode}`,
-        notes:    yapeNotes,
+        notes: yapeNotes,
       });
-      const data     = response.data;
+      const data = response.data;
       const snapshot = [...cartItems];
       setCompletedOrder({
-        id:            data.order_id,
-        total:         Number(data.total_amount || cartTotal),
-        items:         snapshot,
+        id: data.order_id,
+        total: Number(data.total_amount || cartTotal),
+        items: snapshot,
         paymentMethod: "yape",
-        paymentLabel:  `Yape (${yapePhone})`,
-        customerName:  profile?.first_name
+        paymentLabel: `Yape (${yapePhone})`,
+        customerName: profile?.first_name
           ? `${profile.first_name} ${profile.last_name ?? ""}`.trim()
           : buyerEmail,
-        email:         buyerEmail,
-        phone:         phone,
+        email: buyerEmail,
+        phone: phone,
         yapePhone,
         yapeCode,
       });
@@ -330,7 +330,7 @@ export default function CheckoutPage() {
           completedOrder={completedOrder}
           STORE_ADDRESS={STORE_ADDRESS}
           STORE_HOURS={STORE_HOURS}
-          handleDownloadReceipt={() => {}}
+          handleDownloadReceipt={() => { }}
         />
       )}
     </div>
