@@ -29,9 +29,6 @@ export default async function ProductsPage({
     { label: "Productos", href: "/productos", current: true },
   ];
 
-  const allCategories = await getCategories("server");
-  const allBrands = await getBrands("server");
-
   const categoryParam = params.category as string;
   const brandParam = params.brand as string;
   const searchParam = (params.name as string) || "";
@@ -46,20 +43,50 @@ export default async function ProductsPage({
     ? brandParam.split(",").map((id) => parseInt(id))
     : [];
 
-  const {
-    items: products,
-    total,
-    pages: totalPages,
-  } = await getProducts(
-    "server",
-    currentPage,
-    pageSize,
-    selectedBrands,
-    selectedCategories,
-    searchParam,
-    minPriceParam ? parseFloat(minPriceParam) : undefined,
-    maxPriceParam ? parseFloat(maxPriceParam) : undefined
-  );
+  let allCategories: Awaited<ReturnType<typeof getCategories>> = [];
+  let allBrands: Awaited<ReturnType<typeof getBrands>> = [];
+  let products: Awaited<ReturnType<typeof getProducts>>["items"] = [];
+  let total = 0;
+  let totalPages = 1;
+  let productsErrorMessage: string | null = null;
+
+  const [catsResult, brandsResult, productsResult] = await Promise.allSettled([
+    getCategories("server"),
+    getBrands("server"),
+    getProducts(
+      "server",
+      currentPage,
+      pageSize,
+      selectedBrands,
+      selectedCategories,
+      searchParam,
+      minPriceParam ? parseFloat(minPriceParam) : undefined,
+      maxPriceParam ? parseFloat(maxPriceParam) : undefined
+    ),
+  ]);
+
+  if (catsResult.status === "fulfilled") {
+    allCategories = catsResult.value;
+  } else {
+    console.warn("ProductsPage: no se pudieron cargar categorías:", catsResult.reason?.message || catsResult.reason);
+  }
+
+  if (brandsResult.status === "fulfilled") {
+    allBrands = brandsResult.value;
+  } else {
+    console.warn("ProductsPage: no se pudieron cargar marcas:", brandsResult.reason?.message || brandsResult.reason);
+  }
+
+  if (productsResult.status === "fulfilled") {
+    products = productsResult.value.items;
+    total = productsResult.value.total;
+    totalPages = productsResult.value.pages;
+  } else {
+    productsErrorMessage =
+      productsResult.reason?.message ||
+      "El servicio no está disponible temporalmente. Por favor, intenta nuevamente en unos momentos.";
+    console.warn("ProductsPage: no se pudieron cargar productos:", productsErrorMessage);
+  }
 
   const activeFilters = [
   ...selectedCategories.map((id) => {
@@ -144,17 +171,37 @@ export default async function ProductsPage({
                 <ActiveFilters filters={activeFilters} baseUrl="/productos" />
               </section>
 
-              <header className={styles.productsHeader}>
-                <div className={styles.productsCount}>
-                  <p>
-                    Mostrando <strong>{products.length}</strong> de{" "}
-                    <strong>{total}</strong> productos
-                  </p>
-                </div>
-              </header>
+              {!productsErrorMessage && (
+                <header className={styles.productsHeader}>
+                  <div className={styles.productsCount}>
+                    <p>
+                      Mostrando <strong>{products.length}</strong> de{" "}
+                      <strong>{total}</strong> productos
+                    </p>
+                  </div>
+                </header>
+              )}
 
               <section className={styles.productsListing}>
-                {products.length > 0 ? (
+                {productsErrorMessage ? (
+                  <div className={styles.noResultsContainer}>
+                    <div className={styles.noResultsIcon}>
+                      <SearchX size={48} />
+                    </div>
+                    <h3 className={styles.noResultsTitle}>
+                      No pudimos cargar el catálogo en este momento
+                    </h3>
+                    <p className={styles.noResultsMessage}>
+                      {productsErrorMessage}
+                    </p>
+                    <a
+                      href={`${paginationBaseUrl}${paginationBaseUrl.includes("?") ? "&" : "?"}page=${currentPage}`}
+                      className={styles.noResultsButton}
+                    >
+                      Reintentar
+                    </a>
+                  </div>
+                ) : products.length > 0 ? (
                   <>
                     <div className={styles.productsGrid}>
                       {products.map((product) => (

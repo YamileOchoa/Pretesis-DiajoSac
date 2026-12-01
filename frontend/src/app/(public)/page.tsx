@@ -15,10 +15,29 @@ import { getBrands } from "@/libs/api/brandApi";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const categories = await getCategories("server");
-  const brands = (await getBrands("server")).filter(
-    (brand) => brand.image_url !== ""
-  );
+  let categories: Awaited<ReturnType<typeof getCategories>> = [];
+  let brands: Awaited<ReturnType<typeof getBrands>> = [];
+  let categoriesError = false;
+  let brandsError = false;
+
+  const [catResult, brandResult] = await Promise.allSettled([
+    getCategories("server"),
+    getBrands("server"),
+  ]);
+
+  if (catResult.status === "fulfilled") {
+    categories = catResult.value;
+  } else {
+    categoriesError = true;
+    console.warn("HomePage: no se pudieron cargar las categorías:", catResult.reason?.message || catResult.reason);
+  }
+
+  if (brandResult.status === "fulfilled") {
+    brands = brandResult.value.filter((brand) => brand.image_url !== "");
+  } else {
+    brandsError = true;
+    console.warn("HomePage: no se pudieron cargar las marcas:", brandResult.reason?.message || brandResult.reason);
+  }
 
   return (
     <div className="w-full flex-grow">
@@ -61,7 +80,14 @@ export default async function HomePage() {
         description="Desde seguridad personal hasta productos para primeros auxilios y limpieza, tenemos lo que tu equipo necesita."
         align="left"
       >
-        <CategoriesGrid categories={categories} />
+        {categoriesError ? (
+          <div className="p-6 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-center">
+            <p className="font-medium">No pudimos cargar las categorías en este momento.</p>
+            <p className="text-sm mt-1">Por favor, intenta recargar la página en unos momentos.</p>
+          </div>
+        ) : (
+          <CategoriesGrid categories={categories} />
+        )}
       </SectionContainer>
 
       <SectionContainer
@@ -70,7 +96,14 @@ export default async function HomePage() {
         description="Contamos con el respaldo de marcas líderes en seguridad industrial y protección para garantizar la calidad y confianza de nuestros productos."
         align="left"
       >
-        <BrandsCarousel brands={brands} />
+        {brandsError ? (
+          <div className="p-6 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-center">
+            <p className="font-medium">No pudimos cargar las marcas en este momento.</p>
+            <p className="text-sm mt-1">Por favor, intenta recargar la página en unos momentos.</p>
+          </div>
+        ) : (
+          <BrandsCarousel brands={brands} />
+        )}
       </SectionContainer>
 
       <SectionContainer

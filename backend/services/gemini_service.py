@@ -1,11 +1,15 @@
+import logging
 import os
 import json
 import httpx
 import asyncio
 from datetime import datetime, date, time, timezone
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 from models.models import GeminiTokenUsage
+
+logger = logging.getLogger(__name__)
 
 load_dotenv()
 
@@ -33,6 +37,10 @@ def can_use_gemini(db: Session) -> bool:
         total_used = sum(u.tokens_used for u in usage)
         print(f">>> [GEMINI] Tokens usados hoy: {total_used} / {DAILY_TOKEN_LIMIT}")
         return total_used < DAILY_TOKEN_LIMIT
+    except SQLAlchemyError:
+        db.rollback()
+        logger.warning("Error de BD en can_use_gemini", exc_info=True)
+        return False
     except Exception as e:
         print(f">>> [GEMINI] Error in can_use_gemini: {e}")
         return False
@@ -41,13 +49,17 @@ def can_use_gemini(db: Session) -> bool:
 # REGISTRAR USO DE TOKENS
 # =====================
 def register_token_usage(db: Session, tokens: int, request_type: str = "recommendation"):
-    usage = GeminiTokenUsage(
-        tokens_used  = tokens,
-        request_type = request_type,
-        date         = datetime.now(timezone.utc)
-    )
-    db.add(usage)
-    db.commit()
+    try:
+        usage = GeminiTokenUsage(
+            tokens_used  = tokens,
+            request_type = request_type,
+            date         = datetime.now(timezone.utc)
+        )
+        db.add(usage)
+        db.commit()
+    except SQLAlchemyError:
+        db.rollback()
+        logger.warning("No se pudo registrar uso de tokens Gemini en BD", exc_info=True)
 
 # =====================
 # LLAMAR A GEMINI (con retry en 429)

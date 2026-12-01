@@ -1,7 +1,9 @@
+import logging
 from fastapi import APIRouter, HTTPException, Query, Depends
 from fastapi.security import OAuth2PasswordBearer
 from fastapi_pagination import Page, Params, add_pagination
 from fastapi_pagination.ext.sqlalchemy import paginate
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.future import select
 from typing import List, Optional
@@ -12,6 +14,8 @@ from schemas.product import ProductDetail, ProductFullDetail
 from config.db import get_session
 from config.security import decode_token
 from jose import JWTError
+
+logger = logging.getLogger(__name__)
 
 product = APIRouter(prefix="/products", tags=["products"])
 add_pagination(product)
@@ -88,11 +92,15 @@ async def get_product(
 
     # registrar vista solo si el usuario está autenticado
     if current_user:
-        vista = ProductView(
-            user_id    = current_user.id,
-            product_id = id
-        )
-        session.add(vista)
-        session.commit()
+        try:
+            vista = ProductView(
+                user_id    = current_user.id,
+                product_id = id
+            )
+            session.add(vista)
+            session.commit()
+        except SQLAlchemyError:
+            session.rollback()
+            logger.warning("No se pudo registrar vista del producto %s", id, exc_info=True)
 
     return product_row

@@ -12,7 +12,7 @@ import Navbar from "@/components/navbar/navbar";
 import { useRouter } from "next/navigation";
 
 export default function PerfilPage() {
-  const { profile, loading, updateUserProfile, updateUserPassword, refetch } = useProfile();
+  const { profile, loading, error, updateUserProfile, updateUserPassword, refetch } = useProfile();
   const router = useRouter();
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [isSavingProfile, setIsSavingProfile] = useState(false);
@@ -111,7 +111,74 @@ export default function PerfilPage() {
     }
   };
 
-  if (loading || !profile) return <div className={styles.loader}>Cargando...</div>;
+  if (loading) {
+    return (
+      <div className={styles.pageWrapper}>
+        <Navbar hasHero={false} />
+        <div className={styles.loader}>Cargando...</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className={styles.pageWrapper}>
+        <Navbar hasHero={false} />
+        <main className={styles.mainContainer}>
+          <div className={styles.contentLimit}>
+            <div
+              className={styles.whitePaper}
+              style={{ maxWidth: 520, margin: "3rem auto", textAlign: "center", padding: "2.5rem 2rem" }}
+            >
+              <h2 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "0.75rem", color: "#111827" }}>
+                No pudimos cargar tu perfil
+              </h2>
+              <p style={{ color: "#6b7280", marginBottom: "1.5rem" }}>{error}</p>
+              <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
+                <button type="button" className={styles.btnOn} onClick={refetch}>
+                  Reintentar
+                </button>
+                <Link href="/" className={styles.btnOff}>
+                  Ir al inicio
+                </Link>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <div className={styles.pageWrapper}>
+        <Navbar hasHero={false} />
+        <main className={styles.mainContainer}>
+          <div className={styles.contentLimit}>
+            <div
+              className={styles.whitePaper}
+              style={{ maxWidth: 520, margin: "3rem auto", textAlign: "center", padding: "2.5rem 2rem" }}
+            >
+              <h2 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "0.75rem", color: "#111827" }}>
+                Inicia sesión para ver tu perfil
+              </h2>
+              <p style={{ color: "#6b7280", marginBottom: "1.5rem" }}>
+                Necesitas una sesión activa para acceder a tus datos personales.
+              </p>
+              <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
+                <Link href="/login?redirect=/perfil" className={styles.btnOn}>
+                  Iniciar sesión
+                </Link>
+                <Link href="/" className={styles.btnOff}>
+                  Ir al inicio
+                </Link>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   const isGoogleAccount = profile.auth_provider === "google";
   const handleSaveAvatar = async () => {

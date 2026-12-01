@@ -1,11 +1,29 @@
-from fastapi import FastAPI, Depends
-from fastapi.middleware.cors import CORSMiddleware
-from config.db import engine
-from models.models import Base
+import logging
 import os
+from fastapi import FastAPI, Depends, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.exc import (
+    DBAPIError,
+    DisconnectionError,
+    InterfaceError,
+    OperationalError,
+    SQLAlchemyError,
+    TimeoutError as SQLAlchemyTimeoutError,
+)
+from config.db import engine, check_db_connection
+from models.models import Base
 
-Base.metadata.create_all(bind=engine)
+logger = logging.getLogger(__name__)
+
+try:
+    Base.metadata.create_all(bind=engine)
+except SQLAlchemyError:
+    logger.exception(
+        "No se pudo conectar con PostgreSQL al iniciar para verificar/crear tablas. "
+        "La API iniciará en modo degradado y reintentará por solicitud mediante el pool."
+    )
 
 # Rutas públicas
 from routes.categories import category
@@ -76,6 +94,82 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["*"],
 )
+
+
+def _is_db_connection_error(exc: Exception) -> bool:
+    """Detecta errores de conectividad/disponibilidad de PostgreSQL en la cadena de excepciones."""
+    visited = set()
+    current: Exception | None = exc
+    while current is not None and id(current) not in visited:
+        visited.add(id(current))
+        if isinstance(
+            current,
+            (
+                OperationalError,
+                InterfaceError,
+                DisconnectionError,
+                SQLAlchemyTimeoutError,
+            ),
+        ):
+            return True
+        if isinstance(current, DBAPIError) and getattr(current, "connection_invalidated", False):
+            return True
+        current = current.__cause__ or current.__context__
+    return False
+
+
+@app.exception_handler(SQLAlchemyError)
+async def sqlalchemy_exception_handler(request: Request, exc: SQLAlchemyError):
+    logger.exception(
+        "Error de base de datos en %s %s",
+        request.method,
+        request.url.path,
+    )
+    if _is_db_connection_error(exc):
+        return JSONResponse(
+            status_code=503,
+            content={
+                "detail": "El servicio de base de datos no está disponible temporalmente. Por favor, intenta nuevamente en unos momentos.",
+                "code": "DATABASE_UNAVAILABLE",
+            },
+        )
+    return JSONResponse(
+        status_code=500,
+        content={
+            "detail": "Ocurrió un error al procesar la solicitud. Por favor, intenta nuevamente.",
+            "code": "DATABASE_ERROR",
+        },
+    )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.exception(
+        "Error interno no controlado en %s %s",
+        request.method,
+        request.url.path,
+    )
+    return JSONResponse(
+        status_code=500,
+        content={
+            "detail": "Ocurrió un error interno inesperado. Por favor, intenta nuevamente.",
+            "code": "INTERNAL_ERROR",
+        },
+    )
+
+
+@app.get("/api/health", tags=["Health"])
+def health_check():
+    if not check_db_connection():
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "degraded",
+                "database": "unavailable",
+                "detail": "El servicio de base de datos no está disponible temporalmente.",
+            },
+        )
+    return {"status": "ok", "database": "connected"}
 
 # ── Rutas públicas ──────────────────────────────
 app.include_router(category,                prefix="/api")

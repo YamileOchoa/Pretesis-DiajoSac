@@ -18,12 +18,13 @@ export const useProfile = () => {
   const fetchProfile = useCallback(async () => {
     try {
       setLoading(true);
+      setError("");
       const data = await getProfile();
       setProfile(data);
     } catch (err: any) {
       setError(
-        err?.response?.data?.detail ||
-        "Error obteniendo perfil"
+        err?.message ||
+        "No se pudo cargar tu perfil. Intenta nuevamente."
       );
     } finally {
       setLoading(false);
@@ -52,8 +53,13 @@ export const useProfile = () => {
     if (isAuthenticated) {
       fetchProfile();
     } else {
-      setProfile(null);
-      setLoading(false);
+      const hasStoredToken =
+        typeof window !== "undefined" && Boolean(localStorage.getItem("token"));
+      if (!hasStoredToken) {
+        setProfile(null);
+        setError("");
+        setLoading(false);
+      }
     }
   }, [isAuthenticated, fetchProfile]);
 

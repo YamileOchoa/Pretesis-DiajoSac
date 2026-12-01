@@ -94,40 +94,21 @@ export default function CheckoutPage() {
     }
   }, [token, isAuthenticated, mounted, step, router]);
 
-  const translateStatusDetail: Record<string, string> = {
-    cc_rejected_bad_filled_card_number: "Número de tarjeta incorrecto.",
-    cc_rejected_bad_filled_date: "Fecha de expiración incorrecta.",
-    cc_rejected_bad_filled_other: "Datos de tarjeta incorrectos.",
-    cc_rejected_bad_filled_security_code: "Código de seguridad (CVV) incorrecto.",
-    cc_rejected_blacklist: "Tarjeta bloqueada o sospechosa.",
-    cc_rejected_call_for_authorize: "Debes autorizar el pago con tu banco.",
-    cc_rejected_card_disabled: "La tarjeta está inactiva.",
-    cc_rejected_card_error: "Error general de la tarjeta.",
-    cc_rejected_duplicated_payment: "Pago duplicado detectado.",
-    cc_rejected_high_risk: "Transacción rechazada por prevención de fraudes.",
-    cc_rejected_insufficient_amount: "Fondos insuficientes en la tarjeta.",
-    cc_rejected_invalid_installments: "Cantidad de cuotas no válida.",
-    cc_rejected_max_attempts: "Límite de intentos de pago superado.",
-    cc_rejected_other_reason: "Rechazado por el banco emisor.",
-  };
-
   const handleCheckoutError = useCallback((error: any) => {
-    let msg = "El pago fue rechazado o hubo un problema al procesar el pedido.";
-    const httpStatus = error.response?.status;
+    const httpStatus = error?.response?.status;
+    const backendCode = error?.response?.data?.code;
+    let msg = "No pudimos procesar el pago. Revisa tus datos o utiliza otro método de pago.";
     if (httpStatus === 401) {
       msg = "Tu sesión expiró. Por favor, vuelve a iniciar sesión.";
-    } else if (httpStatus === 400) {
-      const detail = error.response?.data?.detail;
-      if (typeof detail === "string") msg = detail;
-    } else if (error.response?.data?.detail) {
-      const detail = error.response.data.detail;
-      if (typeof detail === "object" && detail.mp_status_detail) {
-        msg = translateStatusDetail[detail.mp_status_detail] || `Rechazado: ${detail.mp_status_detail}`;
-      } else if (typeof detail === "string") {
-        msg = detail;
-      }
-    } else if (error.message) {
-      msg = error.message;
+    } else if (httpStatus === 429) {
+      msg = "Demasiados intentos. Por favor espera unos minutos antes de volver a intentar.";
+    } else if (
+      httpStatus === 503 ||
+      backendCode === "DATABASE_UNAVAILABLE" ||
+      !error?.response ||
+      (typeof httpStatus === "number" && httpStatus >= 500)
+    ) {
+      msg = "El servicio no está disponible temporalmente. Revisa 'Mis pedidos' antes de volver a intentar.";
     }
     setPaymentError(msg);
   }, []);

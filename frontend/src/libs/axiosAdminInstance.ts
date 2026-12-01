@@ -2,6 +2,7 @@ import axios from "axios";
 
 const axiosAdminInstance = axios.create({
     baseURL: "/api",
+    timeout: 45000,
     headers: {
         "Content-Type": "application/json",
     },

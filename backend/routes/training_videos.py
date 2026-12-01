@@ -1,6 +1,8 @@
+import logging
 from fastapi import APIRouter, Depends, Query, HTTPException
 from fastapi_pagination import Page, Params, add_pagination
 from fastapi_pagination.ext.sqlalchemy import paginate
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from sqlalchemy.future import select
 from typing import Optional
@@ -9,6 +11,8 @@ from datetime import datetime, timedelta, timezone
 from config.db import get_session
 from models.models import TrainingVideo as TrainingVideoModel
 from schemas.training_video import TrainingVideoResponse
+
+logger = logging.getLogger(__name__)
 
 training_videos = APIRouter(
     prefix="/training-videos",
@@ -45,14 +49,21 @@ async def get_training_videos(
     # El is_active del query param sobreescribe el filtro base si se pasa
     # (opcional, ya filtra is_active==1 arriba por defecto)
 
-    fecha_limite = datetime.now(timezone.utc) - timedelta(days=3)
-    all_videos = session.execute(query).scalars().all()
+    try:
+        fecha_limite = datetime.now(timezone.utc) - timedelta(days=3)
+        all_videos = session.execute(query).scalars().all()
 
-    for video in all_videos:
-        if video.is_new == True and video.created_at < fecha_limite:
-            video.is_new = False
+        updated = False
+        for video in all_videos:
+            if video.is_new == True and video.created_at < fecha_limite:
+                video.is_new = False
+                updated = True
 
-    session.commit()
+        if updated:
+            session.commit()
+    except SQLAlchemyError:
+        session.rollback()
+        logger.warning("No se pudo actualizar flag is_new en training_videos", exc_info=True)
 
     return paginate(session, query, params)
 

@@ -1,13 +1,16 @@
+import logging
+import os
+import subprocess
 from fastapi import APIRouter, HTTPException, Depends
 from fastapi.responses import FileResponse
 from fastapi_pagination import Page, Params, add_pagination
 from fastapi_pagination.ext.sqlalchemy import paginate
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from sqlalchemy.future import select
 from sqlalchemy import or_
 
-import os
-import subprocess
+logger = logging.getLogger(__name__)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PDF_DIR = os.path.join(BASE_DIR, "pdf", "output")
@@ -88,14 +91,18 @@ def get_guide_pdf(
         )
 
     # 🔹 GUARDAR SIEMPRE EN BD
-    guide_row = session.query(GuideModel).filter(
-        GuideModel.id == id
-    ).first()
+    try:
+        guide_row = session.query(GuideModel).filter(
+            GuideModel.id == id
+        ).first()
 
-    if guide_row and guide_row.file_name != pdf_filename:
-        guide_row.file_name = pdf_filename
-        session.commit()
-        session.refresh(guide_row)
+        if guide_row and guide_row.file_name != pdf_filename:
+            guide_row.file_name = pdf_filename
+            session.commit()
+            session.refresh(guide_row)
+    except SQLAlchemyError:
+        session.rollback()
+        logger.warning("No se pudo actualizar file_name de la guía %s en BD", id, exc_info=True)
 
     return FileResponse(
         pdf_path,

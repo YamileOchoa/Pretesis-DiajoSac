@@ -1,8 +1,12 @@
-from sqlalchemy import create_engine, MetaData
-from sqlalchemy.orm import sessionmaker
+import logging
 import os
 from dotenv import load_dotenv
 from fastapi import HTTPException
+from sqlalchemy import create_engine, MetaData, text
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import sessionmaker
+
+logger = logging.getLogger(__name__)
 
 # Cargar las variables de entorno desde el archivo .env
 load_dotenv()
@@ -14,6 +18,8 @@ DATABASE_URL = os.getenv('DATABASE_URL')
 if DATABASE_URL is None:
     raise HTTPException(status_code=500, detail="DATABASE_URL is not set in environment variables")
 
+connect_args = {"connect_timeout": 5} if DATABASE_URL.startswith("postgresql") else {}
+
 # Crear el motor de la base de datos utilizando la URL obtenida
 # Agregamos configuraciones para manejar el pool de conexiones
 engine = create_engine(
@@ -24,6 +30,7 @@ engine = create_engine(
     pool_recycle=3600,  # Recicla las conexiones después de 1 hora
     pool_timeout=30,  # Tiempo de espera para obtener una conexión del pool
     pool_pre_ping=True,  # Verifica que la conexión sea válida antes de usarla
+    connect_args=connect_args,
 )
 
 # Crear una instancia de MetaData (opcional)
@@ -39,5 +46,19 @@ def get_session():
     session = SessionLocal()
     try:
         yield session
+    except Exception:
+        session.rollback()
+        raise
     finally:
         session.close()
+
+
+def check_db_connection() -> bool:
+    """Verifica conectividad básica con PostgreSQL sin exponer detalles."""
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return True
+    except SQLAlchemyError:
+        logger.warning("Fallo en health check de base de datos", exc_info=True)
+        return False

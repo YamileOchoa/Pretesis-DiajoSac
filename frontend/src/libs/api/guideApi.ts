@@ -16,8 +16,12 @@ export const getGuides = async (
   const params: any = { page, size };
   if (search) params.search = search;
 
-  const response = await axiosInstance.get("/guides/", { params });
-  return response.data;
+  try {
+    const response = await axiosInstance.get("/guides/", { params });
+    return response.data;
+  } catch (error) {
+    throw errorHandler(error);
+  }
 };
 
 

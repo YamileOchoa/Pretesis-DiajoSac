@@ -5,7 +5,7 @@ import { getProductById } from "@/libs/api/productApi";
 
 export default function TrackProductView({ id }: { id: number }) {
   useEffect(() => {
-    getProductById("client", id);
+    getProductById("client", id).catch(() => {});
   }, [id]);
 
   return null;

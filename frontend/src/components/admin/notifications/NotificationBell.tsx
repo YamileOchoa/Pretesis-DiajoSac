@@ -193,6 +193,7 @@ export const NotificationBell: React.FC = () => {
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   const fetchUnreadCount = useCallback(async () => {
@@ -205,12 +206,13 @@ export const NotificationBell: React.FC = () => {
 
   const fetchNotificationList = useCallback(async () => {
     setLoading(true);
+    setError(null);
     try {
       const data = await getNotifications();
       setNotifications(data?.notifications ?? []);
       setUnreadCount(data?.unread_count ?? 0);
     } catch {
-      // Error silencioso
+      setError("No se pudieron cargar las notificaciones en este momento.");
     } finally {
       setLoading(false);
     }
@@ -396,6 +398,20 @@ export const NotificationBell: React.FC = () => {
               <div className={styles.loadingBox}>
                 <Loader2 size={18} className={styles.spinner} />
                 <span>Cargando...</span>
+              </div>
+            ) : error && notifications.length === 0 ? (
+              <div className={styles.emptyState}>
+                <AlertCircle size={32} className={styles.emptyIcon} />
+                <p>No pudimos cargar las notificaciones</p>
+                <span>{error}</span>
+                <button
+                  type="button"
+                  onClick={fetchNotificationList}
+                  className={styles.greenActionBtn}
+                  style={{ marginTop: "0.75rem" }}
+                >
+                  Reintentar
+                </button>
               </div>
             ) : notifications.length === 0 ? (
               <div className={styles.emptyState}>
