@@ -1,8 +1,13 @@
 import { apiClient } from "../libs/api/apiClient";
+import { errorHandler } from "../libs/utils/errorHandler";
 
 export const getProfile = async () => {
-  const response = await apiClient.get("/profile");
-  return response.data;
+  try {
+    const response = await apiClient.get("/profile");
+    return response.data;
+  } catch (error) {
+    throw errorHandler(error);
+  }
 };
 
 export const updateProfile = async (data: {
@@ -11,22 +16,34 @@ export const updateProfile = async (data: {
   phone?: string;
   dni?: string;
 }) => {
-  const response = await apiClient.patch("/profile", data);
-  return response.data;
+  try {
+    const response = await apiClient.patch("/profile", data);
+    return response.data;
+  } catch (error) {
+    throw errorHandler(error);
+  }
 };
 
 export const changePassword = async (data: {
   current_password: string;
   new_password: string;
 }) => {
-  const response = await apiClient.patch("/profile/password", data);
-  return response.data;
+  try {
+    const response = await apiClient.patch("/profile/password", data);
+    return response.data;
+  } catch (error) {
+    throw errorHandler(error);
+  }
 };
 
 export const updateAvatar = async (avatar_url: string) => {
-  const response = await apiClient.patch("/profile/avatar", {
-    avatar_url,
-  });
+  try {
+    const response = await apiClient.patch("/profile/avatar", {
+      avatar_url,
+    });
 
-  return response.data;
+    return response.data;
+  } catch (error) {
+    throw errorHandler(error);
+  }
 };

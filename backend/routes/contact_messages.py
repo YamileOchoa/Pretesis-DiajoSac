@@ -1,4 +1,6 @@
+import logging
 from fastapi import APIRouter, HTTPException, BackgroundTasks, Depends
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.future import select
 from config.db import get_session
 from schemas.contact_message import ContactMessageCreate, ContactMessage as ContactMessageSchema
@@ -10,6 +12,8 @@ from dotenv import load_dotenv
 from config.filter import analyze_text
 import requests
 from starlette.concurrency import run_in_threadpool  # Para ejecutar tareas bloqueantes en un hilo separado
+
+logger = logging.getLogger(__name__)
 
 # Crear el enrutador para los endpoints relacionados con los mensajes de contacto
 contact_form_router = APIRouter(prefix="/contact-forms", tags=["contact-forms"])
@@ -66,6 +70,20 @@ async def create_contact_form(contact_message_data: ContactMessageCreate, backgr
         # Devolver el mensaje de contacto insertado con sus datos
         return new_contact_message
 
-    except Exception as e:
-        # Manejar cualquier error y devolver un mensaje HTTP 500
-        raise HTTPException(status_code=500, detail=f"Error: {str(e)}")
+    except HTTPException:
+        session.rollback()
+        raise
+    except SQLAlchemyError:
+        session.rollback()
+        logger.exception("Error de base de datos al guardar formulario de contacto")
+        raise HTTPException(
+            status_code=503,
+            detail="El servicio de base de datos no está disponible temporalmente. Por favor, intenta nuevamente en unos momentos.",
+        )
+    except Exception:
+        session.rollback()
+        logger.exception("Error inesperado al procesar formulario de contacto")
+        raise HTTPException(
+            status_code=500,
+            detail="Error al enviar el mensaje de contacto. Por favor, intenta nuevamente.",
+        )

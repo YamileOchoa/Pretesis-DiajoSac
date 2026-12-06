@@ -177,12 +177,14 @@ export default function PaymentStep({
     setCardErrors({});
 
     const [mm, yy] = expiry.split("/");
+    const submittedCvv = cvv;
+    setCvv("");
 
     onCardSubmit({
       cardNumber: cardNumber.replace(/\D/g, ""),
       expirationMonth: parseInt(mm, 10),
       expirationYear: 2000 + parseInt(yy, 10),
-      securityCode: cvv,
+      securityCode: submittedCvv,
       cardholderName: cardholderName.trim(),
       cardholderDni: cardholderDni.trim(),
     });
@@ -217,13 +219,6 @@ export default function PaymentStep({
           <Smartphone size={18} /> Yape
         </button>
       </div>
-
-      {/* ERROR */}
-      {paymentError && (
-        <div className={styles.errorBanner} role="alert">
-          No pudimos procesar el pago. Revisa tus datos e inténtalo de nuevo.
-        </div>
-      )}
 
       {/* TARJETA */}
       {paymentMethod === "card" && (

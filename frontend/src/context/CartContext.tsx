@@ -49,8 +49,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const data = await getCart();
       setCartItems(data.items || []);
       localStorage.setItem("diajo_cart", JSON.stringify(data.items || []));
-    } catch (error) {
-      console.error("Error fetching cart from backend:", error);
+    } catch (error: any) {
+      // Preserva el carrito en caché local sin disparar Console Error en Next.js ante caída de BD/red
+      console.warn("No se pudo sincronizar el carrito con el servidor:", error?.message || error);
     } finally {
       setIsLoading(false);
     }
@@ -243,8 +244,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           // Revert on error
           setCartItems(prevItems);
           persistCart(prevItems);
-          showToast("No se pudo eliminar el producto. Intenta de nuevo.", "error");
-          console.error("Error removing item:", error);
+          showToast(error?.message || "No se pudo eliminar el producto. Intenta de nuevo.", "error");
+          console.warn("No se pudo eliminar el producto del carrito:", error?.message || error);
         }
       }
     },
@@ -259,8 +260,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         await clearCartApi();
         setCartItems([]);
         localStorage.removeItem("diajo_cart");
-      } catch (error) {
-        console.error("Error clearing cart:", error);
+      } catch (error: any) {
+        console.warn("No se pudo vaciar el carrito en el servidor:", error?.message || error);
       } finally {
         setIsLoading(false);
       }

@@ -18,12 +18,20 @@ export default async function GuiasPage({ searchParams }: PageProps) {
   const search = params.search || "";
   const pageSize = 8;
 
-  const { items: guides, pages: totalPages } = await getGuides(
-    "server",
-    currentPage,
-    pageSize,
-    search
-  );
+  let guides: Awaited<ReturnType<typeof getGuides>>["items"] = [];
+  let totalPages = 1;
+  let guidesError: string | null = null;
+
+  try {
+    const res = await getGuides("server", currentPage, pageSize, search);
+    guides = res.items;
+    totalPages = res.pages;
+  } catch (error: any) {
+    guidesError =
+      error?.message ||
+      "El servicio no está disponible temporalmente. Por favor, intenta nuevamente en unos momentos.";
+    console.warn("GuiasPage: no se pudieron cargar las guías:", guidesError);
+  }
 
   const baseUrl = `/guias${search ? `?search=${encodeURIComponent(search)}` : ""}`;
 
@@ -76,7 +84,20 @@ export default async function GuiasPage({ searchParams }: PageProps) {
         </div>
 
         <div id="guides-container">
-          {guides.length === 0 ? (
+          {guidesError ? (
+            <div className="text-center py-12 px-6 max-w-lg mx-auto bg-amber-50 border border-amber-200 rounded-2xl">
+              <p className="text-gray-900 font-semibold text-lg mb-2">
+                No pudimos cargar las guías en este momento
+              </p>
+              <p className="text-gray-600 mb-6">{guidesError}</p>
+              <a
+                href={`${baseUrl}${baseUrl.includes("?") ? "&" : "?"}page=${currentPage}`}
+                className="inline-block px-6 py-3 bg-[#01b051] text-white font-semibold rounded-xl hover:bg-[#019645] transition-colors"
+              >
+                Reintentar
+              </a>
+            </div>
+          ) : guides.length === 0 ? (
             <div className="text-center py-16 flex flex-col items-center">
               <Image
                 src="/images/no-results.png"

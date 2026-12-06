@@ -11,8 +11,7 @@ export const getCategories = async (
     const response = await axiosInstance.get("/categories/");
     return response.data;
   } catch (error) {
-    errorHandler(error);
-    throw error; // 👈 ESTO es lo que faltaba
+    throw errorHandler(error);
   }
 };
 

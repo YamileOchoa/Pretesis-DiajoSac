@@ -25,16 +25,53 @@ export default async function GuideDetailPage({ params }: PageProps) {
   let guide;
   try {
     guide = await getGuideById("server", currentId);
-  } catch (err) {
+  } catch (err: any) {
+    if (err?.status >= 500 || err?.isNetworkError || err?.isServiceUnavailable) {
+      return (
+        <div className="pb-16 pt-16 bg-gray-50 flex-grow">
+          <div className="max-w-[700px] mx-auto px-4 text-center">
+            <h1 className="text-2xl font-bold text-gray-900 mb-3">
+              No pudimos cargar la guía en este momento
+            </h1>
+            <p className="text-gray-600 mb-6">
+              {err?.message || "El servicio no está disponible temporalmente. Por favor, intenta nuevamente en unos momentos."}
+            </p>
+            <div className="flex justify-center gap-3">
+              <a
+                href={`/guias/${currentId}`}
+                className="px-5 py-2.5 bg-[#01b051] text-white font-semibold rounded-xl hover:bg-[#019645] transition-colors"
+              >
+                Reintentar
+              </a>
+              <Link
+                href="/guias"
+                className="px-5 py-2.5 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-100 transition-colors"
+              >
+                Volver a guías
+              </Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
     redirect("/404");
   }
 
   // To match original behavior of getting 8 related guides from a "random" page
-  const randomNumber = Math.floor(Math.random() * 3) + 1;
-  const { items: relatedGuides } = await getGuides("server", randomNumber, 8);
-
-  // For prev/next navigation
-  const { items: allGuides } = await getGuides("server", 1, 100);
+  let relatedGuides: Awaited<ReturnType<typeof getGuides>>["items"] = [];
+  let allGuides: Awaited<ReturnType<typeof getGuides>>["items"] = [];
+  try {
+    const randomNumber = Math.floor(Math.random() * 3) + 1;
+    const [relatedRes, allRes] = await Promise.allSettled([
+      getGuides("server", randomNumber, 8),
+      getGuides("server", 1, 100),
+    ]);
+    if (relatedRes.status === "fulfilled") relatedGuides = relatedRes.value.items;
+    if (allRes.status === "fulfilled") allGuides = allRes.value.items;
+  } catch {
+    relatedGuides = [];
+    allGuides = [];
+  }
   const index = allGuides.findIndex(g => g.id === currentId);
   const prevGuide = allGuides[index - 1];
   const nextGuide = allGuides[index + 1];

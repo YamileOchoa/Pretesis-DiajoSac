@@ -51,6 +51,8 @@ const NotificationBell: React.FC<NotificationBellProps> = ({
     notifications,
     unreadCount,
     loading,
+    error,
+    fetchNotifications,
     markAsRead,
     clearRead,
   } = useNotifications();
@@ -183,7 +185,25 @@ const NotificationBell: React.FC<NotificationBellProps> = ({
           </div>
 
           <div className={styles.list}>
-            {notifications.length === 0 ? (
+            {loading && notifications.length === 0 ? (
+              <div className={styles.emptyState}>
+                <p>Cargando notificaciones...</p>
+              </div>
+            ) : error && notifications.length === 0 ? (
+              <div className={styles.emptyState}>
+                <Inbox size={36} className={styles.emptyIcon} />
+                <p>No pudimos cargar tus notificaciones</p>
+                <span>{error}</span>
+                <button
+                  type="button"
+                  onClick={fetchNotifications}
+                  className={styles.greenActionBtn}
+                  style={{ marginTop: "0.75rem" }}
+                >
+                  Reintentar
+                </button>
+              </div>
+            ) : notifications.length === 0 ? (
               <div className={styles.emptyState}>
                 <Inbox size={36} className={styles.emptyIcon} />
                 <p>No tienes notificaciones</p>
