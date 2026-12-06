@@ -6,9 +6,7 @@ from string import Template
 import os
 from dotenv import load_dotenv
 
-# Cargar las variables de entorno desde el archivo .env
 load_dotenv()
-
 
 def send_email(subject: str, recipient: str, form_data: dict):
     """
@@ -30,7 +28,7 @@ def send_email(subject: str, recipient: str, form_data: dict):
         sender_email = os.getenv("EMAIL_ADDRESS")
         sender_password = os.getenv("EMAIL_PASSWORD")
         smtp_server = os.getenv("SMTP_SERVER")
-        smtp_port = int(os.getenv("SMTP_PORT", 465))
+        smtp_port = int(os.getenv("EMAIL_SMTP_PORT", 465))
         
         # Comprobar si todas las variables de entorno necesarias están presentes
         if not all([sender_email, sender_password, smtp_server, smtp_port]):
@@ -101,7 +99,7 @@ def send_webinar_email(subject: str, recipient: str, webinar_data: dict):
         sender_email = os.getenv("EMAIL_ADDRESS")
         sender_password = os.getenv("EMAIL_PASSWORD")
         smtp_server = os.getenv("SMTP_SERVER")
-        smtp_port = int(os.getenv("SMTP_PORT", 465))
+        smtp_port = int(os.getenv("EMAIL_SMTP_PORT", 465))
         
         # Comprobar si todas las variables de entorno necesarias están presentes
         if not all([sender_email, sender_password, smtp_server, smtp_port]):

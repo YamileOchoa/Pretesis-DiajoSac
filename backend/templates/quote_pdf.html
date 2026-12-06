@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cotización $quote_number</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 2cm;
+      }
+      body {
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 10pt;
+        color: #1a1a1a;
+      }
+      h1 {
+        font-size: 18pt;
+        margin: 0 0 2px 0;
+        color: #1a3a5c;
+      }
+      h2 {
+        font-size: 12pt;
+        margin: 0 0 12px 0;
+        font-weight: normal;
+      }
+      h3 {
+        font-size: 10pt;
+        margin: 16px 0 4px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      .client td {
+        padding: 2px 0;
+      }
+      .client td.label {
+        width: 4cm;
+        font-weight: bold;
+      }
+      .items {
+        margin-top: 14px;
+      }
+      .items th {
+        background: #1a3a5c;
+        color: #fff;
+        padding: 6px;
+        font-size: 9pt;
+        text-align: center;
+      }
+      .items thead {
+        display: table-header-group;
+      } /* repite el encabezado en cada página */
+      .items tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      } /* una fila nunca se parte entre páginas */
+      .items td {
+        border: 0.5px solid #999;
+        padding: 5px 6px;
+        font-size: 9pt;
+      }
+      .items tr:nth-child(even) td {
+        background: #f0f4f8;
+      }
+      .num {
+        text-align: right;
+      }
+      .igv-note {
+        font-size: 8.5pt;
+        color: #555;
+        margin: 6px 0 0 0;
+      }
+      .totals {
+        width: 55%;
+        margin: 12px 0 0 auto;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .totals td {
+        padding: 4px 6px;
+      }
+      .totals td.num {
+        text-align: right;
+      }
+      .totals tr.grand td {
+        border-top: 1px solid #000;
+        font-weight: bold;
+        font-size: 11pt;
+      }
+      .notes {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .notes p {
+        margin: 0;
+        white-space: normal;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>$company_name</h1>
+    <h2>Cotización N° $quote_number</h2>
+
+    <table class="client">
+      <tr>
+        <td class="label">Cliente:</td>
+        <td>$client_name</td>
+      </tr>
+      <tr>
+        <td class="label">Empresa:</td>
+        <td>$client_company</td>
+      </tr>
+      <tr>
+        <td class="label">Correo:</td>
+        <td>$client_email</td>
+      </tr>
+      <tr>
+        <td class="label">Teléfono:</td>
+        <td>$client_phone</td>
+      </tr>
+      <tr>
+        <td class="label">Fecha:</td>
+        <td>$date</td>
+      </tr>
+    </table>
+
+    <table class="items">
+      <thead>
+        <tr>
+          <th style="width: 6%">#</th>
+          <th>Producto</th>
+          <th style="width: 9%">Cant.</th>
+          <th style="width: 20%">P. Unit. (S/)<br />incl. IGV</th>
+          <th style="width: 20%">Importe (S/)<br />incl. IGV</th>
+        </tr>
+      </thead>
+      <tbody>
+        $items_rows
+      </tbody>
+    </table>
+    <p class="igv-note">
+      Los precios unitarios e importes por ítem incluyen IGV ($igv_pct%).
+    </p>
+
+    <table class="totals">
+      <tr>
+        <td>Subtotal (sin IGV):</td>
+        <td class="num">S/ $subtotal</td>
+      </tr>
+      <tr>
+        <td>IGV ($igv_pct%):</td>
+        <td class="num">S/ $igv</td>
+      </tr>
+      <tr class="grand">
+        <td>TOTAL (incluye IGV):</td>
+        <td class="num">S/ $total</td>
+      </tr>
+    </table>
+
+    $notes_block
+  </body>
+</html>
