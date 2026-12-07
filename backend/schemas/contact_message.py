@@ -1,5 +1,7 @@
 from pydantic import BaseModel, EmailStr, field_validator
 from datetime import datetime
+from typing import Optional
+from uuid import UUID
 import re
 
 # =====================
@@ -27,6 +29,10 @@ class ContactMessage(ContactMessageBase):
     id: int
     created_at: datetime
     is_responded: bool = False
+    
+    # Solo se llenan en el admin cuando el mensaje vino del formulario de cotización
+    quote_id: Optional[UUID] = None
+    quote_status: Optional[str] = None
 
     class Config:
         from_attributes = True  
