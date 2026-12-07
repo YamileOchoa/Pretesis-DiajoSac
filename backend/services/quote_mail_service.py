@@ -19,7 +19,7 @@ SMTP_TIMEOUT = 30
 
 
 def _company_name() -> str:
-    from backend.utils.cotizacion_generator import COMPANY_NAME
+    from utils.cotizacion_generator import COMPANY_NAME
     return COMPANY_NAME
 
 

@@ -58,6 +58,7 @@ from routes.admin.admin_contacts import admin_contacts
 from routes.admin.admin_dashboard import admin_dashboard
 from routes.admin.admin_orders import admin_orders
 from routes.admin.admin_quotes import admin_quotes
+from routes.admin.admin_social import admin_social
 
 # Guard ← nombre actualizado
 from config.auth import get_current_admin
@@ -205,6 +206,7 @@ app.include_router(admin_videos,      prefix="/api/admin", dependencies=[Depends
 app.include_router(admin_contacts,    prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_orders,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 app.include_router(admin_quotes,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
+app.include_router(admin_social,      prefix="/api/admin", dependencies=[Depends(get_current_admin)])
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PDF_DIR  = os.path.join(BASE_DIR, "fichas_tecnicas")
