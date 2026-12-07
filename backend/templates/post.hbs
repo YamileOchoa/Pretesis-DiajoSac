@@ -1,0 +1,306 @@
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Publicación</title>
+    <style>
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1080px;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #fff;
+      }
+
+      .page {
+        position: relative;
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 20% 25%, rgba(10, 143, 60, 0.10), transparent 38%),
+          radial-gradient(circle at 85% 70%, rgba(10, 143, 60, 0.08), transparent 40%),
+          radial-gradient(circle at 50% 45%, #ffffff 0%, #eef1f3 55%, #d9dfe2 100%);
+      }
+
+      /* ===== ONDAS DECORATIVAS ===== */
+      .wave-top { position: absolute; top: 0; right: 0; width: 360px; height: 220px; }
+      .wave-bottom { position: absolute; bottom: 0; left: 0; width: 1080px; height: 250px; }
+
+      .logo { position: absolute; left: 44px; top: 28px; z-index: 3; }
+      .logo img { height: 112px; display: block; }
+
+      /* ===== CONTENIDO EN FLUJO: cabecera + fila principal ===== */
+      .content {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 140px;
+        bottom: 175px;
+        display: flex;
+        flex-direction: column;
+        z-index: 3;
+      }
+
+      .header { padding: 0 110px; }
+
+      .title-banner {
+        background: linear-gradient(135deg, #0f9d45 0%, #087a34 100%);
+        border-radius: 34px;
+        transform: skewX(-7deg);
+        padding: 16px 56px;
+        box-shadow: 0 10px 24px rgba(5, 80, 35, 0.35);
+        border-top: 4px solid rgba(255, 255, 255, 0.35);
+        text-align: center;
+      }
+      .title-banner .title-text {
+        display: block;
+        transform: skewX(7deg);
+        color: #fff;
+        font-weight: 900;
+        font-style: italic;
+        line-height: 1.08;
+        font-size:{{tituloSize}}px;
+                  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+                }
+                .title-banner .accent { color: #f4e92a; }
+
+                .tagline {
+                  display: flex;
+                  align-items: center;
+                  gap: 18px;
+                  width: fit-content;
+                  max-width: 780px;
+                  margin: 16px auto 0;
+                  padding: 10px 34px 10px 20px;
+                  background: #fff;
+                  border: 3px solid #1ea34f;
+                  border-radius: 60px;
+                  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+                }
+                .tagline svg { width: 58px; height: 58px; flex: none; }
+                .tagline span {
+                  text-align: center;
+                  font-weight: 800;
+                  font-style: italic;
+                  color: #1b2a21;
+                  line-height: 1.15;
+                  font-size:{{taglineSize}}px;
+                }
+
+                .main {
+                  flex: 1;
+                  min-height: 0;
+                  display: flex;
+                  align-items: stretch;
+                  margin-top: 8px;
+                }
+
+                /* ===== PRODUCTO (tarjeta blanca: las fotos con fondo blanco quedan integradas) ===== */
+                .product-area {
+                  position: relative;
+                  flex: 1;
+                  min-width: 0;
+                  margin: 6px 6px 20px 40px;
+                  padding: 14px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  background: #fff;
+                  border: 4px solid #bfe6cd;
+                  border-radius: 44px;
+                  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
+                  overflow: hidden;
+                }
+                .product-area img.product {
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                }
+                .product-area img.placeholder { width: 50%; opacity: 0.5; }
+
+                /* ===== COLUMNA DERECHA: MARCA + CARACTERÍSTICAS ===== */
+                .side {
+                  width: 310px;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: flex-end;
+                  justify-content: center;
+                  gap: 12px;
+                }
+
+                .brand {
+                  align-self: flex-end;
+                  min-width: 240px;
+                  padding: 10px 36px 10px 48px;
+                  background: linear-gradient(135deg, #0f9d45 0%, #087a34 100%);
+                  border-top-left-radius: 70px;
+                  border-bottom-left-radius: 70px;
+                  text-align: center;
+                  color: #fff;
+                  box-shadow: 0 8px 18px rgba(5, 80, 35, 0.3);
+                }
+                .brand small { display: block; font-size: 20px; font-weight: 700; opacity: 0.95; }
+                .brand strong { display: block; font-size:{{brandSize}}px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; line-height: 1.1; }
+
+                .features { width: 100%; padding-left: 8px; padding-right: 20px; }
+                .feature { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+                .feature .circle {
+                  flex: none;
+                  width: 92px;
+                  height: 92px;
+                  border-radius: 50%;
+                  background: #fff;
+                  border: 4px solid #1ea34f;
+                  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                }
+                .feature .circle svg { width: 52px; height: 52px; }
+                .feature .label {
+                  font-weight: 800;
+                  color: #1b2a21;
+                  line-height: 1.12;
+                  font-size:{{featureSize}}px;
+                  overflow-wrap: anywhere;
+                }
+
+                /* ===== DESTELLOS ===== */
+                .spark { position: absolute; z-index: 3; width: 7px; height: 38px; background: #f4c400; border-radius: 4px; }
+                .s1 { left: 962px; top: 108px; transform: rotate(-35deg); }
+                .s2 { left: 1000px; top: 102px; transform: rotate(25deg); }
+                .s3 { left: 120px; top: 440px; transform: rotate(-60deg); }
+                .s4 { left: 150px; top: 425px; transform: rotate(-30deg); }
+
+                /* ===== CONTACTO (sobre la onda inferior) ===== */
+                .contact {
+                  position: absolute;
+                  bottom: 34px;
+                  left: 0;
+                  right: 0;
+                  text-align: center;
+                  color: #fff;
+                  font-weight: 700;
+                  font-size: 28px;
+                  letter-spacing: 0.5px;
+                  z-index: 4;
+                  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+                }
+                .contact b { color: #f4e92a; }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+
+      <svg class="wave-top" viewBox="0 0 360 220" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1ea34f" />
+            <stop offset="1" stop-color="#06602a" />
+          </linearGradient>
+        </defs>
+        <path d="M90,0 C190,10 300,80 360,200 L360,0 Z" fill="url(#gt)" />
+        <path
+          d="M150,0 C240,20 320,60 360,120 L360,0 Z"
+          fill="#0b7d36"
+          opacity="0.7"
+        />
+      </svg>
+
+      <svg
+        class="wave-bottom"
+        viewBox="0 0 1080 250"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#14a049" />
+            <stop offset="1" stop-color="#055f28" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0,70 C260,190 620,20 1080,10 L1080,250 L0,250 Z"
+          fill="#ffffff"
+        />
+        <path
+          d="M0,85 C260,205 620,40 1080,28 L1080,250 L0,250 Z"
+          fill="url(#gb)"
+        />
+        <path
+          d="M0,110 C270,215 640,75 1080,62"
+          fill="none"
+          stroke="#7fe0a3"
+          stroke-width="5"
+          opacity="0.8"
+        />
+      </svg>
+
+      <div class="logo"><img src="{{img 'logoverde.png'}}" /></div>
+
+      <div class="spark s1"></div><div class="spark s2"></div>
+      <div class="spark s3"></div><div class="spark s4"></div>
+
+      <div class="content">
+        <div class="header">
+          <div class="title-banner">
+            <span class="title-text">{{tituloInicio}}{{#if tituloFin}}
+                <span class="accent">{{tituloFin}}</span>{{/if}}</span>
+          </div>
+          {{#if tagline}}
+            <div class="tagline">
+              <svg viewBox="0 0 64 64">
+                <path
+                  d="M32 4 L54 12 V30 C54 44 44 54 32 60 C20 54 10 44 10 30 V12 Z"
+                  fill="#12a04b"
+                  stroke="#0a7a35"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M21 32 L29 40 L44 23"
+                  fill="none"
+                  stroke="#f4e92a"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>{{tagline}}</span>
+            </div>
+          {{/if}}
+        </div>
+
+        <div class="main">
+          <div class="product-area">
+            {{#if productImage}}
+              <img class="product" src="{{{productImage}}}" />
+            {{else}}
+              <img class="placeholder" src="{{img 'marcadeagua.png'}}" />
+            {{/if}}
+          </div>
+
+          <div class="side">
+            {{#if brand}}
+              <div class="brand"><small>Marca:</small><strong
+                >{{brand}}</strong></div>
+            {{/if}}
+            <div class="features">
+              {{#each features}}
+                <div class="feature">
+                  <div class="circle">{{{svg}}}</div>
+                  <div class="label">{{text}}</div>
+                </div>
+              {{/each}}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact"><b>diajosac.com</b>
+        &nbsp;|&nbsp; (01) 623-4526 &nbsp;|&nbsp; rmendoza@diajosac.com</div>
+    </div>
+  </body>
+</html>
